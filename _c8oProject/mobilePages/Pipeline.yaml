@@ -452,7 +452,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:[{headerName:'Opportunity',field:'name',minWidth:220},{headerName:'Stage',field:'stage',minWidth:130},{headerName:'Amount',field:'amountDisplay',minWidth:130},{headerName:'Close date',field:'closeDate',minWidth:130}]
+                - MobileSmartSourceType: script:[{headerName:'Opportunity',field:'name',minWidth:200},{headerName:'Stage',field:'stage',minWidth:110},{headerName:'Devis',field:'linesTotalDisplay',minWidth:120},{headerName:'Lignes',field:'linesLabel',minWidth:100},{headerName:'Contacts',field:'contactsLabel',minWidth:190},{headerName:'Entreprise',field:'companyLabel',minWidth:150},{headerName:'Close date',field:'closeDate',minWidth:120}]
           ↓rowData [ngx.components.UIUseVariable-1797838460052]: 
             varValue: 
               - xmlizable: 
@@ -502,6 +502,7 @@ title: Pipeline commercial
                  "ionBean": "FullSyncViewAction",
                  "noLoading": "plain:true",
                  "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
+                 "include_docs": "plain:true",
                  "limit": "script:Number(event?.limit ?? 10)",
                  "skip": "script:Number(event?.skip ?? 0)"
                 }'
@@ -516,11 +517,30 @@ title: Pipeline commercial
                           const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
                           const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' };
                           const mapped = rows.map(function (r) {
-                            const d = r.value || {};
+                            const d = r.doc || r.value || {};
                             const key = r.key || [];
                             const sid = key[1] || d.stageId || ''other'';
-                            const amount = Number(d.amount) || 0;
-                            return { name: d.name || '''', stage: labels[sid] || sid, amount: amount, amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'', closeDate: key[2] || '''' };
+                            const lines = Array.isArray(d.lines) ? d.lines : [];
+                            const assoc = Array.isArray(d.associations) ? d.associations : [];
+                            const amount = Number(d.linesTotal != null ? d.linesTotal : (d.amount || 0)) || 0;
+                            const contacts = [];
+                            let company = '''';
+                            for (let i = 0; i < assoc.length; i++) {
+                              const a = assoc[i] || {};
+                              if (a.toType === ''contact'') contacts.push(a.toName || a.toId);
+                              if (a.toType === ''company'' && a.isPrimary) company = a.toName || a.toId;
+                            }
+                            return {
+                              name: d.name || '''',
+                              stage: labels[sid] || sid,
+                              amount: amount,
+                              amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'',
+                              closeDate: key[2] || '''',
+                              linesLabel: lines.length ? (lines.length + (lines.length > 1 ? '' lignes'' : '' ligne'')) : ''—'',
+                              linesTotalDisplay: lines.length ? amount.toLocaleString(''fr-FR'') + '' €'' : ''—'',
+                              contactsLabel: contacts.length ? contacts.join('', '') : ''—'',
+                              companyLabel: company || ''—''
+                            };
                           });
                           const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
                           event.successCallback(mapped, total);

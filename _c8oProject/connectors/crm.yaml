@@ -18,6 +18,38 @@ secureDatabase: true
         "filters": {},
         "updates": {},
         "views": {
+          "tickets_by_owner": {
+            "map": "function (doc) { if (doc.type !== ''ticket'' || doc.deleted || !doc.ownerId) return; emit([doc.ownerId, doc.createdAt], { subject: doc.subject, priority: doc.priority, status: doc.status, companyId: doc.companyId, companyName: doc.companyName, stageId: doc.stageId, pipelineId: doc.pipelineId, createdAt: doc.createdAt }); }"
+          },
+          "tickets_by_company": {
+            "map": "function (doc) { if (doc.type !== ''ticket'' || doc.deleted || !doc.companyId) return; emit([doc.companyId, doc.createdAt], { subject: doc.subject, priority: doc.priority, status: doc.status, stageId: doc.stageId, createdAt: doc.createdAt }); }"
+          },
+          "tickets_by_stage": {
+            "map": "function (doc) { if (doc.type !== ''ticket'' || doc.deleted) return; emit([doc.pipelineId, doc.stageId, doc.createdAt], { subject: doc.subject, priority: doc.priority, status: doc.status, companyName: doc.companyName, ownerId: doc.ownerId }); }"
+          },
+          "tickets_all_count_by_stage": {
+            "map": "function (doc) { if (doc.type !== ''ticket'' || doc.deleted) return; emit([doc.pipelineId, doc.stageId], 1); }",
+            "reduce": "_sum"
+          },
+          "tickets_open_count_by_stage": {
+            "map": "function (doc) { if (doc.type !== ''ticket'' || doc.deleted) return; if (doc.status === ''closed'' || doc.status === ''resolved'') return; emit([doc.pipelineId, doc.stageId], 1); }",
+            "reduce": "_sum"
+          },
+          "products_by_category": {
+            "map": "function (doc) { if (doc.type !== ''product'' || doc.deleted || !doc.name) return; emit([doc.category, doc.name], { name: doc.name, sku: doc.sku, price: doc.price, currency: doc.currency, category: doc.category, unit: doc.unit }); }"
+          },
+          "line_items_by_deal": {
+            "map": "function (doc) { if (doc.type !== ''line_item'' || doc.deleted || !doc.dealId) return; emit([doc.dealId, doc.position || 0], { productId: doc.productId, productName: doc.productName, quantity: doc.quantity, unitPrice: doc.unitPrice, discount: doc.discount || 0, amount: doc.amount, dealName: doc.dealName }); }"
+          },
+          "associations_by_from": {
+            "map": "function (doc) { if (doc.type !== ''association'' || doc.deleted) return; emit([doc.fromType, doc.fromId], { toType: doc.toType, toId: doc.toId, label: doc.label, isPrimary: !!doc.isPrimary, fromName: doc.fromName, toName: doc.toName }); }"
+          },
+          "tasks_by_status_due": {
+            "map": "function (doc) { if (doc.type !== ''activity'' || doc.activityType !== ''task'' || doc.deleted) return; emit([doc.status || ''open'', doc.dueAt || ''''], { title: doc.subject || doc._id, priority: doc.priority, status: doc.status || ''open'', dueAt: doc.dueAt, assignedTo: doc.assignedTo || doc.ownerId, relatedId: doc._id }); }"
+          },
+          "tasks_open_by_owner": {
+            "map": "function (doc) { if (doc.type !== ''activity'' || doc.activityType !== ''task'' || doc.deleted || doc.status === ''done'') return; emit([doc.ownerId, doc.dueAt || ''''], { title: doc.subject || doc._id, priority: doc.priority, status: doc.status || ''open'', dueAt: doc.dueAt, relatedId: doc._id }); }"
+          },
           "contacts_by_company": {
             "map": "function (doc) {\n
         if (doc.type !== ''contact'' || doc.deleted || !doc.companyId) return;\n

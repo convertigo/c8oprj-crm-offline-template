@@ -1,0 +1,219 @@
+comment: Associations typées entre objets CRM.
+icon: git-network
+preloadPriority: high
+scriptContent: 
+  - xmlizable: 
+    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+      →: |
+        /*Begin_c8o_PageImport*/
+        /*End_c8o_PageImport*/
+        /*Begin_c8o_PageDeclaration*/
+        	/*End_c8o_PageDeclaration*/
+        /*Begin_c8o_PageConstructor*/
+        		/*End_c8o_PageConstructor*/
+        /*Begin_c8o_PageFunction*/
+        	/*End_c8o_PageFunction*/
+        
+segment: relations
+title: Relations
+↓UseAppHeader [ngx.components.UIUseShared-1797874121981]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1797874121982]: 
+    comment: Title for the shared header.
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Relations
+↓Content [ngx.components.UIDynamicElement-1797874121983]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1797874121984]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1797874121985]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1797874121986]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1797874121987]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1797874121988]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1797874121989]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1797874121990]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1797874121991]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Relations entre objets
+    ↓HeaderActions [ngx.components.UIDynamicElement-1797874121992]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1797874121993]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-header-actions
+  ↓RecGridBox [ngx.components.UIDynamicElement-1797874122009]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1797874122010]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-grid
+    ↓ActivitiesGrid [ngx.components.UIUseShared-1797874122011]: 
+      identifier: activitiesGrid
+      sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+      ↓columnDefs [ngx.components.UIUseVariable-1797874122012]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:[{headerName:'Objet source',field:'fromName',minWidth:230},{headerName:'Relation',field:'label',minWidth:170},{headerName:'Type cible',field:'toType',minWidth:120},{headerName:'Cible',field:'toName',minWidth:200},{headerName:'Principale',field:'primaryLabel',minWidth:110}]
+      ↓rowData [ngx.components.UIUseVariable-1797874122013]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:[]
+      ↓defaultColDef [ngx.components.UIUseVariable-1797874122014]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:{sortable:true,filter:true,resizable:true,editable:false,flex:1,minWidth:120}
+      ↓rowModelType [ngx.components.UIUseVariable-1797874122015]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'infinite'
+      ↓cacheBlockSize [ngx.components.UIUseVariable-1797874122016]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:8
+      ↓pagination [ngx.components.UIUseVariable-1797874122017]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:false
+      ↓height [ngx.components.UIUseVariable-1797874122018]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'420px'
+      ↓localeText [ngx.components.UIUseVariable-1797874122019]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'fr'
+      ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1797874122020]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:false
+      ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797874122021]: 
+        attrName: (GetRows)
+        eventName: GetRows
+        ↓ReadActivitiesPage [ngx.components.UIDynamicAction-1797874122022]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncViewAction",
+             "noLoading": "plain:true",
+             "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
+             "limit": "script:Number(event?.limit ?? 8)",
+             "skip": "script:Number(event?.skip ?? 0)",
+             "descending": "plain:false"
+            }'
+          comment: Read one page of activities.
+          ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797874122023]: 
+            actionValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                  →: |
+                    'try {
+                      const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                      const labels = { deal_contact: ''Contact associé'', deal_primary_company: ''Entreprise principale'' };
+                      const mapped = rows.map(function (r) {
+                        const d = r.value || {};
+                        const key = r.key || [];
+                        return {
+                          fromName: d.fromName || key[1] || '''',
+                          label: labels[d.label] || d.label || '''',
+                          toType: d.toType || '''',
+                          toName: d.toName || d.toId || '''',
+                          primaryLabel: d.isPrimary ? ''Oui'' : ''''
+                        };
+                      });
+                      const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
+                      event.successCallback(mapped, total);
+                      resolve();
+                    } catch (e) {
+                      try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
+                      reject(e);
+                    }'
+            comment: Return one page of activities to agGrid.
+        ↓CaptureGridApi [ngx.components.UICustomAction-1797874122024]: 
+          actionValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+              - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                →: |
+                  'try {
+                    if (event && event.api) page.router.sharedObject.activitiesGridApi = event.api;
+                    else if (event && event.object && event.object.api) page.router.sharedObject.activitiesGridApi = event.object.api;
+                    resolve();
+                  } catch (e) { reject(e); }'
+          comment: Store the agGrid API so the filter can reload the grid.
+↓ActivitiesStyle [ngx.components.UIStyle-1797874122025]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-header-actions { display: flex; gap: 8px; align-items: center; }
+          .app-filters { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; padding: 12px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-filters > form { display: contents; }
+          .app-filter { flex: 1 1 240px; }
+          .app-filters .app-filter { flex: 1 1 0; min-width: 160px; max-width: none; }
+          .app-filters ion-button { flex: 0 0 auto; margin: 0 0 4px; }
+          .app-grid { width: 100%; }
+          .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
+          .app-empty-icon { font-size: 32px; }
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
+↓OnEnter [ngx.components.UIPageEvent-1797874122026]: 
+  comment: Sync activities before loading their pages.
+  ↓PullMyData [ngx.components.UIDynamicAction-1797874122027]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncSyncAction",
+       "requestable": "plain:crm",
+       "Direction": "plain:pull",
+       "Mode": "plain:one-shot"
+      }'
+    comment: Sync the local CRM database first.

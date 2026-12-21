@@ -269,6 +269,181 @@ comment: Initialize the CRM FullSync database with idempotent sample data.
       schemaVersion: 1
     });
     docs.length;'
+↓BuildModelDocs [steps.SimpleStep-1797868789822]: 
+  comment: Add line items, typed associations and task fields to the generated documents.
+  expression: |
+    'var catalogue = [
+      { id: ''product:001'', name: ''CRM Cloud - licence mensuelle'', sku: ''CRM-LIC-M'', category: ''Abonnement'', price: 49, unit: ''user/mois'' },
+      { id: ''product:002'', name: ''CRM Cloud - pack 10 licences'', sku: ''CRM-PACK10'', category: ''Abonnement'', price: 450, unit: ''pack'' },
+      { id: ''product:003'', name: ''Connecteur ERP'', sku: ''CONN-ERP'', category: ''Connecteur'', price: 2900, unit: ''unite'' },
+      { id: ''product:004'', name: ''Connecteur Marketing'', sku: ''CONN-MKT'', category: ''Connecteur'', price: 1900, unit: ''unite'' },
+      { id: ''product:005'', name: ''Formation utilisateurs'', sku: ''FORM-USR'', category: ''Service'', price: 900, unit: ''jour'' },
+      { id: ''product:006'', name: ''Support premium'', sku: ''SUP-PREM'', category: ''Support'', price: 1200, unit: ''mois'' },
+      { id: ''product:007'', name: ''Stockage additionnel 100 Go'', sku: ''STO-100'', category: ''Option'', price: 120, unit: ''mois'' },
+      { id: ''product:008'', name: ''Audit de migration'', sku: ''AUD-MIG'', category: ''Service'', price: 3500, unit: ''unite'' }
+    ];
+    var contactsByCompany = {};
+    var companyNames = {};
+    for (var i = 0; i < docs.length; i++) {
+      if (docs[i].type === ''contact'' && docs[i].companyId) {
+        if (!contactsByCompany[docs[i].companyId]) contactsByCompany[docs[i].companyId] = [];
+        contactsByCompany[docs[i].companyId].push(docs[i]);
+      }
+      if (docs[i].type === ''company'') companyNames[docs[i]._id] = docs[i].name;
+    }
+    var priorities = [''low'', ''normal'', ''high'', ''urgent''];
+    var dealIndex = 0;
+    var taskCount = 0;
+    for (var d = 0; d < docs.length; d++) {
+      var doc = docs[d];
+      if (doc.type === ''deal'') {
+        dealIndex++;
+        if (dealIndex <= 12) {
+          var lines = [];
+          var nb = 2 + (dealIndex % 2);
+          var total = 0;
+          for (var l = 0; l < nb; l++) {
+            var product = catalogue[(dealIndex + l) % catalogue.length];
+            var qty = 1 + ((dealIndex + l) % 4);
+            var discount = (dealIndex + l) % 3 === 0 ? 0.1 : 0;
+            var amount = Math.round(qty * product.price * (1 - discount));
+            lines.push({ position: l + 1, productId: product.id, productName: product.name, sku: product.sku, quantity: qty, unitPrice: product.price, discount: discount, amount: amount });
+            total = total + amount;
+          }
+          doc.lines = lines;
+          doc.linesTotal = total;
+          doc.amount = total;
+        } else {
+          doc.lines = [];
+          doc.linesTotal = 0;
+        }
+        var contacts = contactsByCompany[doc.companyId] || [];
+        var assoc = [];
+        for (var c = 0; c < contacts.length && c < 2; c++) {
+          var cn = contacts[c].fullName || ((contacts[c].firstName || '''') + '' '' + (contacts[c].lastName || ''''));
+          assoc.push({ toType: ''contact'', toId: contacts[c]._id, toName: cn, label: ''deal_contact'', isPrimary: c === 0 });
+        }
+        if (doc.companyId) {
+          assoc.push({ toType: ''company'', toId: doc.companyId, toName: companyNames[doc.companyId] || doc.companyId, label: ''deal_primary_company'', isPrimary: true });
+          doc.primaryCompanyId = doc.companyId;
+        }
+        doc.associations = assoc;
+      }
+      if (doc.type === ''activity'' && doc.activityType === ''task'') {
+        taskCount++;
+        doc.status = taskCount % 4 === 0 ? ''done'' : ''open'';
+        doc.priority = priorities[taskCount % priorities.length];
+        var due = new Date();
+        due.setUTCDate(due.getUTCDate() + (taskCount % 10) - 4);
+        doc.dueAt = due.toISOString().slice(0, 10);
+        doc.assignedTo = doc.ownerId;
+      }
+    }
+    
+    var serviceStages = [
+      { id: ''stage:t_new'', name: ''Nouveau'', order: 1, probability: 10 },
+      { id: ''stage:t_pending'', name: ''En cours'', order: 2, probability: 50 },
+      { id: ''stage:t_resolved'', name: ''Résolu'', order: 3, probability: 100 },
+      { id: ''stage:t_closed'', name: ''Fermé'', order: 4, probability: 0 }
+    ];
+    docs.push({ _id: ''pipeline:service'', type: ''pipeline'', name: ''Service client'', stages: serviceStages, ownerId: owners[0], createdAt: ''2026-01-02T08:00:00Z'', updatedAt: ''2026-06-01T08:00:00Z'', deleted: false, schemaVersion: 1 });
+    
+    var productSeeds = [
+      { name: ''CRM Cloud - licence mensuelle'', sku: ''CRM-LIC-M'', category: ''Abonnement'', price: 49, unit: ''user/mois'' },
+      { name: ''CRM Cloud - pack 10 licences'', sku: ''CRM-PACK10'', category: ''Abonnement'', price: 450, unit: ''pack'' },
+      { name: ''Connecteur ERP'', sku: ''CONN-ERP'', category: ''Connecteur'', price: 2900, unit: ''unite'' },
+      { name: ''Connecteur Marketing'', sku: ''CONN-MKT'', category: ''Connecteur'', price: 1900, unit: ''unite'' },
+      { name: ''Formation utilisateurs'', sku: ''FORM-USR'', category: ''Service'', price: 900, unit: ''jour'' },
+      { name: ''Support premium'', sku: ''SUP-PREM'', category: ''Support'', price: 1200, unit: ''mois'' },
+      { name: ''Stockage additionnel 100 Go'', sku: ''STO-100'', category: ''Option'', price: 120, unit: ''mois'' },
+      { name: ''Audit de migration'', sku: ''AUD-MIG'', category: ''Service'', price: 3500, unit: ''unite'' }
+    ];
+    for (var p = 0; p < productSeeds.length; p++) {
+      var ps = productSeeds[p];
+      docs.push({
+        _id: ''product:'' + pad3(p + 1),
+        type: ''product'',
+        name: ps.name,
+        sku: ps.sku,
+        category: ps.category,
+        price: ps.price,
+        currency: ''EUR'',
+        unit: ps.unit,
+        deleted: false,
+        schemaVersion: 1,
+        createdAt: ''2026-02-01T08:00:00Z'',
+        updatedAt: ''2026-06-01T08:00:00Z''
+      });
+    }
+    
+    var ticketSubjects = [
+      ''Erreur de synchronisation mobile'',
+      ''Import CSV bloque'',
+      ''Acces refuse au tableau de bord'',
+      ''Lenteur sur la recherche'',
+      ''Doublon entreprise'',
+      ''Champ personnalise absent'',
+      ''Email de relance non envoye'',
+      ''Export PDF vide'',
+      ''Connecteur ERP en echec'',
+      ''Licence expiree non detectee'',
+      ''Relance automatique en double'',
+      ''Filtre pipeline inactif''
+    ];
+    var ticketPriorities = [''low'', ''normal'', ''high'', ''urgent''];
+    var ticketStatusById = { ''stage:t_new'': ''open'', ''stage:t_pending'': ''open'', ''stage:t_resolved'': ''resolved'', ''stage:t_closed'': ''closed'' };
+    for (var t = 0; t < ticketSubjects.length; t++) {
+      var tstage = serviceStages[t % serviceStages.length];
+      var tcompany = companies[t % companies.length];
+      var ticketDue = new Date();
+      ticketDue.setUTCDate(ticketDue.getUTCDate() + (t % 9) - 3);
+      docs.push({
+        _id: ''ticket:'' + pad3(t + 1),
+        type: ''ticket'',
+        subject: ticketSubjects[t],
+        pipelineId: ''pipeline:service'',
+        stageId: tstage.id,
+        status: ticketStatusById[tstage.id] || ''open'',
+        priority: ticketPriorities[t % ticketPriorities.length],
+        companyId: tcompany._id,
+        companyName: tcompany.name,
+        ownerId: owners[t % owners.length],
+        contactId: (contacts[t % contacts.length] || {})._id || '''',
+        createdAt: day(new Date(), -20 + t),
+        dueAt: ticketDue.toISOString().slice(0, 10),
+        closedAt: '''',
+        deleted: false,
+        schemaVersion: 1
+      });
+    }
+    var dealDocCount = docs.length;
+    var assocIndex = 0;
+    for (var ai = 0; ai < dealDocCount; ai++) {
+      var adoc = docs[ai];
+      if (adoc.type === ''deal'' && adoc.associations && adoc.associations.length) {
+        for (var aj = 0; aj < adoc.associations.length; aj++) {
+          var a = adoc.associations[aj];
+          assocIndex++;
+          docs.push({
+            _id: ''assoc:'' + pad3(assocIndex),
+            type: ''association'',
+            fromType: ''deal'',
+            fromId: adoc._id,
+            fromName: adoc.name || adoc._id,
+            toType: a.toType,
+            toId: a.toId,
+            toName: a.toName || a.toId,
+            label: a.label,
+            isPrimary: !!a.isPrimary,
+            deleted: false,
+            schemaVersion: 1,
+            createdAt: ''2026-02-01T08:00:00Z'',
+            updatedAt: ''2026-06-01T08:00:00Z''
+          });
+        }
+      }
+    }
+    docs.length;'
 ↓JsonPayload [steps.ElementStep-1797792286324]: 
   comment: Serialize the generated documents as a JSON array, exposed as a source element.
   expression: JSON.stringify(docs)

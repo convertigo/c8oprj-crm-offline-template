@@ -65,6 +65,10 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Overview [ngx.components.PageComponent-1797838262178]: 🗏 mobilePages/Overview.yaml
 ↓Pipeline [ngx.components.PageComponent-1797838329241]: 🗏 mobilePages/Pipeline.yaml
 ↓Activities [ngx.components.PageComponent-1797838342971]: 🗏 mobilePages/Activities.yaml
+↓Tickets [ngx.components.PageComponent-1797873942974]: 🗏 mobilePages/Tickets.yaml
+↓Catalogue [ngx.components.PageComponent-1797873963726]: 🗏 mobilePages/Catalogue.yaml
+↓Tasks [ngx.components.PageComponent-1797874120894]: 🗏 mobilePages/Tasks.yaml
+↓Relations [ngx.components.PageComponent-1797874121980]: 🗏 mobilePages/Relations.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
   styleContent: 
@@ -233,7 +237,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
     beanData: |
       '{
        "ionBean": "AuthorizePagesAction",
-       "protectedPages": "script:[''Overview'',''Pipeline'',''Activities'']",
+       "protectedPages": "script:[''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'']",
        "guestOnlyPages": "script:[''SignIn'']",
        "redirectUnauthenticatedTo": "plain:SignIn",
        "redirectAuthenticatedTo": "plain:Overview"

@@ -130,13 +130,38 @@ title: Activités
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:Filtrer
         ↓OnClick [ngx.components.UIControlEvent-1797838479213]: 
-          ↓ApplyFilter [ngx.components.UIDynamicAction-1797838479215]: 
+          ↓LookupCompany [ngx.components.UIDynamicAction-1797867664018]: 
             beanData: |
               '{
-               "ionBean": "SetLocalAction",
-               "Property": "plain:filterCompanyId",
-               "Value": "script:c8oPage.local?.filterCompanyId ?? ''''"
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "fsview": "plain:CrmHub.crm.crm_core.companies_by_name",
+               "include_docs": "plain:true",
+               "limit": "script:1",
+               "keys": "script:[String(page.local?.filterCompanyId ?? '''').trim().toLowerCase()]"
               }'
+            comment: Resolve the typed company name to its document id.
+            ↓ApplyCompanyFilter [ngx.components.UICustomAction-1797867664768]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      'try {
+                        const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                        const first = rows.length ? rows[0] : null;
+                        const doc = first && first.doc ? first.doc : null;
+                        const typed = String(page.local?.filterCompanyId ?? '''').trim();
+                        const id = doc && (doc._id || doc.id) ? (doc._id || doc.id) : '''';
+                        page.local = page.local || {};
+                        page.local.filterCompanyKey = typed === '''' ? '''' : (id || ''__none__'');
+                        const api = page.router?.sharedObject?.activitiesGridApi;
+                        if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
+                        else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
+                        page.tick();
+                        resolve();
+                      } catch (e) { reject(e); }'
+              comment: Store the company key and reload the grid.
   ↓RecGridBox [ngx.components.UIDynamicElement-1797838479217]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -153,7 +178,7 @@ title: Activités
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:'Activité',field:'subject',minWidth:180},{headerName:'Entreprise',field:'companyName',minWidth:180},{headerName:'Date',field:'activityDate',minWidth:120},{headerName:'Type',field:'typeLabel',minWidth:110},{headerName:'Responsable',field:'owner',minWidth:180},{headerName:'Notes',field:'notes',minWidth:220}]
+            - MobileSmartSourceType: script:[{headerName:'Activité',field:'subject',minWidth:170},{headerName:'Entreprise',field:'companyName',minWidth:160},{headerName:'Date',field:'activityDate',minWidth:110},{headerName:'Type',field:'typeLabel',minWidth:90},{headerName:'Statut',field:'statusLabel',minWidth:100},{headerName:'Priorité',field:'priorityLabel',minWidth:95},{headerName:'Échéance',field:'dueDate',minWidth:105},{headerName:'Responsable',field:'owner',minWidth:170},{headerName:'Notes',field:'notes',minWidth:200}]
       ↓rowData [ngx.components.UIUseVariable-1797838481041]: 
         varValue: 
           - xmlizable: 
@@ -202,8 +227,10 @@ title: Activités
             '{
              "ionBean": "FullSyncViewAction",
              "noLoading": "plain:true",
-             "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+             "fsview": "script:(page.local?.filterCompanyKey ? ''CrmHub.crm.crm_core.activities_by_company'' : ''CrmHub.crm.crm_core.activities_by_owner'')",
              "include_docs": "plain:true",
+             "startkey": "script:(page.local?.filterCompanyKey ? [page.local.filterCompanyKey, {}] : undefined)",
+             "endkey": "script:(page.local?.filterCompanyKey ? [page.local.filterCompanyKey] : undefined)",
              "limit": "script:Number(event?.limit ?? 8)",
              "skip": "script:Number(event?.skip ?? 0)",
              "descending": "plain:true"
@@ -218,11 +245,14 @@ title: Activités
                     'try {
                       const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
                       const labels = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
+                      const prio = { low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'' };
+                      const stat = { open: ''À faire'', done: ''Terminée'' };
                       const mapped = rows.map(function (r) {
                         const d = r.doc || r.value || {};
                         const key = r.key || [];
                         const type = d.activityType || '''';
                         const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note) - /, '''');
+                        const isTask = type === ''task'';
                         return {
                           subject: subject,
                           companyName: d.companyName || '''',
@@ -231,10 +261,18 @@ title: Activités
                           opportunityTitle: '''',
                           owner: d.ownerId || '''',
                           notes: d.notes || '''',
-                          typeLabel: labels[type] || type
+                          typeLabel: labels[type] || type,
+                          statusLabel: isTask ? (stat[d.status] || (d.status || ''À faire'')) : '''',
+                          priorityLabel: isTask ? (prio[d.priority] || (d.priority || '''')) : '''',
+                          dueDate: isTask ? (d.dueAt || '''') : ''''
                         };
                       });
-                      const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
+                      const limit = Number(event?.limit ?? 8);
+                      const skip = Number(event?.skip ?? 0);
+                      const filtered = !!(page.local && page.local.filterCompanyKey);
+                      const total = filtered
+                        ? (rows.length < limit ? skip + rows.length : -1)
+                        : Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
                       event.successCallback(mapped, total);
                       resolve();
                     } catch (e) {
@@ -242,6 +280,18 @@ title: Activités
                       reject(e);
                     }'
             comment: Return one page of activities to agGrid.
+        ↓CaptureGridApi [ngx.components.UICustomAction-1797867665502]: 
+          actionValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+              - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                →: |
+                  'try {
+                    if (event && event.api) page.router.sharedObject.activitiesGridApi = event.api;
+                    else if (event && event.object && event.object.api) page.router.sharedObject.activitiesGridApi = event.object.api;
+                    resolve();
+                  } catch (e) { reject(e); }'
+          comment: Store the agGrid API so the filter can reload the grid.
 ↓ActivitiesStyle [ngx.components.UIStyle-1797838483635]: 
   styleContent: 
     - xmlizable: 
@@ -254,11 +304,14 @@ title: Activités
           .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
           .app-header-actions { display: flex; gap: 8px; align-items: center; }
           .app-filters { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; padding: 12px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-filters > form { display: contents; }
           .app-filter { flex: 1 1 240px; }
+          .app-filters .app-filter { flex: 1 1 0; min-width: 160px; max-width: none; }
+          .app-filters ion-button { flex: 0 0 auto; margin: 0 0 4px; }
           .app-grid { width: 100%; }
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
-          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } }'
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
 ↓OnEnter [ngx.components.UIPageEvent-1797839461236]: 
   comment: Sync activities before loading their pages.
   ↓PullMyData [ngx.components.UIDynamicAction-1797839461934]: 

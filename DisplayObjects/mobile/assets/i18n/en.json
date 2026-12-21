@@ -54,5 +54,6 @@
  "Please_confirm_your_account": "Please confirm your account",
  "Please_reset_your_password": "Please reset your password",
  "bad_id": "Wrong email or password",
- "error_occured": "An error occurred, please try again later"
+ "error_occured": "An error occurred, please try again later",
+ "T_ches": "Tasks"
 }
