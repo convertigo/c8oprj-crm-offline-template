@@ -604,7 +604,7 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[{headerName:'Entreprise',field:'name'},{headerName:'Domaine',field:'domain'}]
+                    - MobileSmartSourceType: script:[{headerName:'Entreprise',field:'name',minWidth:180},{headerName:'Domaine',field:'domain',minWidth:200},{headerName:'Secteur',field:'industry',minWidth:130},{headerName:'Ville',field:'city',minWidth:120}]
               ↓rowData [ngx.components.UIUseVariable-1797838655970]: 
                 varValue: 
                   - xmlizable: 
@@ -654,6 +654,7 @@ title: Vue d’ensemble
                      "ionBean": "FullSyncViewAction",
                      "noLoading": "plain:true",
                      "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+                     "include_docs": "plain:true",
                      "limit": "script:Number(event?.limit ?? 10)",
                      "skip": "script:Number(event?.skip ?? 0)"
                     }'
@@ -667,7 +668,15 @@ title: Vue d’ensemble
                               const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
                               const mapped = rows.map(function (r) {
                                 const d = r.doc || r.value || {};
-                                return { name: d.name || '''', domain: d.domain || '''' };
+                                return {
+                                  id: d._id || r.id || '''',
+                                  name: d.name || '''',
+                                  domain: d.domain || '''',
+                                  industry: d.industry || '''',
+                                  city: d.city || '''',
+                                  country: d.country || '''',
+                                  ownerId: d.ownerId || ''''
+                                };
                               });
                               const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
                               event.successCallback(mapped, total);
@@ -676,7 +685,39 @@ title: Vue d’ensemble
                               try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
                               reject(e);
                             }'
-                    comment: Return one FullSync page to agGrid.
+                    comment: Return one FullSync company page with detail fields.
+              ↓SelectCompanyRow [ngx.components.UIControlEvent-1797840892607]: 
+                attrName: (RowClicked)
+                comment: Select a company and refresh its detail and contacts.
+                eventName: RowClicked
+                ↓ApplyCompanySelection [ngx.components.UICustomAction-1797840893305]: 
+                  actionValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                        →: |
+                          'try {
+                            const row = event && event.data ? event.data : {};
+                            const company = {
+                              id: row.id || '''',
+                              name: row.name || '''',
+                              domain: row.domain || '''',
+                              industry: row.industry || '''',
+                              city: row.city || '''',
+                              country: row.country || '''',
+                              ownerId: row.ownerId || ''''
+                            };
+                            if (!company.id) { reject(new Error(''Entreprise sans identifiant'')); return; }
+                            page.router.sharedObject.crmSelectedCompany = company;
+                            page.router.sharedObject.crmSelectedCompanyId = company.id;
+                            const api = page.router.sharedObject.companyContactsGridApi;
+                            if (api && typeof api.refreshInfiniteCache === ''function'') {
+                              api.refreshInfiniteCache();
+                            }
+                            page.tick();
+                            resolve();
+                          } catch (e) { reject(e); }'
+                  comment: Store selected company and refresh its contacts grid.
       ↓CompanyDetailCol [ngx.components.UIDynamicElement-1797838262356]: 
         beanData: |
           '{
@@ -692,6 +733,330 @@ title: Vue d’ensemble
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:crm-col-company-detail
+        ↓SelectedCompanyCard [ngx.components.UIDynamicElement-1797840907656]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Selected company details.
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797840907658]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797840907660]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797840907662]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797840907664]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Détail de l’entreprise
+          ↓Content [ngx.components.UIDynamicElement-1797840907666]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓IfNoSelection [ngx.components.UIControlDirective-1797840907668]: 
+              comment: Show a hint before the first company selection.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:!router.sharedObject?.crmSelectedCompany
+              ↓Empty [ngx.components.UIDynamicElement-1797840909438]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909440]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-empty-state
+                ↓EmptyText [ngx.components.UIText-1797840909442]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:Sélectionnez une entreprise dans le tableau pour voir ses détails et ses contacts.
+            ↓IfSelection [ngx.components.UIControlDirective-1797840909444]: 
+              comment: Show the selected company fields.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:!!router.sharedObject?.crmSelectedCompany
+              ↓CompanyName [ngx.components.UIDynamicElement-1797840909446]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909448]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:crm-company-name
+                ↓Name [ngx.components.UIText-1797840909450]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.name || ""
+              ↓Domain [ngx.components.UIDynamicElement-1797840909452]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909454]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:crm-company-meta
+                ↓Label [ngx.components.UIText-1797840909456]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'plain:Domaine : '
+                ↓Value [ngx.components.UIText-1797840909458]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.domain || "—"
+              ↓Industry [ngx.components.UIDynamicElement-1797840909460]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909462]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:crm-company-meta
+                ↓Label [ngx.components.UIText-1797840909464]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'plain:Secteur : '
+                ↓Value [ngx.components.UIText-1797840909466]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.industry || "—"
+              ↓City [ngx.components.UIDynamicElement-1797840909468]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909470]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:crm-company-meta
+                ↓Label [ngx.components.UIText-1797840909472]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'plain:Ville : '
+                ↓Value [ngx.components.UIText-1797840909474]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.city || "—"
+              ↓Country [ngx.components.UIDynamicElement-1797840909476]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909478]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:crm-company-meta
+                ↓Label [ngx.components.UIText-1797840909480]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'plain:Pays : '
+                ↓Value [ngx.components.UIText-1797840909482]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.country || "—"
+              ↓Owner [ngx.components.UIDynamicElement-1797840909484]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797840909486]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:crm-company-meta
+                ↓Label [ngx.components.UIText-1797840909488]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'plain:Responsable : '
+                ↓Value [ngx.components.UIText-1797840909490]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.ownerId || "—"
+    ↓CompanyContactsRow [ngx.components.UIDynamicElement-1797840936794]: 
+      beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
+      comment: Contacts of the selected company.
+      tagName: ion-row
+      ↓CompanyContactsCol [ngx.components.UIDynamicElement-1797840936796]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:12",
+           "SizeMd": "plain:12",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓CompanyContactsCard [ngx.components.UIDynamicElement-1797840936798]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Contacts of the selected company.
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797840936800]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797840936802]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797840936804]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797840936806]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: 'script:''Contacts de l’entreprise'' + (router.sharedObject?.crmSelectedCompany?.name ? '' — '' + router.sharedObject.crmSelectedCompany.name : '''')'
+          ↓Content [ngx.components.UIDynamicElement-1797840936808]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓CompanyContactsGrid [ngx.components.UIUseShared-1797840936810]: 
+              identifier: companyContactsGrid
+              sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+              ↓columnDefs [ngx.components.UIUseVariable-1797840938628]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:[{headerName:'Nom',field:'name',minWidth:180},{headerName:'Email',field:'email',minWidth:240},{headerName:'Poste',field:'jobTitle',minWidth:180},{headerName:'Téléphone',field:'phone',minWidth:150}]
+              ↓rowData [ngx.components.UIUseVariable-1797840938630]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:[]
+              ↓defaultColDef [ngx.components.UIUseVariable-1797840938632]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:{sortable:true,filter:true,resizable:true,editable:false,flex:1,minWidth:120}
+              ↓rowModelType [ngx.components.UIUseVariable-1797840938634]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'infinite'
+              ↓cacheBlockSize [ngx.components.UIUseVariable-1797840938636]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:8
+              ↓maxBlocksInCache [ngx.components.UIUseVariable-1797840938638]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:4
+              ↓pagination [ngx.components.UIUseVariable-1797840938640]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:false
+              ↓height [ngx.components.UIUseVariable-1797840938642]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'320px'
+              ↓localeText [ngx.components.UIUseVariable-1797840938644]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'fr'
+              ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1797840938646]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:false
+              ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797840938648]: 
+                attrName: (GetRows)
+                comment: Load contacts for the selected company.
+                eventName: GetRows
+                ↓ReadCompanyContactsPage [ngx.components.UIDynamicAction-1797840939346]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                     "include_docs": "plain:true",
+                     "limit": "script:Number(event?.limit ?? 8)",
+                     "skip": "script:Number(event?.skip ?? 0)"
+                    }'
+                  comment: Read one page of the selected company contacts.
+                  ↓ApplyCompanyContactsPage [ngx.components.UICustomAction-1797840940060]: 
+                    actionValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                          →: |
+                            'try {
+                              const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                              const companyId = page.router.sharedObject?.crmSelectedCompanyId;
+                              const filtered = companyId ? rows.filter(function (r) {
+                                const d = r.doc || r.value || {};
+                                return d.companyId === companyId || (Array.isArray(r.key) && r.key[0] === companyId);
+                              }) : [];
+                              const mapped = filtered.map(function (r) {
+                                const d = r.doc || r.value || {};
+                                return {
+                                  name: d.fullName || d.name || ((d.firstName || '''') + '' '' + (d.lastName || '''')),
+                                  email: d.email || '''',
+                                  jobTitle: d.jobTitle || '''',
+                                  phone: d.phone || ''''
+                                };
+                              });
+                              const total = companyId ? filtered.length : 0;
+                              if (event && event.api) page.router.sharedObject.companyContactsGridApi = event.api;
+                              else if (event && event.object && event.object.api) page.router.sharedObject.companyContactsGridApi = event.object.api;
+                              event.successCallback(mapped, total);
+                              resolve();
+                            } catch (e) {
+                              try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
+                              reject(e);
+                            }'
+                    comment: Filter contacts and capture the grid API from GetRows.
+                  ↓startkey [ngx.components.UIControlVariable-1797840967709]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:page.router.sharedObject?.crmSelectedCompanyId ? [page.router.sharedObject.crmSelectedCompanyId] : ["__none__"]'
+                  ↓endkey [ngx.components.UIControlVariable-1797840977517]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:page.router.sharedObject?.crmSelectedCompanyId ? [page.router.sharedObject.crmSelectedCompanyId, {}] : ["__none__", {}]'
+              ↓CaptureGridReady [ngx.components.UIControlEvent-1797841137857]: 
+                attrName: (gridReady)
+                comment: Capture the contacts grid API for company selection refreshes.
+                eventName: gridReady
+                ↓StoreGridApi [ngx.components.UICustomAction-1797841138555]: 
+                  actionValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                        →: |
+                          'try {
+                            const api = event && event.api ? event.api : null;
+                            if (api) page.router.sharedObject.companyContactsGridApi = api;
+                            resolve();
+                          } catch (e) { reject(e); }'
+                  comment: Store the agGrid API in shared state.
     ↓ContactsRow [ngx.components.UIDynamicElement-1797838262359]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       tagName: ion-row
