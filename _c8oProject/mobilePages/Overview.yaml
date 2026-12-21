@@ -4,6 +4,13 @@ icon: home
 preloadPriority: high
 segment: overview
 title: Vue d’ensemble
+↓UseAppHeader [ngx.components.UIUseShared-1797838513427]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1797838515245]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Vue d’ensemble
 ↓Content [ngx.components.UIDynamicElement-1797838262210]: 
   beanData: '{"ionBean":"Content"}'
   comment: Main scrollable content area for the home page
@@ -306,145 +313,261 @@ title: Vue d’ensemble
               ↓Navigate [ngx.components.UIDynamicAction-1797838262250]: 
                 beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activities"}'
                 comment: Open /activities
-    ↓CountsRow [ngx.components.UIDynamicElement-1797838262257]: 
-      beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
+    ↓KpisRow [ngx.components.UIDynamicElement-1797861154609]: 
+      beanData: '{"ionBean":"GridRow"}'
       tagName: ion-row
-      ↓CompaniesCountCol [ngx.components.UIDynamicElement-1797838262258]: 
-        beanData: |
-          '{
-           "ionBean": "GridCol",
-           "SizeLg": "plain:3",
-           "SizeMd": "plain:6",
-           "SizeSm": "plain:6",
-           "SizeXs": "plain:12"
-          }'
+      ↓KpisCol [ngx.components.UIDynamicElement-1797861154611]: 
+        beanData: '{"ionBean":"GridCol","SizeXs":"plain:12"}'
         tagName: ion-col
-        ↓CrmLayoutClass [ngx.components.UIAttribute-1797838262260]: 
-          attrName: class
-          attrValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:crm-col-kpi
-        ↓CompaniesKpiCard [ngx.components.UIDynamicElement-1797838628835]: 
-          beanData: '{"ionBean":"Card"}'
-          comment: ENTREPRISES
-          tagName: ion-card
-          ↓Class [ngx.components.UIAttribute-1797838628837]: 
+        ↓Kpis [ngx.components.UIDynamicElement-1797861154613]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1797861154615]: 
             attrName: class
             attrValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: plain:kpi-card
-          ↓Header [ngx.components.UIDynamicElement-1797838628839]: 
-            beanData: '{"ionBean":"CardHeader"}'
-            tagName: ion-card-header
-            ↓Title [ngx.components.UIDynamicElement-1797838628841]: 
-              beanData: '{"ionBean":"CardTitle"}'
-              tagName: ion-card-title
-              ↓Label [ngx.components.UIText-1797838628843]: 
-                textValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:ENTREPRISES
-          ↓Content [ngx.components.UIDynamicElement-1797838628845]: 
-            beanData: '{"ionBean":"CardContent"}'
-            tagName: ion-card-content
-            ↓ValueWrap [ngx.components.UIDynamicElement-1797838628847]: 
-              beanData: '{"ionBean":"DivTag"}'
-              tagName: div
-              ↓Class [ngx.components.UIAttribute-1797838628849]: 
+                - MobileSmartSourceType: plain:app-kpis
+          ↓KpiCompanies [ngx.components.UIDynamicElement-1797861154617]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1797861154619]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-kpi app-kpi-iconed app-accent-tertiary
+            ↓Icon [ngx.components.UIDynamicElement-1797861154621]: 
+              beanData: '{"ionBean":"Icon","IconName":"plain:business-outline"}'
+              tagName: ion-icon
+              ↓Class [ngx.components.UIAttribute-1797861154623]: 
                 attrName: class
                 attrValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:kpi-value
-              ↓Value [ngx.components.UIText-1797838628851]: 
+                    - MobileSmartSourceType: plain:app-kpi-icon
+            ↓Value [ngx.components.UIDynamicElement-1797861154625]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154627]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-value
+              ↓Text [ngx.components.UIText-1797861154629]: 
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: script:(router.sharedObject?.dashboardCompanyCount || 0)
-            ↓HintWrap [ngx.components.UIDynamicElement-1797838628853]: 
-              beanData: '{"ionBean":"DivTag"}'
-              tagName: div
-              ↓Class [ngx.components.UIAttribute-1797838628855]: 
+            ↓Label [ngx.components.UIDynamicElement-1797861154631]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154633]: 
                 attrName: class
                 attrValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:kpi-hint
-              ↓Hint [ngx.components.UIText-1797838628857]: 
+                    - MobileSmartSourceType: plain:app-kpi-label
+              ↓Text [ngx.components.UIText-1797861154635]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:ENTREPRISES
+            ↓Hint [ngx.components.UIDynamicElement-1797861154637]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154639]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-hint
+              ↓Text [ngx.components.UIText-1797861154641]: 
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:entreprises suivies
-      ↓ContactsCountCol [ngx.components.UIDynamicElement-1797838262261]: 
-        beanData: |
-          '{
-           "ionBean": "GridCol",
-           "SizeLg": "plain:3",
-           "SizeMd": "plain:6",
-           "SizeSm": "plain:6",
-           "SizeXs": "plain:12"
-          }'
-        tagName: ion-col
-        ↓CrmLayoutClass [ngx.components.UIAttribute-1797838262263]: 
-          attrName: class
-          attrValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:crm-col-kpi
-        ↓ContactsKpiCard [ngx.components.UIDynamicElement-1797838635342]: 
-          beanData: '{"ionBean":"Card"}'
-          comment: CONTACTS
-          tagName: ion-card
-          ↓Class [ngx.components.UIAttribute-1797838635344]: 
-            attrName: class
-            attrValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: plain:kpi-card
-          ↓Header [ngx.components.UIDynamicElement-1797838635346]: 
-            beanData: '{"ionBean":"CardHeader"}'
-            tagName: ion-card-header
-            ↓Title [ngx.components.UIDynamicElement-1797838635348]: 
-              beanData: '{"ionBean":"CardTitle"}'
-              tagName: ion-card-title
-              ↓Label [ngx.components.UIText-1797838635350]: 
-                textValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:CONTACTS
-          ↓Content [ngx.components.UIDynamicElement-1797838635352]: 
-            beanData: '{"ionBean":"CardContent"}'
-            tagName: ion-card-content
-            ↓ValueWrap [ngx.components.UIDynamicElement-1797838635354]: 
-              beanData: '{"ionBean":"DivTag"}'
-              tagName: div
-              ↓Class [ngx.components.UIAttribute-1797838635356]: 
+          ↓KpiContacts [ngx.components.UIDynamicElement-1797861154643]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1797861154645]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-kpi app-kpi-iconed app-accent-success
+            ↓Icon [ngx.components.UIDynamicElement-1797861154647]: 
+              beanData: '{"ionBean":"Icon","IconName":"plain:people-outline"}'
+              tagName: ion-icon
+              ↓Class [ngx.components.UIAttribute-1797861154649]: 
                 attrName: class
                 attrValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:kpi-value
-              ↓Value [ngx.components.UIText-1797838635358]: 
+                    - MobileSmartSourceType: plain:app-kpi-icon
+            ↓Value [ngx.components.UIDynamicElement-1797861154651]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154653]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-value
+              ↓Text [ngx.components.UIText-1797861154655]: 
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: script:(router.sharedObject?.dashboardContactCount || 0)
-            ↓HintWrap [ngx.components.UIDynamicElement-1797838635360]: 
-              beanData: '{"ionBean":"DivTag"}'
-              tagName: div
-              ↓Class [ngx.components.UIAttribute-1797838635362]: 
+            ↓Label [ngx.components.UIDynamicElement-1797861154657]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154659]: 
                 attrName: class
                 attrValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:kpi-hint
-              ↓Hint [ngx.components.UIText-1797838635364]: 
+                    - MobileSmartSourceType: plain:app-kpi-label
+              ↓Text [ngx.components.UIText-1797861154661]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:CONTACTS
+            ↓Hint [ngx.components.UIDynamicElement-1797861154663]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154665]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-hint
+              ↓Text [ngx.components.UIText-1797861154667]: 
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:dans votre portefeuille
+          ↓KpiDeals [ngx.components.UIDynamicElement-1797861154669]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1797861154671]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-kpi app-kpi-iconed app-accent-primary
+            ↓Icon [ngx.components.UIDynamicElement-1797861154673]: 
+              beanData: '{"ionBean":"Icon","IconName":"plain:briefcase-outline"}'
+              tagName: ion-icon
+              ↓Class [ngx.components.UIAttribute-1797861154675]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-icon
+            ↓Value [ngx.components.UIDynamicElement-1797861154677]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154679]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-value
+              ↓Text [ngx.components.UIText-1797861154681]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardDealCount || 0)
+            ↓Label [ngx.components.UIDynamicElement-1797861154683]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154685]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-label
+              ↓Text [ngx.components.UIText-1797861154687]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:TRANSACTIONS
+            ↓Hint [ngx.components.UIDynamicElement-1797861154689]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154691]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-hint
+              ↓Text [ngx.components.UIText-1797861154693]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'dont ' + (router.sharedObject?.dashboardOpenDeals || 0) + ' en cours'
+          ↓KpiPipeline [ngx.components.UIDynamicElement-1797861154695]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1797861154697]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-kpi app-kpi-iconed app-accent-secondary
+            ↓Icon [ngx.components.UIDynamicElement-1797861154699]: 
+              beanData: '{"ionBean":"Icon","IconName":"plain:cash-outline"}'
+              tagName: ion-icon
+              ↓Class [ngx.components.UIAttribute-1797861154701]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-icon
+            ↓Value [ngx.components.UIDynamicElement-1797861154703]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154705]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-value
+              ↓Text [ngx.components.UIText-1797861154707]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardPipelineDisplay || '0 €')
+            ↓Label [ngx.components.UIDynamicElement-1797861154709]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154711]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-label
+              ↓Text [ngx.components.UIText-1797861154713]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:PIPELINE
+            ↓Hint [ngx.components.UIDynamicElement-1797861154715]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1797861154717]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-kpi-hint
+              ↓Text [ngx.components.UIText-1797861154719]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:valeur totale
     ↓PipelineRow [ngx.components.UIDynamicElement-1797838262264]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       comment: Pipeline summary row.
@@ -1060,22 +1183,6 @@ title: Vue d’ensemble
     ↓ContactsRow [ngx.components.UIDynamicElement-1797838262359]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       tagName: ion-row
-      ↓CompanyContactsCol [ngx.components.UIDynamicElement-1797838262360]: 
-        beanData: |
-          '{
-           "ionBean": "GridCol",
-           "SizeLg": "plain:12",
-           "SizeMd": "plain:12",
-           "SizeXl": "plain:12",
-           "SizeXs": "plain:12"
-          }'
-        tagName: ion-col
-        ↓CrmLayoutClass [ngx.components.UIAttribute-1797838262362]: 
-          attrName: class
-          attrValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:crm-col-half
       ↓ContactsOverviewCol [ngx.components.UIDynamicElement-1797838262363]: 
         beanData: |
           '{
@@ -1091,7 +1198,7 @@ title: Vue d’ensemble
           attrValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:crm-col-half
+              - MobileSmartSourceType: plain:crm-col-full
         ↓ContactsAnchor [ngx.components.UIAttribute-1797838262366]: 
           attrName: id
           attrValue: 
@@ -1203,13 +1310,6 @@ title: Vue d’ensemble
                               reject(e);
                             }'
                     comment: Return one FullSync page to agGrid.
-↓UseAppHeader [ngx.components.UIUseShared-1797838513427]: 
-  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
-  ↓title [ngx.components.UIUseVariable-1797838515245]: 
-    varValue: 
-      - xmlizable: 
-        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-        - MobileSmartSourceType: plain:Vue d’ensemble
 ↓OnEnter [ngx.components.UIPageEvent-1797838918418]: 
   comment: Sync and load overview data.
   ↓PullMyData [ngx.components.UIDynamicAction-1797838919116]: 
@@ -1311,3 +1411,25 @@ title: Vue d’ensemble
             - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
             - com.twinsoft.convertigo.beans.common.FormatedContent: 
               →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const lines = rows.slice(0, 6).map(function (r) { const d = r.value || {}; const key = r.key || []; return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €''; }); page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : ''Aucun deal à venir''; page.tick(); resolve(); } catch (e) { reject(e); }'
+↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+          .app-kpi { padding: 16px; border-radius: 10px; }
+          .app-kpis .app-kpi-value { font-size: 26px; }
+          .app-kpi-hint { font-size: 12px; }
+          .app-accent-primary { border-top: 4px solid var(--ion-color-primary, #ff7a59); }
+          .app-accent-secondary { border-top: 4px solid var(--ion-color-secondary, #2d3e50); }
+          .app-accent-tertiary { border-top: 4px solid var(--ion-color-tertiary, #00a4ab); }
+          .app-accent-success { border-top: 4px solid var(--ion-color-success, #2dd36f); }
+          @media (min-width: 1400px) { .app-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+          @media (max-width: 575px) { .app-kpis { grid-template-columns: 1fr; } }
+          ion-grid > ion-row { margin-bottom: 16px; }
+          ion-grid > ion-row:last-child { margin-bottom: 0; }
+          @media (max-width: 767px) {
+            ion-grid > ion-row > ion-col:not(:only-child) { margin-bottom: 16px; }
+            ion-grid > ion-row > ion-col:last-child { margin-bottom: 0; }
+          }'

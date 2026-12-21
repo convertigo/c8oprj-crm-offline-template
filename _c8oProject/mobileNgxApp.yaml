@@ -62,7 +62,6 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Menu [ngx.components.UIDynamicMenu-1500890597895]: 🗏 mobileMenus/Menu.yaml
 ↓AppHeader [ngx.components.UISharedRegularComponent-1797798271834]: 🗏 mobileSharedComponents/AppHeader.yaml
 ↓SignIn [ngx.components.PageComponent-1797793054838]: 🗏 mobilePages/SignIn.yaml
-↓Dashboard [ngx.components.PageComponent-1797804304106]: 🗏 mobilePages/Dashboard.yaml
 ↓Overview [ngx.components.PageComponent-1797838262178]: 🗏 mobilePages/Overview.yaml
 ↓Pipeline [ngx.components.PageComponent-1797838329241]: 🗏 mobilePages/Pipeline.yaml
 ↓Activities [ngx.components.PageComponent-1797838342971]: 🗏 mobilePages/Activities.yaml
@@ -234,7 +233,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
     beanData: |
       '{
        "ionBean": "AuthorizePagesAction",
-       "protectedPages": "script:[''Dashboard'',''Overview'',''Pipeline'',''Activities'']",
+       "protectedPages": "script:[''Overview'',''Pipeline'',''Activities'']",
        "guestOnlyPages": "script:[''SignIn'']",
        "redirectUnauthenticatedTo": "plain:SignIn",
        "redirectAuthenticatedTo": "plain:Overview"
