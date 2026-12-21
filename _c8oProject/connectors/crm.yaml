@@ -1,0 +1,234 @@
+comment: 'CRM FullSync database: JSON documents, relations by reference, local map/reduce views.'
+databaseName: crm
+secureDatabase: true
+↓PostBulkDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
+  comment: Upsert a JSON array of CRM documents into the crm FullSync database.
+  fullSyncAclPolicy: noOp
+  policy: override
+  ↓_use_json_base [variables.RequestableVariable-1797790358231]: 
+    description: JSON array of documents to upsert.
+↓ResetDatabase [transactions.couchdb.ResetDatabaseTransaction]: 
+  comment: Reset the CRM FullSync database; called only by init_crm when reset=true.
+↓crm_core [couchdb.DesignDocument]: 
+  comment: 'Core CRM views: relations between contacts, companies, deals and activities.'
+  docdata: 
+    →: |
+      '{
+        "_id": "_design\/crm_core",
+        "filters": {},
+        "updates": {},
+        "views": {
+          "contacts_by_company": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''contact'' || doc.deleted || !doc.companyId) return;\n
+        emit([doc.companyId, doc.lastName], {\n
+          name: doc.fullName || ((doc.firstName || '''') + '' '' + (doc.lastName || '''')),\n
+          email: doc.email,\n
+          jobTitle: doc.jobTitle,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "contacts_by_owner": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''contact'' || doc.deleted || !doc.ownerId) return;\n
+        emit([doc.ownerId, doc.lastName], {\n
+          name: doc.fullName || ((doc.firstName || '''') + '' '' + (doc.lastName || '''')),\n
+          email: doc.email,\n
+          companyId: doc.companyId,\n
+          companyName: doc.companyName\n
+        });\n
+      }"
+          },
+          "contacts_by_email": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''contact'' || doc.deleted || !doc.email) return;\n
+        emit(doc.email.toLowerCase(), doc._id);\n
+      }"
+          },
+          "companies_by_name": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''company'' || doc.deleted || !doc.name) return;\n
+        emit(doc.name.toLowerCase(), {\n
+          name: doc.name,\n
+          domain: doc.domain,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "companies_by_owner": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''company'' || doc.deleted || !doc.ownerId) return;\n
+        emit([doc.ownerId, doc.name], { name: doc.name, domain: doc.domain });\n
+      }"
+          },
+          "deals_by_company": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted || !doc.companyId) return;\n
+        emit([doc.companyId, doc.closeDate], {\n
+          name: doc.name,\n
+          amount: doc.amount,\n
+          stageId: doc.stageId,\n
+          status: doc.status,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "deals_by_contact": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted) return;\n
+        var ids = doc.contactIds || (doc.contactId ? [doc.contactId] : []);\n
+        for (var i = 0; i < ids.length; i++) {\n
+          emit([ids[i], doc.closeDate], {\n
+            name: doc.name,\n
+            amount: doc.amount,\n
+            stageId: doc.stageId,\n
+            companyId: doc.companyId,\n
+            ownerId: doc.ownerId\n
+          });\n
+        }\n
+      }"
+          },
+          "deals_by_stage": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted || !doc.pipelineId || !doc.stageId) return;\n
+        emit([doc.pipelineId, doc.stageId, doc.closeDate], {\n
+          name: doc.name,\n
+          amount: doc.amount,\n
+          companyId: doc.companyId,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "deals_by_owner": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted || !doc.ownerId) return;\n
+        emit([doc.ownerId, doc.stageId], {\n
+          name: doc.name,\n
+          amount: doc.amount,\n
+          companyId: doc.companyId,\n
+          closeDate: doc.closeDate,\n
+          status: doc.status\n
+        });\n
+      }"
+          },
+          "deals_forecast_by_month": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted) return;\n
+        if (doc.status && doc.status !== ''open'') return;\n
+        var d = doc.closeDate;\n
+        if (!d || d.length < 7) return;\n
+        emit([d.substring(0, 4), d.substring(5, 7), doc.ownerId], doc.amount || 0);\n
+      }",
+            "reduce": "_sum"
+          },
+          "activities_by_contact": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''activity'' || doc.deleted || !doc.contactId) return;\n
+        var at = doc.occurredAt || doc.activityDate || doc.createdAt;\n
+        emit([doc.contactId, at], {\n
+          activityType: doc.activityType,\n
+          subject: doc.subject,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "activities_by_deal": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''activity'' || doc.deleted || !doc.dealId) return;\n
+        var at = doc.occurredAt || doc.activityDate || doc.createdAt;\n
+        emit([doc.dealId, at], {\n
+          activityType: doc.activityType,\n
+          subject: doc.subject,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "activities_by_company": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''activity'' || doc.deleted || !doc.companyId) return;\n
+        var at = doc.occurredAt || doc.activityDate || doc.createdAt;\n
+        emit([doc.companyId, at], {\n
+          activityType: doc.activityType,\n
+          subject: doc.subject,\n
+          ownerId: doc.ownerId\n
+        });\n
+      }"
+          },
+          "activities_by_owner": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''activity'' || doc.deleted || !doc.ownerId) return;\n
+        var at = doc.occurredAt || doc.activityDate || doc.createdAt;\n
+        emit([doc.ownerId, at], {\n
+          activityType: doc.activityType,\n
+          subject: doc.subject,\n
+          contactId: doc.contactId,\n
+          dealId: doc.dealId\n
+        });\n
+      }"
+          },
+          "activities_open_by_owner": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''activity'' || doc.deleted || !doc.ownerId) return;\n
+        if (doc.completed === true || doc.status === ''done'' || doc.status === ''completed'') return;\n
+        emit([doc.ownerId, doc.dueAt], {\n
+          activityType: doc.activityType,\n
+          subject: doc.subject,\n
+          contactId: doc.contactId,\n
+          dealId: doc.dealId\n
+        });\n
+      }"
+          },
+          "deals_sum_by_stage": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted) return;\n
+        if (doc.status && doc.status !== ''open'') return;\n
+        if (!doc.pipelineId || !doc.stageId) return;\n
+        emit([doc.pipelineId, doc.stageId], doc.amount || 0);\n
+      }",
+            "reduce": "_sum"
+          },
+          "deals_count_by_stage": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted) return;\n
+        if (!doc.pipelineId || !doc.stageId) return;\n
+        emit([doc.pipelineId, doc.stageId], 1);\n
+      }",
+            "reduce": "_count"
+          },
+          "contacts_count_by_owner": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''contact'' || doc.deleted || !doc.ownerId) return;\n
+        emit(doc.ownerId, 1);\n
+      }",
+            "reduce": "_count"
+          },
+          "activities_count_by_contact": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''activity'' || doc.deleted || !doc.contactId) return;\n
+        emit(doc.contactId, 1);\n
+      }",
+            "reduce": "_count"
+          },
+          "deals_by_close_date": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted || !doc.closeDate) return;\n
+        emit([doc.closeDate, doc.stageId || ''''], { name: doc.name || '''', amount: doc.amount || 0, stageId: doc.stageId || '''', status: doc.status || '''' });\n
+      }"
+          },
+          "deals_all_count_by_stage": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted || !doc.pipelineId || !doc.stageId) return;\n
+        emit([doc.pipelineId, doc.stageId], 1);\n
+      }",
+            "reduce": "_count"
+          },
+          "deals_all_sum_by_stage": {
+            "map": "function (doc) {\n
+        if (doc.type !== ''deal'' || doc.deleted || !doc.pipelineId || !doc.stageId) return;\n
+        emit([doc.pipelineId, doc.stageId], doc.amount || 0);\n
+      }",
+            "reduce": "_sum"
+          }
+        }
+      }'

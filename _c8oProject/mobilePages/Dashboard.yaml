@@ -1,0 +1,1188 @@
+comment: 'CRM dashboard: KPI, pipeline and recent activities from the local FullSync views.'
+icon: grid
+preloadPriority: high
+scriptContent: 
+  - xmlizable: 
+    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+      →: |
+        /*Begin_c8o_PageImport*/
+        /*End_c8o_PageImport*/
+        /*Begin_c8o_PageDeclaration*/
+        	/*End_c8o_PageDeclaration*/
+        /*Begin_c8o_PageConstructor*/
+        		/*End_c8o_PageConstructor*/
+        /*Begin_c8o_PageFunction*/
+        	/*End_c8o_PageFunction*/
+        
+segment: dashboard
+title: Dashboard
+↓UseAppHeader [ngx.components.UIUseShared-1797804304107]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1797804304108]: 
+    comment: Title for the shared header.
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Dashboard
+↓Content [ngx.components.UIDynamicElement-1797804304109]: 
+  beanData: '{"ionBean":"Content"}'
+  comment: Main scrollable content area for the home page
+  tagName: ion-content
+  ↓DashboardGrid [ngx.components.UIDynamicElement-1797804354335]: 
+    beanData: '{"ionBean":"Grid"}'
+    comment: Dashboard KPI and summary grid
+    tagName: ion-grid
+    ↓Class [ngx.components.UIAttribute-1797804354337]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:dashboard-grid
+    ↓KpiRow [ngx.components.UIDynamicElement-1797804354339]: 
+      beanData: '{"ionBean":"GridRow"}'
+      comment: KPI cards
+      tagName: ion-row
+      ↓KpiContactsCol [ngx.components.UIDynamicElement-1797804354341]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:3",
+           "SizeMd": "plain:6",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓KpiContactsCard [ngx.components.UIDynamicElement-1797804354343]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Contacts KPI card
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804354345]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:kpi-card
+          ↓Header [ngx.components.UIDynamicElement-1797804354347]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804354349]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804354351]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Contacts
+          ↓Content [ngx.components.UIDynamicElement-1797804354353]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ValueWrap [ngx.components.UIDynamicElement-1797804354355]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354357]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-value
+              ↓Value [ngx.components.UIText-1797804354359]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardContactCount || 0)
+            ↓HintWrap [ngx.components.UIDynamicElement-1797804354361]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354363]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-hint
+              ↓Hint [ngx.components.UIText-1797804354365]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'dans votre portefeuille'
+      ↓KpiCompaniesCol [ngx.components.UIDynamicElement-1797804354367]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:3",
+           "SizeMd": "plain:6",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓KpiCompaniesCard [ngx.components.UIDynamicElement-1797804354369]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Entreprises KPI card
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804354371]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:kpi-card
+          ↓Header [ngx.components.UIDynamicElement-1797804354373]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804354375]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804354377]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Entreprises
+          ↓Content [ngx.components.UIDynamicElement-1797804354379]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ValueWrap [ngx.components.UIDynamicElement-1797804354381]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354383]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-value
+              ↓Value [ngx.components.UIText-1797804354385]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardCompanyCount || 0)
+            ↓HintWrap [ngx.components.UIDynamicElement-1797804354387]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354389]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-hint
+              ↓Hint [ngx.components.UIText-1797804354391]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'entreprises suivies'
+      ↓KpiDealsCol [ngx.components.UIDynamicElement-1797804354393]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:3",
+           "SizeMd": "plain:6",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓KpiDealsCard [ngx.components.UIDynamicElement-1797804354395]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Deals KPI card
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804354397]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:kpi-card
+          ↓Header [ngx.components.UIDynamicElement-1797804354399]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804354401]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804354403]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Deals
+          ↓Content [ngx.components.UIDynamicElement-1797804354405]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ValueWrap [ngx.components.UIDynamicElement-1797804354407]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354409]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-value
+              ↓Value [ngx.components.UIText-1797804354411]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardDealCount || 0)
+            ↓HintWrap [ngx.components.UIDynamicElement-1797804354413]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354415]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-hint
+              ↓Hint [ngx.components.UIText-1797804354417]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'dont ' + (router.sharedObject?.dashboardOpenDeals || 0) + ' ouverts'
+      ↓KpiPipelineCol [ngx.components.UIDynamicElement-1797804354419]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:3",
+           "SizeMd": "plain:6",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓KpiPipelineCard [ngx.components.UIDynamicElement-1797804354421]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Pipeline KPI card
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804354423]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:kpi-card
+          ↓Header [ngx.components.UIDynamicElement-1797804354425]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804354427]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804354429]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Pipeline
+          ↓Content [ngx.components.UIDynamicElement-1797804354431]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ValueWrap [ngx.components.UIDynamicElement-1797804354433]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354435]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-value
+              ↓Value [ngx.components.UIText-1797804354437]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardPipelineDisplay || '0 €')
+            ↓HintWrap [ngx.components.UIDynamicElement-1797804354439]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354441]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:kpi-hint
+              ↓Hint [ngx.components.UIText-1797804354443]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'valeur totale'
+    ↓TablesContactsCompanies [ngx.components.UIDynamicElement-1797804907775]: 
+      beanData: '{"ionBean":"GridRow"}'
+      comment: Contacts and companies agGrid tables
+      tagName: ion-row
+      ↓ContactsTableCol [ngx.components.UIDynamicElement-1797804907777]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:12",
+           "SizeMd": "plain:12",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓ContactsTableCard [ngx.components.UIDynamicElement-1797804907779]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Contacts agGrid table
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804907781]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804907783]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804907785]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804907787]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Contacts
+          ↓Content [ngx.components.UIDynamicElement-1797804907789]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ShowGrid [ngx.components.UIControlDirective-1797805041493]: 
+              comment: Create the infinite grid immediately; GetRows loads its pages.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:true
+              ↓Grid [ngx.components.UIUseShared-1797805211872]: 
+                sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+                ↓columnDefs [ngx.components.UIUseVariable-1797805213698]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[{headerName:'Nom',field:'name'},{headerName:'Email',field:'email'},{headerName:'Poste',field:'jobTitle'},{headerName:'Entreprise',field:'companyName'}]
+                ↓rowData [ngx.components.UIUseVariable-1797805213700]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[]
+                ↓pagination [ngx.components.UIUseVariable-1797805213702]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓paginationPageSize [ngx.components.UIUseVariable-1797805213704]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:10
+                ↓height [ngx.components.UIUseVariable-1797805213706]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'320px'
+                ↓localeText [ngx.components.UIUseVariable-1797805213708]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'fr'
+                ↓showCsvDownload [ngx.components.UIUseVariable-1797805213710]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:true
+                ↓defaultColDef [ngx.components.UIUseVariable-1797805213712]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:{ sortable: true, filter: true, resizable: true }'
+                ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1797805583740]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓rowModelType [ngx.components.UIUseVariable-1797806538057]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'infinite'
+                ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797806554888]: 
+                  attrName: (GetRows)
+                  comment: Load one FullSync view page for the infinite agGrid.
+                  eventName: GetRows
+                  ↓ReadContactsPage [ngx.components.UIDynamicAction-1797806555586]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "fsview": "plain:CrmHub.crm.crm_core.contacts_by_owner",
+                       "include_docs": "plain:true",
+                       "limit": "script:Number(event?.limit ?? 10)",
+                       "skip": "script:Number(event?.skip ?? 0)"
+                      }'
+                    comment: Read only the requested FullSync page.
+                    ↓ApplyContactsPage [ngx.components.UICustomAction-1797806556300]: 
+                      actionValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                            →: |
+                              'try {
+                                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                                const mapped = rows.map(function (r) {
+                                  const d = r.doc || r.value || {};
+                                  return {
+                                    name: d.fullName || d.name || ((d.firstName || '''') + '' '' + (d.lastName || '''')),
+                                    email: d.email || '''',
+                                    jobTitle: d.jobTitle || '''',
+                                    companyName: d.companyName || ''''
+                                  };
+                                });
+                                const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
+                                event.successCallback(mapped, total);
+                                resolve();
+                              } catch (e) {
+                                try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
+                                reject(e);
+                              }'
+                      comment: Map the FullSync page and return it to agGrid.
+                ↓cacheBlockSize [ngx.components.UIUseVariable-1797806811704]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:10
+      ↓CompaniesTableCol [ngx.components.UIDynamicElement-1797804909625]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:12",
+           "SizeMd": "plain:12",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓CompaniesTableCard [ngx.components.UIDynamicElement-1797804909627]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Entreprises agGrid table
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804909629]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804909631]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804909633]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804909635]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Entreprises
+          ↓Content [ngx.components.UIDynamicElement-1797804909637]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ShowGrid [ngx.components.UIControlDirective-1797805049002]: 
+              comment: Create the infinite grid immediately; GetRows loads its pages.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:true
+              ↓Grid [ngx.components.UIUseShared-1797805216668]: 
+                sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+                ↓columnDefs [ngx.components.UIUseVariable-1797805218494]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[{headerName:'Entreprise',field:'name'},{headerName:'Domaine',field:'domain'}]
+                ↓rowData [ngx.components.UIUseVariable-1797805218496]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[]
+                ↓pagination [ngx.components.UIUseVariable-1797805218498]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓paginationPageSize [ngx.components.UIUseVariable-1797805218500]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:10
+                ↓height [ngx.components.UIUseVariable-1797805218502]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'320px'
+                ↓localeText [ngx.components.UIUseVariable-1797805218504]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'fr'
+                ↓showCsvDownload [ngx.components.UIUseVariable-1797805218506]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:true
+                ↓defaultColDef [ngx.components.UIUseVariable-1797805218508]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:{ sortable: true, filter: true, resizable: true }'
+                ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1797805592750]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓rowModelType [ngx.components.UIUseVariable-1797806595923]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'infinite'
+                ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797806617005]: 
+                  attrName: (GetRows)
+                  comment: Load one FullSync view page for the infinite agGrid.
+                  eventName: GetRows
+                  ↓ReadCompaniesPage [ngx.components.UIDynamicAction-1797806617703]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+                       "limit": "script:Number(event?.limit ?? 10)",
+                       "skip": "script:Number(event?.skip ?? 0)"
+                      }'
+                    comment: Read only the requested FullSync page.
+                    ↓ApplyCompaniesPage [ngx.components.UICustomAction-1797806618417]: 
+                      actionValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                            →: |
+                              'try {
+                                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                                const mapped = rows.map(function (r) {
+                                  const d = r.doc || r.value || {};
+                                  return { name: d.name || '''', domain: d.domain || '''' };
+                                });
+                                const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
+                                event.successCallback(mapped, total);
+                                resolve();
+                              } catch (e) {
+                                try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
+                                reject(e);
+                              }'
+                      comment: Map the FullSync page and return it to agGrid.
+                ↓cacheBlockSize [ngx.components.UIUseVariable-1797806816260]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:10
+    ↓TablesDealsActivities [ngx.components.UIDynamicElement-1797804912311]: 
+      beanData: '{"ionBean":"GridRow"}'
+      comment: Deals and activities agGrid tables
+      tagName: ion-row
+      ↓DealsTableCol [ngx.components.UIDynamicElement-1797804912313]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:12",
+           "SizeMd": "plain:12",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓DealsTableCard [ngx.components.UIDynamicElement-1797804912315]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Deals agGrid table
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804912317]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804912319]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804912321]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804912323]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Deals
+          ↓Content [ngx.components.UIDynamicElement-1797804912325]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ShowGrid [ngx.components.UIControlDirective-1797805066019]: 
+              comment: Create the infinite grid immediately; GetRows loads its pages.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:true
+              ↓Grid [ngx.components.UIUseShared-1797805221989]: 
+                sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+                ↓columnDefs [ngx.components.UIUseVariable-1797805223815]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[{headerName:'Deal',field:'name'},{headerName:'Étape',field:'stage'},{headerName:'Montant',field:'amountDisplay'},{headerName:'Clôture',field:'closeDate'}]
+                ↓rowData [ngx.components.UIUseVariable-1797805223817]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[]
+                ↓pagination [ngx.components.UIUseVariable-1797805223819]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓paginationPageSize [ngx.components.UIUseVariable-1797805223821]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:10
+                ↓height [ngx.components.UIUseVariable-1797805223823]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'320px'
+                ↓localeText [ngx.components.UIUseVariable-1797805223825]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'fr'
+                ↓showCsvDownload [ngx.components.UIUseVariable-1797805223827]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:true
+                ↓defaultColDef [ngx.components.UIUseVariable-1797805223829]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:{ sortable: true, filter: true, resizable: true }'
+                ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1797805602423]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓rowModelType [ngx.components.UIUseVariable-1797806625805]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'infinite'
+                ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797806669593]: 
+                  attrName: (GetRows)
+                  comment: Load one FullSync view page for the infinite agGrid.
+                  eventName: GetRows
+                  ↓ReadDealsPage [ngx.components.UIDynamicAction-1797806670291]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
+                       "limit": "script:Number(event?.limit ?? 10)",
+                       "skip": "script:Number(event?.skip ?? 0)"
+                      }'
+                    comment: Read only the requested FullSync page.
+                    ↓ApplyDealsPage [ngx.components.UICustomAction-1797806671005]: 
+                      actionValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                            →: |
+                              'try {
+                                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                                const mapped = rows.map(function (r) {
+                                  const d = r.doc || r.value || {};
+                                  const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' };
+                                const key = r.key || [];
+                                const sid = key[1] || d.stageId || ''other'';
+                                const amount = Number(d.amount) || 0;
+                                return { name: d.name || '''', stage: labels[sid] || sid, amount: amount, amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'', closeDate: key[2] || '''' };
+                                });
+                                const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
+                                event.successCallback(mapped, total);
+                                resolve();
+                              } catch (e) {
+                                try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
+                                reject(e);
+                              }'
+                      comment: Map the FullSync page and return it to agGrid.
+                ↓cacheBlockSize [ngx.components.UIUseVariable-1797806826584]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:10
+      ↓ActivitiesTableCol [ngx.components.UIDynamicElement-1797804914161]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:12",
+           "SizeMd": "plain:12",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓ActivitiesTableCard [ngx.components.UIDynamicElement-1797804914163]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Activités agGrid table
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804914165]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804914167]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804914169]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804914171]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Activités
+          ↓Content [ngx.components.UIDynamicElement-1797804914173]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓ShowGrid [ngx.components.UIControlDirective-1797805073277]: 
+              comment: Create the infinite grid immediately; GetRows loads its pages.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:true
+              ↓Grid [ngx.components.UIUseShared-1797805226593]: 
+                sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+                ↓columnDefs [ngx.components.UIUseVariable-1797805228419]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[{headerName:'Date',field:'date'},{headerName:'Type',field:'type'},{headerName:'Sujet',field:'subject'}]
+                ↓rowData [ngx.components.UIUseVariable-1797805228421]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:[]
+                ↓pagination [ngx.components.UIUseVariable-1797805228423]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓paginationPageSize [ngx.components.UIUseVariable-1797805228425]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:10
+                ↓height [ngx.components.UIUseVariable-1797805228427]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'320px'
+                ↓localeText [ngx.components.UIUseVariable-1797805228429]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'fr'
+                ↓showCsvDownload [ngx.components.UIUseVariable-1797805228431]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:true
+                ↓defaultColDef [ngx.components.UIUseVariable-1797805228433]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:{ sortable: true, filter: true, resizable: true }'
+                ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1797805610201]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:false
+                ↓rowModelType [ngx.components.UIUseVariable-1797806711982]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:'infinite'
+                ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797806730409]: 
+                  attrName: (GetRows)
+                  comment: Load one FullSync view page for the infinite agGrid.
+                  eventName: GetRows
+                  ↓ReadActivitiesPage [ngx.components.UIDynamicAction-1797806731107]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+                       "limit": "script:Number(event?.limit ?? 10)",
+                       "skip": "script:Number(event?.skip ?? 0)",
+                       "descending": "plain:true"
+                      }'
+                    comment: Read only the requested FullSync page.
+                    ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797806731821]: 
+                      actionValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                            →: |
+                              'try {
+                                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                                const mapped = rows.map(function (r) {
+                                  const d = r.doc || r.value || {};
+                                  const labels = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
+                                  const key = r.key || [];
+                                  const type = d.activityType || '''';
+                                  const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note) - /, '''');
+                                  return { date: key[1] ? String(key[1]).substring(0, 10) : '''', type: labels[type] || type, subject: subject };
+                                });
+                                const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
+                                event.successCallback(mapped, total);
+                                resolve();
+                              } catch (e) {
+                                try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
+                                reject(e);
+                              }'
+                      comment: Map the FullSync page and return it to agGrid.
+                ↓cacheBlockSize [ngx.components.UIUseVariable-1797806838447]: 
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:10
+    ↓SectionsRow [ngx.components.UIDynamicElement-1797804354445]: 
+      beanData: '{"ionBean":"GridRow"}'
+      comment: Pipeline and recent activities
+      tagName: ion-row
+      ↓PipelineCol [ngx.components.UIDynamicElement-1797804354447]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:6",
+           "SizeMd": "plain:6",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓PipelineCard [ngx.components.UIDynamicElement-1797804354449]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Pipeline par étape
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804354451]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804354453]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804354455]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804354457]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Pipeline par étape
+          ↓Content [ngx.components.UIDynamicElement-1797804354459]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓Body [ngx.components.UIDynamicElement-1797804354461]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354463]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:section-body
+              ↓Text [ngx.components.UIText-1797804354465]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.dashboardPipelineText || 'Aucune donnée'
+      ↓RecentActivitiesCol [ngx.components.UIDynamicElement-1797804354467]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:6",
+           "SizeMd": "plain:6",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓RecentActivitiesCard [ngx.components.UIDynamicElement-1797804354469]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Activités récentes
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804354471]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804354473]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804354475]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804354477]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Activités récentes
+          ↓Content [ngx.components.UIDynamicElement-1797804354479]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓Body [ngx.components.UIDynamicElement-1797804354481]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804354483]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:section-body
+              ↓Text [ngx.components.UIText-1797804354485]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.dashboardRecentText || 'Aucune activité'
+    ↓UpcomingRow [ngx.components.UIDynamicElement-1797804646736]: 
+      beanData: '{"ionBean":"GridRow"}'
+      comment: Upcoming deal close dates
+      tagName: ion-row
+      ↓UpcomingCol [ngx.components.UIDynamicElement-1797804646738]: 
+        beanData: |
+          '{
+           "ionBean": "GridCol",
+           "SizeLg": "plain:12",
+           "SizeMd": "plain:12",
+           "SizeXs": "plain:12"
+          }'
+        tagName: ion-col
+        ↓UpcomingCard [ngx.components.UIDynamicElement-1797804646740]: 
+          beanData: '{"ionBean":"Card"}'
+          comment: Prochaines clôtures
+          tagName: ion-card
+          ↓Class [ngx.components.UIAttribute-1797804646742]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:section-card
+          ↓Header [ngx.components.UIDynamicElement-1797804646744]: 
+            beanData: '{"ionBean":"CardHeader"}'
+            tagName: ion-card-header
+            ↓Title [ngx.components.UIDynamicElement-1797804646746]: 
+              beanData: '{"ionBean":"CardTitle"}'
+              tagName: ion-card-title
+              ↓Label [ngx.components.UIText-1797804646748]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Prochaines clôtures
+          ↓Content [ngx.components.UIDynamicElement-1797804646750]: 
+            beanData: '{"ionBean":"CardContent"}'
+            tagName: ion-card-content
+            ↓Body [ngx.components.UIDynamicElement-1797804646752]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1797804646754]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:section-body
+              ↓Text [ngx.components.UIText-1797804646756]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.dashboardUpcomingText || 'Aucun deal à venir'
+↓OnEnter [ngx.components.UIPageEvent-1797804304123]: 
+  comment: Sync the ACL-filtered CRM data when the protected home page enters.
+  ↓PullMyData [ngx.components.UIDynamicAction-1797804304124]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncSyncAction",
+       "requestable": "plain:crm",
+       "Direction": "plain:pull",
+       "Mode": "plain:one-shot"
+      }'
+    comment: Pull the documents allowed by the native ~c8oAcl filter.
+    ↓LoadContactKpi [ngx.components.UIDynamicAction-1797807017734]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "fsview": "plain:CrmHub.crm.crm_core.contacts_count_by_owner",
+         "reduce": "plain:true",
+         "group": "plain:true"
+        }'
+      comment: Read the reduced contacts count.
+      ↓StoreContactKpi [ngx.components.UICustomAction-1797807017736]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'try {
+                  const rows = (props.out && props.out.rows) ? props.out.rows : [];
+                  page.router.sharedObject.dashboardContactCount = rows.length ? Number(rows[0].value) : 0;
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
+    ↓LoadCompanyKpi [ngx.components.UIDynamicAction-1797807020245]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+         "limit": "script:1"
+        }'
+      comment: Read total_rows only for the companies KPI.
+      ↓StoreCompanyKpi [ngx.components.UICustomAction-1797807020247]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'try {
+                  page.router.sharedObject.dashboardCompanyCount = Number(props.out && props.out.total_rows != null ? props.out.total_rows : 0);
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
+    ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797807035829]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
+         "reduce": "plain:true",
+         "group": "plain:true",
+         "group_level": "plain:2"
+        }'
+      comment: Read unfiltered deal amounts per stage.
+      ↓StoreDealAggregates [ngx.components.UICustomAction-1797807035831]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'try {
+                  const rows = (props.out && props.out.rows) ? props.out.rows : [];
+                  const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' };
+                  const order = [''Nouveau'', ''Qualifié'', ''Proposition'', ''Négociation'', ''Gagné'', ''Perdu''];
+                  let total = 0, count = 0, open = 0;
+                  const groups = {};
+                  for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i] || {};
+                    const key = row.key || [];
+                    const sid = key[1] || '''';
+                    const label = labels[sid] || sid;
+                    const value = Number(row.value) || 0;
+                    total += value;
+                    count += 1;
+                    if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += 1;
+                    groups[label] = value;
+                  }
+                  const lines = [];
+                  for (let i = 0; i < order.length; i++) {
+                    const label = order[i];
+                    if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €'');
+                  }
+                  page.router.sharedObject.dashboardDealCount = count;
+                  page.router.sharedObject.dashboardOpenDeals = open;
+                  page.router.sharedObject.dashboardPipelineValue = total;
+                  page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €'';
+                  page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : ''Aucune donnée'';
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
+    ↓LoadUpcomingDeals [ngx.components.UIDynamicAction-1797807039976]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "fsview": "plain:CrmHub.crm.crm_core.deals_by_close_date",
+         "limit": "script:6"
+        }'
+      comment: Read only the next six deal close dates.
+      ↓StoreUpcomingDeals [ngx.components.UICustomAction-1797807039978]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'try {
+                  const rows = (props.out && props.out.rows) ? props.out.rows : [];
+                  const lines = rows.slice(0, 6).map(function (r) {
+                    const d = r.value || {};
+                    const key = r.key || [];
+                    return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €'';
+                  });
+                  page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : ''Aucun deal à venir'';
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
+    ↓LoadRecentActivities [ngx.components.UIDynamicAction-1797807050182]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+         "limit": "script:8",
+         "descending": "plain:true"
+        }'
+      comment: Read only the eight latest activities.
+      ↓StoreRecentActivities [ngx.components.UICustomAction-1797807050184]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'try {
+                  const rows = (props.out && props.out.rows) ? props.out.rows : [];
+                  const labels = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
+                  const lines = rows.slice(0, 8).map(function (r) {
+                    const d = r.value || {};
+                    const key = r.key || [];
+                    const date = key[1] ? String(key[1]).substring(0, 10) : '''';
+                    const type = d.activityType || '''';
+                    const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note) - /, '''');
+                    return (date ? date + '' · '' : '''') + (labels[type] || type) + (subject ? '' · '' + subject : '''');
+                  });
+                  page.router.sharedObject.dashboardRecentText = lines.length ? lines.join(''\n'') : ''Aucune activité'';
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
+    ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797807093657]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
+         "reduce": "plain:true",
+         "group": "plain:true",
+         "group_level": "plain:2"
+        }'
+      comment: Read total and open deal counts.
+      ↓StoreDealCountKpi [ngx.components.UICustomAction-1797807093659]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'try {
+                  const rows = (props.out && props.out.rows) ? props.out.rows : [];
+                  let total = 0, open = 0;
+                  for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i] || {};
+                    const key = row.key || [];
+                    const sid = key[1] || '''';
+                    const value = Number(row.value) || 0;
+                    total += value;
+                    if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value;
+                  }
+                  page.router.sharedObject.dashboardDealCount = total;
+                  page.router.sharedObject.dashboardOpenDeals = open;
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
+↓DashboardStyle [ngx.components.UIStyle-1797804345322]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.dashboard-grid { padding: 16px; }
+          .kpi-card { height: 100%; border-radius: 10px; box-shadow: 0 1px 3px rgba(45, 62, 80, 0.08); }
+          .kpi-card ion-card-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ion-color-medium, #516f90); }
+          .kpi-value { font-size: 28px; font-weight: 700; color: var(--ion-color-secondary, #2d3e50); margin: 4px 0 2px; }
+          .kpi-hint { font-size: 12px; color: var(--ion-color-medium, #516f90); }
+          .section-card { height: 100%; margin-top: 8px; border-radius: 10px; box-shadow: 0 1px 3px rgba(45, 62, 80, 0.08); }
+          .section-body { white-space: pre-line; font-size: 13px; line-height: 1.6; color: var(--ion-color-step-700, #516f90); }'

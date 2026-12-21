@@ -1,0 +1,23 @@
+comment: Sign in page backed by lib_UserManager LoginComponent.
+icon: log-in
+inAutoMenu: false
+segment: signin
+title: Connexion
+↓Content [ngx.components.UIDynamicElement-1797793054839]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓UseSharedComponent [ngx.components.UIUseShared-1797793054840]: 
+    sharedcomponent: lib_UserManager_ui_ngx.MobileApplication.Application.LoginComponent
+↓OnLogin [ngx.components.UIEventSubscriber-1797793066651]: 
+  topic: login
+  ↓PullMyData [ngx.components.UIDynamicAction-1797793071351]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncSyncAction",
+       "requestable": "plain:crm",
+       "Direction": "plain:pull",
+       "Mode": "plain:one-shot"
+      }'
+    comment: Pull the CRM documents that belong to the authenticated user.
+    ↓GoHome [ngx.components.UIDynamicAction-1797793072059]: 
+      beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.Overview"}'
