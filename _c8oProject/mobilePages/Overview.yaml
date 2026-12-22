@@ -1891,3 +1891,40 @@ title: Vue d’ensemble
           - com.twinsoft.convertigo.beans.common.FormatedContent: 
             →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const lines = rows.slice(0, 6).map(function (r) { const d = r.value || {}; const key = r.key || []; return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €''; }); page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : page.translate.instant(''Aucun deal à venir''); page.tick(); resolve(); } catch (e) { reject(e); }'
 ↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
+  comment: 'Overview vertical rhythm (16px between blocks), KPI columns and recent activities feed. Do not empty: the page has no other spacing rule.'
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '/* 16px rhythm: spacing comes only from the rows, cards keep margin 0. */
+          ion-grid > ion-row { height: auto; margin-bottom: 16px; row-gap: 16px; }
+          ion-grid > ion-row:last-child { margin-bottom: 0; }
+          @media (min-width: 768px) { ion-grid > ion-row > ion-col { padding: 0 8px; } }
+          .app-title { margin: 0; }
+          .crm-section-actions { margin-top: 0; padding-top: 16px; gap: 8px; }
+          .crm-section-actions .crm-section-button { margin: 0; }
+          
+          /* 4 KPI cards: 1, 2 or 4 columns, never 3 + 1. */
+          .app-kpis { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+          @media (min-width: 576px) { .app-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+          @media (min-width: 1400px) { .app-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+          
+          /* Card body: same space under the header as on the sides. */
+          .section-card ion-card-header { padding: 16px; }
+          .section-card ion-card-header + ion-card-content { padding: 16px; }
+          .section-card .app-bars { padding: 0; }
+          /* The app-wide ion-col padding also reaches the inner grid of agGrid. */
+          .section-card ion-card-content ::ng-deep ion-grid > ion-row > ion-col { padding: 0; }
+          .section-card ion-card-content ::ng-deep ion-grid > ion-row { margin-bottom: 0; row-gap: 0; }
+          
+          /* Recent activities feed. */
+          .app-feed { display: flex; flex-direction: column; gap: 12px; }
+          .app-feed-item { display: flex; align-items: center; gap: 12px; }
+          .app-feed-item + .app-feed-item { padding-top: 12px; border-top: 1px solid var(--app-border, #dfe5eb); }
+          .app-feed-icon { flex: 0 0 36px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; color: var(--ion-color-primary); background: rgba(var(--ion-color-primary-rgb), 0.12); }
+          .app-feed-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+          .app-feed-title { font-weight: 600; overflow-wrap: anywhere; }
+          .app-feed-meta { font-size: 13px; color: var(--app-muted, #516473); overflow-wrap: anywhere; }
+          .app-feed-date { flex: 0 0 auto; font-size: 13px; color: var(--app-muted, #516473); white-space: nowrap; }
+          '
