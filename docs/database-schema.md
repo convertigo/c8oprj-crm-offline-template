@@ -1,0 +1,177 @@
+# CrmHub — `crm` database schema and FullSync views
+
+FullSync database `crm` (connector `CrmHub.cn:crm`), replicated locally (PouchDB) on the device.
+Design document: `crm_core` (32 views, see below).
+Demo data is produced by the sequence `CrmHub.init_crm` (408 documents).
+
+> **Sources.** Document fields come from the `init_crm` code (steps `BuildDocs`, `BuildModelDocs`,
+> `LocalizeAndFillDocs`, `SyncUserDoc`, `EnrichDocs`/`EnrichModelDocs`).
+> Views (keys, values, `reduce`) are copied from the `crm_core` design document, defined in
+> `_c8oProject/connectors/crm.yaml` (read-only).
+> Demo data values (names, categories, labels) are in French; field names and identifiers are not.
+
+## 1. Common conventions
+
+| Field | Type | Description |
+|---|---|---|
+| `_id` | string | `<type>:<3-digit number>` (`contact:001`, `deal:045`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
+| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `association`. |
+| `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, default `olivierp@convertigo.com`). |
+| `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Set on every type except `user` and `pipeline` (pipelines are shared). |
+| `teamIds` | string[] | Teams (`team:sales-fr`, `team:sales-ch`); present on company, contact, deal, activity and pipeline. |
+| `createdAt`, `updatedAt` | ISO 8601 | Creation and update dates. |
+| `deleted` | boolean | Soft delete. |
+| `schemaVersion` | number | Always `1`. |
+
+Demo data breakdown (408 documents):
+1 user · 3 pipelines · 24 companies · 60 contacts · 45 deals · 120 activities · 8 products · 12 tickets · 135 associations.
+
+## 2. Document types
+
+### `user` (1 document)
+`_id` = account e-mail, `email`, `name`, `ownerId`, `teamIds` (empty), `status` (`confirmed`).
+No `~c8oAcl` (shared profile).
+
+### `pipeline` (3 documents)
+| Field | Description |
+|---|---|
+| `name` | "Sales Pipeline", "Renewal Pipeline", "Service client" |
+| `stages[]` | `{ id, name, order, probability }` |
+
+Stages:
+- `pipeline:sales`: `stage:new` (10 %), `stage:qualified` (25 %), `stage:proposal` (50 %), `stage:negotiation` (70 %), `stage:won` (100 %), `stage:lost` (0 %).
+- `pipeline:renewal`: `stage:renewal_due`, `stage:renewal_won`, `stage:renewal_lost`.
+- `pipeline:service`: `stage:t_new`, `stage:t_pending`, `stage:t_resolved`, `stage:t_closed`.
+
+### `company` (24 documents)
+`name`, `domain`, `industry`, `city`, `country`.
+
+### `contact` (60 documents)
+`firstName`, `lastName`, `fullName`, `email`, `phone`, `jobTitle`, `companyId` → `company`, `companyName` (denormalized).
+
+### `deal` (45 documents) — opportunity
+| Field | Description |
+|---|---|
+| `name` | "<Company> - Opportunité <stage>" |
+| `amount`, `currency` | Amount (equal to `linesTotal` when there are lines), `EUR` |
+| `pipelineId`, `stageId`, `stageLabel` | Pipeline and stage (`stage:*`) |
+| `probability`, `status` | `status` ∈ `open`, `won`, `lost` |
+| `closeDate` | Expected close date (YYYY-MM-DD) |
+| `companyId`, `companyName` | Company |
+| `contactIds[]` | Associated contacts |
+| `lines[]` | Quote lines: `{ position, productId, productName, sku, quantity, unitPrice, discount, amount }` |
+| `linesTotal` | Sum of the lines |
+| `associations[]` | `{ toType, toId, toName, label, isPrimary }` (embedded copy of the `association` documents) |
+| `primaryCompanyId` | Primary company |
+
+### `activity` (120 documents)
+| Field | Description |
+|---|---|
+| `activityType` | `call`, `email`, `meeting`, `task`, `note` |
+| `subject` | "<Type> - <Contact>" |
+| `notes` | Free text |
+| `status`, `completed` | `open`/`done`; boolean |
+| `priority` | `low`, `normal`, `high`, `urgent` |
+| `dueAt` | Due date (YYYY-MM-DD) |
+| `occurredAt` | Date/time of the activity (not set on tasks) |
+| `contactId`, `dealId`, `companyId`, `companyName` | Links |
+| `assignedTo` | Assignee (tasks) |
+
+Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo`; the other types have `occurredAt`, a priority, and a `dueAt` equal to the activity date.
+
+### `product` (8 documents) — catalogue
+`name`, `sku`, `category` (Abonnement, Connecteur, Service, Support, Option), `price`, `currency` (`EUR`), `unit`.
+
+### `ticket` (12 documents) — support
+`subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`.
+
+### `association` (135 documents)
+Typed link between objects: `fromType` (`deal`), `fromId`, `fromName`, `toType` (`contact` or `company`), `toId`, `toName`, `label` (`deal_contact`, `deal_primary_company`), `isPrimary`.
+
+## 3. Relations
+
+```
+company 1 ── n contact          (contact.companyId)
+company 1 ── n deal             (deal.companyId)
+company 1 ── n activity         (activity.companyId)
+company 1 ── n ticket           (ticket.companyId)
+contact n ── n deal             (deal.contactIds, association)
+deal    1 ── n activity         (activity.dealId)
+deal    n ── n product          (deal.lines[].productId)
+pipeline 1 ── n deal / ticket   (pipelineId, stageId ∈ pipeline.stages[].id)
+```
+
+## 4. Views of the `crm_core` design document
+
+Full name used by the application: `CrmHub.crm.crm_core.<view>`.
+All views skip `deleted` documents. "Value" = what the view emits as `value`.
+A view without `reduce` is read with `reduce=false`.
+
+### Companies
+| View | Key | Value | Used by |
+|---|---|---|---|
+| `companies_by_owner` | `[ownerId, name]` | `{ name, domain }` | Overview: table and counter (`total_rows`) |
+| `companies_by_name` | lower-case `name` | `{ name, domain, ownerId }` | Activities and Support filters (prefix search: `startkey` = text, `endkey` = text + `\ufff0`) |
+
+### Contacts
+| View | Key | Value / reduce | Used by |
+|---|---|---|---|
+| `contacts_by_owner` | `[ownerId, lastName]` | `{ name, email, companyId, companyName }` | Overview |
+| `contacts_by_company` | `[companyId, lastName]` | `{ name, email, jobTitle, ownerId }` | Overview: company contacts (`startkey [id]`, `endkey [id, {}]`) |
+| `contacts_by_email` | lower-case e-mail | contact `_id` | — |
+| `contacts_count_by_owner` | `ownerId` | `1` — reduce `_count` | Contacts KPI (`group=true`) |
+
+### Deals
+| View | Key | Value / reduce | Used by |
+|---|---|---|---|
+| `deals_by_stage` | `[pipelineId, stageId, closeDate]` | `{ name, amount, companyId, ownerId }` | Pipeline page: table (`include_docs`) |
+| `deals_by_owner` | `[ownerId, stageId]` | `{ name, amount, companyId, closeDate, status }` | — |
+| `deals_by_company` | `[companyId, closeDate]` | `{ name, amount, stageId, status, ownerId }` | — |
+| `deals_by_contact` | `[contactId, closeDate]` (one row per contact in `contactIds`) | `{ name, amount, stageId, companyId, ownerId }` | — |
+| `deals_by_close_date` | `[closeDate, stageId]` | `{ name, amount, stageId, status }` | Overview: `dashboardUpcomingText` |
+| `deals_all_count_by_stage` | `[pipelineId, stageId]` | `1` — reduce `_count` | Deals KPI (`group_level=2`) |
+| `deals_all_sum_by_stage` | `[pipelineId, stageId]` | `amount` — reduce `_sum` | Pipeline bars, value KPI (`group_level=2`) |
+| `deals_count_by_stage` | `[pipelineId, stageId]` | `1` — reduce `_count` | — (**open deals only**) |
+| `deals_sum_by_stage` | `[pipelineId, stageId]` | `amount` — reduce `_sum` | — (**open deals only**) |
+| `deals_forecast_by_month` | `[year, month, ownerId]` | `amount` — reduce `_sum` | — (open deals only) |
+
+The `deals_all_*` views count every deal (won and lost included); `deals_count_by_stage`,
+`deals_sum_by_stage` and `deals_forecast_by_month` only keep deals whose `status` is `open` (or unset).
+
+### Activities and tasks
+| View | Key | Value | Used by |
+|---|---|---|---|
+| `activities_by_owner` | `[ownerId, date]` | `{ activityType, subject, contactId, dealId }` | Activities page, recent activities (read with `include_docs`) |
+| `activities_by_company` | `[companyId, date]` | `{ activityType, subject, ownerId }` | Activities page, filtered |
+| `activities_by_contact` | `[contactId, date]` | `{ activityType, subject, ownerId }` | — |
+| `activities_by_deal` | `[dealId, date]` | `{ activityType, subject, ownerId }` | — |
+| `activities_open_by_owner` | `[ownerId, dueAt]` | `{ activityType, subject, contactId, dealId }` | — (excludes `completed: true` and the statuses `done` and `completed`) |
+| `activities_count_by_contact` | `contactId` | `1` — reduce `_count` | — |
+| `tasks_by_status_due` | `[status, dueAt]` | `{ title, priority, status, dueAt, assignedTo, relatedId }` | Tasks page |
+| `tasks_open_by_owner` | `[ownerId, dueAt]` | `{ title, priority, status, dueAt, relatedId }` | — |
+
+`date` = `occurredAt`, else `activityDate`, else `createdAt`: tasks have no `occurredAt`,
+so their key date is their `createdAt`.
+
+### Support
+| View | Key | Value / reduce | Used by |
+|---|---|---|---|
+| `tickets_by_stage` | `[pipelineId, stageId, createdAt]` | `{ subject, priority, status, companyName, ownerId }` | Support page |
+| `tickets_by_company` | `[companyId, createdAt]` | `{ subject, priority, status, stageId, createdAt }` | Support, filtered by company |
+| `tickets_by_owner` | `[ownerId, createdAt]` | `{ subject, priority, status, companyId, companyName, stageId, pipelineId, createdAt }` | — |
+| `tickets_all_count_by_stage` | `[pipelineId, stageId]` | `1` — reduce `_sum` | — |
+| `tickets_open_count_by_stage` | `[pipelineId, stageId]` | `1` — reduce `_sum` (excludes `closed` and `resolved`) | — |
+
+### Catalogue and relations
+| View | Key | Value | Used by |
+|---|---|---|---|
+| `products_by_category` | `[category, name]` | `{ name, sku, price, currency, category, unit }` | Catalogue page |
+| `associations_by_from` | `[fromType, fromId]` | `{ toType, toId, label, isPrimary, fromName, toName }` | Relations page |
+| `line_items_by_deal` | `[dealId, position]` | `{ productId, productName, quantity, unitPrice, discount, amount, dealName }` | — (**view without data**, see below) |
+
+## 5. Points of attention
+- **Security**: document access relies on `~c8oAcl` (value = e-mail). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
+- **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. Renaming them at the source requires updating the copies.
+- **Pipeline value**: the `deals_all_*` views aggregate every stage, including `won` and `lost`; the "Pipeline" KPI therefore includes them.
+- **View without data**: `line_items_by_deal` reads documents of type `line_item`, which do not exist; quote lines are embedded in `deal.lines[]`. Either remove the view or write `line_item` documents.
+- **Reset**: `init_crm` with `reset: true` (and `allowDataReset` on the MCP side) empties the database before seeding it again; without `reset`, existing documents are not overwritten.
