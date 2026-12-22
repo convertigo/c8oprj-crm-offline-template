@@ -11,6 +11,21 @@ title: Vue d’ensemble
       - xmlizable: 
         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
         - MobileSmartSourceType: plain:Vue d’ensemble
+  ↓indexing [ngx.components.UIUseVariable-1797951310804]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:router.sharedObject?.indexRunning === true
+  ↓progress [ngx.components.UIUseVariable-1797951312550]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:router.sharedObject?.indexProgress || 0
+  ↓progressLabel [ngx.components.UIUseVariable-1797951314296]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: 'script:(''Indexation '' + (router.sharedObject?.indexStep || 0) + ''/'' + (router.sharedObject?.indexTotal || 0) + (router.sharedObject?.indexLabel ? '' — '' + router.sharedObject.indexLabel : ''''))'
 ↓Content [ngx.components.UIDynamicElement-1797838262210]: 
   beanData: '{"ionBean":"Content"}'
   comment: Main scrollable content area for the home page
@@ -1549,6 +1564,217 @@ title: Vue d’ensemble
           - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
           - com.twinsoft.convertigo.beans.common.FormatedContent: 
             →: 'try { page.router.sharedObject.dashboardCompanyCount = Number(props.out && props.out.total_rows != null ? props.out.total_rows : 0); page.tick(); resolve(); } catch (e) { reject(e); }'
+    ↓Prog1 [ngx.components.UICustomAction-1797948476183]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: |
+              'try {
+                const so = page.router.sharedObject = page.router.sharedObject || {};
+                so.indexRunning = true;
+                so.indexStep = 0;
+                so.indexTotal = 7;
+                so.indexProgress = 0;
+                so.indexLabel = "Préparation…";
+                page.tick();
+                resolve();
+              } catch (e) { reject(e); }'
+      ↓Warm_search_fields [ngx.components.UIDynamicAction-1797948476933]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "fsview": "plain:CrmHub.crm.crm_core.search_fields",
+           "limit": "script:1",
+           "skip": "script:0"
+          }'
+        comment: Warm the search_fields index.
+        ↓Prog2 [ngx.components.UICustomAction-1797948476935]: 
+          actionValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+              - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                →: |
+                  'try {
+                    const so = page.router.sharedObject = page.router.sharedObject || {};
+                    so.indexRunning = true;
+                    so.indexStep = 1;
+                    so.indexTotal = 7;
+                    so.indexProgress = 0.14285714285714285;
+                    so.indexLabel = "Recherche";
+                    page.tick();
+                    resolve();
+                  } catch (e) { reject(e); }'
+          ↓Warm_companies_by_owner [ngx.components.UIDynamicAction-1797948476937]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+               "limit": "script:1",
+               "skip": "script:0"
+              }'
+            comment: Warm the companies_by_owner index.
+            ↓Prog3 [ngx.components.UICustomAction-1797948476939]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      'try {
+                        const so = page.router.sharedObject = page.router.sharedObject || {};
+                        so.indexRunning = true;
+                        so.indexStep = 2;
+                        so.indexTotal = 7;
+                        so.indexProgress = 0.2857142857142857;
+                        so.indexLabel = "Entreprises";
+                        page.tick();
+                        resolve();
+                      } catch (e) { reject(e); }'
+              ↓Warm_contacts_by_owner [ngx.components.UIDynamicAction-1797948476941]: 
+                beanData: |
+                  '{
+                   "ionBean": "FullSyncViewAction",
+                   "noLoading": "plain:true",
+                   "fsview": "plain:CrmHub.crm.crm_core.contacts_by_owner",
+                   "limit": "script:1",
+                   "skip": "script:0"
+                  }'
+                comment: Warm the contacts_by_owner index.
+                ↓Prog4 [ngx.components.UICustomAction-1797948476943]: 
+                  actionValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                        →: |
+                          'try {
+                            const so = page.router.sharedObject = page.router.sharedObject || {};
+                            so.indexRunning = true;
+                            so.indexStep = 3;
+                            so.indexTotal = 7;
+                            so.indexProgress = 0.42857142857142855;
+                            so.indexLabel = "Contacts";
+                            page.tick();
+                            resolve();
+                          } catch (e) { reject(e); }'
+                  ↓Warm_activities_by_owner [ngx.components.UIDynamicAction-1797948476945]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+                       "limit": "script:1",
+                       "skip": "script:0"
+                      }'
+                    comment: Warm the activities_by_owner index.
+                    ↓Prog5 [ngx.components.UICustomAction-1797948476947]: 
+                      actionValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                            →: |
+                              'try {
+                                const so = page.router.sharedObject = page.router.sharedObject || {};
+                                so.indexRunning = true;
+                                so.indexStep = 4;
+                                so.indexTotal = 7;
+                                so.indexProgress = 0.5714285714285714;
+                                so.indexLabel = "Activités";
+                                page.tick();
+                                resolve();
+                              } catch (e) { reject(e); }'
+                      ↓Warm_contacts_by_company [ngx.components.UIDynamicAction-1797948476949]: 
+                        beanData: |
+                          '{
+                           "ionBean": "FullSyncViewAction",
+                           "noLoading": "plain:true",
+                           "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                           "limit": "script:1",
+                           "skip": "script:0"
+                          }'
+                        comment: Warm the contacts_by_company index.
+                        ↓Prog6 [ngx.components.UICustomAction-1797948476951]: 
+                          actionValue: 
+                            - xmlizable: 
+                              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                              - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                                →: |
+                                  'try {
+                                    const so = page.router.sharedObject = page.router.sharedObject || {};
+                                    so.indexRunning = true;
+                                    so.indexStep = 5;
+                                    so.indexTotal = 7;
+                                    so.indexProgress = 0.7142857142857143;
+                                    so.indexLabel = "Contacts d''entreprise";
+                                    page.tick();
+                                    resolve();
+                                  } catch (e) { reject(e); }'
+                          ↓Warm_deals_all_count_by_stage [ngx.components.UIDynamicAction-1797948476953]: 
+                            beanData: |
+                              '{
+                               "ionBean": "FullSyncViewAction",
+                               "noLoading": "plain:true",
+                               "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
+                               "reduce": "plain:true",
+                               "limit": "script:1",
+                               "skip": "script:0"
+                              }'
+                            comment: Warm the deals_all_count_by_stage index.
+                            ↓Prog7 [ngx.components.UICustomAction-1797948476955]: 
+                              actionValue: 
+                                - xmlizable: 
+                                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                                    →: |
+                                      'try {
+                                        const so = page.router.sharedObject = page.router.sharedObject || {};
+                                        so.indexRunning = true;
+                                        so.indexStep = 6;
+                                        so.indexTotal = 7;
+                                        so.indexProgress = 0.8571428571428571;
+                                        so.indexLabel = "Pipeline (comptage)";
+                                        page.tick();
+                                        resolve();
+                                      } catch (e) { reject(e); }'
+                              ↓Warm_deals_all_sum_by_stage [ngx.components.UIDynamicAction-1797948476957]: 
+                                beanData: |
+                                  '{
+                                   "ionBean": "FullSyncViewAction",
+                                   "noLoading": "plain:true",
+                                   "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
+                                   "reduce": "plain:true",
+                                   "limit": "script:1",
+                                   "skip": "script:0"
+                                  }'
+                                comment: Warm the deals_all_sum_by_stage index.
+                                ↓Prog8 [ngx.components.UICustomAction-1797948476959]: 
+                                  actionValue: 
+                                    - xmlizable: 
+                                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                                        →: |
+                                          'try {
+                                            const so = page.router.sharedObject = page.router.sharedObject || {};
+                                            so.indexRunning = true;
+                                            so.indexStep = 7;
+                                            so.indexTotal = 7;
+                                            so.indexProgress = 1;
+                                            so.indexLabel = "Pipeline (montants)";
+                                            page.tick();
+                                            resolve();
+                                          } catch (e) { reject(e); }'
+                                  ↓IndexDone [ngx.components.UICustomAction-1797948476961]: 
+                                    actionValue: 
+                                      - xmlizable: 
+                                        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                                        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                                          →: |
+                                            'try {
+                                              const so = page.router.sharedObject = page.router.sharedObject || {};
+                                              so.indexRunning = false; so.indexProgress = 1; so.indexStep = 7; so.indexLabel = '''';
+                                              page.tick(); resolve();
+                                            } catch (e) { reject(e); }'
   ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839017429]: 
     beanData: |
       '{
@@ -1665,46 +1891,3 @@ title: Vue d’ensemble
           - com.twinsoft.convertigo.beans.common.FormatedContent: 
             →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const lines = rows.slice(0, 6).map(function (r) { const d = r.value || {}; const key = r.key || []; return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €''; }); page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : page.translate.instant(''Aucun deal à venir''); page.tick(); resolve(); } catch (e) { reject(e); }'
 ↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
-  styleContent: 
-    - xmlizable: 
-      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-      - com.twinsoft.convertigo.beans.common.FormatedContent: 
-        →: |
-          '.app-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-          .app-kpi { padding: 16px; border-radius: 10px; }
-          .app-kpis .app-kpi-value { font-size: 26px; }
-          .app-kpi-hint { font-size: 12px; }
-          .app-accent-primary { border-top: 4px solid var(--ion-color-primary, #ff7a59); }
-          .app-accent-secondary { border-top: 4px solid var(--ion-color-secondary, #2d3e50); }
-          .app-accent-tertiary { border-top: 4px solid var(--ion-color-tertiary, #00a4ab); }
-          .app-accent-success { border-top: 4px solid var(--ion-color-success, #2dd36f); }
-          @media (min-width: 1400px) { .app-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-          @media (max-width: 575px) { .app-kpis { grid-template-columns: 1fr; } }
-          ion-grid > ion-row { margin-bottom: 16px; }
-          ion-grid > ion-row:last-child { margin-bottom: 0; }
-          @media (max-width: 767px) {
-            ion-grid > ion-row > ion-col:not(:only-child) { margin-bottom: 16px; }
-            ion-grid > ion-row > ion-col:last-child { margin-bottom: 0; }
-          }
-          
-          /* Pipeline bars */
-          .app-bars { display: flex; flex-direction: column; gap: 14px; }
-          .app-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; font-size: 14px; }
-          .app-bar-label { font-weight: 600; color: var(--ion-text-color); }
-          .app-bar-value { font-variant-numeric: tabular-nums; color: var(--app-muted, var(--ion-color-medium, #64748b)); white-space: nowrap; }
-          .app-bar-track { height: 10px; border-radius: 6px; background: rgba(127, 127, 127, 0.15); overflow: hidden; }
-          .app-bar-fill { height: 100%; min-width: 4px; border-radius: 6px; transition: width 0.4s ease; }
-          
-          /* Recent activities feed */
-          .app-feed { display: flex; flex-direction: column; }
-          .app-feed-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--app-border, rgba(127, 127, 127, 0.2)); }
-          .app-feed-item:last-child { border-bottom: 0; }
-          .app-feed-icon { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ion-color-primary, #ff7a59); background: rgba(var(--ion-color-primary-rgb, 255, 122, 89), 0.14); font-size: 18px; }
-          .app-feed-item[data-type=''call''] .app-feed-icon { color: var(--ion-color-success, #2dd36f); background: rgba(var(--ion-color-success-rgb, 45, 211, 111), 0.14); }
-          .app-feed-item[data-type=''email''] .app-feed-icon { color: var(--ion-color-tertiary, #00a4ab); background: rgba(var(--ion-color-tertiary-rgb, 0, 164, 171), 0.14); }
-          .app-feed-item[data-type=''meeting''] .app-feed-icon { color: var(--ion-color-warning, #f5a623); background: rgba(var(--ion-color-warning-rgb, 245, 166, 35), 0.16); }
-          .app-feed-item[data-type=''task''] .app-feed-icon { color: var(--ion-color-secondary, #2d3e50); background: rgba(127, 127, 127, 0.16); }
-          .app-feed-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-          .app-feed-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-          .app-feed-meta { font-size: 13px; color: var(--app-muted, var(--ion-color-medium, #64748b)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-          .app-feed-date { flex: 0 0 auto; font-size: 13px; color: var(--app-muted, var(--ion-color-medium, #64748b)); white-space: nowrap; }'

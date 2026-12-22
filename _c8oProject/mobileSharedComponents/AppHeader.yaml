@@ -33,6 +33,29 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
       beanData: '{"ionBean":"ButtonSet","SetPosition":"plain:end"}'
       comment: Right toolbar button group
       tagName: ion-buttons
+      ↓ConnectionStatus [ngx.components.UIDynamicElement-1797797361591]: 
+        beanData: '{"ionBean":"DivTag"}'
+        comment: Authenticated/offline status.
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1797797361593]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:connection-status
+        ↓StatusIcon [ngx.components.UIDynamicElement-1797797361595]: 
+          beanData: |
+            '{
+             "ionBean": "Icon",
+             "IonColor": "script:(router.sharedObject?.networkOnline === false || !router.sharedObject?.authenticated) ? ''medium'' : ''success''",
+             "IconName": "script:router.sharedObject?.networkOnline === false ? ''cloud-offline-outline'' : (router.sharedObject?.authenticated ? ''cloud-done-outline'' : ''cloud-offline-outline'')"
+            }'
+          tagName: ion-icon
+        ↓StatusText [ngx.components.UIText-1797797361597]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:(router.sharedObject?.networkOnline === false ? translate.instant(''Hors ligne'') : (router.sharedObject?.authenticated ? translate.instant(''Connecté'') : translate.instant(''Déconnecté'')))'
       ↓ThemeSwitchButton [ngx.components.UIDynamicElement-1770984415378]: 
         beanData: '{"ionBean":"Button","IonFill":"plain:clear"}'
         comment: Toggles between light and dark themes
@@ -185,12 +208,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: script:translate.instant('Déconnexion')
         ↓LogoutIcon [ngx.components.UIDynamicElement-1797797365592]: 
-          beanData: |
-            '{
-             "ionBean": "Icon",
-             "IonColor": "plain:light",
-             "IconName": "plain:log-out-outline"
-            }'
+          beanData: '{"ionBean":"Icon","IconName":"plain:log-out-outline"}'
           tagName: ion-icon
         ↓OnClick [ngx.components.UIControlEvent-1797797365594]: 
           ↓Logout [ngx.components.UIDynamicAction-1797797366280]: 
@@ -223,33 +241,98 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                     }'
                   ↓GoSignIn [ngx.components.UIDynamicAction-1797797366988]: 
                     beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.SignIn"}'
+      ↓BtnOptimize [ngx.components.UIDynamicElement-1797956866769]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonFill": "plain:clear",
+           "IonSize": "plain:small"
+          }'
+        comment: 'Optimise la recherche : lit les 7 index FullSync en sequence avec une barre de progression.'
+        tagName: ion-button
+        ↓Class [ngx.components.UIAttribute-1797956866771]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:toolbar-index-button
+          comment: CSS class used to style the optimize button
+        ↓Aria [ngx.components.UIAttribute-1797956866773]: 
+          attrName: aria-label
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Optimiser la recherche
+        ↓Icon [ngx.components.UIDynamicElement-1797956866775]: 
+          beanData: '{"ionBean":"Icon","IconName":"plain:speedometer-outline"}'
+          tagName: ion-icon
+        ↓OnClick [ngx.components.UIControlEvent-1797956866777]: 
+          ↓WarmIndexes [ngx.components.UICustomAction-1797956867535]: 
+            actionValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                  →: |
+                    'try {
+                      var so = page.router.sharedObject = page.router.sharedObject || {};
+                      so.indexing = true;
+                      so.indexProgress = 0;
+                      so.indexLabel = ''Indexation 0/7'';
+                      page.tick();
+                      var views = [];
+                      views.push(''search_fields'');
+                      views.push(''companies_by_owner'');
+                      views.push(''contacts_by_owner'');
+                      views.push(''activities_by_owner'');
+                      views.push(''contacts_by_company'');
+                      views.push(''deals_all_count_by_stage'');
+                      views.push(''deals_all_sum_by_stage'');
+                      var red = [];
+                      red.push(false);
+                      red.push(false);
+                      red.push(false);
+                      red.push(false);
+                      red.push(false);
+                      red.push(true);
+                      red.push(true);
+                      var raf = window.requestAnimationFrame;
+                      var later = function (fn) { raf(function () { raf(fn); }); };
+                      var step = function (i) {
+                        var cur = page.router.sharedObject;
+                        if (i >= views.length) {
+                          cur.indexing = false;
+                          cur.indexProgress = 1;
+                          cur.indexLabel = '''';
+                          page.tick();
+                          resolve();
+                          return;
+                        }
+                        cur.indexProgress = i / views.length;
+                        cur.indexLabel = ''Indexation '' + (i + 1) + ''/'' + views.length;
+                        page.tick();
+                        var opts = { ddoc: ''crm_core'', view: views[i], limit: 1, reduce: red[i], skip: 0 };
+                        var next = function () { later(function () { step(i + 1); }); };
+                        try {
+                          page.call(''fs://crm.view'', opts, null, 500, true).then(next, next);
+                        } catch (e) {
+                          next();
+                        }
+                      };
+                      later(function () { step(0); });
+                    } catch (e) {
+                      page.router.sharedObject.indexing = false;
+                      page.tick();
+                      resolve();
+                    }'
+        ↓Text [ngx.components.UIText-1797957129159]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Optimiser
   ↓SyncProgress [ngx.components.UIDynamicElement-1797796917957]: 
     beanData: '{"ionBean":"DivTag"}'
     comment: FullSync synchronization progress indicator.
     tagName: div
-    ↓ConnectionStatus [ngx.components.UIDynamicElement-1797797361591]: 
-      beanData: '{"ionBean":"DivTag"}'
-      comment: Authenticated/offline status.
-      tagName: div
-      ↓Class [ngx.components.UIAttribute-1797797361593]: 
-        attrName: class
-        attrValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: plain:connection-status
-      ↓StatusIcon [ngx.components.UIDynamicElement-1797797361595]: 
-        beanData: |
-          '{
-           "ionBean": "Icon",
-           "IonColor": "script:(router.sharedObject?.networkOnline === false || !router.sharedObject?.authenticated) ? ''medium'' : ''success''",
-           "IconName": "script:router.sharedObject?.networkOnline === false ? ''cloud-offline-outline'' : (router.sharedObject?.authenticated ? ''cloud-done-outline'' : ''cloud-offline-outline'')"
-          }'
-        tagName: ion-icon
-      ↓StatusText [ngx.components.UIText-1797797361597]: 
-        textValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: 'script:(router.sharedObject?.networkOnline === false ? translate.instant(''Hors ligne'') : (router.sharedObject?.authenticated ? translate.instant(''Connecté'') : translate.instant(''Déconnecté'')))'
     ↓Class [ngx.components.UIAttribute-1797796917959]: 
       attrName: class
       attrValue: 
@@ -278,49 +361,93 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: 'script:(router.sharedObject?.FullSyncSyncAction?.progress?.finished ? translate.instant(''Sync'') + '' 100%'' : translate.instant(''Sync''))'
+  ↓IndexProgress [ngx.components.UIDynamicElement-1797956869257]: 
+    beanData: '{"ionBean":"DivTag"}'
+    comment: Progression du prechauffage des index (bouton Optimiser la recherche).
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1797956869259]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:index-bar
+    ↓Hidden [ngx.components.UIAttribute-1797956869261]: 
+      attrName: '[hidden]'
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: script:!(router.sharedObject?.indexing === true)
+    ↓IndexTrack [ngx.components.UIDynamicElement-1797956869263]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1797956869265]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:index-track
+      ↓IndexFill [ngx.components.UIDynamicElement-1797956869267]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1797956869269]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:index-fill
+        ↓Width [ngx.components.UIAttribute-1797956869271]: 
+          attrName: '[style.width]'
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:((router.sharedObject?.indexProgress || 0) * 100) + '%'
+    ↓LabelWrap [ngx.components.UIDynamicElement-1797956869273]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1797956869275]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:index-label
+      ↓InnerText [ngx.components.UIAttribute-1797956869277]: 
+        attrName: '[innerText]'
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:router.sharedObject?.indexLabel || ''
 ↓SyncStyle [ngx.components.UIStyle-1797796915596]: 
   styleContent: 
     - xmlizable: 
       - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
       - com.twinsoft.convertigo.beans.common.FormatedContent: 
         →: |
-          '.sync-progress {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 4px 20px 6px;
-            background: var(--app-surface, #ffffff);
-            border-bottom: 1px solid rgba(45, 62, 80, 0.08);
+          'ion-header { --app-toolbar-color: var(--tw-text, #21333f); }
+          ion-toolbar ion-menu-button, ion-toolbar ion-back-button, ion-toolbar ion-title { --color: var(--tw-text); color: var(--tw-text); }
+          ion-toolbar ion-menu-button ion-icon, ion-toolbar ion-back-button ion-icon { color: var(--tw-text); }
+          .sync-progress { display: flex; align-items: center; gap: 12px; padding: 4px 20px 6px; background: var(--app-surface, #ffffff); border-bottom: 1px solid rgba(45, 62, 80, 0.08); }
+          .sync-progress ion-progress-bar { flex: 1; height: 4px; border-radius: 2px; --background: rgba(45, 62, 80, 0.12); --progress-background: var(--ion-color-primary, #ff7a59); }
+          .connection-status { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; font-size: 11px; line-height: 14px; white-space: nowrap; color: var(--ion-color-medium, #516f90); }
+          .connection-status ion-icon { font-size: 16px; }
+          .sync-label { flex: 0 0 auto; font-size: 11px; line-height: 14px; white-space: nowrap; color: var(--ion-color-medium, #516f90); }
+          .logout-button { margin-left: 4px; }
+          .index-bar { display: flex; align-items: center; gap: 12px; padding: 4px 20px 6px; background: var(--app-surface, #ffffff); border-bottom: 1px solid rgba(45, 62, 80, 0.08); }
+          .index-bar[hidden] { display: none !important; }
+          .index-track { flex: 1 1 auto; height: 4px; border-radius: 2px; overflow: hidden; background: rgba(45, 62, 80, 0.12); }
+          .index-fill { height: 4px; border-radius: 2px; background: var(--ion-color-primary, #ff7a59); }
+          .index-label { flex: 0 0 auto; font-size: 11px; line-height: 14px; white-space: nowrap; color: var(--ion-color-medium, #516f90); }
+          ion-toolbar .connection-status { padding: 2px 8px; border-radius: 999px; background: var(--app-surface-2, #fcf8f7); margin-inline-end: 4px; align-self: center; }
+          ion-toolbar ion-button.toolbar-index-button { --padding-start: 0.35rem; --padding-end: 0.35rem; --padding-top: 0.2rem; --padding-bottom: 0.2rem; --background: color-mix(in srgb, var(--tw-surface) 82%, var(--tw-primary) 18%); --background-activated: color-mix(in srgb, var(--tw-surface) 70%, var(--tw-primary) 30%); --border-radius: 999px; --box-shadow: none; min-height: 2rem; margin-inline-start: 0.35rem; }
+          ion-toolbar ion-button.toolbar-index-button { font-size: 0.82rem; font-weight: 600; --color: var(--tw-text); color: var(--tw-text); }
+          ion-toolbar ion-button.toolbar-index-button ion-icon { font-size: 1.08rem; color: var(--tw-text); margin-inline-end: 0.3rem; }
+          ion-toolbar ion-button.logout-button { --color: var(--tw-text); color: var(--tw-text); }
+          ion-toolbar ion-button.logout-button ion-icon { font-size: 1.08rem; color: var(--tw-text); }
+          @media (max-width: 575px) {
+            ion-toolbar ion-button.toolbar-index-button { font-size: 0; }
+            ion-toolbar .connection-status { font-size: 0; padding: 4px 6px; }
           }
-          .sync-progress ion-progress-bar {
-            flex: 1;
-            height: 4px;
-            border-radius: 2px;
-            --background: rgba(45, 62, 80, 0.12);
-            --progress-background: var(--ion-color-primary, #ff7a59);
-          }
-          .connection-status {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex: 0 0 auto;
-            font-size: 11px;
-            line-height: 14px;
-            white-space: nowrap;
-            color: var(--ion-color-medium, #516f90);
-          }
-          .connection-status ion-icon {
-            font-size: 16px;
-          }
-          .sync-label {
-            flex: 0 0 auto;
-            font-size: 11px;
-            line-height: 14px;
-            white-space: nowrap;
-            color: var(--ion-color-medium, #516f90);
-          }
-          .logout-button {
-            margin-left: 4px;
+          @media (max-width: 899px) {
+            ion-toolbar ion-title { display: none; }
           }'
 ↓title [ngx.components.UICompVariable-1797803995951]: 
   comment: Page title displayed in the shared header.

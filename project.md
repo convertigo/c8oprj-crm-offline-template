@@ -14,14 +14,6 @@ Conventions: app-kpi cards with a page style for the KPI look, 16px vertical rhy
 <details><summary><span style="color:DarkGoldenRod"><i>References</i></span></summary><blockquote><p>
 
 
-<details><summary><b>(page</b></summary><blockquote><p>
-
-
-## ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/references/images/ProjectSchemaReference_16x16.png?raw=true "ProjectSchemaReference") (page
-
-
-</p></blockquote></details>
-
 <details><summary><b>lib_ExtendedComponents_ui_ngx</b></summary><blockquote><p>
 
 
