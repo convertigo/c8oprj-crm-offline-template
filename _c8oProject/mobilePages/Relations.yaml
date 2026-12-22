@@ -62,6 +62,7 @@ title: Relations
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-title
         ↓Text [ngx.components.UIText-1797874121991]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -91,7 +92,7 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:'Objet source',field:'fromName',minWidth:230},{headerName:'Relation',field:'label',minWidth:170},{headerName:'Type cible',field:'toType',minWidth:120},{headerName:'Cible',field:'toName',minWidth:200},{headerName:'Principale',field:'primaryLabel',minWidth:110}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Objet source'),field:'fromName',minWidth:230},{headerName:translate.instant('Relation'),field:'label',minWidth:170},{headerName:translate.instant('Type cible'),field:'toType',minWidth:120},{headerName:translate.instant('Cible'),field:'toName',minWidth:200},{headerName:translate.instant('Principale'),field:'primaryLabel',minWidth:110}]
       ↓rowData [ngx.components.UIUseVariable-1797874122013]: 
         varValue: 
           - xmlizable: 
@@ -153,17 +154,19 @@ title: Relations
                 - com.twinsoft.convertigo.beans.common.FormatedContent: 
                   →: |
                     'try {
+                      const t = function (k) { return page.translate.instant(k); };
                       const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const labels = { deal_contact: ''Contact associé'', deal_primary_company: ''Entreprise principale'' };
+                      const labels = { deal_contact: t(''Contact associé''), deal_primary_company: t(''Entreprise principale'') };
+                      const types = { contact: t(''Contact''), company: t(''Entreprise''), deal: t(''Opportunité'') };
                       const mapped = rows.map(function (r) {
                         const d = r.value || {};
                         const key = r.key || [];
                         return {
                           fromName: d.fromName || key[1] || '''',
                           label: labels[d.label] || d.label || '''',
-                          toType: d.toType || '''',
+                          toType: types[d.toType] || d.toType || '''',
                           toName: d.toName || d.toId || '''',
-                          primaryLabel: d.isPrimary ? ''Oui'' : ''''
+                          primaryLabel: d.isPrimary ? t(''Oui'') : ''''
                         };
                       });
                       const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
