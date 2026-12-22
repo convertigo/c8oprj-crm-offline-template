@@ -239,5 +239,15 @@
  "Secteur : ": "Secteur :",
  "Ville : ": "Ville :",
  "Pays : ": "Pays :",
- "Responsable : ": "Responsable :"
+ "Responsable : ": "Responsable :",
+ "Sélectionner": "Sélectionner",
+ "Annuler": "Annuler",
+ "OK": "OK",
+ "Enregistrer": "Enregistrer",
+ "Supprimer": "Supprimer",
+ "Type, entreprise, contact et date sont obligatoires.": "Type, entreprise, contact et date sont obligatoires.",
+ "Enregistrement impossible.": "Enregistrement impossible.",
+ "Suppression impossible.": "Suppression impossible.",
+ "Supprimer cette activité ?": "Supprimer cette activité ?",
+ "Modifier l’activité": "Modifier l’activité"
 }

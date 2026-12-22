@@ -212,11 +212,5 @@ title: Relations
 ↓OnEnter [ngx.components.UIPageEvent-1797874122026]: 
   comment: Sync activities before loading their pages.
   ↓PullMyData [ngx.components.UIDynamicAction-1797874122027]: 
-    beanData: |
-      '{
-       "ionBean": "FullSyncSyncAction",
-       "requestable": "plain:crm",
-       "Direction": "plain:pull",
-       "Mode": "plain:one-shot"
-      }'
+    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
     comment: Sync the local CRM database first.

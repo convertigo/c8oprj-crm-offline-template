@@ -11,13 +11,7 @@ title: Connexion
 ↓OnLogin [ngx.components.UIEventSubscriber-1797793066651]: 
   topic: login
   ↓PullMyData [ngx.components.UIDynamicAction-1797793071351]: 
-    beanData: |
-      '{
-       "ionBean": "FullSyncSyncAction",
-       "requestable": "plain:crm",
-       "Direction": "plain:pull",
-       "Mode": "plain:one-shot"
-      }'
-    comment: Pull the CRM documents that belong to the authenticated user.
+    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
+    comment: Continuous two-way sync of the CRM documents of the authenticated user.
     ↓GoHome [ngx.components.UIDynamicAction-1797793072059]: 
       beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.Overview"}'

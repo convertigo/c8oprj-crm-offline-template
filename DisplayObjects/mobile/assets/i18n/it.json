@@ -239,5 +239,15 @@
  "Secteur : ": "Settore:",
  "Ville : ": "Città:",
  "Pays : ": "Paese:",
- "Responsable : ": "Responsabile:"
+ "Responsable : ": "Responsabile:",
+ "Sélectionner": "Seleziona",
+ "Annuler": "Annulla",
+ "OK": "OK",
+ "Enregistrer": "Salva",
+ "Supprimer": "Elimina",
+ "Type, entreprise, contact et date sont obligatoires.": "Tipo, azienda, contatto e data sono obbligatori.",
+ "Enregistrement impossible.": "Impossibile salvare.",
+ "Suppression impossible.": "Impossibile eliminare.",
+ "Supprimer cette activité ?": "Eliminare questa attività?",
+ "Modifier l’activité": "Modifica attività"
 }

@@ -563,13 +563,7 @@ title: Pipeline commercial
 ↓OnEnter [ngx.components.UIPageEvent-1797839445566]: 
   comment: Load pipeline KPIs and stage bars from local FullSync views.
   ↓PullMyData [ngx.components.UIDynamicAction-1797839446264]: 
-    beanData: |
-      '{
-       "ionBean": "FullSyncSyncAction",
-       "requestable": "plain:crm",
-       "Direction": "plain:pull",
-       "Mode": "plain:one-shot"
-      }'
+    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
     comment: Sync the local CRM database first.
     ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839446978]: 
       beanData: |

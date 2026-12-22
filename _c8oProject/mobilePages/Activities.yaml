@@ -91,6 +91,17 @@ title: Activités
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:Nouvelle activité
         ↓OnClick [ngx.components.UIControlEvent-1797838476729]: 
+          ↓ClearEditId [ngx.components.UICustomAction-1797927753627]: 
+            actionValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                  →: |
+                    'try {
+                      page.router.sharedObject.editActivityId = '''';
+                      resolve();
+                    } catch (e) { reject(e); }'
+            comment: 'New activity: no document to edit.'
           ↓Go [ngx.components.UIDynamicAction-1797838477427]: 
             beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activity-form"}'
   ↓Filters [ngx.components.UIDynamicElement-1797838477429]: 
@@ -258,6 +269,7 @@ title: Activités
                         const type = d.activityType || '''';
                         const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note|Appel|Réunion|Tâche) - /, '''');
                         return {
+                          id: d._id || r.id || '''',
                           subject: subject,
                           companyName: d.companyName || '''',
                           activityDate: key[1] ? String(key[1]).substring(0, 10) : '''',
@@ -296,6 +308,24 @@ title: Activités
                     resolve();
                   } catch (e) { reject(e); }'
           comment: Store the agGrid API so the filter can reload the grid.
+      ↓SelectActivityRow [ngx.components.UIControlEvent-1797927756358]: 
+        attrName: (RowClicked)
+        comment: Open the clicked activity in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UICustomAction-1797927758906]: 
+          actionValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+              - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                →: |
+                  'try {
+                    const row = event && event.data ? event.data : {};
+                    if (!row.id) { reject(new Error(''Activité sans identifiant'')); return; }
+                    page.router.sharedObject.editActivityId = row.id;
+                    resolve();
+                  } catch (e) { reject(e); }'
+        ↓GoForm [ngx.components.UIDynamicAction-1797927759101]: 
+          beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activity-form"}'
 ↓ActivitiesStyle [ngx.components.UIStyle-1797838483635]: 
   styleContent: 
     - xmlizable: 
@@ -319,11 +349,5 @@ title: Activités
 ↓OnEnter [ngx.components.UIPageEvent-1797839461236]: 
   comment: Sync activities before loading their pages.
   ↓PullMyData [ngx.components.UIDynamicAction-1797839461934]: 
-    beanData: |
-      '{
-       "ionBean": "FullSyncSyncAction",
-       "requestable": "plain:crm",
-       "Direction": "plain:pull",
-       "Mode": "plain:one-shot"
-      }'
+    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
     comment: Sync the local CRM database first.

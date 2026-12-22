@@ -1,0 +1,628 @@
+comment: Create / edit / delete one activity (pilot for the other document types).
+icon: create
+inAutoMenu: false
+segment: activity-form
+title: Activité
+↓UseAppHeader [ngx.components.UIUseShared-1797928029442]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1797928031260]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: 'script:(local?.afEditing ? translate.instant(''Modifier l’activité'') : translate.instant(''Nouvelle activité''))'
+↓Content [ngx.components.UIDynamicElement-1797928031262]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1797928033032]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1797928033034]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1797928033036]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1797928033038]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1797928033040]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1797928033042]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1797928034812]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1797928034814]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:(local?.afEditing ? translate.instant(''Modifier l’activité'') : translate.instant(''Nouvelle activité''))'
+  ↓ActivityForm [ngx.components.UIForm-1797928034816]: 
+    identifier: activityForm
+    ↓FormGrid [ngx.components.UIDynamicElement-1797928036586]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1797928036588]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-form
+      ↓FiType [ngx.components.UIDynamicElement-1797928036590]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928036592]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field
+        ↓SelType [ngx.components.UIDynamicElement-1797928036594]: 
+          beanData: |
+            '{
+             "ionBean": "Select",
+             "ControlName": "plain:afType",
+             "DoubleBinding": "script:local?.afType",
+             "CancelText": "script:''Annuler'' | translate",
+             "OkText": "script:''OK'' | translate",
+             "Label": "script:(''Type'' | translate) + '' *''",
+             "LabelPlacement": "plain:stacked",
+             "Placeholder": "script:''Sélectionner'' | translate"
+            }'
+          tagName: ion-select
+          ↓OnTypeChange [ngx.components.UIControlEvent-1797928036596]: 
+            attrName: (ionChange)
+            eventName: ionChange
+            ↓ApplyTypeDefaults [ngx.components.UICustomAction-1797928037294]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      'try {
+                        const L = page.local = page.local || {};
+                        if (!L.afEditing) { L.afStatus = (L.afType === ''task'') ? ''open'' : ''done''; page.tick(); }
+                        resolve();
+                      } catch (e) { reject(e); }'
+          ↓TypeCall [ngx.components.UIDynamicElement-1797928037296]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:call"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928037298]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Appel')
+          ↓TypeEmail [ngx.components.UIDynamicElement-1797928037300]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:email"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928037302]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Email')
+          ↓TypeMeeting [ngx.components.UIDynamicElement-1797928037304]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:meeting"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928037306]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Réunion')
+          ↓TypeTask [ngx.components.UIDynamicElement-1797928037308]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:task"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928037310]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Tâche')
+          ↓TypeNote [ngx.components.UIDynamicElement-1797928037312]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:note"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928037314]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Note')
+      ↓FiDate [ngx.components.UIDynamicElement-1797928037316]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928037318]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field
+        ↓InDate [ngx.components.UIDynamicElement-1797928037320]: 
+          beanData: |
+            '{
+             "ionBean": "Input",
+             "ControlName": "plain:afDate",
+             "DoubleBinding": "script:local?.afDate",
+             "Label": "script:(''Date'' | translate) + '' *''",
+             "LabelPlacement": "plain:stacked",
+             "Type": "plain:date"
+            }'
+          tagName: ion-input
+      ↓FiCompany [ngx.components.UIDynamicElement-1797928037322]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928037324]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field
+        ↓SelCompany [ngx.components.UIDynamicElement-1797928037326]: 
+          beanData: |
+            '{
+             "ionBean": "Select",
+             "ControlName": "plain:afCompanyId",
+             "DoubleBinding": "script:local?.afCompanyId",
+             "CancelText": "script:''Annuler'' | translate",
+             "OkText": "script:''OK'' | translate",
+             "Label": "script:(''Entreprise'' | translate) + '' *''",
+             "LabelPlacement": "plain:stacked",
+             "Placeholder": "script:''Sélectionner'' | translate"
+            }'
+          tagName: ion-select
+          ↓OnCompanyChange [ngx.components.UIControlEvent-1797928037328]: 
+            attrName: (ionChange)
+            eventName: ionChange
+            ↓ReloadContacts [ngx.components.UICustomAction-1797928037330]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      'try {
+                        page.local = page.local || {};
+                        const L = page.local;
+                        const companyId = L.afCompanyId || '''';
+                        const pad = function (n) { return (n < 10 ? ''0'' : '''') + n; };
+                        const d0 = new Date();
+                        const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
+                        const loadContacts = function (companyId, done) {
+                          const fin = function () { page.tick(); if (done) done(); return null; };
+                          if (!companyId) { L.afContacts = []; fin(); return; }
+                          page.c8o.callJsonObject(''fs://crm.view'', { ddoc: ''crm_core'', view: ''contacts_by_company'', startkey: [companyId], endkey: [companyId, {}], include_docs: true, reduce: false, limit: 300 })
+                            .then(function (res: any) {
+                              const rows = (res && res.rows) || [];
+                              L.afContacts = rows.map(function (r: any) { const d = r.doc || {}; return { id: d._id || r.id, name: d.fullName || ((d.firstName || '''') + '' '' + (d.lastName || '''')).trim() }; });
+                              return fin();
+                            })
+                            .fail(function () { L.afContacts = []; return fin(); });
+                        };
+                        loadContacts(companyId, function () {
+                          const ok = (L.afContacts || []).some(function (c) { return c.id === L.afContactId; });
+                          if (!ok) { L.afContactId = ''''; page.tick(); }
+                          resolve();
+                        });
+                      } catch (e) { reject(e); }'
+          ↓CompanyLoop [ngx.components.UIControlDirective-1797928037332]: 
+            directiveItemName: co
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:local?.afCompanies || []
+            ↓CompanyOption [ngx.components.UIDynamicElement-1797928039102]: 
+              beanData: '{"ionBean":"SelectOption","Value":"script:co.id"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1797928039104]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:co.name
+      ↓FiContact [ngx.components.UIDynamicElement-1797928039106]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928039108]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field
+        ↓SelContact [ngx.components.UIDynamicElement-1797928039110]: 
+          beanData: |
+            '{
+             "ionBean": "Select",
+             "ControlName": "plain:afContactId",
+             "DoubleBinding": "script:local?.afContactId",
+             "CancelText": "script:''Annuler'' | translate",
+             "OkText": "script:''OK'' | translate",
+             "Label": "script:(''Contact'' | translate) + '' *''",
+             "LabelPlacement": "plain:stacked",
+             "Placeholder": "script:''Sélectionner'' | translate"
+            }'
+          tagName: ion-select
+          ↓ContactLoop [ngx.components.UIControlDirective-1797928039112]: 
+            directiveItemName: ct
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:local?.afContacts || []
+            ↓ContactOption [ngx.components.UIDynamicElement-1797928039114]: 
+              beanData: '{"ionBean":"SelectOption","Value":"script:ct.id"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1797928039116]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:ct.name
+      ↓FiPriority [ngx.components.UIDynamicElement-1797928039118]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928039120]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field
+        ↓SelPriority [ngx.components.UIDynamicElement-1797928039122]: 
+          beanData: |
+            '{
+             "ionBean": "Select",
+             "ControlName": "plain:afPriority",
+             "DoubleBinding": "script:local?.afPriority",
+             "CancelText": "script:''Annuler'' | translate",
+             "OkText": "script:''OK'' | translate",
+             "Label": "script:''Priorité'' | translate",
+             "LabelPlacement": "plain:stacked",
+             "Placeholder": "script:''Sélectionner'' | translate"
+            }'
+          tagName: ion-select
+          ↓PrioLow [ngx.components.UIDynamicElement-1797928039124]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:low"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928039126]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Basse')
+          ↓PrioNormal [ngx.components.UIDynamicElement-1797928039128]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:normal"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928039130]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Normale')
+          ↓PrioHigh [ngx.components.UIDynamicElement-1797928039132]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:high"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928039134]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Haute')
+          ↓PrioUrgent [ngx.components.UIDynamicElement-1797928039136]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:urgent"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928039138]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Urgente')
+      ↓FiStatus [ngx.components.UIDynamicElement-1797928039140]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928039142]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field
+        ↓SelStatus [ngx.components.UIDynamicElement-1797928039144]: 
+          beanData: |
+            '{
+             "ionBean": "Select",
+             "ControlName": "plain:afStatus",
+             "DoubleBinding": "script:local?.afStatus",
+             "CancelText": "script:''Annuler'' | translate",
+             "OkText": "script:''OK'' | translate",
+             "Label": "script:''Statut'' | translate",
+             "LabelPlacement": "plain:stacked",
+             "Placeholder": "script:''Sélectionner'' | translate"
+            }'
+          tagName: ion-select
+          ↓StatOpen [ngx.components.UIDynamicElement-1797928039146]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:open"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928039148]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('À faire')
+          ↓StatDone [ngx.components.UIDynamicElement-1797928039150]: 
+            beanData: '{"ionBean":"SelectOption","Value":"plain:done"}'
+            tagName: ion-select-option
+            ↓Text [ngx.components.UIText-1797928039152]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Terminée')
+      ↓FiNotes [ngx.components.UIDynamicElement-1797928039154]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1797928039156]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-field app-form-wide
+        ↓TaNotes [ngx.components.UIDynamicElement-1797928039158]: 
+          beanData: |
+            '{
+             "ionBean": "TextArea",
+             "ControlName": "plain:afNotes",
+             "DoubleBinding": "script:local?.afNotes",
+             "Label": "script:''Notes'' | translate",
+             "LabelPlacement": "plain:stacked",
+             "Rows": "plain:5"
+            }'
+          tagName: ion-textarea
+      ↓ErrorMsg [ngx.components.UIDynamicElement-1797928039160]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1797928039162]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-error
+        ↓Text [ngx.components.UIText-1797928039164]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:(local?.afError ?? '')
+      ↓FormActions [ngx.components.UIDynamicElement-1797928039166]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1797928039168]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-actions
+        ↓IfEditing [ngx.components.UIControlDirective-1797928039170]: 
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:!!local?.afEditing
+          ↓BtnDelete [ngx.components.UIDynamicElement-1797928039172]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "IonColor": "plain:danger",
+               "IonFill": "plain:outline"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1797928039174]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Supprimer
+            ↓OnClick [ngx.components.UIControlEvent-1797928039176]: 
+              ↓DeleteActivity [ngx.components.UICustomAction-1797928039178]: 
+                actionValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                      →: |
+                        'try {
+                          const so = page.router.sharedObject;
+                          const L = page.local = page.local || {};
+                          const t = function (k) { return page.translate.instant(k); };
+                          const user = so.user || '''';
+                          const labels = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
+                          const pad = function (n) { return (n < 10 ? ''0'' : '''') + n; };
+                          const d0 = new Date();
+                          const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
+                          const now = d0.toISOString();
+                          const back = function () {
+                            const api = so.activitiesGridApi;
+                            const refresh = function () { try { if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache(); } catch (ignored) {} };
+                            refresh();
+                            page[''angularRouter''][''navigate'']([''/activities'']).then(function () { refresh(); resolve(); }).catch(function (e: any) { reject(e); });
+                          };
+                          const fail = function (msg, e) { L.afSaving = false; L.afError = t(msg); page.tick(); reject(e || new Error(msg)); return null; };
+                          const post = function (doc, errMsg) {
+                            page.c8o.callJsonObject(''fs://crm.post'', Object.assign({}, doc, { ''_use_policy'': ''override'' }))
+                              .then(function () { back(); return null; })
+                              .fail(function (e: any) { return fail(errMsg, e); });
+                          };
+                          if (L.afSaving || !L.afEditId) { resolve(); return; }
+                          if (!window.confirm(t(''Supprimer cette activité ?''))) { resolve(); return; }
+                          L.afSaving = true;
+                          page.c8o.callJsonObject(''fs://crm.get'', { docid: L.afEditId })
+                            .then(function (doc: any) { doc.deleted = true; doc.updatedAt = now; post(doc, ''Suppression impossible.''); return null; })
+                            .fail(function (e: any) { return fail(''Suppression impossible.'', e); });
+                        } catch (e) { reject(e); }'
+        ↓BtnCancel [ngx.components.UIDynamicElement-1797928039180]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:medium",
+             "IonFill": "plain:outline"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1797928039182]: 
+            i18n: true
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:Annuler
+          ↓OnClick [ngx.components.UIControlEvent-1797928039184]: 
+            ↓Back [ngx.components.UIDynamicAction-1797928039186]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activities"}'
+        ↓BtnSave [ngx.components.UIDynamicElement-1797928039188]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1797928039190]: 
+            i18n: true
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:Enregistrer
+          ↓OnClick [ngx.components.UIControlEvent-1797928039192]: 
+            ↓SaveActivity [ngx.components.UICustomAction-1797928039194]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      'try {
+                        const so = page.router.sharedObject;
+                        const L = page.local = page.local || {};
+                        const t = function (k) { return page.translate.instant(k); };
+                        const user = so.user || '''';
+                        const labels = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
+                        const pad = function (n) { return (n < 10 ? ''0'' : '''') + n; };
+                        const d0 = new Date();
+                        const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
+                        const now = d0.toISOString();
+                        const back = function () {
+                          const api = so.activitiesGridApi;
+                          const refresh = function () { try { if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache(); } catch (ignored) {} };
+                          refresh();
+                          page[''angularRouter''][''navigate'']([''/activities'']).then(function () { refresh(); resolve(); }).catch(function (e: any) { reject(e); });
+                        };
+                        const fail = function (msg, e) { L.afSaving = false; L.afError = t(msg); page.tick(); reject(e || new Error(msg)); return null; };
+                        const post = function (doc, errMsg) {
+                          page.c8o.callJsonObject(''fs://crm.post'', Object.assign({}, doc, { ''_use_policy'': ''override'' }))
+                            .then(function () { back(); return null; })
+                            .fail(function (e: any) { return fail(errMsg, e); });
+                        };
+                        if (L.afSaving) { resolve(); return; }
+                        L.afError = '''';
+                        const comp = (L.afCompanies || []).find(function (c) { return c.id === L.afCompanyId; });
+                        const ct = (L.afContacts || []).find(function (c) { return c.id === L.afContactId; });
+                        if (!L.afType || !L.afDate || !comp || !ct || !user) {
+                          L.afError = t(''Type, entreprise, contact et date sont obligatoires.''); page.tick(); resolve(); return;
+                        }
+                        const isTask = L.afType === ''task'';
+                        const apply = function (doc) {
+                          if (doc.companyId && doc.companyId !== L.afCompanyId) delete doc.dealId;
+                          doc.type = ''activity'';
+                          doc.activityType = L.afType;
+                          doc.subject = labels[L.afType] + '' - '' + ct.name;
+                          doc.notes = L.afNotes || '''';
+                          doc.status = L.afStatus || ''open'';
+                          doc.completed = doc.status === ''done'';
+                          doc.priority = L.afPriority || ''normal'';
+                          doc.contactId = ct.id;
+                          doc.companyId = comp.id;
+                          doc.companyName = comp.name;
+                          doc.dueAt = L.afDate;
+                          if (isTask) {
+                            delete doc.occurredAt;
+                            doc.assignedTo = doc.assignedTo || user;
+                          } else if (String(doc.occurredAt || '''').substring(0, 10) !== L.afDate) {
+                            doc.occurredAt = (L.afDate === todayStr) ? now : (L.afDate + ''T09:00:00.000Z'');
+                          }
+                          doc.updatedAt = now;
+                          return doc;
+                        };
+                        L.afSaving = true;
+                        if (L.afEditId) {
+                          page.c8o.callJsonObject(''fs://crm.get'', { docid: L.afEditId })
+                            .then(function (doc: any) { post(apply(doc), ''Enregistrement impossible.''); return null; })
+                            .fail(function (e: any) { return fail(''Enregistrement impossible.'', e); });
+                        } else {
+                          const rand = Math.random().toString(36).replace(''0.'', '''').padEnd(4, ''0'').substring(0, 4);
+                          const id = ''activity:'' + now.replace(/[-:T]/g, '''').substring(0, 14) + ''-'' + rand;
+                          post(apply({ _id: id, ownerId: user, ''~c8oAcl'': user, teamIds: [], createdAt: now, deleted: false, schemaVersion: 1 }), ''Enregistrement impossible.'');
+                        }
+                      } catch (e) { reject(e); }'
+↓ActivityFormStyle [ngx.components.UIStyle-1797928039196]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 880px; padding: 16px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-form-field { min-width: 0; }
+          .app-form-wide { grid-column: 1 / -1; }
+          .app-form-error { grid-column: 1 / -1; color: var(--ion-color-danger, #d63f3f); font-weight: 600; }
+          .app-form-error:empty { display: none; }
+          .app-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+          @media (max-width: 767px) { .app-form { grid-template-columns: 1fr; } .app-form-wide { grid-column: auto; } }'
+↓OnEnter [ngx.components.UIPageEvent-1797928039198]: 
+  comment: Load companies and, in edit mode, the activity.
+  ↓InitForm [ngx.components.UICustomAction-1797928039896]: 
+    actionValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+          →: |
+            'try {
+              const so = page.router.sharedObject;
+              page.local = page.local || {};
+              const L = page.local;
+              const pad = function (n) { return (n < 10 ? ''0'' : '''') + n; };
+              const d0 = new Date();
+              const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
+              const loadContacts = function (companyId, done) {
+                const fin = function () { page.tick(); if (done) done(); return null; };
+                if (!companyId) { L.afContacts = []; fin(); return; }
+                page.c8o.callJsonObject(''fs://crm.view'', { ddoc: ''crm_core'', view: ''contacts_by_company'', startkey: [companyId], endkey: [companyId, {}], include_docs: true, reduce: false, limit: 300 })
+                  .then(function (res: any) {
+                    const rows = (res && res.rows) || [];
+                    L.afContacts = rows.map(function (r: any) { const d = r.doc || {}; return { id: d._id || r.id, name: d.fullName || ((d.firstName || '''') + '' '' + (d.lastName || '''')).trim() }; });
+                    return fin();
+                  })
+                  .fail(function () { L.afContacts = []; return fin(); });
+              };
+              const editId = so.editActivityId || '''';
+              L.afEditId = editId; L.afEditing = !!editId; L.afError = ''''; L.afSaving = false;
+              L.afCompanies = []; L.afContacts = [];
+              L.afType = ''call''; L.afCompanyId = ''''; L.afContactId = ''''; L.afDate = todayStr; L.afPriority = ''normal''; L.afStatus = ''done''; L.afNotes = '''';
+              page.tick();
+              page.c8o.callJsonObject(''fs://crm.view'', { ddoc: ''crm_core'', view: ''companies_by_owner'', include_docs: true, reduce: false, limit: 500 })
+                .then(function (res: any) {
+                  const rows = (res && res.rows) || [];
+                  L.afCompanies = rows.map(function (r: any) { const d = r.doc || {}; return { id: d._id || r.id, name: d.name || '''' }; });
+                  if (!editId) { page.tick(); resolve(); return null; }
+                  page.c8o.callJsonObject(''fs://crm.get'', { docid: editId })
+                    .then(function (doc: any) {
+                      const isTask = doc.activityType === ''task'';
+                      L.afType = doc.activityType || ''call'';
+                      L.afCompanyId = doc.companyId || '''';
+                      L.afContactId = doc.contactId || '''';
+                      L.afDate = isTask ? (doc.dueAt || '''') : String(doc.occurredAt || doc.dueAt || '''').substring(0, 10);
+                      L.afPriority = doc.priority || ''normal'';
+                      L.afStatus = doc.status || ''open'';
+                      L.afNotes = doc.notes || '''';
+                      loadContacts(L.afCompanyId, function () { resolve(); });
+                      return null;
+                    })
+                    .fail(function (e: any) { reject(e); return null; });
+                  return null;
+                })
+                .fail(function (e: any) { reject(e); return null; });
+            } catch (e) { reject(e); }'

@@ -239,5 +239,15 @@
  "Secteur : ": "Industry:",
  "Ville : ": "City:",
  "Pays : ": "Country:",
- "Responsable : ": "Owner:"
+ "Responsable : ": "Owner:",
+ "Sélectionner": "Select",
+ "Annuler": "Cancel",
+ "OK": "OK",
+ "Enregistrer": "Save",
+ "Supprimer": "Delete",
+ "Type, entreprise, contact et date sont obligatoires.": "Type, company, contact and date are required.",
+ "Enregistrement impossible.": "Unable to save.",
+ "Suppression impossible.": "Unable to delete.",
+ "Supprimer cette activité ?": "Delete this activity?",
+ "Modifier l’activité": "Edit activity"
 }

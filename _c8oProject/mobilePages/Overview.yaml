@@ -1521,13 +1521,7 @@ title: Vue d’ensemble
 ↓OnEnter [ngx.components.UIPageEvent-1797838918418]: 
   comment: Sync and load overview data.
   ↓PullMyData [ngx.components.UIDynamicAction-1797838919116]: 
-    beanData: |
-      '{
-       "ionBean": "FullSyncSyncAction",
-       "requestable": "plain:crm",
-       "Direction": "plain:pull",
-       "Mode": "plain:one-shot"
-      }'
+    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
     comment: Sync the local CRM database first.
     ↓LoadContactKpi [ngx.components.UIDynamicAction-1797838941185]: 
       beanData: |
