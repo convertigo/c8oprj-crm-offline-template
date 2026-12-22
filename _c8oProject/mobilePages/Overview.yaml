@@ -620,20 +620,98 @@ title: Vue d’ensemble
           ↓Content [ngx.components.UIDynamicElement-1797840052237]: 
             beanData: '{"ionBean":"CardContent"}'
             tagName: ion-card-content
-            ↓Body [ngx.components.UIDynamicElement-1797840052239]: 
+            ↓Bars [ngx.components.UIDynamicElement-1797925438711]: 
               beanData: '{"ionBean":"DivTag"}'
               tagName: div
-              ↓Class [ngx.components.UIAttribute-1797840052241]: 
+              ↓Class [ngx.components.UIAttribute-1797925438712]: 
                 attrName: class
                 attrValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:section-body
-              ↓Text [ngx.components.UIText-1797840052243]: 
-                textValue: 
+                    - MobileSmartSourceType: plain:app-bars
+              ↓StageLoop [ngx.components.UIControlDirective-1797925438713]: 
+                comment: One bar per pipeline stage.
+                directiveItemName: stage
+                directiveSource: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:router.sharedObject?.dashboardPipelineText || translate.instant('Aucune donnée')
+                    - MobileSmartSourceType: script:router.sharedObject?.pipelineStages || []
+                ↓Bar [ngx.components.UIDynamicElement-1797925438714]: 
+                  beanData: '{"ionBean":"DivTag"}'
+                  tagName: div
+                  ↓Class [ngx.components.UIAttribute-1797925438715]: 
+                    attrName: class
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:app-bar
+                  ↓Head [ngx.components.UIDynamicElement-1797925438716]: 
+                    beanData: '{"ionBean":"DivTag"}'
+                    tagName: div
+                    ↓Class [ngx.components.UIAttribute-1797925438717]: 
+                      attrName: class
+                      attrValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: plain:app-bar-head
+                    ↓Label [ngx.components.UIDynamicElement-1797925438718]: 
+                      beanData: '{"ionBean":"SpanTag"}'
+                      tagName: span
+                      ↓Class [ngx.components.UIAttribute-1797925438719]: 
+                        attrName: class
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: plain:app-bar-label
+                      ↓Text [ngx.components.UIText-1797925438720]: 
+                        textValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:(stage?.label ?? "")
+                    ↓Value [ngx.components.UIDynamicElement-1797925438721]: 
+                      beanData: '{"ionBean":"SpanTag"}'
+                      tagName: span
+                      ↓Class [ngx.components.UIAttribute-1797925438722]: 
+                        attrName: class
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: plain:app-bar-value
+                      ↓Text [ngx.components.UIText-1797925438723]: 
+                        textValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:((stage?.total ?? 0).toLocaleString('fr-FR') + ' € · ' + (stage?.share ?? 0) + ' %')
+                  ↓Track [ngx.components.UIDynamicElement-1797925438724]: 
+                    beanData: '{"ionBean":"DivTag"}'
+                    tagName: div
+                    ↓Class [ngx.components.UIAttribute-1797925438725]: 
+                      attrName: class
+                      attrValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: plain:app-bar-track
+                    ↓Fill [ngx.components.UIDynamicElement-1797925438726]: 
+                      beanData: '{"ionBean":"DivTag"}'
+                      tagName: div
+                      ↓Class [ngx.components.UIAttribute-1797925438727]: 
+                        attrName: class
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: plain:app-bar-fill
+                      ↓Width [ngx.components.UIAttribute-1797925438728]: 
+                        attrName: '[style.width.%]'
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: 'script:router.sharedObject?.pipelineBarMax ? ((stage?.total || 0) / router.sharedObject.pipelineBarMax * 100) : 0'
+                      ↓Color [ngx.components.UIAttribute-1797925438729]: 
+                        attrName: '[style.background]'
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:stage?.color
     ↓ActivitiesRow [ngx.components.UIDynamicElement-1797838262316]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       comment: Latest activities row.
@@ -673,20 +751,126 @@ title: Vue d’ensemble
           ↓Content [ngx.components.UIDynamicElement-1797840059366]: 
             beanData: '{"ionBean":"CardContent"}'
             tagName: ion-card-content
-            ↓Body [ngx.components.UIDynamicElement-1797840059368]: 
+            ↓Feed [ngx.components.UIDynamicElement-1797925476866]: 
               beanData: '{"ionBean":"DivTag"}'
               tagName: div
-              ↓Class [ngx.components.UIAttribute-1797840059370]: 
+              ↓Class [ngx.components.UIAttribute-1797925476868]: 
                 attrName: class
                 attrValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: plain:section-body
-              ↓Text [ngx.components.UIText-1797840059372]: 
-                textValue: 
+                    - MobileSmartSourceType: plain:app-feed
+              ↓RecentLoop [ngx.components.UIControlDirective-1797925476870]: 
+                comment: One row per recent activity.
+                directiveItemName: item
+                directiveSource: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:router.sharedObject?.dashboardRecentText || translate.instant('Aucune activité')
+                    - MobileSmartSourceType: script:router.sharedObject?.dashboardRecentItems || []
+                ↓Item [ngx.components.UIDynamicElement-1797925478640]: 
+                  beanData: '{"ionBean":"DivTag"}'
+                  tagName: div
+                  ↓Class [ngx.components.UIAttribute-1797925478642]: 
+                    attrName: class
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:app-feed-item
+                  ↓Type [ngx.components.UIAttribute-1797925478644]: 
+                    attrName: '[attr.data-type]'
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:item?.type
+                  ↓IconBox [ngx.components.UIDynamicElement-1797925478646]: 
+                    beanData: '{"ionBean":"DivTag"}'
+                    tagName: div
+                    ↓Class [ngx.components.UIAttribute-1797925478648]: 
+                      attrName: class
+                      attrValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: plain:app-feed-icon
+                    ↓Glyph [ngx.components.UIDynamicElement-1797925478650]: 
+                      beanData: '{"ionBean":"Icon"}'
+                      tagName: ion-icon
+                      ↓Name [ngx.components.UIAttribute-1797925478652]: 
+                        attrName: '[name]'
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:item?.icon
+                  ↓Main [ngx.components.UIDynamicElement-1797925478654]: 
+                    beanData: '{"ionBean":"DivTag"}'
+                    tagName: div
+                    ↓Class [ngx.components.UIAttribute-1797925478656]: 
+                      attrName: class
+                      attrValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: plain:app-feed-main
+                    ↓Title [ngx.components.UIDynamicElement-1797925478658]: 
+                      beanData: '{"ionBean":"SpanTag"}'
+                      tagName: span
+                      ↓Class [ngx.components.UIAttribute-1797925478660]: 
+                        attrName: class
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: plain:app-feed-title
+                      ↓Text [ngx.components.UIText-1797925478662]: 
+                        textValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:(item?.who ?? '')
+                    ↓Meta [ngx.components.UIDynamicElement-1797925478664]: 
+                      beanData: '{"ionBean":"SpanTag"}'
+                      tagName: span
+                      ↓Class [ngx.components.UIAttribute-1797925478666]: 
+                        attrName: class
+                        attrValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: plain:app-feed-meta
+                      ↓Text [ngx.components.UIText-1797925478668]: 
+                        textValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: 'script:((item?.label ?? '''') + (item?.company ? '' · '' + item.company : ''''))'
+                  ↓When [ngx.components.UIDynamicElement-1797925478670]: 
+                    beanData: '{"ionBean":"SpanTag"}'
+                    tagName: span
+                    ↓Class [ngx.components.UIAttribute-1797925478672]: 
+                      attrName: class
+                      attrValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: plain:app-feed-date
+                    ↓Text [ngx.components.UIText-1797925478674]: 
+                      textValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: script:(item?.date ?? '')
+              ↓Empty [ngx.components.UIDynamicElement-1797925478676]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1797925478678]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-empty-state
+                ↓Hidden [ngx.components.UIAttribute-1797925478680]: 
+                  attrName: '[hidden]'
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:!!router.sharedObject?.dashboardRecentItems?.length
+                ↓Text [ngx.components.UIText-1797925478682]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:translate.instant('Aucune activité')
     ↓MasterDetailRow [ngx.components.UIDynamicElement-1797838262351]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       tagName: ion-row
@@ -1405,13 +1589,45 @@ title: Vue d’ensemble
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
             - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const t = function (k) { return page.translate.instant(k); }; const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : []; const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') }; const order = [t(''Nouveau''), t(''Qualifié''), t(''Proposition''), t(''Négociation''), t(''Gagné''), t(''Perdu'')]; let total = 0; const groups = {}; const stages = []; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const label = labels[sid] || sid; const value = Number(row.value) || 0; total += value; groups[label] = value; stages.push({ id: sid, label: label, total: value }); } const lines = []; for (let i = 0; i < order.length; i++) { const label = order[i]; if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €''); } const max = stages.reduce((m, s) => Math.max(m, Number(s.total) || 0), 0); page.router.sharedObject.dashboardPipelineValue = total; page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : t(''Aucune donnée''); page.router.sharedObject.pipelineStages = stages; page.router.sharedObject.pipelineBarMax = max; page.tick(); resolve(); } catch (e) { reject(e); }'
+              →: |
+                'try {
+                  const t = function (k) { return page.translate.instant(k); };
+                  const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                  const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') };
+                  const colors = { ''stage:new'': ''var(--ion-color-medium, #8a94a6)'', ''stage:qualified'': ''var(--ion-color-tertiary, #00a4ab)'', ''stage:proposal'': ''var(--ion-color-primary, #ff7a59)'', ''stage:negotiation'': ''var(--ion-color-warning, #f5a623)'', ''stage:won'': ''var(--ion-color-success, #2dd36f)'', ''stage:lost'': ''var(--ion-color-danger, #e5484d)'' };
+                  const order = [''stage:new'', ''stage:qualified'', ''stage:proposal'', ''stage:negotiation'', ''stage:won'', ''stage:lost''];
+                  let total = 0;
+                  const byId = {};
+                  for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i] || {};
+                    const key = row.key || [];
+                    const sid = key[1] || '''';
+                    const value = Number(row.value) || 0;
+                    total += value;
+                    byId[sid] = (byId[sid] || 0) + value;
+                  }
+                  const ids = order.filter(function (id) { return byId[id] !== undefined; }).concat(Object.keys(byId).filter(function (id) { return order.indexOf(id) < 0; }));
+                  const stages = ids.map(function (id) {
+                    const v = byId[id];
+                    return { id: id, label: labels[id] || id, total: v, share: total ? Math.round(v / total * 100) : 0, color: colors[id] || ''var(--ion-color-primary, #ff7a59)'' };
+                  });
+                  const max = stages.reduce(function (m, s) { return Math.max(m, Number(s.total) || 0); }, 0);
+                  const so = page.router.sharedObject;
+                  so.dashboardPipelineValue = total;
+                  so.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €'';
+                  so.dashboardPipelineText = stages.length ? stages.map(function (s) { return s.label + '' : '' + s.total.toLocaleString(''fr-FR'') + '' €''; }).join(''\n'') : t(''Aucune donnée'');
+                  so.pipelineStages = stages;
+                  so.pipelineBarMax = max;
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
     ↓LoadRecentActivities [ngx.components.UIDynamicAction-1797839062941]: 
       beanData: |
         '{
          "ionBean": "FullSyncViewAction",
          "noLoading": "plain:true",
          "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+         "include_docs": "plain:true",
          "limit": "script:8",
          "descending": "plain:true"
         }'
@@ -1420,7 +1636,29 @@ title: Vue d’ensemble
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
             - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const t = function (k) { return page.translate.instant(k); }; const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : []; const labels = { call: t(''Appel''), email: t(''Email''), meeting: t(''Réunion''), task: t(''Tâche''), note: t(''Note'') }; const lines = rows.slice(0, 8).map(function (r) { const d = r.value || {}; const key = r.key || []; const date = key[1] ? String(key[1]).substring(0, 10) : ''''; const type = d.activityType || ''''; const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note) - /, ''''); return (date ? date + '' · '' : '''') + (labels[type] || type) + (subject ? '' · '' + subject : ''''); }); page.router.sharedObject.dashboardRecentText = lines.length ? lines.join(''\n'') : t(''Aucune activité''); page.tick(); resolve(); } catch (e) { reject(e); }'
+              →: |
+                'try {
+                  const t = function (k) { return page.translate.instant(k); };
+                  const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                  const labels = { call: t(''Appel''), email: t(''Email''), meeting: t(''Réunion''), task: t(''Tâche''), note: t(''Note'') };
+                  const icons = { call: ''call-outline'', email: ''mail-outline'', meeting: ''people-outline'', task: ''checkbox-outline'', note: ''document-text-outline'' };
+                  const lang = (page.translate.currentLang || page.translate.defaultLang || ''fr'');
+                  const items = rows.slice(0, 8).map(function (r) {
+                    const d = r.doc || r.value || {};
+                    const key = r.key || [];
+                    const type = d.activityType || '''';
+                    const iso = key[1] ? String(key[1]).substring(0, 10) : '''';
+                    let date = iso;
+                    if (iso) { const dt = new Date(iso + ''T12:00:00''); if (!isNaN(dt.getTime())) date = dt.toLocaleDateString(lang, { day: ''2-digit'', month: ''short'' }); }
+                    const who = String(d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note|Appel|Réunion|Tâche) - /, '''');
+                    return { type: type, icon: icons[type] || ''ellipse-outline'', label: labels[type] || type, who: who, company: d.companyName || '''', date: date };
+                  });
+                  const so = page.router.sharedObject;
+                  so.dashboardRecentItems = items;
+                  so.dashboardRecentText = items.length ? items.map(function (i) { return i.date + '' · '' + i.label + '' · '' + i.who; }).join(''\n'') : t(''Aucune activité'');
+                  page.tick();
+                  resolve();
+                } catch (e) { reject(e); }'
     ↓LoadUpcomingDeals [ngx.components.UIDynamicAction-1797839069133]: 
       beanData: |
         '{
@@ -1456,4 +1694,26 @@ title: Vue d’ensemble
           @media (max-width: 767px) {
             ion-grid > ion-row > ion-col:not(:only-child) { margin-bottom: 16px; }
             ion-grid > ion-row > ion-col:last-child { margin-bottom: 0; }
-          }'
+          }
+          
+          /* Pipeline bars */
+          .app-bars { display: flex; flex-direction: column; gap: 14px; }
+          .app-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; font-size: 14px; }
+          .app-bar-label { font-weight: 600; color: var(--ion-text-color); }
+          .app-bar-value { font-variant-numeric: tabular-nums; color: var(--app-muted, var(--ion-color-medium, #64748b)); white-space: nowrap; }
+          .app-bar-track { height: 10px; border-radius: 6px; background: rgba(127, 127, 127, 0.15); overflow: hidden; }
+          .app-bar-fill { height: 100%; min-width: 4px; border-radius: 6px; transition: width 0.4s ease; }
+          
+          /* Recent activities feed */
+          .app-feed { display: flex; flex-direction: column; }
+          .app-feed-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--app-border, rgba(127, 127, 127, 0.2)); }
+          .app-feed-item:last-child { border-bottom: 0; }
+          .app-feed-icon { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ion-color-primary, #ff7a59); background: rgba(var(--ion-color-primary-rgb, 255, 122, 89), 0.14); font-size: 18px; }
+          .app-feed-item[data-type=''call''] .app-feed-icon { color: var(--ion-color-success, #2dd36f); background: rgba(var(--ion-color-success-rgb, 45, 211, 111), 0.14); }
+          .app-feed-item[data-type=''email''] .app-feed-icon { color: var(--ion-color-tertiary, #00a4ab); background: rgba(var(--ion-color-tertiary-rgb, 0, 164, 171), 0.14); }
+          .app-feed-item[data-type=''meeting''] .app-feed-icon { color: var(--ion-color-warning, #f5a623); background: rgba(var(--ion-color-warning-rgb, 245, 166, 35), 0.16); }
+          .app-feed-item[data-type=''task''] .app-feed-icon { color: var(--ion-color-secondary, #2d3e50); background: rgba(127, 127, 127, 0.16); }
+          .app-feed-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+          .app-feed-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+          .app-feed-meta { font-size: 13px; color: var(--app-muted, var(--ion-color-medium, #64748b)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+          .app-feed-date { flex: 0 0 auto; font-size: 13px; color: var(--app-muted, var(--ion-color-medium, #64748b)); white-space: nowrap; }'
