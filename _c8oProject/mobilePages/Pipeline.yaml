@@ -141,7 +141,7 @@ title: Pipeline commercial
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: script:(router.sharedObject?.dashboardOpenDeals || 0)
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_count_by_stage","verb":"view","marker":"PipelineStageCounts"}],"path":"?.rows","prefix":"","suffix":"","custom":"((router.sharedObject?.sumRows?.(listen(['fs://crm.view#PipelineStageCounts'])?.rows) || 0) - (router.sharedObject?.sumRows?.(listen(['fs://crm.view#PipelineStageCounts'])?.rows, {'stage:won':1,'stage:lost':1}) || 0))","useCustom":true}}
       ↓Label [ngx.components.UIDynamicElement-1797838439896]: 
         beanData: '{"ionBean":"SpanTag"}'
         tagName: span
@@ -203,7 +203,7 @@ title: Pipeline commercial
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: script:(router.sharedObject?.dashboardPipelineDisplay || '0 €')
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"PipelineStageSums"}],"path":"?.rows","prefix":"(router.sharedObject?.sumRows?.(","suffix":") || 0).toLocaleString('fr-FR') + ' €'","custom":"","useCustom":false}}
       ↓Label [ngx.components.UIDynamicElement-1797838439922]: 
         beanData: '{"ionBean":"SpanTag"}'
         tagName: span
@@ -265,7 +265,7 @@ title: Pipeline commercial
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: script:(router.sharedObject?.dashboardWeightedDisplay || '0 €')
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"PipelineStageSums"}],"path":"?.rows","prefix":"(router.sharedObject?.sumRows?.(","suffix":", {'stage:new':0.1,'stage:qualified':0.25,'stage:proposal':0.5,'stage:negotiation':0.7,'stage:won':1}) || 0).toLocaleString('fr-FR') + ' €'","custom":"","useCustom":false}}
       ↓Label [ngx.components.UIDynamicElement-1797838439948]: 
         beanData: '{"ionBean":"SpanTag"}'
         tagName: span
@@ -327,21 +327,27 @@ title: Pipeline commercial
         ↓OnInput [ngx.components.UIControlEvent-1797939411009]: 
           attrName: (ionInput)
           eventName: ionInput
-          ↓ApplyTextFilter [ngx.components.UICustomAction-1797939411743]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      page.local = page.local || {};
-                      page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
-                      const api = page.router && page.router.sharedObject ? page.router.sharedObject[''pipelineGridApi''] : null;
-                      if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
-                      else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
-                      page.tick();
-                      resolve();
-                    } catch (e) { reject(e); }'
+          ↓SearchRows [ngx.components.UIDynamicAction-1797962700829]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:PipelineDealRows",
+               "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
+               "__live": "plain:PipelineDealRows",
+               "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
+               "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''deal'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
+               "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''deal'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+               "limit": "plain",
+               "skip": "plain"
+              }'
+            comment: 'Live read of deals_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+            ↓view [ngx.components.UIControlVariable-1797963941240]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''deals_by_stage'''
   ↓Sections [ngx.components.UIDynamicElement-1797838447177]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -390,7 +396,7 @@ title: Pipeline commercial
           directiveSource: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: script:router.sharedObject?.pipelineStages || []
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"PipelineStageSums"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
           ↓Bar [ngx.components.UIDynamicElement-1797838450733]: 
             beanData: '{"ionBean":"DivTag"}'
             tagName: div
@@ -422,7 +428,7 @@ title: Pipeline commercial
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:(stage?.label ?? "")
+                      - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797838448963}],"path":"","prefix":"","suffix":"","custom":"translate.instant(({'stage:new':'Nouveau','stage:qualified':'Qualifié','stage:proposal':'Proposition','stage:negotiation':'Négociation','stage:won':'Gagné','stage:lost':'Perdu'})[item1797838448963?.key?.[1]] || item1797838448963?.key?.[1] || '—')","useCustom":true}}
               ↓Value [ngx.components.UIDynamicElement-1797838450747]: 
                 beanData: '{"ionBean":"SpanTag"}'
                 tagName: span
@@ -436,7 +442,7 @@ title: Pipeline commercial
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:((stage?.total ?? 0).toLocaleString('fr-FR') + ' €')
+                      - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797838448963}],"path":"?.value","prefix":"(","suffix":" ?? 0).toLocaleString('fr-FR') + ' €'","custom":"","useCustom":false}}
             ↓Track [ngx.components.UIDynamicElement-1797838450753]: 
               beanData: '{"ionBean":"DivTag"}'
               tagName: div
@@ -460,7 +466,7 @@ title: Pipeline commercial
                   attrValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: 'script:router.sharedObject?.pipelineBarMax ? ((stage?.total || 0) / router.sharedObject.pipelineBarMax * 100) : 0'
+                      - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797838448963}],"path":"?.value","prefix":"100 * (","suffix":" || 0) / (router.sharedObject?.maxRow?.(listen(['fs://crm.view#PipelineStageSums'])?.rows) || 1)","custom":"","useCustom":false}}
                 ↓Color [ngx.components.UIAttribute-1797838450763]: 
                   attrName: data-color
                   attrValue: 
@@ -507,12 +513,12 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:[{headerName:translate.instant('Opportunité'),field:'name',minWidth:200},{headerName:translate.instant('Étape'),field:'stage',minWidth:110},{headerName:translate.instant('Devis'),field:'linesTotalDisplay',minWidth:120},{headerName:translate.instant('Lignes'),field:'linesLabel',minWidth:100},{headerName:translate.instant('Contacts'),field:'contactsLabel',minWidth:190},{headerName:translate.instant('Entreprise'),field:'companyLabel',minWidth:150},{headerName:translate.instant('Date de clôture'),field:'closeDate',minWidth:120}]
+                - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Opportunité''),field:''value.name'',minWidth:200},{headerName:translate.instant(''Étape''),valueGetter:''colDef.refData[data.value.stageId] || data.value.stageId || \''\'''',refData:{''stage:new'':translate.instant(''Nouveau''),''stage:qualified'':translate.instant(''Qualifié''),''stage:proposal'':translate.instant(''Proposition''),''stage:negotiation'':translate.instant(''Négociation''),''stage:won'':translate.instant(''Gagné''),''stage:lost'':translate.instant(''Perdu'')},valueFormatter:''value'',minWidth:110},{headerName:translate.instant(''Devis''),valueGetter:''(data.value.lines || []).length ? (Number(data.value.linesTotal != null ? data.value.linesTotal : data.value.amount) || 0) : null'',valueFormatter:''value == null ? \''—\'' : value.toLocaleString(\''fr-FR\'') + \'' €\'''',minWidth:120},{headerName:translate.instant(''Lignes''),valueGetter:''(data.value.lines || []).length'',valueFormatter:''value ? value + \'' \'' + (value > 1 ? colDef.cellRendererParams.many : colDef.cellRendererParams.one) : \''—\'''',minWidth:100,cellRendererParams:{one:translate.instant(''ligne''),many:translate.instant(''lignes'')}},{headerName:translate.instant(''Contacts''),valueGetter:''(data.value.associations || []).filter(a => a.toType == \''contact\'').map(a => a.toName || a.toId).join(\'', \'') || \''—\'''',minWidth:190},{headerName:translate.instant(''Entreprise''),valueGetter:''((data.value.associations || []).filter(a => a.toType == \''company\'' && a.isPrimary).pop() || {}).toName || data.value.companyName || \''—\'''',minWidth:150},{headerName:translate.instant(''Date de clôture''),field:''value.closeDate'',sort:''desc'',minWidth:120}]'
           ↓rowData [ngx.components.UIUseVariable-1797838460052]: 
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:[]
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
           ↓defaultColDef [ngx.components.UIUseVariable-1797838460054]: 
             varValue: 
               - xmlizable: 
@@ -522,12 +528,12 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:'infinite'
-          ↓cacheBlockSize [ngx.components.UIUseVariable-1797838460058]: 
+                - MobileSmartSourceType: script:'clientSide'
+          ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962699871]: 
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:10
+                - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
           ↓pagination [ngx.components.UIUseVariable-1797838460060]: 
             varValue: 
               - xmlizable: 
@@ -548,60 +554,6 @@ title: Pipeline commercial
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: plain:false
-          ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797838460068]: 
-            attrName: (GetRows)
-            eventName: GetRows
-            ↓ReadDealsPage [ngx.components.UIDynamicAction-1797838460766]: 
-              beanData: |
-                '{
-                 "ionBean": "FullSyncViewAction",
-                 "noLoading": "plain:true",
-                 "fsview": "plain:CrmHub.crm.crm_core.search_fields",
-                 "startkey": "script:[''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
-                 "endkey": "script:[''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
-                 "limit": "script:1000",
-                 "skip": "script:0",
-                 "descending": "plain:false"
-                }'
-              comment: Read the search index view (deal) with a prefix range on all words.
-              ↓ApplyDealsPage [ngx.components.UICustomAction-1797838461480]: 
-                actionValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                    - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                      →: |
-                        'try {
-                          const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                          const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' };
-                          const byId = {};
-                          for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
-                          const docs = Object.keys(byId).map(function (k) { return byId[k]; });
-                          docs.sort(function (a, b) { return String(b.closeDate || '''').localeCompare(String(a.closeDate || '''')); });
-                          const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
-                          const page = docs.slice(skip, skip + limit).map(function (d) {
-                            const lines = Array.isArray(d.lines) ? d.lines : [];
-                            const assoc = Array.isArray(d.associations) ? d.associations : [];
-                            const amount = Number(d.linesTotal != null ? d.linesTotal : (d.amount || 0)) || 0;
-                            const contacts = [];
-                            let company = d.companyName || '''';
-                            for (let i = 0; i < assoc.length; i++) { const a = assoc[i] || {}; if (a.toType === ''contact'') contacts.push(a.toName || a.toId); if (a.toType === ''company'' && a.isPrimary) company = a.toName || a.toId || company; }
-                            return { name: d.name || '''', stage: labels[d.stageId] || d.stageId || '''', amount: amount, amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'', closeDate: d.closeDate || '''', linesLabel: lines.length ? (lines.length + (lines.length > 1 ? '' lignes'' : '' ligne'')) : ''—'', linesTotalDisplay: lines.length ? amount.toLocaleString(''fr-FR'') + '' €'' : ''—'', contactsLabel: contacts.length ? contacts.join('', '') : ''—'', companyLabel: company || ''—'' };
-                          });
-                          event.successCallback(page, docs.length);
-                          resolve();
-                        } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
-                comment: Return one page of opportunities to agGrid.
-            ↓CaptureGridApi [ngx.components.UICustomAction-1797939413847]: 
-              actionValue: 
-                - xmlizable: 
-                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                    →: |
-                      'try {
-                        if (event && event.api) page.router.sharedObject[''pipelineGridApi''] = event.api;
-                        else if (event && event.object && event.object.api) page.router.sharedObject[''pipelineGridApi''] = event.object.api;
-                        resolve();
-                      } catch (e) { reject(e); }'
 ↓OnEnter [ngx.components.UIPageEvent-1797839445566]: 
   comment: Load pipeline KPIs and stage bars from local FullSync views.
   ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839446978]: 
@@ -609,30 +561,43 @@ title: Pipeline commercial
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:PipelineStageCounts",
        "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
+       "__live": "plain:PipelineStageCounts",
        "reduce": "plain:true",
        "group": "plain:true",
        "group_level": "plain:2"
       }'
-    ↓StoreDealCountKpi [ngx.components.UICustomAction-1797839446980]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; let total = 0, open = 0; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const value = Number(row.value) || 0; total += value; if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value; } page.router.sharedObject.dashboardDealCount = total; page.router.sharedObject.dashboardOpenDeals = open; page.tick(); resolve(); } catch (e) { reject(e); }'
   ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797839446982]: 
     beanData: |
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:PipelineStageSums",
        "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
+       "__live": "plain:PipelineStageSums",
        "reduce": "plain:true",
        "group": "plain:true",
        "group_level": "plain:2"
       }'
-    ↓StoreDealAggregates [ngx.components.UICustomAction-1797839446984]: 
-      actionValue: 
+  ↓LoadRows [ngx.components.UIDynamicAction-1797962698125]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:PipelineDealRows",
+       "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
+       "__live": "plain:PipelineDealRows",
+       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+       "limit": "plain",
+       "skip": "plain"
+      }'
+    comment: 'Live read of deals_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    ↓view [ngx.components.UIControlVariable-1797963940484]: 
+      comment: Replaces the view named in fsview.
+      varValue: 
         - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: 'try { const t = function (k) { return page.translate.instant(k); }; const rows = (props.out && props.out.rows) ? props.out.rows : []; const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') }; const order = [t(''Nouveau''), t(''Qualifié''), t(''Proposition''), t(''Négociation''), t(''Gagné''), t(''Perdu'')]; let total = 0, weighted = 0; const groups = {}; const probabilities = { ''stage:new'': 10, ''stage:qualified'': 25, ''stage:proposal'': 50, ''stage:negotiation'': 70, ''stage:won'': 100, ''stage:lost'': 0 }; const stages = []; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const label = labels[sid] || sid; const value = Number(row.value) || 0; total += value; weighted += value * ((probabilities[sid] || 0) / 100); groups[label] = value; stages.push({ id: sid, label: label, total: value }); } const lines = []; for (let i = 0; i < order.length; i++) { const label = order[i]; if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €''); } const max = stages.reduce((m, s) => Math.max(m, Number(s.total) || 0), 0); page.router.sharedObject.dashboardPipelineValue = total; page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardWeightedDisplay = weighted.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : t(''Aucune donnée''); page.router.sharedObject.pipelineStages = stages; page.router.sharedObject.pipelineBarMax = max; page.tick(); resolve(); } catch (e) { reject(e); }'
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''deals_by_stage'''

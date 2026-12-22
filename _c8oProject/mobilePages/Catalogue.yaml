@@ -107,21 +107,27 @@ title: Catalogue
         ↓OnInput [ngx.components.UIControlEvent-1797939406145]: 
           attrName: (ionInput)
           eventName: ionInput
-          ↓ApplyTextFilter [ngx.components.UICustomAction-1797939406879]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      page.local = page.local || {};
-                      page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
-                      const api = page.router && page.router.sharedObject ? page.router.sharedObject[''catalogueGridApi''] : null;
-                      if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
-                      else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
-                      page.tick();
-                      resolve();
-                    } catch (e) { reject(e); }'
+          ↓SearchRows [ngx.components.UIDynamicAction-1797962295181]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:CatalogueRows",
+               "fsview": "plain:CrmHub.crm.crm_core.products_by_category",
+               "__live": "plain:CatalogueRows",
+               "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
+               "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''product'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
+               "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''product'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+               "limit": "plain",
+               "skip": "plain"
+              }'
+            comment: 'Live read of products_by_category, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+            ↓view [ngx.components.UIControlVariable-1797963933680]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''products_by_category'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797873963755]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -138,12 +144,12 @@ title: Catalogue
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:translate.instant('Produit'),field:'name',minWidth:260},{headerName:translate.instant('Référence'),field:'sku',minWidth:130},{headerName:translate.instant('Catégorie'),field:'category',minWidth:140},{headerName:translate.instant('Prix'),field:'priceDisplay',minWidth:120},{headerName:translate.instant('Unité'),field:'unit',minWidth:110}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Produit'),field:'value.name',sort:'asc',minWidth:260},{headerName:translate.instant('Référence'),field:'value.sku',minWidth:130},{headerName:translate.instant('Catégorie'),field:'value.category',minWidth:140},{headerName:translate.instant('Prix'),field:'value.price',minWidth:120,valueFormatter:'(Number(value) || 0).toLocaleString(\'fr-FR\') + \' €\''},{headerName:translate.instant('Unité'),field:'value.unit',minWidth:110}]
       ↓rowData [ngx.components.UIUseVariable-1797873963759]: 
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[]
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"CatalogueRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797873963760]: 
         varValue: 
           - xmlizable: 
@@ -153,12 +159,7 @@ title: Catalogue
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:'infinite'
-      ↓cacheBlockSize [ngx.components.UIUseVariable-1797873963762]: 
-        varValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:8
+            - MobileSmartSourceType: script:'clientSide'
       ↓pagination [ngx.components.UIUseVariable-1797873963763]: 
         varValue: 
           - xmlizable: 
@@ -179,55 +180,11 @@ title: Catalogue
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
-      ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797873963767]: 
-        attrName: (GetRows)
-        eventName: GetRows
-        ↓ReadActivitiesPage [ngx.components.UIDynamicAction-1797873963768]: 
-          beanData: |
-            '{
-             "ionBean": "FullSyncViewAction",
-             "noLoading": "plain:true",
-             "fsview": "plain:CrmHub.crm.crm_core.search_fields",
-             "startkey": "script:[''product'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
-             "endkey": "script:[''product'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
-             "limit": "script:1000",
-             "skip": "script:0",
-             "descending": "plain:false"
-            }'
-          comment: Read the search index view (product) with a prefix range on all words.
-          ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797873963769]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const byId = {};
-                      for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
-                      const docs = Object.keys(byId).map(function (k) { return byId[k]; });
-                      docs.sort(function (a, b) { return String(a.name || '''').localeCompare(String(b.name || '''')); });
-                      const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
-                      const page = docs.slice(skip, skip + limit).map(function (d) {
-                        const price = Number(d.price) || 0;
-                        return { name: d.name || '''', sku: d.sku || '''', category: d.category || '''', price: price, priceDisplay: price.toLocaleString(''fr-FR'') + '' €'', currency: d.currency || ''EUR'', unit: d.unit || '''' };
-                      });
-                      event.successCallback(page, docs.length);
-                      resolve();
-                    } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
-            comment: Return one page of activities to agGrid.
-        ↓CaptureGridApi [ngx.components.UICustomAction-1797873963770]: 
-          actionValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-              - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                →: |
-                  'try {
-                    if (event && event.api) page.router.sharedObject[''catalogueGridApi''] = event.api;
-                    else if (event && event.object && event.object.api) page.router.sharedObject[''catalogueGridApi''] = event.object.api;
-                    resolve();
-                  } catch (e) { reject(e); }'
-          comment: Store the agGrid API so the filter can reload the grid.
+      ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962363940]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
 ↓ActivitiesStyle [ngx.components.UIStyle-1797873963771]: 
   styleContent: 
     - xmlizable: 
@@ -248,3 +205,26 @@ title: Catalogue
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
           @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
+↓OnEnter [ngx.components.UIPageEvent-1797962293601]: 
+  comment: Live FullSync read of the grid.
+  ↓LoadRows [ngx.components.UIDynamicAction-1797962294335]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:CatalogueRows",
+       "fsview": "plain:CrmHub.crm.crm_core.products_by_category",
+       "__live": "plain:CatalogueRows",
+       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''product'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''product'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+       "limit": "plain",
+       "skip": "plain"
+      }'
+    comment: 'Live read of products_by_category, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    ↓view [ngx.components.UIControlVariable-1797963932924]: 
+      comment: Replaces the view named in fsview.
+      varValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''products_by_category'''

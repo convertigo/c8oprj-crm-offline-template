@@ -141,21 +141,27 @@ title: Support
           ↓OnInput [ngx.components.UIControlEvent-1797938744588]: 
             attrName: (ionInput)
             eventName: ionInput
-            ↓ApplyTextFilter [ngx.components.UICustomAction-1797938745322]: 
-              actionValue: 
-                - xmlizable: 
-                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                    →: |
-                      'try {
-                        page.local = page.local || {};
-                        page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
-                        const api = page.router && page.router.sharedObject ? page.router.sharedObject.ticketsGridApi : null;
-                        if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
-                        else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
-                        page.tick();
-                        resolve();
-                      } catch (e) { reject(e); }'
+            ↓SearchRows [ngx.components.UIDynamicAction-1797962679295]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "marker": "plain:TicketRows",
+                 "fsview": "plain:CrmHub.crm.crm_core.tickets_by_stage",
+                 "__live": "plain:TicketRows",
+                 "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
+                 "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''ticket'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
+                 "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''ticket'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+                 "limit": "plain",
+                 "skip": "plain"
+                }'
+              comment: 'Live read of tickets_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+              ↓view [ngx.components.UIControlVariable-1797963935192]: 
+                comment: Replaces the view named in fsview.
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''tickets_by_stage'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797873943003]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -172,12 +178,12 @@ title: Support
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:translate.instant('Sujet'),field:'subject',minWidth:220},{headerName:translate.instant('Entreprise'),field:'companyName',minWidth:170},{headerName:translate.instant('Étape'),field:'stageLabel',minWidth:120},{headerName:translate.instant('Priorité'),field:'priorityLabel',minWidth:100},{headerName:translate.instant('Créé le'),field:'createdAt',minWidth:110},{headerName:translate.instant('Échéance'),field:'dueAt',minWidth:110},{headerName:translate.instant('Responsable'),field:'owner',minWidth:170}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Sujet'),field:'value.subject',minWidth:220},{headerName:translate.instant('Entreprise'),field:'value.companyName',minWidth:170},{headerName:translate.instant('Étape'),valueGetter:'colDef.refData[data.value.stageId] || data.value.stageId || \'\'',refData:{'stage:t_new':translate.instant('Nouveau'),'stage:t_pending':translate.instant('En cours'),'stage:t_resolved':translate.instant('Résolu'),'stage:t_closed':translate.instant('Fermé')},valueFormatter:'value',minWidth:120},{headerName:translate.instant('Priorité'),valueGetter:'colDef.refData[data.value.priority] || data.value.priority || \'\'',refData:{'low':translate.instant('Basse'),'normal':translate.instant('Normale'),'high':translate.instant('Haute'),'urgent':translate.instant('Urgente')},valueFormatter:'value',minWidth:100},{headerName:translate.instant('Créé le'),valueGetter:'data.value.createdAt || \'\'',valueFormatter:'value.substring(0, 10)',sort:'desc',minWidth:110},{headerName:translate.instant('Échéance'),field:'value.dueAt',minWidth:110},{headerName:translate.instant('Responsable'),field:'value.ownerId',minWidth:170}]
       ↓rowData [ngx.components.UIUseVariable-1797873943007]: 
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[]
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"TicketRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797873943008]: 
         varValue: 
           - xmlizable: 
@@ -187,12 +193,12 @@ title: Support
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:'infinite'
-      ↓cacheBlockSize [ngx.components.UIUseVariable-1797873943010]: 
+            - MobileSmartSourceType: script:'clientSide'
+      ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962678337]: 
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:8
+            - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
       ↓pagination [ngx.components.UIUseVariable-1797873943011]: 
         varValue: 
           - xmlizable: 
@@ -213,57 +219,6 @@ title: Support
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
-      ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797873943015]: 
-        attrName: (GetRows)
-        eventName: GetRows
-        ↓ReadActivitiesPage [ngx.components.UIDynamicAction-1797873943016]: 
-          beanData: |
-            '{
-             "ionBean": "FullSyncViewAction",
-             "noLoading": "plain:true",
-             "fsview": "plain:CrmHub.crm.crm_core.search_fields",
-             "startkey": "script:[''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
-             "endkey": "script:[''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
-             "limit": "script:1000",
-             "skip": "script:0",
-             "descending": "plain:false"
-            }'
-          comment: Read the search index view (ticket) with a prefix range on all words.
-          ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797873943017]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const stages = { ''stage:t_new'': ''Nouveau'', ''stage:t_pending'': ''En cours'', ''stage:t_resolved'': ''Résolu'', ''stage:t_closed'': ''Fermé'' };
-                      const statuses = { open: ''À traiter'', resolved: ''Résolu'', closed: ''Fermé'' };
-                      const prios = { low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'' };
-                      const byId = {};
-                      for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
-                      const docs = Object.keys(byId).map(function (k) { return byId[k]; });
-                      docs.sort(function (a, b) { return String(b.createdAt || '''').localeCompare(String(a.createdAt || '''')); });
-                      const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
-                      const page = docs.slice(skip, skip + limit).map(function (d) {
-                        return { subject: d.subject || '''', companyName: d.companyName || '''', stageLabel: stages[d.stageId] || (d.stageId || ''''), statusLabel: statuses[d.status] || (d.status || ''''), priorityLabel: prios[d.priority] || (d.priority || ''''), createdAt: String(d.createdAt || '''').substring(0, 10), dueAt: d.dueAt || '''', owner: d.ownerId || '''' };
-                      });
-                      event.successCallback(page, docs.length);
-                      resolve();
-                    } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
-            comment: Return one page of activities to agGrid.
-        ↓CaptureGridApi [ngx.components.UICustomAction-1797873943018]: 
-          actionValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-              - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                →: |
-                  'try {
-                    if (event && event.api) page.router.sharedObject.ticketsGridApi = event.api;
-                    else if (event && event.object && event.object.api) page.router.sharedObject.ticketsGridApi = event.object.api;
-                    resolve();
-                  } catch (e) { reject(e); }'
-          comment: Store the agGrid API so the filter can reload the grid.
 ↓ActivitiesStyle [ngx.components.UIStyle-1797873943019]: 
   styleContent: 
     - xmlizable: 
@@ -284,3 +239,26 @@ title: Support
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
           @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
+↓OnEnter [ngx.components.UIPageEvent-1797962675857]: 
+  comment: Live FullSync read of the page.
+  ↓LoadRows [ngx.components.UIDynamicAction-1797962676591]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:TicketRows",
+       "fsview": "plain:CrmHub.crm.crm_core.tickets_by_stage",
+       "__live": "plain:TicketRows",
+       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+       "limit": "plain",
+       "skip": "plain"
+      }'
+    comment: 'Live read of tickets_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    ↓view [ngx.components.UIControlVariable-1797963934436]: 
+      comment: Replaces the view named in fsview.
+      varValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''tickets_by_stage'''

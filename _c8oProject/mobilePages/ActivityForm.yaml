@@ -183,42 +183,41 @@ title: Activité
           ↓OnCompanyChange [ngx.components.UIControlEvent-1797928037328]: 
             attrName: (ionChange)
             eventName: ionChange
-            ↓ReloadContacts [ngx.components.UICustomAction-1797928037330]: 
-              actionValue: 
-                - xmlizable: 
-                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                    →: |
-                      'try {
-                        page.local = page.local || {};
-                        const L = page.local;
-                        const companyId = L.afCompanyId || '''';
-                        const pad = function (n) { return (n < 10 ? ''0'' : '''') + n; };
-                        const d0 = new Date();
-                        const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
-                        const loadContacts = function (companyId, done) {
-                          const fin = function () { page.tick(); if (done) done(); return null; };
-                          if (!companyId) { L.afContacts = []; fin(); return; }
-                          page.c8o.callJsonObject(''fs://crm.view'', { ddoc: ''crm_core'', view: ''contacts_by_company'', startkey: [companyId], endkey: [companyId, {}], include_docs: true, reduce: false, limit: 300 })
-                            .then(function (res: any) {
-                              const rows = (res && res.rows) || [];
-                              L.afContacts = rows.map(function (r: any) { const d = r.doc || {}; return { id: d._id || r.id, name: d.fullName || ((d.firstName || '''') + '' '' + (d.lastName || '''')).trim() }; });
-                              return fin();
-                            })
-                            .fail(function () { L.afContacts = []; return fin(); });
-                        };
-                        loadContacts(companyId, function () {
-                          const ok = (L.afContacts || []).some(function (c) { return c.id === L.afContactId; });
-                          if (!ok) { L.afContactId = ''''; page.tick(); }
+            ↓LoadContacts [ngx.components.UIDynamicAction-1797962715449]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "marker": "plain:FormContacts",
+                 "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                 "__live": "plain:FormContacts",
+                 "include_docs": "plain:true",
+                 "startkey": "script:[page.local?.afCompanyId || '''']",
+                 "endkey": "script:[page.local?.afCompanyId || '''', {}]",
+                 "limit": "plain",
+                 "skip": "plain"
+                }'
+              comment: Contacts of the selected company, live.
+              ↓KeepContact [ngx.components.UICustomAction-1797962716199]: 
+                actionValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                      →: |
+                        'try {
+                          const L = page.local = page.local || {};
+                          const rows = props.out?.rows || [];
+                          if (!rows.some(function (r) { return r.id === L.afContactId; })) L.afContactId = '''';
+                          page.tick();
                           resolve();
-                        });
-                      } catch (e) { reject(e); }'
+                        } catch (e) { reject(e); }'
+                comment: Clear the contact when it does not belong to the company.
           ↓CompanyLoop [ngx.components.UIControlDirective-1797928037332]: 
             directiveItemName: co
             directiveSource: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:local?.afCompanies || []
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"FormCompanies"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
             ↓CompanyOption [ngx.components.UIDynamicElement-1797928039102]: 
               beanData: '{"ionBean":"SelectOption","Value":"script:co.id"}'
               tagName: ion-select-option
@@ -226,7 +225,7 @@ title: Activité
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:co.name
+                    - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797928037332}],"path":"?.doc?.name","prefix":"","suffix":" || ''","custom":"","useCustom":false}}
       ↓FiContact [ngx.components.UIDynamicElement-1797928039106]: 
         beanData: '{"ionBean":"FormItem"}'
         tagName: ion-item
@@ -254,7 +253,7 @@ title: Activité
             directiveSource: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:local?.afContacts || []
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"FormContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
             ↓ContactOption [ngx.components.UIDynamicElement-1797928039114]: 
               beanData: '{"ionBean":"SelectOption","Value":"script:ct.id"}'
               tagName: ion-select-option
@@ -262,7 +261,7 @@ title: Activité
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:ct.name
+                    - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797928039112}],"path":"","prefix":"","suffix":"","custom":"item1797928039112?.doc?.fullName || ((item1797928039112?.doc?.firstName || '') + ' ' + (item1797928039112?.doc?.lastName || '')).trim()","useCustom":true}}
       ↓FiPriority [ngx.components.UIDynamicElement-1797928039118]: 
         beanData: '{"ionBean":"FormItem"}'
         tagName: ion-item
@@ -436,10 +435,7 @@ title: Activité
                           const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
                           const now = d0.toISOString();
                           const back = function () {
-                            const api = so.activitiesGridApi;
-                            const refresh = function () { try { if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache(); } catch (ignored) {} };
-                            refresh();
-                            page[''angularRouter''][''navigate'']([''/activities'']).then(function () { refresh(); resolve(); }).catch(function (e: any) { reject(e); });
+                            page[''angularRouter''][''navigate'']([''/activities'']).then(function () { resolve(); }).catch(function (e: any) { reject(e); });
                           };
                           const fail = function (msg, e) { L.afSaving = false; L.afError = t(msg); page.tick(); reject(e || new Error(msg)); return null; };
                           const post = function (doc, errMsg) {
@@ -503,10 +499,7 @@ title: Activité
                         const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
                         const now = d0.toISOString();
                         const back = function () {
-                          const api = so.activitiesGridApi;
-                          const refresh = function () { try { if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache(); } catch (ignored) {} };
-                          refresh();
-                          page[''angularRouter''][''navigate'']([''/activities'']).then(function () { refresh(); resolve(); }).catch(function (e: any) { reject(e); });
+                          page[''angularRouter''][''navigate'']([''/activities'']).then(function () { resolve(); }).catch(function (e: any) { reject(e); });
                         };
                         const fail = function (msg, e) { L.afSaving = false; L.afError = t(msg); page.tick(); reject(e || new Error(msg)); return null; };
                         const post = function (doc, errMsg) {
@@ -516,8 +509,13 @@ title: Activité
                         };
                         if (L.afSaving) { resolve(); return; }
                         L.afError = '''';
-                        const comp = (L.afCompanies || []).find(function (c) { return c.id === L.afCompanyId; });
-                        const ct = (L.afContacts || []).find(function (c) { return c.id === L.afContactId; });
+                        const rowsOf = function (marker) { return page.listen([''fs://crm.view#'' + marker])?.rows || []; };
+                        const coRow = rowsOf(''FormCompanies'').find(function (r) { return r.id === L.afCompanyId; });
+                        const ctRow = rowsOf(''FormContacts'').find(function (r) { return r.id === L.afContactId; });
+                        const comp = coRow ? { id: coRow.id, name: coRow.doc?.name || '''' } : null;
+                        const ctDoc = ctRow?.doc || {};
+                        const ctName = ctDoc.fullName || ((ctDoc.firstName || '''') + '' '' + (ctDoc.lastName || '''')).trim();
+                        const ct = ctRow ? { id: ctRow.id, name: ctName } : null;
                         if (!L.afType || !L.afDate || !comp || !ct || !user) {
                           L.afError = t(''Type, entreprise, contact et date sont obligatoires.''); page.tick(); resolve(); return;
                         }
@@ -587,42 +585,52 @@ title: Activité
               const pad = function (n) { return (n < 10 ? ''0'' : '''') + n; };
               const d0 = new Date();
               const todayStr = d0.getFullYear() + ''-'' + pad(d0.getMonth() + 1) + ''-'' + pad(d0.getDate());
-              const loadContacts = function (companyId, done) {
-                const fin = function () { page.tick(); if (done) done(); return null; };
-                if (!companyId) { L.afContacts = []; fin(); return; }
-                page.c8o.callJsonObject(''fs://crm.view'', { ddoc: ''crm_core'', view: ''contacts_by_company'', startkey: [companyId], endkey: [companyId, {}], include_docs: true, reduce: false, limit: 300 })
-                  .then(function (res: any) {
-                    const rows = (res && res.rows) || [];
-                    L.afContacts = rows.map(function (r: any) { const d = r.doc || {}; return { id: d._id || r.id, name: d.fullName || ((d.firstName || '''') + '' '' + (d.lastName || '''')).trim() }; });
-                    return fin();
-                  })
-                  .fail(function () { L.afContacts = []; return fin(); });
-              };
               const editId = so.editActivityId || '''';
               L.afEditId = editId; L.afEditing = !!editId; L.afError = ''''; L.afSaving = false;
-              L.afCompanies = []; L.afContacts = [];
               L.afType = ''call''; L.afCompanyId = ''''; L.afContactId = ''''; L.afDate = todayStr; L.afPriority = ''normal''; L.afStatus = ''done''; L.afNotes = '''';
               page.tick();
-              page.c8o.callJsonObject(''fs://crm.view'', { ddoc: ''crm_core'', view: ''companies_by_owner'', include_docs: true, reduce: false, limit: 500 })
-                .then(function (res: any) {
-                  const rows = (res && res.rows) || [];
-                  L.afCompanies = rows.map(function (r: any) { const d = r.doc || {}; return { id: d._id || r.id, name: d.name || '''' }; });
-                  if (!editId) { page.tick(); resolve(); return null; }
-                  page.c8o.callJsonObject(''fs://crm.get'', { docid: editId })
-                    .then(function (doc: any) {
-                      const isTask = doc.activityType === ''task'';
-                      L.afType = doc.activityType || ''call'';
-                      L.afCompanyId = doc.companyId || '''';
-                      L.afContactId = doc.contactId || '''';
-                      L.afDate = isTask ? (doc.dueAt || '''') : String(doc.occurredAt || doc.dueAt || '''').substring(0, 10);
-                      L.afPriority = doc.priority || ''normal'';
-                      L.afStatus = doc.status || ''open'';
-                      L.afNotes = doc.notes || '''';
-                      loadContacts(L.afCompanyId, function () { resolve(); });
-                      return null;
-                    })
-                    .fail(function (e: any) { reject(e); return null; });
+              if (!editId) { resolve(); return; }
+              page.c8o.callJsonObject(''fs://crm.get'', { docid: editId })
+                .then(function (doc: any) {
+                  const isTask = doc.activityType === ''task'';
+                  L.afType = doc.activityType || ''call'';
+                  L.afCompanyId = doc.companyId || '''';
+                  L.afContactId = doc.contactId || '''';
+                  L.afDate = isTask ? (doc.dueAt || '''') : String(doc.occurredAt || doc.dueAt || '''').substring(0, 10);
+                  L.afPriority = doc.priority || ''normal'';
+                  L.afStatus = doc.status || ''open'';
+                  L.afNotes = doc.notes || '''';
+                  page.tick();
+                  resolve();
                   return null;
                 })
                 .fail(function (e: any) { reject(e); return null; });
             } catch (e) { reject(e); }'
+    ↓LoadContacts [ngx.components.UIDynamicAction-1797962714715]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "marker": "plain:FormContacts",
+         "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+         "__live": "plain:FormContacts",
+         "include_docs": "plain:true",
+         "startkey": "script:[page.local?.afCompanyId || '''']",
+         "endkey": "script:[page.local?.afCompanyId || '''', {}]",
+         "limit": "plain",
+         "skip": "plain"
+        }'
+      comment: Contacts of the company of the edited activity, live.
+  ↓LoadCompanies [ngx.components.UIDynamicAction-1797962713965]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:FormCompanies",
+       "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+       "__live": "plain:FormCompanies",
+       "include_docs": "plain:true",
+       "limit": "plain",
+       "skip": "plain"
+      }'
+    comment: Companies of the select, live.

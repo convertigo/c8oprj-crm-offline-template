@@ -452,3 +452,9 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
 ↓title [ngx.components.UICompVariable-1797803995951]: 
   comment: Page title displayed in the shared header.
   value: '''Accueil'''
+↓OnHeaderInit [ngx.components.UISharedComponentEvent-1797963752078]: 
+  comment: 'The header is shown only after AppGuard has recognised the session: start the sync if the network event came too early.'
+  componentEvent: onInit
+  ↓InvokeStartSync [ngx.components.UIDynamicInvoke-1797963752842]: 
+    beanData: '{"ionBean":"InvokeAction"}'
+    stack: CrmHub.Application.NgxApp.StartSync

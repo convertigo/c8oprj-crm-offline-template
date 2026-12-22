@@ -1,0 +1,7 @@
+comment: Starts the continuous two-way sync of the CRM documents, once, for a signed-in user. Called when the network is reachable and when the shared header is shown (the session is then recognised).
+↓IfSyncNeeded [ngx.components.UIDynamicAction-1797963748796]: 
+  beanData: '{"ionBean":"IfAction","condition":"script:!!page.router?.sharedObject?.authenticated && !(page.c8o.database.registeredReplications?.[page.c8o.session.user.name] || []).some((r: any) => !r.canceled && !r.finished)"}'
+  comment: Signed in, and no sync of this user is already running.
+  ↓SyncCrm [ngx.components.UIDynamicAction-1797963749552]: 
+    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
+    comment: Continuous two-way sync of the CRM documents of the signed-in user (one place for the whole app).

@@ -380,7 +380,7 @@ title: Vue d’ensemble
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardCompanyCount || 0)
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"OverviewCompanies"}],"path":"?.total_rows","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
             ↓Label [ngx.components.UIDynamicElement-1797861154631]: 
               beanData: '{"ionBean":"SpanTag"}'
               tagName: span
@@ -442,7 +442,7 @@ title: Vue d’ensemble
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardContactCount || 0)
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_count_by_owner","verb":"view","marker":"ContactCount"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
             ↓Label [ngx.components.UIDynamicElement-1797861154657]: 
               beanData: '{"ionBean":"SpanTag"}'
               tagName: span
@@ -504,7 +504,7 @@ title: Vue d’ensemble
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardDealCount || 0)
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_count_by_stage","verb":"view","marker":"OverviewStageCounts"}],"path":"?.rows","prefix":"router.sharedObject?.sumRows?.(","suffix":") || 0","custom":"","useCustom":false}}
             ↓Label [ngx.components.UIDynamicElement-1797861154683]: 
               beanData: '{"ionBean":"SpanTag"}'
               tagName: span
@@ -533,7 +533,7 @@ title: Vue d’ensemble
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:translate.instant('dont') + ' ' + (router.sharedObject?.dashboardOpenDeals || 0) + ' ' + translate.instant('en cours')
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_count_by_stage","verb":"view","marker":"OverviewStageCounts"}],"path":"?.rows","prefix":"","suffix":"","custom":"translate.instant('dont') + ' ' + ((router.sharedObject?.sumRows?.(listen(['fs://crm.view#OverviewStageCounts'])?.rows) || 0) - (router.sharedObject?.sumRows?.(listen(['fs://crm.view#OverviewStageCounts'])?.rows, {'stage:won':1,'stage:lost':1}) || 0)) + ' ' + translate.instant('en cours')","useCustom":true}}
           ↓KpiPipeline [ngx.components.UIDynamicElement-1797861154695]: 
             beanData: '{"ionBean":"DivTag"}'
             tagName: div
@@ -565,7 +565,7 @@ title: Vue d’ensemble
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:(router.sharedObject?.dashboardPipelineDisplay || '0 €')
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"OverviewStageSums"}],"path":"?.rows","prefix":"(router.sharedObject?.sumRows?.(","suffix":") || 0).toLocaleString('fr-FR') + ' €'","custom":"","useCustom":false}}
             ↓Label [ngx.components.UIDynamicElement-1797861154709]: 
               beanData: '{"ionBean":"SpanTag"}'
               tagName: span
@@ -650,7 +650,7 @@ title: Vue d’ensemble
                 directiveSource: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:router.sharedObject?.pipelineStages || []
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"OverviewStageSums"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
                 ↓Bar [ngx.components.UIDynamicElement-1797925438714]: 
                   beanData: '{"ionBean":"DivTag"}'
                   tagName: div
@@ -682,7 +682,7 @@ title: Vue d’ensemble
                         textValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: script:(stage?.label ?? "")
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"","prefix":"","suffix":"","custom":"translate.instant(({'stage:new':'Nouveau','stage:qualified':'Qualifié','stage:proposal':'Proposition','stage:negotiation':'Négociation','stage:won':'Gagné','stage:lost':'Perdu'})[item1797925438713?.key?.[1]] || item1797925438713?.key?.[1] || '—')","useCustom":true}}
                     ↓Value [ngx.components.UIDynamicElement-1797925438721]: 
                       beanData: '{"ionBean":"SpanTag"}'
                       tagName: span
@@ -696,7 +696,7 @@ title: Vue d’ensemble
                         textValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: script:((stage?.total ?? 0).toLocaleString('fr-FR') + ' € · ' + (stage?.share ?? 0) + ' %')
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"","prefix":"","suffix":"","custom":"(item1797925438713?.value || 0).toLocaleString('fr-FR') + ' € · ' + (100 * (item1797925438713?.value || 0) / (router.sharedObject?.sumRows?.(listen(['fs://crm.view#OverviewStageSums'])?.rows) || 1)).toFixed(0) + ' %'","useCustom":true}}
                   ↓Track [ngx.components.UIDynamicElement-1797925438724]: 
                     beanData: '{"ionBean":"DivTag"}'
                     tagName: div
@@ -720,13 +720,20 @@ title: Vue d’ensemble
                         attrValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: 'script:router.sharedObject?.pipelineBarMax ? ((stage?.total || 0) / router.sharedObject.pipelineBarMax * 100) : 0'
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"?.value","prefix":"100 * (","suffix":" || 0) / (router.sharedObject?.maxRow?.(listen(['fs://crm.view#OverviewStageSums'])?.rows) || 1)","custom":"","useCustom":false}}
                       ↓Color [ngx.components.UIAttribute-1797925438729]: 
                         attrName: '[style.background]'
                         attrValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: script:stage?.color
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"?.key?.[1]","prefix":"({'stage:new':'var(--ion-color-medium, #8a94a6)','stage:qualified':'var(--ion-color-tertiary, #00a4ab)','stage:proposal':'var(--ion-color-primary, #ff7a59)','stage:negotiation':'var(--ion-color-warning, #f5a623)','stage:won':'var(--ion-color-success, #2dd36f)','stage:lost':'var(--ion-color-danger, #e5484d)'})[","suffix":"] || 'var(--ion-color-primary, #ff7a59)'","custom":"","useCustom":false}}
+                  ↓Order [ngx.components.UIAttribute-1797962703319]: 
+                    attrName: '[style.order]'
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"?.key?.[1]","prefix":"({'stage:new':1,'stage:qualified':2,'stage:proposal':3,'stage:negotiation':4,'stage:won':5,'stage:lost':6})[","suffix":"] || 7","custom":"","useCustom":false}}
+                    comment: Business order of the stages.
     ↓ActivitiesRow [ngx.components.UIDynamicElement-1797838262316]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       comment: Latest activities row.
@@ -781,7 +788,7 @@ title: Vue d’ensemble
                 directiveSource: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:router.sharedObject?.dashboardRecentItems || []
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"activities_by_owner","verb":"view","marker":"OverviewRecent"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
                 ↓Item [ngx.components.UIDynamicElement-1797925478640]: 
                   beanData: '{"ionBean":"DivTag"}'
                   tagName: div
@@ -796,7 +803,7 @@ title: Vue d’ensemble
                     attrValue: 
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: script:item?.type
+                        - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925476870}],"path":"?.doc?.activityType","prefix":"","suffix":"","custom":"","useCustom":false}}
                   ↓IconBox [ngx.components.UIDynamicElement-1797925478646]: 
                     beanData: '{"ionBean":"DivTag"}'
                     tagName: div
@@ -814,7 +821,7 @@ title: Vue d’ensemble
                         attrValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: script:item?.icon
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925476870}],"path":"?.doc?.activityType","prefix":"({call:'call-outline',email:'mail-outline',meeting:'people-outline',task:'checkbox-outline',note:'document-text-outline'})[","suffix":"] || 'ellipse-outline'","custom":"","useCustom":false}}
                   ↓Main [ngx.components.UIDynamicElement-1797925478654]: 
                     beanData: '{"ionBean":"DivTag"}'
                     tagName: div
@@ -837,7 +844,7 @@ title: Vue d’ensemble
                         textValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: script:(item?.who ?? '')
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925476870}],"path":"","prefix":"","suffix":"","custom":"(item1797925476870?.doc?.subject ?? '').split(' - ').slice(1).join(' - ') || (item1797925476870?.doc?.subject ?? '')","useCustom":true}}
                     ↓Meta [ngx.components.UIDynamicElement-1797925478664]: 
                       beanData: '{"ionBean":"SpanTag"}'
                       tagName: span
@@ -851,7 +858,7 @@ title: Vue d’ensemble
                         textValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: 'script:((item?.label ?? '''') + (item?.company ? '' · '' + item.company : ''''))'
+                            - MobileSmartSourceType: 'source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925476870}],"path":"","prefix":"","suffix":"","custom":"translate.instant(({call:''Appel'',email:''Email'',meeting:''Réunion'',task:''Tâche'',note:''Note''})[item1797925476870?.doc?.activityType] || ''Note'') + (item1797925476870?.doc?.companyName ? '' · '' + item1797925476870.doc.companyName : '''')","useCustom":true}}'
                   ↓When [ngx.components.UIDynamicElement-1797925478670]: 
                     beanData: '{"ionBean":"SpanTag"}'
                     tagName: span
@@ -865,7 +872,7 @@ title: Vue d’ensemble
                       textValue: 
                         - xmlizable: 
                           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                          - MobileSmartSourceType: script:(item?.date ?? '')
+                          - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925476870}],"path":"?.key?.[1]","prefix":"router.sharedObject?.shortDate?.(","suffix":", translate.currentLang) || ''","custom":"","useCustom":false}}
               ↓Empty [ngx.components.UIDynamicElement-1797925478676]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -880,7 +887,7 @@ title: Vue d’ensemble
                   attrValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:!!router.sharedObject?.dashboardRecentItems?.length
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"activities_by_owner","verb":"view","marker":"OverviewRecent"}],"path":"?.rows?.length","prefix":"!!","suffix":"","custom":"","useCustom":false}}
                 ↓Text [ngx.components.UIText-1797925478682]: 
                   textValue: 
                     - xmlizable: 
@@ -942,12 +949,12 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[{headerName:translate.instant('Entreprise'),field:'name',minWidth:180},{headerName:translate.instant('Domaine'),field:'domain',minWidth:200},{headerName:translate.instant('Secteur'),field:'industry',minWidth:130},{headerName:translate.instant('Ville'),field:'city',minWidth:120}]
+                    - MobileSmartSourceType: script:[{headerName:translate.instant('Entreprise'),field:'doc.name',minWidth:180},{headerName:translate.instant('Domaine'),field:'doc.domain',minWidth:200},{headerName:translate.instant('Secteur'),field:'doc.industry',minWidth:130},{headerName:translate.instant('Ville'),field:'doc.city',minWidth:120}]
               ↓rowData [ngx.components.UIUseVariable-1797838655970]: 
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[]
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"OverviewCompanies"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
               ↓defaultColDef [ngx.components.UIUseVariable-1797838655972]: 
                 varValue: 
                   - xmlizable: 
@@ -957,12 +964,12 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:'infinite'
-              ↓cacheBlockSize [ngx.components.UIUseVariable-1797838655976]: 
+                    - MobileSmartSourceType: script:'clientSide'
+              ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962705065]: 
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:10
+                    - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
               ↓pagination [ngx.components.UIUseVariable-1797838655978]: 
                 varValue: 
                   - xmlizable: 
@@ -983,79 +990,36 @@ title: Vue d’ensemble
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:false
-              ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797838655986]: 
-                attrName: (GetRows)
-                eventName: GetRows
-                ↓ReadPage [ngx.components.UIDynamicAction-1797838656684]: 
-                  beanData: |
-                    '{
-                     "ionBean": "FullSyncViewAction",
-                     "noLoading": "plain:true",
-                     "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
-                     "include_docs": "plain:true",
-                     "limit": "script:Number(event?.limit ?? 10)",
-                     "skip": "script:Number(event?.skip ?? 0)"
-                    }'
-                  ↓ApplyPage [ngx.components.UICustomAction-1797838657398]: 
-                    actionValue: 
-                      - xmlizable: 
-                        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                        - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                          →: |
-                            'try {
-                              const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                              const mapped = rows.map(function (r) {
-                                const d = r.doc || r.value || {};
-                                return {
-                                  id: d._id || r.id || '''',
-                                  name: d.name || '''',
-                                  domain: d.domain || '''',
-                                  industry: d.industry || '''',
-                                  city: d.city || '''',
-                                  country: d.country || '''',
-                                  ownerId: d.ownerId || ''''
-                                };
-                              });
-                              const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
-                              event.successCallback(mapped, total);
-                              resolve();
-                            } catch (e) {
-                              try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
-                              reject(e);
-                            }'
-                    comment: Return one FullSync company page with detail fields.
               ↓SelectCompanyRow [ngx.components.UIControlEvent-1797840892607]: 
                 attrName: (RowClicked)
                 comment: Select a company and refresh its detail and contacts.
                 eventName: RowClicked
-                ↓ApplyCompanySelection [ngx.components.UICustomAction-1797840893305]: 
-                  actionValue: 
-                    - xmlizable: 
-                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                        →: |
-                          'try {
-                            const row = event && event.data ? event.data : {};
-                            const company = {
-                              id: row.id || '''',
-                              name: row.name || '''',
-                              domain: row.domain || '''',
-                              industry: row.industry || '''',
-                              city: row.city || '''',
-                              country: row.country || '''',
-                              ownerId: row.ownerId || ''''
-                            };
-                            if (!company.id) { reject(new Error(''Entreprise sans identifiant'')); return; }
-                            page.router.sharedObject.crmSelectedCompany = company;
-                            page.router.sharedObject.crmSelectedCompanyId = company.id;
-                            const api = page.router.sharedObject.companyContactsGridApi;
-                            if (api && typeof api.refreshInfiniteCache === ''function'') {
-                              api.refreshInfiniteCache();
-                            }
-                            page.tick();
-                            resolve();
-                          } catch (e) { reject(e); }'
-                  comment: Store selected company and refresh its contacts grid.
+                ↓ReadCompany [ngx.components.UIDynamicAction-1797962710187]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncGetAction",
+                     "requestable": "plain:CrmHub.crm",
+                     "noLoading": "plain:true",
+                     "marker": "plain:SelectedCompany",
+                     "_id": "script:event?.data?.id",
+                     "__live": "plain:SelectedCompany"
+                    }'
+                  comment: Live read of the clicked company, bound to fs://crm.get#SelectedCompany.
+                ↓ReadCompanyContacts [ngx.components.UIDynamicAction-1797962710921]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:CompanyContacts",
+                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                     "__live": "plain:CompanyContacts",
+                     "include_docs": "plain:true",
+                     "startkey": "script:[event?.data?.id]",
+                     "endkey": "script:[event?.data?.id, {}]",
+                     "limit": "plain",
+                     "skip": "plain"
+                    }'
+                  comment: Live read of the contacts of the clicked company.
       ↓CompanyDetailCol [ngx.components.UIDynamicElement-1797838262356]: 
         beanData: |
           '{
@@ -1102,7 +1066,7 @@ title: Vue d’ensemble
               directiveSource: 
                 - xmlizable: 
                   - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                  - MobileSmartSourceType: script:!router.sharedObject?.crmSelectedCompany
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?._id","prefix":"!","suffix":"","custom":"","useCustom":false}}
               ↓Empty [ngx.components.UIDynamicElement-1797840909438]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1124,7 +1088,7 @@ title: Vue d’ensemble
               directiveSource: 
                 - xmlizable: 
                   - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                  - MobileSmartSourceType: script:!!router.sharedObject?.crmSelectedCompany
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?._id","prefix":"!!","suffix":"","custom":"","useCustom":false}}
               ↓CompanyName [ngx.components.UIDynamicElement-1797840909446]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1138,7 +1102,7 @@ title: Vue d’ensemble
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.name || ""
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.name","prefix":"","suffix":" || \"\"","custom":"","useCustom":false}}
               ↓Domain [ngx.components.UIDynamicElement-1797840909452]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1158,7 +1122,7 @@ title: Vue d’ensemble
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.domain || "—"
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.domain","prefix":"","suffix":" || \"—\"","custom":"","useCustom":false}}
               ↓Industry [ngx.components.UIDynamicElement-1797840909460]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1178,7 +1142,7 @@ title: Vue d’ensemble
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.industry || "—"
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.industry","prefix":"","suffix":" || \"—\"","custom":"","useCustom":false}}
               ↓City [ngx.components.UIDynamicElement-1797840909468]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1198,7 +1162,7 @@ title: Vue d’ensemble
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.city || "—"
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.city","prefix":"","suffix":" || \"—\"","custom":"","useCustom":false}}
               ↓Country [ngx.components.UIDynamicElement-1797840909476]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1218,7 +1182,7 @@ title: Vue d’ensemble
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.country || "—"
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.country","prefix":"","suffix":" || \"—\"","custom":"","useCustom":false}}
               ↓Owner [ngx.components.UIDynamicElement-1797840909484]: 
                 beanData: '{"ionBean":"DivTag"}'
                 tagName: div
@@ -1238,7 +1202,7 @@ title: Vue d’ensemble
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:router.sharedObject?.crmSelectedCompany?.ownerId || "—"
+                      - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.ownerId","prefix":"","suffix":" || \"—\"","custom":"","useCustom":false}}
     ↓CompanyContactsRow [ngx.components.UIDynamicElement-1797840936794]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       comment: Contacts of the selected company.
@@ -1272,7 +1236,7 @@ title: Vue d’ensemble
                 textValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: 'script:translate.instant(''Contacts de l’entreprise'') + (router.sharedObject?.crmSelectedCompany?.name ? '' — '' + router.sharedObject.crmSelectedCompany.name : '''')'
+                    - MobileSmartSourceType: 'source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"SelectedCompany"}],"path":"?.name","prefix":"","suffix":"","custom":"translate.instant(''Contacts de l’entreprise'') + (listen([''fs://crm.get#SelectedCompany''])?.name ? '' — '' + listen([''fs://crm.get#SelectedCompany''])?.name : '''')","useCustom":true}}'
           ↓Content [ngx.components.UIDynamicElement-1797840936808]: 
             beanData: '{"ionBean":"CardContent"}'
             tagName: ion-card-content
@@ -1283,12 +1247,12 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[{headerName:translate.instant('Nom'),field:'name',minWidth:180},{headerName:translate.instant('Email'),field:'email',minWidth:240},{headerName:translate.instant('Poste'),field:'jobTitle',minWidth:180},{headerName:translate.instant('Téléphone'),field:'phone',minWidth:150}]
+                    - MobileSmartSourceType: script:[{headerName:translate.instant('Nom'),valueGetter:'data.doc.fullName || data.doc.name || ((data.doc.firstName || \'\') + \' \' + (data.doc.lastName || \'\')).trim()',minWidth:180},{headerName:translate.instant('Email'),field:'doc.email',minWidth:240},{headerName:translate.instant('Poste'),field:'doc.jobTitle',minWidth:180},{headerName:translate.instant('Téléphone'),field:'doc.phone',minWidth:150}]
               ↓rowData [ngx.components.UIUseVariable-1797840938630]: 
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[]
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"CompanyContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
               ↓defaultColDef [ngx.components.UIUseVariable-1797840938632]: 
                 varValue: 
                   - xmlizable: 
@@ -1298,17 +1262,12 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:'infinite'
-              ↓cacheBlockSize [ngx.components.UIUseVariable-1797840938636]: 
+                    - MobileSmartSourceType: script:'clientSide'
+              ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962707035]: 
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:8
-              ↓maxBlocksInCache [ngx.components.UIUseVariable-1797840938638]: 
-                varValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:4
+                    - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
               ↓pagination [ngx.components.UIUseVariable-1797840938640]: 
                 varValue: 
                   - xmlizable: 
@@ -1329,79 +1288,6 @@ title: Vue d’ensemble
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:false
-              ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797840938648]: 
-                attrName: (GetRows)
-                comment: Load contacts for the selected company.
-                eventName: GetRows
-                ↓ReadCompanyContactsPage [ngx.components.UIDynamicAction-1797840939346]: 
-                  beanData: |
-                    '{
-                     "ionBean": "FullSyncViewAction",
-                     "noLoading": "plain:true",
-                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
-                     "include_docs": "plain:true",
-                     "limit": "script:Number(event?.limit ?? 8)",
-                     "skip": "script:Number(event?.skip ?? 0)"
-                    }'
-                  comment: Read one page of the selected company contacts.
-                  ↓ApplyCompanyContactsPage [ngx.components.UICustomAction-1797840940060]: 
-                    actionValue: 
-                      - xmlizable: 
-                        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                        - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                          →: |
-                            'try {
-                              const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                              const companyId = page.router.sharedObject?.crmSelectedCompanyId;
-                              const filtered = companyId ? rows.filter(function (r) {
-                                const d = r.doc || r.value || {};
-                                return d.companyId === companyId || (Array.isArray(r.key) && r.key[0] === companyId);
-                              }) : [];
-                              const mapped = filtered.map(function (r) {
-                                const d = r.doc || r.value || {};
-                                return {
-                                  name: d.fullName || d.name || ((d.firstName || '''') + '' '' + (d.lastName || '''')),
-                                  email: d.email || '''',
-                                  jobTitle: d.jobTitle || '''',
-                                  phone: d.phone || ''''
-                                };
-                              });
-                              const total = companyId ? filtered.length : 0;
-                              if (event && event.api) page.router.sharedObject.companyContactsGridApi = event.api;
-                              else if (event && event.object && event.object.api) page.router.sharedObject.companyContactsGridApi = event.object.api;
-                              event.successCallback(mapped, total);
-                              resolve();
-                            } catch (e) {
-                              try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
-                              reject(e);
-                            }'
-                    comment: Filter contacts and capture the grid API from GetRows.
-                  ↓startkey [ngx.components.UIControlVariable-1797840967709]: 
-                    varValue: 
-                      - xmlizable: 
-                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: 'script:page.router.sharedObject?.crmSelectedCompanyId ? [page.router.sharedObject.crmSelectedCompanyId] : ["__none__"]'
-                  ↓endkey [ngx.components.UIControlVariable-1797840977517]: 
-                    varValue: 
-                      - xmlizable: 
-                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: 'script:page.router.sharedObject?.crmSelectedCompanyId ? [page.router.sharedObject.crmSelectedCompanyId, {}] : ["__none__", {}]'
-              ↓CaptureGridReady [ngx.components.UIControlEvent-1797841137857]: 
-                attrName: (gridReady)
-                comment: Capture the contacts grid API for company selection refreshes.
-                eventName: gridReady
-                ↓StoreGridApi [ngx.components.UICustomAction-1797841138555]: 
-                  actionValue: 
-                    - xmlizable: 
-                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                        →: |
-                          'try {
-                            const api = event && event.api ? event.api : null;
-                            if (api) page.router.sharedObject.companyContactsGridApi = api;
-                            resolve();
-                          } catch (e) { reject(e); }'
-                  comment: Store the agGrid API in shared state.
     ↓ContactsRow [ngx.components.UIDynamicElement-1797838262359]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       tagName: ion-row
@@ -1459,12 +1345,12 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[{headerName:translate.instant('Nom'),field:'name'},{headerName:translate.instant('Email'),field:'email'},{headerName:translate.instant('Poste'),field:'jobTitle'},{headerName:translate.instant('Entreprise'),field:'companyName'}]
+                    - MobileSmartSourceType: script:[{headerName:translate.instant('Nom'),valueGetter:'data.doc.fullName || data.doc.name || ((data.doc.firstName || \'\') + \' \' + (data.doc.lastName || \'\')).trim()'},{headerName:translate.instant('Email'),field:'doc.email'},{headerName:translate.instant('Poste'),field:'doc.jobTitle'},{headerName:translate.instant('Entreprise'),field:'doc.companyName'}]
               ↓rowData [ngx.components.UIUseVariable-1797838679735]: 
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:[]
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_owner","verb":"view","marker":"OverviewContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
               ↓defaultColDef [ngx.components.UIUseVariable-1797838679737]: 
                 varValue: 
                   - xmlizable: 
@@ -1474,12 +1360,12 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:'infinite'
-              ↓cacheBlockSize [ngx.components.UIUseVariable-1797838679741]: 
+                    - MobileSmartSourceType: script:'clientSide'
+              ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962709229]: 
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:10
+                    - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
               ↓pagination [ngx.components.UIUseVariable-1797838679743]: 
                 varValue: 
                   - xmlizable: 
@@ -1500,39 +1386,6 @@ title: Vue d’ensemble
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:false
-              ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797838679751]: 
-                attrName: (GetRows)
-                eventName: GetRows
-                ↓ReadPage [ngx.components.UIDynamicAction-1797838680449]: 
-                  beanData: |
-                    '{
-                     "ionBean": "FullSyncViewAction",
-                     "noLoading": "plain:true",
-                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_owner",
-                     "include_docs": "plain:true",
-                     "limit": "script:Number(event?.limit ?? 10)",
-                     "skip": "script:Number(event?.skip ?? 0)"
-                    }'
-                  ↓ApplyPage [ngx.components.UICustomAction-1797838681163]: 
-                    actionValue: 
-                      - xmlizable: 
-                        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                        - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                          →: |
-                            'try {
-                              const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                              const mapped = rows.map(function (r) {
-                                const d = r.doc || r.value || {};
-                                return { name: d.fullName || d.name || ((d.firstName || '''') + '' '' + (d.lastName || '''')), email: d.email || '''', jobTitle: d.jobTitle || '''', companyName: d.companyName || '''' };
-                              });
-                              const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
-                              event.successCallback(mapped, total);
-                              resolve();
-                            } catch (e) {
-                              try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
-                              reject(e);
-                            }'
-                    comment: Return one FullSync page to agGrid.
 ↓OnEnter [ngx.components.UIPageEvent-1797838918418]: 
   comment: Sync and load overview data.
   ↓LoadContactKpi [ngx.components.UIDynamicAction-1797838941185]: 
@@ -1540,30 +1393,24 @@ title: Vue d’ensemble
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:ContactCount",
        "fsview": "plain:CrmHub.crm.crm_core.contacts_count_by_owner",
+       "__live": "plain:OverviewContactCount",
        "reduce": "plain:true",
        "group": "plain:true"
       }'
-    ↓StoreLoadContactKpi [ngx.components.UICustomAction-1797838941383]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; page.router.sharedObject.dashboardContactCount = rows.length ? Number(rows[0].value) : 0; page.tick(); resolve(); } catch (e) { reject(e); }'
   ↓LoadCompanyKpi [ngx.components.UIDynamicAction-1797838980331]: 
     beanData: |
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:OverviewCompanies",
        "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
-       "limit": "script:1"
+       "__live": "plain:OverviewCompanies",
+       "include_docs": "plain:true",
+       "limit": "plain"
       }'
-    ↓StoreLoadCompanyKpi [ngx.components.UICustomAction-1797838980333]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: 'try { page.router.sharedObject.dashboardCompanyCount = Number(props.out && props.out.total_rows != null ? props.out.total_rows : 0); page.tick(); resolve(); } catch (e) { reject(e); }'
+    comment: 'Companies, live: count of the KPI and rows of the grid.'
     ↓Prog1 [ngx.components.UICustomAction-1797948476183]: 
       actionValue: 
         - xmlizable: 
@@ -1780,116 +1627,50 @@ title: Vue d’ensemble
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:OverviewStageCounts",
        "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
+       "__live": "plain:OverviewStageCounts",
        "reduce": "plain:true",
        "group": "plain:true",
        "group_level": "plain:2"
       }'
-    ↓StoreDealCountKpi [ngx.components.UICustomAction-1797839017431]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; let total = 0, open = 0; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const value = Number(row.value) || 0; total += value; if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value; } page.router.sharedObject.dashboardDealCount = total; page.router.sharedObject.dashboardOpenDeals = open; page.tick(); resolve(); } catch (e) { reject(e); }'
   ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797839033036]: 
     beanData: |
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:OverviewStageSums",
        "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
+       "__live": "plain:OverviewStageSums",
        "reduce": "plain:true",
        "group": "plain:true",
        "group_level": "plain:2"
       }'
-    ↓StoreDealAggregates [ngx.components.UICustomAction-1797839033356]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: |
-              'try {
-                const t = function (k) { return page.translate.instant(k); };
-                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') };
-                const colors = { ''stage:new'': ''var(--ion-color-medium, #8a94a6)'', ''stage:qualified'': ''var(--ion-color-tertiary, #00a4ab)'', ''stage:proposal'': ''var(--ion-color-primary, #ff7a59)'', ''stage:negotiation'': ''var(--ion-color-warning, #f5a623)'', ''stage:won'': ''var(--ion-color-success, #2dd36f)'', ''stage:lost'': ''var(--ion-color-danger, #e5484d)'' };
-                const order = [''stage:new'', ''stage:qualified'', ''stage:proposal'', ''stage:negotiation'', ''stage:won'', ''stage:lost''];
-                let total = 0;
-                const byId = {};
-                for (let i = 0; i < rows.length; i++) {
-                  const row = rows[i] || {};
-                  const key = row.key || [];
-                  const sid = key[1] || '''';
-                  const value = Number(row.value) || 0;
-                  total += value;
-                  byId[sid] = (byId[sid] || 0) + value;
-                }
-                const ids = order.filter(function (id) { return byId[id] !== undefined; }).concat(Object.keys(byId).filter(function (id) { return order.indexOf(id) < 0; }));
-                const stages = ids.map(function (id) {
-                  const v = byId[id];
-                  return { id: id, label: labels[id] || id, total: v, share: total ? Math.round(v / total * 100) : 0, color: colors[id] || ''var(--ion-color-primary, #ff7a59)'' };
-                });
-                const max = stages.reduce(function (m, s) { return Math.max(m, Number(s.total) || 0); }, 0);
-                const so = page.router.sharedObject;
-                so.dashboardPipelineValue = total;
-                so.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €'';
-                so.dashboardPipelineText = stages.length ? stages.map(function (s) { return s.label + '' : '' + s.total.toLocaleString(''fr-FR'') + '' €''; }).join(''\n'') : t(''Aucune donnée'');
-                so.pipelineStages = stages;
-                so.pipelineBarMax = max;
-                page.tick();
-                resolve();
-              } catch (e) { reject(e); }'
   ↓LoadRecentActivities [ngx.components.UIDynamicAction-1797839062941]: 
     beanData: |
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
+       "marker": "plain:OverviewRecent",
        "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+       "__live": "plain:OverviewRecent",
        "include_docs": "plain:true",
        "limit": "script:8",
        "descending": "plain:true"
       }'
-    ↓StoreRecentActivities [ngx.components.UICustomAction-1797839062943]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: |
-              'try {
-                const t = function (k) { return page.translate.instant(k); };
-                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                const labels = { call: t(''Appel''), email: t(''Email''), meeting: t(''Réunion''), task: t(''Tâche''), note: t(''Note'') };
-                const icons = { call: ''call-outline'', email: ''mail-outline'', meeting: ''people-outline'', task: ''checkbox-outline'', note: ''document-text-outline'' };
-                const lang = (page.translate.currentLang || page.translate.defaultLang || ''fr'');
-                const items = rows.slice(0, 8).map(function (r) {
-                  const d = r.doc || r.value || {};
-                  const key = r.key || [];
-                  const type = d.activityType || '''';
-                  const iso = key[1] ? String(key[1]).substring(0, 10) : '''';
-                  let date = iso;
-                  if (iso) { const dt = new Date(iso + ''T12:00:00''); if (!isNaN(dt.getTime())) date = dt.toLocaleDateString(lang, { day: ''2-digit'', month: ''short'' }); }
-                  const who = String(d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note|Appel|Réunion|Tâche) - /, '''');
-                  return { type: type, icon: icons[type] || ''ellipse-outline'', label: labels[type] || type, who: who, company: d.companyName || '''', date: date };
-                });
-                const so = page.router.sharedObject;
-                so.dashboardRecentItems = items;
-                so.dashboardRecentText = items.length ? items.map(function (i) { return i.date + '' · '' + i.label + '' · '' + i.who; }).join(''\n'') : t(''Aucune activité'');
-                page.tick();
-                resolve();
-              } catch (e) { reject(e); }'
-  ↓LoadUpcomingDeals [ngx.components.UIDynamicAction-1797839069133]: 
+  ↓LoadContacts [ngx.components.UIDynamicAction-1797962712215]: 
     beanData: |
       '{
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
-       "fsview": "plain:CrmHub.crm.crm_core.deals_by_close_date",
-       "limit": "script:6"
+       "marker": "plain:OverviewContacts",
+       "fsview": "plain:CrmHub.crm.crm_core.contacts_by_owner",
+       "__live": "plain:OverviewContacts",
+       "include_docs": "plain:true",
+       "limit": "plain",
+       "skip": "plain"
       }'
-    ↓StoreUpcomingDeals [ngx.components.UICustomAction-1797839069135]: 
-      actionValue: 
-        - xmlizable: 
-          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-          - com.twinsoft.convertigo.beans.common.FormatedContent: 
-            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const lines = rows.slice(0, 6).map(function (r) { const d = r.value || {}; const key = r.key || []; return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €''; }); page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : page.translate.instant(''Aucun deal à venir''); page.tick(); resolve(); } catch (e) { reject(e); }'
+    comment: 'Contacts, live: rows of the contacts grid.'
 ↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
   comment: 'Overview vertical rhythm (16px between blocks), KPI columns and recent activities feed. Do not empty: the page has no other spacing rule.'
   styleContent: 
@@ -1909,6 +1690,15 @@ title: Vue d’ensemble
           .app-kpis { grid-template-columns: minmax(0, 1fr); gap: 16px; }
           @media (min-width: 576px) { .app-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
           @media (min-width: 1400px) { .app-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+          .app-kpi { padding: 16px; border-radius: 10px; }
+          .app-kpis .app-kpi-value { font-size: 26px; }
+          .app-kpi-hint { font-size: 12px; }
+          
+          /* KPI accent: 4px coloured line on top of each card. */
+          .app-accent-primary { border-top: 4px solid var(--ion-color-primary, #ff7a59); }
+          .app-accent-secondary { border-top: 4px solid var(--ion-color-secondary, #2d3e50); }
+          .app-accent-tertiary { border-top: 4px solid var(--ion-color-tertiary, #00a4ab); }
+          .app-accent-success { border-top: 4px solid var(--ion-color-success, #2dd36f); }
           
           /* Card body: same space under the header as on the sides. */
           .section-card ion-card-header { padding: 16px; }
@@ -1922,7 +1712,12 @@ title: Vue d’ensemble
           .app-feed { display: flex; flex-direction: column; gap: 12px; }
           .app-feed-item { display: flex; align-items: center; gap: 12px; }
           .app-feed-item + .app-feed-item { padding-top: 12px; border-top: 1px solid var(--app-border, #dfe5eb); }
-          .app-feed-icon { flex: 0 0 36px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; color: var(--ion-color-primary); background: rgba(var(--ion-color-primary-rgb), 0.12); }
+          .app-feed-icon { flex: 0 0 36px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; color: var(--ion-color-primary, #ff7a59); background: rgba(var(--ion-color-primary-rgb, 255, 122, 89), 0.14); }
+          /* Icon colour by activity type; notes keep the primary colour. */
+          .app-feed-item[data-type=''call''] .app-feed-icon { color: var(--ion-color-success, #2dd36f); background: rgba(var(--ion-color-success-rgb, 45, 211, 111), 0.14); }
+          .app-feed-item[data-type=''email''] .app-feed-icon { color: var(--ion-color-tertiary, #00a4ab); background: rgba(var(--ion-color-tertiary-rgb, 0, 164, 171), 0.14); }
+          .app-feed-item[data-type=''meeting''] .app-feed-icon { color: var(--ion-color-warning, #f5a623); background: rgba(var(--ion-color-warning-rgb, 245, 166, 35), 0.16); }
+          .app-feed-item[data-type=''task''] .app-feed-icon { color: var(--ion-color-secondary, #2d3e50); background: rgba(127, 127, 127, 0.16); }
           .app-feed-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
           .app-feed-title { font-weight: 600; overflow-wrap: anywhere; }
           .app-feed-meta { font-size: 13px; color: var(--app-muted, #516473); overflow-wrap: anywhere; }

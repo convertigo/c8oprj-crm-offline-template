@@ -107,21 +107,27 @@ title: Relations
         ↓OnInput [ngx.components.UIControlEvent-1797939408577]: 
           attrName: (ionInput)
           eventName: ionInput
-          ↓ApplyTextFilter [ngx.components.UICustomAction-1797939409311]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      page.local = page.local || {};
-                      page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
-                      const api = page.router && page.router.sharedObject ? page.router.sharedObject[''relationsGridApi''] : null;
-                      if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
-                      else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
-                      page.tick();
-                      resolve();
-                    } catch (e) { reject(e); }'
+          ↓SearchRows [ngx.components.UIDynamicAction-1797962694919]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:RelationRows",
+               "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
+               "__live": "plain:RelationRows",
+               "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
+               "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''association'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
+               "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''association'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+               "limit": "plain",
+               "skip": "plain"
+              }'
+            comment: 'Live read of associations_by_from, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+            ↓view [ngx.components.UIControlVariable-1797963939728]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''associations_by_from'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797874122009]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -138,12 +144,12 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:translate.instant('Objet source'),field:'fromName',minWidth:230},{headerName:translate.instant('Relation'),field:'label',minWidth:170},{headerName:translate.instant('Type cible'),field:'toType',minWidth:120},{headerName:translate.instant('Cible'),field:'toName',minWidth:200},{headerName:translate.instant('Principale'),field:'primaryLabel',minWidth:110}]
+            - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Objet source''),valueGetter:''data.value.fromName || data.value.fromId || \''\'''',sort:''asc'',minWidth:230},{headerName:translate.instant(''Relation''),valueGetter:''colDef.refData[data.value.label] || data.value.label || \''\'''',refData:{''deal_contact'':translate.instant(''Contact associé''),''deal_primary_company'':translate.instant(''Entreprise principale'')},valueFormatter:''value'',minWidth:170},{headerName:translate.instant(''Type cible''),field:''value.toType'',minWidth:120},{headerName:translate.instant(''Cible''),valueGetter:''data.value.toName || data.value.toId || \''\'''',minWidth:200},{headerName:translate.instant(''Principale''),valueGetter:''data.value.isPrimary ? colDef.refData.yes : \''\'''',refData:{''yes'':translate.instant(''Oui'')},valueFormatter:''value'',minWidth:110}]'
       ↓rowData [ngx.components.UIUseVariable-1797874122013]: 
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[]
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"RelationRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797874122014]: 
         varValue: 
           - xmlizable: 
@@ -153,12 +159,12 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:'infinite'
-      ↓cacheBlockSize [ngx.components.UIUseVariable-1797874122016]: 
+            - MobileSmartSourceType: script:'clientSide'
+      ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1797962693961]: 
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:8
+            - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
       ↓pagination [ngx.components.UIUseVariable-1797874122017]: 
         varValue: 
           - xmlizable: 
@@ -179,55 +185,6 @@ title: Relations
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
-      ↓LoadFullSyncPage [ngx.components.UIControlEvent-1797874122021]: 
-        attrName: (GetRows)
-        eventName: GetRows
-        ↓ReadActivitiesPage [ngx.components.UIDynamicAction-1797874122022]: 
-          beanData: |
-            '{
-             "ionBean": "FullSyncViewAction",
-             "noLoading": "plain:true",
-             "fsview": "plain:CrmHub.crm.crm_core.search_fields",
-             "startkey": "script:[''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
-             "endkey": "script:[''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
-             "limit": "script:1000",
-             "skip": "script:0",
-             "descending": "plain:false"
-            }'
-          comment: Read the search index view (association) with a prefix range on all words.
-          ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797874122023]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const labels = { deal_contact: ''Contact associé'', deal_primary_company: ''Entreprise principale'' };
-                      const byId = {};
-                      for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
-                      const docs = Object.keys(byId).map(function (k) { return byId[k]; });
-                      docs.sort(function (a, b) { return String(a.fromName || '''').localeCompare(String(b.fromName || '''')); });
-                      const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
-                      const page = docs.slice(skip, skip + limit).map(function (d) {
-                        return { fromName: d.fromName || d.fromId || '''', label: labels[d.label] || d.label || '''', toType: d.toType || '''', toName: d.toName || d.toId || '''', primaryLabel: d.isPrimary ? ''Oui'' : '''' };
-                      });
-                      event.successCallback(page, docs.length);
-                      resolve();
-                    } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
-            comment: Return one page of activities to agGrid.
-        ↓CaptureGridApi [ngx.components.UICustomAction-1797874122024]: 
-          actionValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-              - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                →: |
-                  'try {
-                    if (event && event.api) page.router.sharedObject[''relationsGridApi''] = event.api;
-                    else if (event && event.object && event.object.api) page.router.sharedObject[''relationsGridApi''] = event.object.api;
-                    resolve();
-                  } catch (e) { reject(e); }'
-          comment: Store the agGrid API so the filter can reload the grid.
 ↓ActivitiesStyle [ngx.components.UIStyle-1797874122025]: 
   styleContent: 
     - xmlizable: 
@@ -248,3 +205,26 @@ title: Relations
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
           @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
+↓OnEnter [ngx.components.UIPageEvent-1797962691481]: 
+  comment: Live FullSync read of the page.
+  ↓LoadRows [ngx.components.UIDynamicAction-1797962692215]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:RelationRows",
+       "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
+       "__live": "plain:RelationRows",
+       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
+       "limit": "plain",
+       "skip": "plain"
+      }'
+    comment: 'Live read of associations_by_from, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    ↓view [ngx.components.UIControlVariable-1797963938972]: 
+      comment: Replaces the view named in fsview.
+      varValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''associations_by_from'''
