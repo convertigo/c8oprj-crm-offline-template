@@ -3678,6 +3678,12 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
        "Property": "plain:networkOnline",
        "Value": "script:true"
       }'
+    ↓IfSignedIn [ngx.components.UIDynamicAction-1797928523649]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:!!this.router?.sharedObject?.authenticated"}'
+      comment: Start the app-wide sync only for a signed-in user (at startup and each time the network comes back).
+      ↓SyncCrm [ngx.components.UIDynamicAction-1797928523651]: 
+        beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
+        comment: Continuous two-way sync of the CRM documents of the signed-in user (one place for the whole app).
 ↓OnNetworkOffline [ngx.components.UIAppEvent-1797797583663]: 
   appEvent: onNetworkOffline
   comment: 'Network offline: mark the app offline.'

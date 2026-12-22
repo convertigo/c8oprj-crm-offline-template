@@ -1520,153 +1520,150 @@ title: Vue d’ensemble
                     comment: Return one FullSync page to agGrid.
 ↓OnEnter [ngx.components.UIPageEvent-1797838918418]: 
   comment: Sync and load overview data.
-  ↓PullMyData [ngx.components.UIDynamicAction-1797838919116]: 
-    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
-    comment: Sync the local CRM database first.
-    ↓LoadContactKpi [ngx.components.UIDynamicAction-1797838941185]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.contacts_count_by_owner",
-         "reduce": "plain:true",
-         "group": "plain:true"
-        }'
-      ↓StoreLoadContactKpi [ngx.components.UICustomAction-1797838941383]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; page.router.sharedObject.dashboardContactCount = rows.length ? Number(rows[0].value) : 0; page.tick(); resolve(); } catch (e) { reject(e); }'
-    ↓LoadCompanyKpi [ngx.components.UIDynamicAction-1797838980331]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
-         "limit": "script:1"
-        }'
-      ↓StoreLoadCompanyKpi [ngx.components.UICustomAction-1797838980333]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { page.router.sharedObject.dashboardCompanyCount = Number(props.out && props.out.total_rows != null ? props.out.total_rows : 0); page.tick(); resolve(); } catch (e) { reject(e); }'
-    ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839017429]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
-         "reduce": "plain:true",
-         "group": "plain:true",
-         "group_level": "plain:2"
-        }'
-      ↓StoreDealCountKpi [ngx.components.UICustomAction-1797839017431]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; let total = 0, open = 0; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const value = Number(row.value) || 0; total += value; if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value; } page.router.sharedObject.dashboardDealCount = total; page.router.sharedObject.dashboardOpenDeals = open; page.tick(); resolve(); } catch (e) { reject(e); }'
-    ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797839033036]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
-         "reduce": "plain:true",
-         "group": "plain:true",
-         "group_level": "plain:2"
-        }'
-      ↓StoreDealAggregates [ngx.components.UICustomAction-1797839033356]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: |
-                'try {
-                  const t = function (k) { return page.translate.instant(k); };
-                  const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                  const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') };
-                  const colors = { ''stage:new'': ''var(--ion-color-medium, #8a94a6)'', ''stage:qualified'': ''var(--ion-color-tertiary, #00a4ab)'', ''stage:proposal'': ''var(--ion-color-primary, #ff7a59)'', ''stage:negotiation'': ''var(--ion-color-warning, #f5a623)'', ''stage:won'': ''var(--ion-color-success, #2dd36f)'', ''stage:lost'': ''var(--ion-color-danger, #e5484d)'' };
-                  const order = [''stage:new'', ''stage:qualified'', ''stage:proposal'', ''stage:negotiation'', ''stage:won'', ''stage:lost''];
-                  let total = 0;
-                  const byId = {};
-                  for (let i = 0; i < rows.length; i++) {
-                    const row = rows[i] || {};
-                    const key = row.key || [];
-                    const sid = key[1] || '''';
-                    const value = Number(row.value) || 0;
-                    total += value;
-                    byId[sid] = (byId[sid] || 0) + value;
-                  }
-                  const ids = order.filter(function (id) { return byId[id] !== undefined; }).concat(Object.keys(byId).filter(function (id) { return order.indexOf(id) < 0; }));
-                  const stages = ids.map(function (id) {
-                    const v = byId[id];
-                    return { id: id, label: labels[id] || id, total: v, share: total ? Math.round(v / total * 100) : 0, color: colors[id] || ''var(--ion-color-primary, #ff7a59)'' };
-                  });
-                  const max = stages.reduce(function (m, s) { return Math.max(m, Number(s.total) || 0); }, 0);
-                  const so = page.router.sharedObject;
-                  so.dashboardPipelineValue = total;
-                  so.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €'';
-                  so.dashboardPipelineText = stages.length ? stages.map(function (s) { return s.label + '' : '' + s.total.toLocaleString(''fr-FR'') + '' €''; }).join(''\n'') : t(''Aucune donnée'');
-                  so.pipelineStages = stages;
-                  so.pipelineBarMax = max;
-                  page.tick();
-                  resolve();
-                } catch (e) { reject(e); }'
-    ↓LoadRecentActivities [ngx.components.UIDynamicAction-1797839062941]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
-         "include_docs": "plain:true",
-         "limit": "script:8",
-         "descending": "plain:true"
-        }'
-      ↓StoreRecentActivities [ngx.components.UICustomAction-1797839062943]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: |
-                'try {
-                  const t = function (k) { return page.translate.instant(k); };
-                  const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                  const labels = { call: t(''Appel''), email: t(''Email''), meeting: t(''Réunion''), task: t(''Tâche''), note: t(''Note'') };
-                  const icons = { call: ''call-outline'', email: ''mail-outline'', meeting: ''people-outline'', task: ''checkbox-outline'', note: ''document-text-outline'' };
-                  const lang = (page.translate.currentLang || page.translate.defaultLang || ''fr'');
-                  const items = rows.slice(0, 8).map(function (r) {
-                    const d = r.doc || r.value || {};
-                    const key = r.key || [];
-                    const type = d.activityType || '''';
-                    const iso = key[1] ? String(key[1]).substring(0, 10) : '''';
-                    let date = iso;
-                    if (iso) { const dt = new Date(iso + ''T12:00:00''); if (!isNaN(dt.getTime())) date = dt.toLocaleDateString(lang, { day: ''2-digit'', month: ''short'' }); }
-                    const who = String(d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note|Appel|Réunion|Tâche) - /, '''');
-                    return { type: type, icon: icons[type] || ''ellipse-outline'', label: labels[type] || type, who: who, company: d.companyName || '''', date: date };
-                  });
-                  const so = page.router.sharedObject;
-                  so.dashboardRecentItems = items;
-                  so.dashboardRecentText = items.length ? items.map(function (i) { return i.date + '' · '' + i.label + '' · '' + i.who; }).join(''\n'') : t(''Aucune activité'');
-                  page.tick();
-                  resolve();
-                } catch (e) { reject(e); }'
-    ↓LoadUpcomingDeals [ngx.components.UIDynamicAction-1797839069133]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.deals_by_close_date",
-         "limit": "script:6"
-        }'
-      ↓StoreUpcomingDeals [ngx.components.UICustomAction-1797839069135]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const lines = rows.slice(0, 6).map(function (r) { const d = r.value || {}; const key = r.key || []; return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €''; }); page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : page.translate.instant(''Aucun deal à venir''); page.tick(); resolve(); } catch (e) { reject(e); }'
+  ↓LoadContactKpi [ngx.components.UIDynamicAction-1797838941185]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.contacts_count_by_owner",
+       "reduce": "plain:true",
+       "group": "plain:true"
+      }'
+    ↓StoreLoadContactKpi [ngx.components.UICustomAction-1797838941383]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; page.router.sharedObject.dashboardContactCount = rows.length ? Number(rows[0].value) : 0; page.tick(); resolve(); } catch (e) { reject(e); }'
+  ↓LoadCompanyKpi [ngx.components.UIDynamicAction-1797838980331]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+       "limit": "script:1"
+      }'
+    ↓StoreLoadCompanyKpi [ngx.components.UICustomAction-1797838980333]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: 'try { page.router.sharedObject.dashboardCompanyCount = Number(props.out && props.out.total_rows != null ? props.out.total_rows : 0); page.tick(); resolve(); } catch (e) { reject(e); }'
+  ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839017429]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
+       "reduce": "plain:true",
+       "group": "plain:true",
+       "group_level": "plain:2"
+      }'
+    ↓StoreDealCountKpi [ngx.components.UICustomAction-1797839017431]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; let total = 0, open = 0; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const value = Number(row.value) || 0; total += value; if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value; } page.router.sharedObject.dashboardDealCount = total; page.router.sharedObject.dashboardOpenDeals = open; page.tick(); resolve(); } catch (e) { reject(e); }'
+  ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797839033036]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
+       "reduce": "plain:true",
+       "group": "plain:true",
+       "group_level": "plain:2"
+      }'
+    ↓StoreDealAggregates [ngx.components.UICustomAction-1797839033356]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: |
+              'try {
+                const t = function (k) { return page.translate.instant(k); };
+                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') };
+                const colors = { ''stage:new'': ''var(--ion-color-medium, #8a94a6)'', ''stage:qualified'': ''var(--ion-color-tertiary, #00a4ab)'', ''stage:proposal'': ''var(--ion-color-primary, #ff7a59)'', ''stage:negotiation'': ''var(--ion-color-warning, #f5a623)'', ''stage:won'': ''var(--ion-color-success, #2dd36f)'', ''stage:lost'': ''var(--ion-color-danger, #e5484d)'' };
+                const order = [''stage:new'', ''stage:qualified'', ''stage:proposal'', ''stage:negotiation'', ''stage:won'', ''stage:lost''];
+                let total = 0;
+                const byId = {};
+                for (let i = 0; i < rows.length; i++) {
+                  const row = rows[i] || {};
+                  const key = row.key || [];
+                  const sid = key[1] || '''';
+                  const value = Number(row.value) || 0;
+                  total += value;
+                  byId[sid] = (byId[sid] || 0) + value;
+                }
+                const ids = order.filter(function (id) { return byId[id] !== undefined; }).concat(Object.keys(byId).filter(function (id) { return order.indexOf(id) < 0; }));
+                const stages = ids.map(function (id) {
+                  const v = byId[id];
+                  return { id: id, label: labels[id] || id, total: v, share: total ? Math.round(v / total * 100) : 0, color: colors[id] || ''var(--ion-color-primary, #ff7a59)'' };
+                });
+                const max = stages.reduce(function (m, s) { return Math.max(m, Number(s.total) || 0); }, 0);
+                const so = page.router.sharedObject;
+                so.dashboardPipelineValue = total;
+                so.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €'';
+                so.dashboardPipelineText = stages.length ? stages.map(function (s) { return s.label + '' : '' + s.total.toLocaleString(''fr-FR'') + '' €''; }).join(''\n'') : t(''Aucune donnée'');
+                so.pipelineStages = stages;
+                so.pipelineBarMax = max;
+                page.tick();
+                resolve();
+              } catch (e) { reject(e); }'
+  ↓LoadRecentActivities [ngx.components.UIDynamicAction-1797839062941]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+       "include_docs": "plain:true",
+       "limit": "script:8",
+       "descending": "plain:true"
+      }'
+    ↓StoreRecentActivities [ngx.components.UICustomAction-1797839062943]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: |
+              'try {
+                const t = function (k) { return page.translate.instant(k); };
+                const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
+                const labels = { call: t(''Appel''), email: t(''Email''), meeting: t(''Réunion''), task: t(''Tâche''), note: t(''Note'') };
+                const icons = { call: ''call-outline'', email: ''mail-outline'', meeting: ''people-outline'', task: ''checkbox-outline'', note: ''document-text-outline'' };
+                const lang = (page.translate.currentLang || page.translate.defaultLang || ''fr'');
+                const items = rows.slice(0, 8).map(function (r) {
+                  const d = r.doc || r.value || {};
+                  const key = r.key || [];
+                  const type = d.activityType || '''';
+                  const iso = key[1] ? String(key[1]).substring(0, 10) : '''';
+                  let date = iso;
+                  if (iso) { const dt = new Date(iso + ''T12:00:00''); if (!isNaN(dt.getTime())) date = dt.toLocaleDateString(lang, { day: ''2-digit'', month: ''short'' }); }
+                  const who = String(d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note|Appel|Réunion|Tâche) - /, '''');
+                  return { type: type, icon: icons[type] || ''ellipse-outline'', label: labels[type] || type, who: who, company: d.companyName || '''', date: date };
+                });
+                const so = page.router.sharedObject;
+                so.dashboardRecentItems = items;
+                so.dashboardRecentText = items.length ? items.map(function (i) { return i.date + '' · '' + i.label + '' · '' + i.who; }).join(''\n'') : t(''Aucune activité'');
+                page.tick();
+                resolve();
+              } catch (e) { reject(e); }'
+  ↓LoadUpcomingDeals [ngx.components.UIDynamicAction-1797839069133]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.deals_by_close_date",
+       "limit": "script:6"
+      }'
+    ↓StoreUpcomingDeals [ngx.components.UICustomAction-1797839069135]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const lines = rows.slice(0, 6).map(function (r) { const d = r.value || {}; const key = r.key || []; return (key[0] || '''') + '' · '' + (d.name || '''') + '' · '' + (Number(d.amount) || 0).toLocaleString(''fr-FR'') + '' €''; }); page.router.sharedObject.dashboardUpcomingText = lines.length ? lines.join(''\n'') : page.translate.instant(''Aucun deal à venir''); page.tick(); resolve(); } catch (e) { reject(e); }'
 ↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
   styleContent: 
     - xmlizable: 

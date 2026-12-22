@@ -307,8 +307,3 @@ title: Support
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
           @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
-↓OnEnter [ngx.components.UIPageEvent-1797873943020]: 
-  comment: Sync activities before loading their pages.
-  ↓PullMyData [ngx.components.UIDynamicAction-1797873943021]: 
-    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
-    comment: Sync the local CRM database first.

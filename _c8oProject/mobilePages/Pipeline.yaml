@@ -562,38 +562,35 @@ title: Pipeline commercial
                 comment: Return one page of opportunities to agGrid.
 ↓OnEnter [ngx.components.UIPageEvent-1797839445566]: 
   comment: Load pipeline KPIs and stage bars from local FullSync views.
-  ↓PullMyData [ngx.components.UIDynamicAction-1797839446264]: 
-    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
-    comment: Sync the local CRM database first.
-    ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839446978]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
-         "reduce": "plain:true",
-         "group": "plain:true",
-         "group_level": "plain:2"
-        }'
-      ↓StoreDealCountKpi [ngx.components.UICustomAction-1797839446980]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; let total = 0, open = 0; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const value = Number(row.value) || 0; total += value; if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value; } page.router.sharedObject.dashboardDealCount = total; page.router.sharedObject.dashboardOpenDeals = open; page.tick(); resolve(); } catch (e) { reject(e); }'
-    ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797839446982]: 
-      beanData: |
-        '{
-         "ionBean": "FullSyncViewAction",
-         "noLoading": "plain:true",
-         "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
-         "reduce": "plain:true",
-         "group": "plain:true",
-         "group_level": "plain:2"
-        }'
-      ↓StoreDealAggregates [ngx.components.UICustomAction-1797839446984]: 
-        actionValue: 
-          - xmlizable: 
-            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-            - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const t = function (k) { return page.translate.instant(k); }; const rows = (props.out && props.out.rows) ? props.out.rows : []; const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') }; const order = [t(''Nouveau''), t(''Qualifié''), t(''Proposition''), t(''Négociation''), t(''Gagné''), t(''Perdu'')]; let total = 0, weighted = 0; const groups = {}; const probabilities = { ''stage:new'': 10, ''stage:qualified'': 25, ''stage:proposal'': 50, ''stage:negotiation'': 70, ''stage:won'': 100, ''stage:lost'': 0 }; const stages = []; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const label = labels[sid] || sid; const value = Number(row.value) || 0; total += value; weighted += value * ((probabilities[sid] || 0) / 100); groups[label] = value; stages.push({ id: sid, label: label, total: value }); } const lines = []; for (let i = 0; i < order.length; i++) { const label = order[i]; if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €''); } const max = stages.reduce((m, s) => Math.max(m, Number(s.total) || 0), 0); page.router.sharedObject.dashboardPipelineValue = total; page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardWeightedDisplay = weighted.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : t(''Aucune donnée''); page.router.sharedObject.pipelineStages = stages; page.router.sharedObject.pipelineBarMax = max; page.tick(); resolve(); } catch (e) { reject(e); }'
+  ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839446978]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.deals_all_count_by_stage",
+       "reduce": "plain:true",
+       "group": "plain:true",
+       "group_level": "plain:2"
+      }'
+    ↓StoreDealCountKpi [ngx.components.UICustomAction-1797839446980]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; let total = 0, open = 0; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const value = Number(row.value) || 0; total += value; if (sid !== ''stage:won'' && sid !== ''stage:lost'') open += value; } page.router.sharedObject.dashboardDealCount = total; page.router.sharedObject.dashboardOpenDeals = open; page.tick(); resolve(); } catch (e) { reject(e); }'
+  ↓LoadDealAggregates [ngx.components.UIDynamicAction-1797839446982]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.deals_all_sum_by_stage",
+       "reduce": "plain:true",
+       "group": "plain:true",
+       "group_level": "plain:2"
+      }'
+    ↓StoreDealAggregates [ngx.components.UICustomAction-1797839446984]: 
+      actionValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: 'try { const t = function (k) { return page.translate.instant(k); }; const rows = (props.out && props.out.rows) ? props.out.rows : []; const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') }; const order = [t(''Nouveau''), t(''Qualifié''), t(''Proposition''), t(''Négociation''), t(''Gagné''), t(''Perdu'')]; let total = 0, weighted = 0; const groups = {}; const probabilities = { ''stage:new'': 10, ''stage:qualified'': 25, ''stage:proposal'': 50, ''stage:negotiation'': 70, ''stage:won'': 100, ''stage:lost'': 0 }; const stages = []; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const label = labels[sid] || sid; const value = Number(row.value) || 0; total += value; weighted += value * ((probabilities[sid] || 0) / 100); groups[label] = value; stages.push({ id: sid, label: label, total: value }); } const lines = []; for (let i = 0; i < order.length; i++) { const label = order[i]; if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €''); } const max = stages.reduce((m, s) => Math.max(m, Number(s.total) || 0), 0); page.router.sharedObject.dashboardPipelineValue = total; page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardWeightedDisplay = weighted.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : t(''Aucune donnée''); page.router.sharedObject.pipelineStages = stages; page.router.sharedObject.pipelineBarMax = max; page.tick(); resolve(); } catch (e) { reject(e); }'
