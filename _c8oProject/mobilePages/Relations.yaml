@@ -76,6 +76,52 @@ title: Relations
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:app-header-actions
+  ↓Filters [ngx.components.UIDynamicElement-1797939397587]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1797939397589]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-filters
+    ↓FiSearch [ngx.components.UIDynamicElement-1797939397591]: 
+      beanData: '{"ionBean":"FormItem"}'
+      tagName: ion-item
+      ↓Class [ngx.components.UIAttribute-1797939397593]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-filter app-filter-search
+      ↓InSearch [ngx.components.UIDynamicElement-1797939397595]: 
+        beanData: |
+          '{
+           "ionBean": "Input",
+           "ControlName": "plain:relationsSearch",
+           "DoubleBinding": "script:local.textFilter",
+           "Label": "plain:Rechercher",
+           "LabelPlacement": "plain:stacked"
+          }'
+        tagName: ion-input
+        ↓OnInput [ngx.components.UIControlEvent-1797939408577]: 
+          attrName: (ionInput)
+          eventName: ionInput
+          ↓ApplyTextFilter [ngx.components.UICustomAction-1797939409311]: 
+            actionValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                  →: |
+                    'try {
+                      page.local = page.local || {};
+                      page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
+                      const api = page.router && page.router.sharedObject ? page.router.sharedObject[''relationsGridApi''] : null;
+                      if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
+                      else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
+                      page.tick();
+                      resolve();
+                    } catch (e) { reject(e); }'
   ↓RecGridBox [ngx.components.UIDynamicElement-1797874122009]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -141,12 +187,14 @@ title: Relations
             '{
              "ionBean": "FullSyncViewAction",
              "noLoading": "plain:true",
-             "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
-             "limit": "script:Number(event?.limit ?? 8)",
-             "skip": "script:Number(event?.skip ?? 0)",
+             "fsview": "plain:CrmHub.crm.crm_core.search_fields",
+             "startkey": "script:[''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
+             "endkey": "script:[''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
+             "limit": "script:1000",
+             "skip": "script:0",
              "descending": "plain:false"
             }'
-          comment: Read one page of activities.
+          comment: Read the search index view (association) with a prefix range on all words.
           ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797874122023]: 
             actionValue: 
               - xmlizable: 
@@ -154,28 +202,19 @@ title: Relations
                 - com.twinsoft.convertigo.beans.common.FormatedContent: 
                   →: |
                     'try {
-                      const t = function (k) { return page.translate.instant(k); };
                       const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const labels = { deal_contact: t(''Contact associé''), deal_primary_company: t(''Entreprise principale'') };
-                      const types = { contact: t(''Contact''), company: t(''Entreprise''), deal: t(''Opportunité'') };
-                      const mapped = rows.map(function (r) {
-                        const d = r.value || {};
-                        const key = r.key || [];
-                        return {
-                          fromName: d.fromName || key[1] || '''',
-                          label: labels[d.label] || d.label || '''',
-                          toType: types[d.toType] || d.toType || '''',
-                          toName: d.toName || d.toId || '''',
-                          primaryLabel: d.isPrimary ? t(''Oui'') : ''''
-                        };
+                      const labels = { deal_contact: ''Contact associé'', deal_primary_company: ''Entreprise principale'' };
+                      const byId = {};
+                      for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
+                      const docs = Object.keys(byId).map(function (k) { return byId[k]; });
+                      docs.sort(function (a, b) { return String(a.fromName || '''').localeCompare(String(b.fromName || '''')); });
+                      const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
+                      const page = docs.slice(skip, skip + limit).map(function (d) {
+                        return { fromName: d.fromName || d.fromId || '''', label: labels[d.label] || d.label || '''', toType: d.toType || '''', toName: d.toName || d.toId || '''', primaryLabel: d.isPrimary ? ''Oui'' : '''' };
                       });
-                      const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
-                      event.successCallback(mapped, total);
+                      event.successCallback(page, docs.length);
                       resolve();
-                    } catch (e) {
-                      try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
-                      reject(e);
-                    }'
+                    } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
             comment: Return one page of activities to agGrid.
         ↓CaptureGridApi [ngx.components.UICustomAction-1797874122024]: 
           actionValue: 
@@ -184,8 +223,8 @@ title: Relations
               - com.twinsoft.convertigo.beans.common.FormatedContent: 
                 →: |
                   'try {
-                    if (event && event.api) page.router.sharedObject.activitiesGridApi = event.api;
-                    else if (event && event.object && event.object.api) page.router.sharedObject.activitiesGridApi = event.object.api;
+                    if (event && event.api) page.router.sharedObject[''relationsGridApi''] = event.api;
+                    else if (event && event.object && event.object.api) page.router.sharedObject[''relationsGridApi''] = event.object.api;
                     resolve();
                   } catch (e) { reject(e); }'
           comment: Store the agGrid API so the filter can reload the grid.

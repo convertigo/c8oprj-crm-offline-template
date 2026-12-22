@@ -1,10 +1,26 @@
 
 # ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/core/images/project_color_16x16.png?raw=true "Project") CrmHub
 
-Convertigo NGX builder Project
+CrmHub - a HubSpot-inspired CRM demo built with the Convertigo NGX builder.
+
+Data: local FullSync database 'crm' (design document 'crm_core') replicated to the device, with an ACL filter per owner. Demo data is seeded by the private sequence init_crm (call it with reset=true to rebuild).
+
+Objects: companies, contacts, deals (two pipelines: sales and renewal), activities (call, email, meeting, task, note), tickets (service pipeline), products, plus typed associations and line items stored on the deal documents.
+
+Pages: SignIn (lib_UserManager LoginComponent), Overview (single HubSpot-like home: KPI cards, pipeline summary, recent activities, companies master-detail, contacts), Pipeline (deal KPIs, deals by stage, line items per deal), Activities (grid and company filter), Tickets, Catalogue, Tasks and Relations.
+
+Conventions: app-kpi cards with a page style for the KPI look, 16px vertical rhythm between blocks, one menu entry per page with a base Ionicons icon name, French UI copy translated through the en/fr/es/it dictionaries, page-specific styles kept on the page.
 
 <details><summary><span style="color:DarkGoldenRod"><i>References</i></span></summary><blockquote><p>
 
+
+<details><summary><b>(page</b></summary><blockquote><p>
+
+
+## ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/references/images/ProjectSchemaReference_16x16.png?raw=true "ProjectSchemaReference") (page
+
+
+</p></blockquote></details>
 
 <details><summary><b>lib_ExtendedComponents_ui_ngx</b></summary><blockquote><p>
 
@@ -169,12 +185,20 @@ Describes the mobile application global properties
 Activity timeline from local FullSync views.
 </p></blockquote></details>
 
-<details><summary><b>Dashboard</b> : CRM dashboard: KPI, pipeline and recent activities from the local FullSync views</summary><blockquote><p>
+<details><summary><b>ActivityForm</b> : Create / edit / delete one activity (pilot for the other document types)</summary><blockquote><p>
 
 
-### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") Dashboard
+### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") ActivityForm
 
-CRM dashboard: KPI, pipeline and recent activities from the local FullSync views.
+Create / edit / delete one activity (pilot for the other document types).
+</p></blockquote></details>
+
+<details><summary><b>Catalogue</b> : Catalogue produits (objet product)</summary><blockquote><p>
+
+
+### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") Catalogue
+
+Catalogue produits (objet product).
 </p></blockquote></details>
 
 <details><summary><b>Overview</b> : HubSpot-like overview with section buttons and local FullSync data</summary><blockquote><p>
@@ -193,12 +217,36 @@ HubSpot-like overview with section buttons and local FullSync data.
 Sales pipeline with stage bars and opportunities from local FullSync views.
 </p></blockquote></details>
 
+<details><summary><b>Relations</b> : Associations typées entre objets CRM</summary><blockquote><p>
+
+
+### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") Relations
+
+Associations typées entre objets CRM.
+</p></blockquote></details>
+
 <details><summary><b>SignIn</b> : Sign in page backed by lib_UserManager LoginComponent</summary><blockquote><p>
 
 
 ### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") SignIn
 
 Sign in page backed by lib_UserManager LoginComponent.
+</p></blockquote></details>
+
+<details><summary><b>Tasks</b> : Tâches (activités de type task) par statut et échéance</summary><blockquote><p>
+
+
+### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") Tasks
+
+Tâches (activités de type task) par statut et échéance.
+</p></blockquote></details>
+
+<details><summary><b>Tickets</b> : Tickets de support (objet ticket, pipeline service)</summary><blockquote><p>
+
+
+### ![](https://github.com/convertigo/convertigo/blob/develop/engine/src/com/twinsoft/convertigo/beans/ngx/components/images/pagecomponent_color_16x16.png?raw=true "PageComponent") Tickets
+
+Tickets de support (objet ticket, pipeline service).
 </p></blockquote></details>
 </p></blockquote></details>
 

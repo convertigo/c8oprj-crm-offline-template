@@ -3,7 +3,15 @@
 
 # CrmHub
 
-Convertigo NGX builder Project
+CrmHub - a HubSpot-inspired CRM demo built with the Convertigo NGX builder.
+
+Data: local FullSync database 'crm' (design document 'crm_core') replicated to the device, with an ACL filter per owner. Demo data is seeded by the private sequence init_crm (call it with reset=true to rebuild).
+
+Objects: companies, contacts, deals (two pipelines: sales and renewal), activities (call, email, meeting, task, note), tickets (service pipeline), products, plus typed associations and line items stored on the deal documents.
+
+Pages: SignIn (lib_UserManager LoginComponent), Overview (single HubSpot-like home: KPI cards, pipeline summary, recent activities, companies master-detail, contacts), Pipeline (deal KPIs, deals by stage, line items per deal), Activities (grid and company filter), Tickets, Catalogue, Tasks and Relations.
+
+Conventions: app-kpi cards with a page style for the KPI look, 16px vertical rhythm between blocks, one menu entry per page with a base Ionicons icon name, French UI copy translated through the en/fr/es/it dictionaries, page-specific styles kept on the page.
 
 
 For more technical informations : [documentation](./project.md)
@@ -12,10 +20,14 @@ For more technical informations : [documentation](./project.md)
 - [Mobile Application](#mobile-application)
     - [Pages](#pages)
         - [Activities](#activities)
-        - [Dashboard](#dashboard)
+        - [ActivityForm](#activityform)
+        - [Catalogue](#catalogue)
         - [Overview](#overview)
         - [Pipeline](#pipeline)
+        - [Relations](#relations)
         - [SignIn](#signin)
+        - [Tasks](#tasks)
+        - [Tickets](#tickets)
     - [Shared Components](#shared-components)
         - [AppHeader](#appheader)
 
@@ -56,9 +68,13 @@ Describes the mobile application global properties
 
 Activity timeline from local FullSync views.
 
-#### Dashboard
+#### ActivityForm
 
-CRM dashboard: KPI, pipeline and recent activities from the local FullSync views.
+Create / edit / delete one activity (pilot for the other document types).
+
+#### Catalogue
+
+Catalogue produits (objet product).
 
 #### Overview
 
@@ -68,9 +84,21 @@ HubSpot-like overview with section buttons and local FullSync data.
 
 Sales pipeline with stage bars and opportunities from local FullSync views.
 
+#### Relations
+
+Associations typées entre objets CRM.
+
 #### SignIn
 
 Sign in page backed by lib_UserManager LoginComponent.
+
+#### Tasks
+
+Tâches (activités de type task) par statut et échéance.
+
+#### Tickets
+
+Tickets de support (objet ticket, pipeline service).
 
 ### Shared Components
 

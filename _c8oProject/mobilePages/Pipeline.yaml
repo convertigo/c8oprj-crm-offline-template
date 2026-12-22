@@ -296,6 +296,52 @@ title: Pipeline commercial
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:Estimation pondérée
+  ↓Filters [ngx.components.UIDynamicElement-1797939399293]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1797939399295]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-filters
+    ↓FiSearch [ngx.components.UIDynamicElement-1797939399297]: 
+      beanData: '{"ionBean":"FormItem"}'
+      tagName: ion-item
+      ↓Class [ngx.components.UIAttribute-1797939399299]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-filter app-filter-search
+      ↓InSearch [ngx.components.UIDynamicElement-1797939399301]: 
+        beanData: |
+          '{
+           "ionBean": "Input",
+           "ControlName": "plain:pipelineSearch",
+           "DoubleBinding": "script:local.textFilter",
+           "Label": "plain:Rechercher",
+           "LabelPlacement": "plain:stacked"
+          }'
+        tagName: ion-input
+        ↓OnInput [ngx.components.UIControlEvent-1797939411009]: 
+          attrName: (ionInput)
+          eventName: ionInput
+          ↓ApplyTextFilter [ngx.components.UICustomAction-1797939411743]: 
+            actionValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                  →: |
+                    'try {
+                      page.local = page.local || {};
+                      page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
+                      const api = page.router && page.router.sharedObject ? page.router.sharedObject[''pipelineGridApi''] : null;
+                      if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
+                      else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
+                      page.tick();
+                      resolve();
+                    } catch (e) { reject(e); }'
   ↓Sections [ngx.components.UIDynamicElement-1797838447177]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -510,12 +556,14 @@ title: Pipeline commercial
                 '{
                  "ionBean": "FullSyncViewAction",
                  "noLoading": "plain:true",
-                 "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
-                 "include_docs": "plain:true",
-                 "limit": "script:Number(event?.limit ?? 10)",
-                 "skip": "script:Number(event?.skip ?? 0)"
+                 "fsview": "plain:CrmHub.crm.crm_core.search_fields",
+                 "startkey": "script:[''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
+                 "endkey": "script:[''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
+                 "limit": "script:1000",
+                 "skip": "script:0",
+                 "descending": "plain:false"
                 }'
-              comment: Read one page of opportunities.
+              comment: Read the search index view (deal) with a prefix range on all words.
               ↓ApplyDealsPage [ngx.components.UICustomAction-1797838461480]: 
                 actionValue: 
                   - xmlizable: 
@@ -523,43 +571,37 @@ title: Pipeline commercial
                     - com.twinsoft.convertigo.beans.common.FormatedContent: 
                       →: |
                         'try {
-                          const t = function (k) { return page.translate.instant(k); };
                           const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                          const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') };
-                          const mapped = rows.map(function (r) {
-                            const d = r.doc || r.value || {};
-                            const key = r.key || [];
-                            const sid = key[1] || d.stageId || ''other'';
+                          const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' };
+                          const byId = {};
+                          for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
+                          const docs = Object.keys(byId).map(function (k) { return byId[k]; });
+                          docs.sort(function (a, b) { return String(b.closeDate || '''').localeCompare(String(a.closeDate || '''')); });
+                          const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
+                          const page = docs.slice(skip, skip + limit).map(function (d) {
                             const lines = Array.isArray(d.lines) ? d.lines : [];
                             const assoc = Array.isArray(d.associations) ? d.associations : [];
                             const amount = Number(d.linesTotal != null ? d.linesTotal : (d.amount || 0)) || 0;
                             const contacts = [];
-                            let company = '''';
-                            for (let i = 0; i < assoc.length; i++) {
-                              const a = assoc[i] || {};
-                              if (a.toType === ''contact'') contacts.push(a.toName || a.toId);
-                              if (a.toType === ''company'' && a.isPrimary) company = a.toName || a.toId;
-                            }
-                            return {
-                              name: d.name || '''',
-                              stage: labels[sid] || sid,
-                              amount: amount,
-                              amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'',
-                              closeDate: key[2] || '''',
-                              linesLabel: lines.length ? (lines.length + '' '' + (lines.length > 1 ? t(''lignes'') : t(''ligne''))) : ''—'',
-                              linesTotalDisplay: lines.length ? amount.toLocaleString(''fr-FR'') + '' €'' : ''—'',
-                              contactsLabel: contacts.length ? contacts.join('', '') : ''—'',
-                              companyLabel: company || ''—''
-                            };
+                            let company = d.companyName || '''';
+                            for (let i = 0; i < assoc.length; i++) { const a = assoc[i] || {}; if (a.toType === ''contact'') contacts.push(a.toName || a.toId); if (a.toType === ''company'' && a.isPrimary) company = a.toName || a.toId || company; }
+                            return { name: d.name || '''', stage: labels[d.stageId] || d.stageId || '''', amount: amount, amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'', closeDate: d.closeDate || '''', linesLabel: lines.length ? (lines.length + (lines.length > 1 ? '' lignes'' : '' ligne'')) : ''—'', linesTotalDisplay: lines.length ? amount.toLocaleString(''fr-FR'') + '' €'' : ''—'', contactsLabel: contacts.length ? contacts.join('', '') : ''—'', companyLabel: company || ''—'' };
                           });
-                          const total = Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
-                          event.successCallback(mapped, total);
+                          event.successCallback(page, docs.length);
                           resolve();
-                        } catch (e) {
-                          try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
-                          reject(e);
-                        }'
+                        } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
                 comment: Return one page of opportunities to agGrid.
+            ↓CaptureGridApi [ngx.components.UICustomAction-1797939413847]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      'try {
+                        if (event && event.api) page.router.sharedObject[''pipelineGridApi''] = event.api;
+                        else if (event && event.object && event.object.api) page.router.sharedObject[''pipelineGridApi''] = event.object.api;
+                        resolve();
+                      } catch (e) { reject(e); }'
 ↓OnEnter [ngx.components.UIPageEvent-1797839445566]: 
   comment: Load pipeline KPIs and stage bars from local FullSync views.
   ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839446978]: 

@@ -90,6 +90,24 @@ title: Support
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:Nouveau ticket
+        ↓OnClick [ngx.components.UIControlEvent-1797930441070]: 
+          ↓NewTicket [ngx.components.UICustomAction-1797930441804]: 
+            actionValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                  →: |
+                    'try {
+                      page.router.sharedObject = page.router.sharedObject || {};
+                      page.router.sharedObject.formType = ''ticket'';
+                      page.router.sharedObject.formRecord = null;
+                      page.local.formType = ''ticket'';
+                      page.tick();
+                      resolve();
+                    } catch (e) { reject(e); }'
+            ↓OpenForm [ngx.components.UIDynamicAction-1797930442554]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/record-form"}'
+              comment: Open the ticket form.
   ↓Filters [ngx.components.UIDynamicElement-1797873942992]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -115,53 +133,29 @@ title: Support
             '{
              "ionBean": "Input",
              "ControlName": "plain:filterCompanyId",
-             "DoubleBinding": "script:local?.filterCompanyId",
-             "Label": "script:''Entreprise'' | translate",
+             "DoubleBinding": "script:local.textFilter",
+             "Label": "plain:Rechercher",
              "LabelPlacement": "plain:stacked"
             }'
           tagName: ion-input
-      ↓BtnFilter [ngx.components.UIDynamicElement-1797873942998]: 
-        beanData: '{"ionBean":"Button"}'
-        tagName: ion-button
-        ↓Text [ngx.components.UIText-1797873942999]: 
-          i18n: true
-          textValue: 
-            - xmlizable: 
-              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:Filtrer
-        ↓OnClick [ngx.components.UIControlEvent-1797873943000]: 
-          ↓LookupCompany [ngx.components.UIDynamicAction-1797873943001]: 
-            beanData: |
-              '{
-               "ionBean": "FullSyncViewAction",
-               "noLoading": "plain:true",
-               "fsview": "plain:CrmHub.crm.crm_core.companies_by_name",
-               "include_docs": "plain:true",
-               "limit": "script:1",
-               "keys": "script:[String(page.local?.filterCompanyId ?? '''').trim().toLowerCase()]"
-              }'
-            comment: Resolve the typed company name to its document id.
-            ↓ApplyCompanyFilter [ngx.components.UICustomAction-1797873943002]: 
+          ↓OnInput [ngx.components.UIControlEvent-1797938744588]: 
+            attrName: (ionInput)
+            eventName: ionInput
+            ↓ApplyTextFilter [ngx.components.UICustomAction-1797938745322]: 
               actionValue: 
                 - xmlizable: 
                   - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
                   - com.twinsoft.convertigo.beans.common.FormatedContent: 
                     →: |
                       'try {
-                        const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                        const first = rows.length ? rows[0] : null;
-                        const doc = first && first.doc ? first.doc : null;
-                        const typed = String(page.local?.filterCompanyId ?? '''').trim();
-                        const id = doc && (doc._id || doc.id) ? (doc._id || doc.id) : '''';
                         page.local = page.local || {};
-                        page.local.filterCompanyKey = typed === '''' ? '''' : (id || ''__none__'');
-                        const api = page.router?.sharedObject?.activitiesGridApi;
+                        page.local.textFilter = String((event && event.detail && event.detail.value) || '''').trim();
+                        const api = page.router && page.router.sharedObject ? page.router.sharedObject.ticketsGridApi : null;
                         if (api && typeof api.purgeInfiniteCache === ''function'') api.purgeInfiniteCache();
                         else if (api && typeof api.refreshInfiniteCache === ''function'') api.refreshInfiniteCache();
                         page.tick();
                         resolve();
                       } catch (e) { reject(e); }'
-              comment: Store the company key and reload the grid.
   ↓RecGridBox [ngx.components.UIDynamicElement-1797873943003]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -227,15 +221,14 @@ title: Support
             '{
              "ionBean": "FullSyncViewAction",
              "noLoading": "plain:true",
-             "fsview": "script:(page.local?.filterCompanyKey ? ''CrmHub.crm.crm_core.tickets_by_company'' : ''CrmHub.crm.crm_core.tickets_by_stage'')",
-             "include_docs": "plain:true",
-             "startkey": "script:(page.local?.filterCompanyKey ? [page.local.filterCompanyKey, {}] : undefined)",
-             "endkey": "script:(page.local?.filterCompanyKey ? [page.local.filterCompanyKey] : undefined)",
-             "limit": "script:Number(event?.limit ?? 8)",
-             "skip": "script:Number(event?.skip ?? 0)",
-             "descending": "plain:true"
+             "fsview": "plain:CrmHub.crm.crm_core.search_fields",
+             "startkey": "script:[''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()]",
+             "endkey": "script:[''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0'']",
+             "limit": "script:1000",
+             "skip": "script:0",
+             "descending": "plain:false"
             }'
-          comment: Read one page of activities.
+          comment: Read the search index view (ticket) with a prefix range on all words.
           ↓ApplyActivitiesPage [ngx.components.UICustomAction-1797873943017]: 
             actionValue: 
               - xmlizable: 
@@ -243,37 +236,21 @@ title: Support
                 - com.twinsoft.convertigo.beans.common.FormatedContent: 
                   →: |
                     'try {
-                      const t = function (k) { return page.translate.instant(k); };
                       const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const stages = { ''stage:t_new'': t(''Nouveau''), ''stage:t_pending'': t(''En cours''), ''stage:t_resolved'': t(''Résolu''), ''stage:t_closed'': t(''Fermé'') };
-                      const statuses = { open: t(''À traiter''), resolved: t(''Résolu''), closed: t(''Fermé'') };
-                      const prios = { low: t(''Basse''), normal: t(''Normale''), high: t(''Haute''), urgent: t(''Urgente'') };
-                      const mapped = rows.map(function (r) {
-                        const d = r.doc || r.value || {};
-                        const key = r.key || [];
-                        return {
-                          subject: d.subject || '''',
-                          companyName: d.companyName || '''',
-                          stageLabel: stages[d.stageId || key[1]] || (d.stageId || ''''),
-                          statusLabel: statuses[d.status] || (d.status || ''''),
-                          priorityLabel: prios[d.priority] || (d.priority || ''''),
-                          createdAt: String(d.createdAt || key[2] || '''').substring(0, 10),
-                          dueAt: d.dueAt || '''',
-                          owner: d.ownerId || ''''
-                        };
+                      const stages = { ''stage:t_new'': ''Nouveau'', ''stage:t_pending'': ''En cours'', ''stage:t_resolved'': ''Résolu'', ''stage:t_closed'': ''Fermé'' };
+                      const statuses = { open: ''À traiter'', resolved: ''Résolu'', closed: ''Fermé'' };
+                      const prios = { low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'' };
+                      const byId = {};
+                      for (let i = 0; i < rows.length; i++) { const d = (rows[i] && rows[i].value) || null; if (d && d._id) byId[d._id] = d; }
+                      const docs = Object.keys(byId).map(function (k) { return byId[k]; });
+                      docs.sort(function (a, b) { return String(b.createdAt || '''').localeCompare(String(a.createdAt || '''')); });
+                      const skip = Number(event?.skip ?? 0), limit = Number(event?.limit ?? 8);
+                      const page = docs.slice(skip, skip + limit).map(function (d) {
+                        return { subject: d.subject || '''', companyName: d.companyName || '''', stageLabel: stages[d.stageId] || (d.stageId || ''''), statusLabel: statuses[d.status] || (d.status || ''''), priorityLabel: prios[d.priority] || (d.priority || ''''), createdAt: String(d.createdAt || '''').substring(0, 10), dueAt: d.dueAt || '''', owner: d.ownerId || '''' };
                       });
-                      const limit = Number(event?.limit ?? 8);
-                      const skip = Number(event?.skip ?? 0);
-                      const filtered = !!(page.local && page.local.filterCompanyKey);
-                      const total = filtered
-                        ? (rows.length < limit ? skip + rows.length : -1)
-                        : Number(props.out && props.out.total_rows != null ? props.out.total_rows : mapped.length);
-                      event.successCallback(mapped, total);
+                      event.successCallback(page, docs.length);
                       resolve();
-                    } catch (e) {
-                      try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {}
-                      reject(e);
-                    }'
+                    } catch (e) { try { if (event && typeof event.failCallback === ''function'') event.failCallback(); } catch (ignored) {} reject(e); }'
             comment: Return one page of activities to agGrid.
         ↓CaptureGridApi [ngx.components.UICustomAction-1797873943018]: 
           actionValue: 
@@ -282,8 +259,8 @@ title: Support
               - com.twinsoft.convertigo.beans.common.FormatedContent: 
                 →: |
                   'try {
-                    if (event && event.api) page.router.sharedObject.activitiesGridApi = event.api;
-                    else if (event && event.object && event.object.api) page.router.sharedObject.activitiesGridApi = event.object.api;
+                    if (event && event.api) page.router.sharedObject.ticketsGridApi = event.api;
+                    else if (event && event.object && event.object.api) page.router.sharedObject.ticketsGridApi = event.object.api;
                     resolve();
                   } catch (e) { reject(e); }'
           comment: Store the agGrid API so the filter can reload the grid.
