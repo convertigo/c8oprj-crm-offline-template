@@ -62,6 +62,7 @@ title: Support
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-title
         ↓Text [ngx.components.UIText-1797873942985]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -84,6 +85,7 @@ title: Support
           }'
         tagName: ion-button
         ↓Text [ngx.components.UIText-1797873942989]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -122,6 +124,7 @@ title: Support
         beanData: '{"ionBean":"Button"}'
         tagName: ion-button
         ↓Text [ngx.components.UIText-1797873942999]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -175,7 +178,7 @@ title: Support
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:'Sujet',field:'subject',minWidth:220},{headerName:'Entreprise',field:'companyName',minWidth:170},{headerName:'Étape',field:'stageLabel',minWidth:120},{headerName:'Statut',field:'statusLabel',minWidth:110},{headerName:'Priorité',field:'priorityLabel',minWidth:100},{headerName:'Créé le',field:'createdAt',minWidth:110},{headerName:'Échéance',field:'dueAt',minWidth:110},{headerName:'Responsable',field:'owner',minWidth:170}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Sujet'),field:'subject',minWidth:220},{headerName:translate.instant('Entreprise'),field:'companyName',minWidth:170},{headerName:translate.instant('Étape'),field:'stageLabel',minWidth:120},{headerName:translate.instant('Priorité'),field:'priorityLabel',minWidth:100},{headerName:translate.instant('Créé le'),field:'createdAt',minWidth:110},{headerName:translate.instant('Échéance'),field:'dueAt',minWidth:110},{headerName:translate.instant('Responsable'),field:'owner',minWidth:170}]
       ↓rowData [ngx.components.UIUseVariable-1797873943007]: 
         varValue: 
           - xmlizable: 
@@ -240,10 +243,11 @@ title: Support
                 - com.twinsoft.convertigo.beans.common.FormatedContent: 
                   →: |
                     'try {
+                      const t = function (k) { return page.translate.instant(k); };
                       const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const stages = { ''stage:t_new'': ''Nouveau'', ''stage:t_pending'': ''En cours'', ''stage:t_resolved'': ''Résolu'', ''stage:t_closed'': ''Fermé'' };
-                      const statuses = { open: ''À traiter'', resolved: ''Résolu'', closed: ''Fermé'' };
-                      const prios = { low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'' };
+                      const stages = { ''stage:t_new'': t(''Nouveau''), ''stage:t_pending'': t(''En cours''), ''stage:t_resolved'': t(''Résolu''), ''stage:t_closed'': t(''Fermé'') };
+                      const statuses = { open: t(''À traiter''), resolved: t(''Résolu''), closed: t(''Fermé'') };
+                      const prios = { low: t(''Basse''), normal: t(''Normale''), high: t(''Haute''), urgent: t(''Urgente'') };
                       const mapped = rows.map(function (r) {
                         const d = r.doc || r.value || {};
                         const key = r.key || [];

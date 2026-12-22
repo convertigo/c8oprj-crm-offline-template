@@ -444,6 +444,83 @@ comment: Initialize the CRM FullSync database with idempotent sample data.
       }
     }
     docs.length;'
+↓LocalizeAndFillDocs [steps.SimpleStep-1797923589040]: 
+  comment: French labels for deals and activities, quote lines for every deal, priority and due date for every activity.
+  expression: |
+    'var catL = [
+      { id: ''product:001'', name: ''CRM Cloud - licence mensuelle'', sku: ''CRM-LIC-M'', price: 49 },
+      { id: ''product:002'', name: ''CRM Cloud - pack 10 licences'', sku: ''CRM-PACK10'', price: 450 },
+      { id: ''product:003'', name: ''Connecteur ERP'', sku: ''CONN-ERP'', price: 2900 },
+      { id: ''product:004'', name: ''Connecteur Marketing'', sku: ''CONN-MKT'', price: 1900 },
+      { id: ''product:005'', name: ''Formation utilisateurs'', sku: ''FORM-USR'', price: 900 },
+      { id: ''product:006'', name: ''Support premium'', sku: ''SUP-PREM'', price: 1200 },
+      { id: ''product:007'', name: ''Stockage additionnel 100 Go'', sku: ''STO-100'', price: 120 },
+      { id: ''product:008'', name: ''Audit de migration'', sku: ''AUD-MIG'', price: 3500 }
+    ];
+    var stageFr = { ''stage:new'': ''nouvelle'', ''stage:qualified'': ''qualifiée'', ''stage:proposal'': ''en proposition'', ''stage:negotiation'': ''en négociation'', ''stage:won'': ''gagnée'', ''stage:lost'': ''perdue'' };
+    var actFr = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
+    var prioL = [''low'', ''normal'', ''high'', ''urgent''];
+    var dealNames = {};
+    var dIdx = 0;
+    var aIdx = 0;
+    for (var i = 0; i < docs.length; i++) {
+      var x = docs[i];
+      if (x.type === ''deal'') {
+        dIdx++;
+        x.name = x.companyName + '' - Opportunité '' + (stageFr[x.stageId] || '''');
+        dealNames[x._id] = x.name;
+        if (!x.lines || !x.lines.length) {
+          var nb = 2 + (dIdx % 2);
+          var lines = [];
+          var total = 0;
+          for (var l = 0; l < nb; l++) {
+            var p = catL[(dIdx + l) % catL.length];
+            var qty = 1 + ((dIdx + l) % 4);
+            var disc = (dIdx + l) % 3 === 0 ? 0.1 : 0;
+            var amt = Math.round(qty * p.price * (1 - disc));
+            lines.push({ position: l + 1, productId: p.id, productName: p.name, sku: p.sku, quantity: qty, unitPrice: p.price, discount: disc, amount: amt });
+            total = total + amt;
+          }
+          x.lines = lines;
+          x.linesTotal = total;
+          x.amount = total;
+        }
+      }
+      if (x.type === ''activity'') {
+        aIdx++;
+        var who = String(x.subject || '''').replace(/^[^-]+ - /, '''');
+        var lab = actFr[x.activityType] || x.activityType;
+        x.subject = lab + '' - '' + who;
+        x.notes = lab + '' avec '' + who + '' chez '' + x.companyName + ''.'';
+        if (x.activityType !== ''task'') {
+          x.priority = prioL[aIdx % prioL.length];
+          x.dueAt = String(x.occurredAt || '''').slice(0, 10);
+        }
+      }
+    }
+    for (var k = 0; k < docs.length; k++) {
+      if (docs[k].type === ''association'' && docs[k].fromType === ''deal'' && dealNames[docs[k].fromId]) {
+        docs[k].fromName = dealNames[docs[k].fromId];
+      }
+    }
+    docs.length;'
+↓EnrichModelDocs [steps.SimpleStep-1797923424594]: 
+  comment: Set ownerId and ~c8oAcl to the connected user on business documents; pipelines stay shared.
+  expression: |
+    'var acl = owner ? String(owner) : ''olivierp@convertigo.com'';
+    for (var i = 0; i < docs.length; i++) {
+      var d = docs[i];
+      delete d.ownerEmail;
+      delete d.shared;
+      if (d.type === ''pipeline'') {
+        d.ownerId = acl;
+        delete d[''~c8oAcl''];
+      } else if (d.type !== ''user'') {
+        d.ownerId = acl;
+        d[''~c8oAcl''] = acl;
+      }
+    }
+    docs.length;'
 ↓JsonPayload [steps.ElementStep-1797792286324]: 
   comment: Serialize the generated documents as a JSON array, exposed as a source element.
   expression: JSON.stringify(docs)

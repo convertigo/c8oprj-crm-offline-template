@@ -62,6 +62,7 @@ title: Activités
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-title
         ↓Text [ngx.components.UIText-1797838476719]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -84,6 +85,7 @@ title: Activités
           }'
         tagName: ion-button
         ↓Text [ngx.components.UIText-1797838476727]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -125,6 +127,7 @@ title: Activités
         beanData: '{"ionBean":"Button"}'
         tagName: ion-button
         ↓Text [ngx.components.UIText-1797838479211]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -137,10 +140,11 @@ title: Activités
                "noLoading": "plain:true",
                "fsview": "plain:CrmHub.crm.crm_core.companies_by_name",
                "include_docs": "plain:true",
-               "limit": "script:1",
-               "keys": "script:[String(page.local?.filterCompanyId ?? '''').trim().toLowerCase()]"
+               "startkey": "script:String(page.local?.filterCompanyId ?? '''').trim().toLowerCase()",
+               "endkey": "script:String(page.local?.filterCompanyId ?? '''').trim().toLowerCase() + ''\\ufff0''",
+               "limit": "script:1"
               }'
-            comment: Resolve the typed company name to its document id.
+            comment: Prefix search of the typed company name (case-insensitive) to resolve its document id.
             ↓ApplyCompanyFilter [ngx.components.UICustomAction-1797867664768]: 
               actionValue: 
                 - xmlizable: 
@@ -178,7 +182,7 @@ title: Activités
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:'Activité',field:'subject',minWidth:170},{headerName:'Entreprise',field:'companyName',minWidth:160},{headerName:'Date',field:'activityDate',minWidth:110},{headerName:'Type',field:'typeLabel',minWidth:90},{headerName:'Statut',field:'statusLabel',minWidth:100},{headerName:'Priorité',field:'priorityLabel',minWidth:95},{headerName:'Échéance',field:'dueDate',minWidth:105},{headerName:'Responsable',field:'owner',minWidth:170},{headerName:'Notes',field:'notes',minWidth:200}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Activité'),field:'subject',minWidth:170},{headerName:translate.instant('Entreprise'),field:'companyName',minWidth:160},{headerName:translate.instant('Date'),field:'activityDate',minWidth:110},{headerName:translate.instant('Type'),field:'typeLabel',minWidth:90},{headerName:translate.instant('Statut'),field:'statusLabel',minWidth:100},{headerName:translate.instant('Priorité'),field:'priorityLabel',minWidth:95},{headerName:translate.instant('Échéance'),field:'dueDate',minWidth:105},{headerName:translate.instant('Responsable'),field:'owner',minWidth:170},{headerName:translate.instant('Notes'),field:'notes',minWidth:200}]
       ↓rowData [ngx.components.UIUseVariable-1797838481041]: 
         varValue: 
           - xmlizable: 
@@ -243,16 +247,16 @@ title: Activités
                 - com.twinsoft.convertigo.beans.common.FormatedContent: 
                   →: |
                     'try {
+                      const t = function (k) { return page.translate.instant(k); };
                       const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                      const labels = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
-                      const prio = { low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'' };
-                      const stat = { open: ''À faire'', done: ''Terminée'' };
+                      const labels = { call: t(''Appel''), email: t(''Email''), meeting: t(''Réunion''), task: t(''Tâche''), note: t(''Note'') };
+                      const prio = { low: t(''Basse''), normal: t(''Normale''), high: t(''Haute''), urgent: t(''Urgente'') };
+                      const stat = { open: t(''À faire''), done: t(''Terminée'') };
                       const mapped = rows.map(function (r) {
                         const d = r.doc || r.value || {};
                         const key = r.key || [];
                         const type = d.activityType || '''';
-                        const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note) - /, '''');
-                        const isTask = type === ''task'';
+                        const subject = (d.subject || '''').replace(/^(Call|Email|Meeting|Task|Note|Appel|Réunion|Tâche) - /, '''');
                         return {
                           subject: subject,
                           companyName: d.companyName || '''',
@@ -262,9 +266,9 @@ title: Activités
                           owner: d.ownerId || '''',
                           notes: d.notes || '''',
                           typeLabel: labels[type] || type,
-                          statusLabel: isTask ? (stat[d.status] || (d.status || ''À faire'')) : '''',
-                          priorityLabel: isTask ? (prio[d.priority] || (d.priority || '''')) : '''',
-                          dueDate: isTask ? (d.dueAt || '''') : ''''
+                          statusLabel: stat[d.status] || (d.status || ''''),
+                          priorityLabel: prio[d.priority] || (d.priority || ''''),
+                          dueDate: d.dueAt || ''''
                         };
                       });
                       const limit = Number(event?.limit ?? 8);

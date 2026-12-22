@@ -62,6 +62,7 @@ title: Catalogue
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-title
         ↓Text [ngx.components.UIText-1797873963737]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -91,7 +92,7 @@ title: Catalogue
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:'Produit',field:'name',minWidth:260},{headerName:'Référence',field:'sku',minWidth:130},{headerName:'Catégorie',field:'category',minWidth:140},{headerName:'Prix',field:'priceDisplay',minWidth:120},{headerName:'Unité',field:'unit',minWidth:110}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Produit'),field:'name',minWidth:260},{headerName:translate.instant('Référence'),field:'sku',minWidth:130},{headerName:translate.instant('Catégorie'),field:'category',minWidth:140},{headerName:translate.instant('Prix'),field:'priceDisplay',minWidth:120},{headerName:translate.instant('Unité'),field:'unit',minWidth:110}]
       ↓rowData [ngx.components.UIUseVariable-1797873963759]: 
         varValue: 
           - xmlizable: 

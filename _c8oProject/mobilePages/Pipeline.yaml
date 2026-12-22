@@ -96,6 +96,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-title
         ↓Text [ngx.components.UIText-1797838439876]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -151,6 +152,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-kpi-label
         ↓Text [ngx.components.UIText-1797838439900]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -165,6 +167,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-kpi-hint
         ↓Text [ngx.components.UIText-1797838439906]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -211,6 +214,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-kpi-label
         ↓Text [ngx.components.UIText-1797838439926]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -225,6 +229,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-kpi-hint
         ↓Text [ngx.components.UIText-1797838439932]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -271,6 +276,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-kpi-label
         ↓Text [ngx.components.UIText-1797838439952]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -285,6 +291,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-kpi-hint
         ↓Text [ngx.components.UIText-1797838439958]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -317,6 +324,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-section
         ↓Text [ngx.components.UIText-1797838448957]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -432,6 +440,7 @@ title: Pipeline commercial
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:app-section
         ↓Text [ngx.components.UIText-1797838450773]: 
+          i18n: true
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
@@ -452,7 +461,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:[{headerName:'Opportunity',field:'name',minWidth:200},{headerName:'Stage',field:'stage',minWidth:110},{headerName:'Devis',field:'linesTotalDisplay',minWidth:120},{headerName:'Lignes',field:'linesLabel',minWidth:100},{headerName:'Contacts',field:'contactsLabel',minWidth:190},{headerName:'Entreprise',field:'companyLabel',minWidth:150},{headerName:'Close date',field:'closeDate',minWidth:120}]
+                - MobileSmartSourceType: script:[{headerName:translate.instant('Opportunité'),field:'name',minWidth:200},{headerName:translate.instant('Étape'),field:'stage',minWidth:110},{headerName:translate.instant('Devis'),field:'linesTotalDisplay',minWidth:120},{headerName:translate.instant('Lignes'),field:'linesLabel',minWidth:100},{headerName:translate.instant('Contacts'),field:'contactsLabel',minWidth:190},{headerName:translate.instant('Entreprise'),field:'companyLabel',minWidth:150},{headerName:translate.instant('Date de clôture'),field:'closeDate',minWidth:120}]
           ↓rowData [ngx.components.UIUseVariable-1797838460052]: 
             varValue: 
               - xmlizable: 
@@ -514,8 +523,9 @@ title: Pipeline commercial
                     - com.twinsoft.convertigo.beans.common.FormatedContent: 
                       →: |
                         'try {
+                          const t = function (k) { return page.translate.instant(k); };
                           const rows = (props.out && Array.isArray(props.out.rows)) ? props.out.rows : [];
-                          const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' };
+                          const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') };
                           const mapped = rows.map(function (r) {
                             const d = r.doc || r.value || {};
                             const key = r.key || [];
@@ -536,7 +546,7 @@ title: Pipeline commercial
                               amount: amount,
                               amountDisplay: amount.toLocaleString(''fr-FR'') + '' €'',
                               closeDate: key[2] || '''',
-                              linesLabel: lines.length ? (lines.length + (lines.length > 1 ? '' lignes'' : '' ligne'')) : ''—'',
+                              linesLabel: lines.length ? (lines.length + '' '' + (lines.length > 1 ? t(''lignes'') : t(''ligne''))) : ''—'',
                               linesTotalDisplay: lines.length ? amount.toLocaleString(''fr-FR'') + '' €'' : ''—'',
                               contactsLabel: contacts.length ? contacts.join('', '') : ''—'',
                               companyLabel: company || ''—''
@@ -592,4 +602,4 @@ title: Pipeline commercial
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
             - com.twinsoft.convertigo.beans.common.FormatedContent: 
-              →: 'try { const rows = (props.out && props.out.rows) ? props.out.rows : []; const labels = { ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'' }; const order = [''Nouveau'', ''Qualifié'', ''Proposition'', ''Négociation'', ''Gagné'', ''Perdu'']; let total = 0, weighted = 0; const groups = {}; const probabilities = { ''stage:new'': 10, ''stage:qualified'': 25, ''stage:proposal'': 50, ''stage:negotiation'': 70, ''stage:won'': 100, ''stage:lost'': 0 }; const stages = []; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const label = labels[sid] || sid; const value = Number(row.value) || 0; total += value; weighted += value * ((probabilities[sid] || 0) / 100); groups[label] = value; stages.push({ id: sid, label: label, total: value }); } const lines = []; for (let i = 0; i < order.length; i++) { const label = order[i]; if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €''); } const max = stages.reduce((m, s) => Math.max(m, Number(s.total) || 0), 0); page.router.sharedObject.dashboardPipelineValue = total; page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardWeightedDisplay = weighted.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : ''Aucune donnée''; page.router.sharedObject.pipelineStages = stages; page.router.sharedObject.pipelineBarMax = max; page.tick(); resolve(); } catch (e) { reject(e); }'
+              →: 'try { const t = function (k) { return page.translate.instant(k); }; const rows = (props.out && props.out.rows) ? props.out.rows : []; const labels = { ''stage:new'': t(''Nouveau''), ''stage:qualified'': t(''Qualifié''), ''stage:proposal'': t(''Proposition''), ''stage:negotiation'': t(''Négociation''), ''stage:won'': t(''Gagné''), ''stage:lost'': t(''Perdu'') }; const order = [t(''Nouveau''), t(''Qualifié''), t(''Proposition''), t(''Négociation''), t(''Gagné''), t(''Perdu'')]; let total = 0, weighted = 0; const groups = {}; const probabilities = { ''stage:new'': 10, ''stage:qualified'': 25, ''stage:proposal'': 50, ''stage:negotiation'': 70, ''stage:won'': 100, ''stage:lost'': 0 }; const stages = []; for (let i = 0; i < rows.length; i++) { const row = rows[i] || {}; const key = row.key || []; const sid = key[1] || ''''; const label = labels[sid] || sid; const value = Number(row.value) || 0; total += value; weighted += value * ((probabilities[sid] || 0) / 100); groups[label] = value; stages.push({ id: sid, label: label, total: value }); } const lines = []; for (let i = 0; i < order.length; i++) { const label = order[i]; if (groups[label] !== undefined) lines.push(label + '' : '' + groups[label].toLocaleString(''fr-FR'') + '' €''); } const max = stages.reduce((m, s) => Math.max(m, Number(s.total) || 0), 0); page.router.sharedObject.dashboardPipelineValue = total; page.router.sharedObject.dashboardPipelineDisplay = total.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardWeightedDisplay = weighted.toLocaleString(''fr-FR'') + '' €''; page.router.sharedObject.dashboardPipelineText = lines.length ? lines.join(''\n'') : t(''Aucune donnée''); page.router.sharedObject.pipelineStages = stages; page.router.sharedObject.pipelineBarMax = max; page.tick(); resolve(); } catch (e) { reject(e); }'

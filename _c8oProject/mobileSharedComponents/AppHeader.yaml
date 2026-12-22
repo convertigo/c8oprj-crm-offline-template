@@ -28,7 +28,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
         textValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:this.title
+            - MobileSmartSourceType: script:this.translate.instant(this.title)
     ↓ButtonSet2 [ngx.components.UIDynamicElement-1588170811054]: 
       beanData: '{"ionBean":"ButtonSet","SetPosition":"plain:end"}'
       comment: Right toolbar button group
@@ -183,7 +183,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
           attrValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:Logout
+              - MobileSmartSourceType: script:translate.instant('Déconnexion')
         ↓LogoutIcon [ngx.components.UIDynamicElement-1797797365592]: 
           beanData: |
             '{
@@ -249,7 +249,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
         textValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: 'script:(router.sharedObject?.networkOnline === false ? ''Hors ligne'' : (router.sharedObject?.authenticated ? ''Connecté'' : ''Déconnecté''))'
+            - MobileSmartSourceType: 'script:(router.sharedObject?.networkOnline === false ? translate.instant(''Hors ligne'') : (router.sharedObject?.authenticated ? translate.instant(''Connecté'') : translate.instant(''Déconnecté'')))'
     ↓Class [ngx.components.UIAttribute-1797796917959]: 
       attrName: class
       attrValue: 
@@ -277,7 +277,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
         textValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: 'script:(router.sharedObject?.FullSyncSyncAction?.progress?.finished ? ''Sync 100%'' : ''Sync'')'
+            - MobileSmartSourceType: 'script:(router.sharedObject?.FullSyncSyncAction?.progress?.finished ? translate.instant(''Sync'') + '' 100%'' : translate.instant(''Sync''))'
 ↓SyncStyle [ngx.components.UIStyle-1797796915596]: 
   styleContent: 
     - xmlizable: 
