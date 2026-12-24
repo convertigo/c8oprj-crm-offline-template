@@ -2,6 +2,22 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
 ↓IfSyncNeeded [ngx.components.UIDynamicAction-1797963748796]: 
   beanData: '{"ionBean":"IfAction","condition":"script:!!page.router?.sharedObject?.authenticated && !(page.c8o.database.registeredReplications?.[page.c8o.session.user.name] || []).some((r: any) => !r.canceled && !r.finished)"}'
   comment: Signed in, and no sync of this user is already running.
+  ↓ReloadAfterLocalReset [ngx.components.UICustomAction-1798136982689]: 
+    actionValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+          →: |
+            'var so = page.router.sharedObject = page.router.sharedObject || {};
+            if (!so.localResetWatched) {
+              so.localResetWatched = true;
+              page.c8o.handleResetDatabase().subscribe({
+                next: function () { window.location.reload(); },
+                error: function (e) { page.c8o.log.warn(''Local base reset failed: '' + (e && e.databaseName)); }
+              });
+            }
+            resolve();'
+    comment: 'When the server base was reset, the SDK empties the local base as the sync starts, but the live queries stay attached to the old one: the app is loaded again, once, to attach them to the new base.'
   ↓SyncCrm [ngx.components.UIDynamicAction-1797963749552]: 
     beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
     comment: Continuous two-way sync of the CRM documents of the signed-in user (one place for the whole app).
