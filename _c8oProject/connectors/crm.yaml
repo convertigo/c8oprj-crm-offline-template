@@ -262,37 +262,12 @@ secureDatabase: true
       }",
             "reduce": "_sum"
           },
+          "list_rows": {
+            "map": "function (doc) { if (doc.deleted) return; var t = doc.type; if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'') { emit([''ticket'', doc.createdAt || ''''], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
+            "reduce": "_count"
+          },
           "search_fields": {
-            "map": "function (doc) {\r\n
-        if (!doc._id) return;\r\n
-        if (doc.deleted) return;\r\n
-        if (doc._id.indexOf(''_design\/'') === 0) return;\r\n
-        var fields = [];\r\n
-        var t = doc.type;\r\n
-        if (t === ''ticket'') { fields = [''subject'', ''companyName'', ''status'', ''priority'', ''stageId'', ''dueAt'', ''ownerId'']; }\r\n
-        else if (t === ''activity'') { fields = [''subject'', ''companyName'', ''activityType'', ''notes'', ''ownerId'', ''dueAt'', ''status'', ''priority'']; }\r\n
-        else if (t === ''company'') { fields = [''name'', ''domain'', ''industry'', ''city'', ''country'', ''ownerId'']; }\r\n
-        else if (t === ''contact'') { fields = [''firstName'', ''lastName'', ''fullName'', ''email'', ''phone'', ''companyName'', ''jobTitle'']; }\r\n
-        else if (t === ''deal'') { fields = [''name'', ''companyName'', ''stageId'', ''status'', ''ownerId'']; }\r\n
-        else if (t === ''product'') { fields = [''name'', ''sku'', ''category'', ''unit'']; }\r\n
-        else if (t === ''association'') { fields = [''fromName'', ''toName'', ''label'', ''fromType'', ''toType'']; }\r\n
-        else { return; }\r\n
-        var seen = {};\r\n
-        for (var i = 0; i < fields.length; i++) {\r\n
-          var v = doc[fields[i]];\r\n
-          if (v) {\r\n
-            var words = String(v).toLowerCase().split('' '');\r\n
-            for (var w = 0; w < words.length; w++) {\r\n
-              var word = words[w];\r\n
-              if (word && word !== ''-'' && !seen[word]) {\r\n
-                seen[word] = 1;\r\n
-                emit([doc.type, word], doc);\r\n
-              }\r\n
-            }\r\n
-          }\r\n
-        }\r\n
-      }\r\n
-      "
+            "map": "function (doc) { if (!doc._id || doc.deleted) return; var t = doc.type; var all = { ticket: [''subject'', ''companyName'', ''status'', ''priority'', ''stageId'', ''dueAt'', ''ownerId''], activity: [''subject'', ''companyName'', ''activityType'', ''notes'', ''ownerId'', ''dueAt'', ''status'', ''priority''], company: [''name'', ''domain'', ''industry'', ''city'', ''country'', ''ownerId''], contact: [''firstName'', ''lastName'', ''fullName'', ''email'', ''phone'', ''companyName'', ''jobTitle''], deal: [''name'', ''companyName'', ''stageId'', ''status'', ''ownerId''], product: [''name'', ''sku'', ''category'', ''unit''], association: [''fromName'', ''toName'', ''label'', ''fromType'', ''toType''] }; var fields = all[t]; if (!fields) return; var words = []; var i; for (i = 0; i < fields.length; i++) { if (doc[fields[i]]) words = words.concat(String(doc[fields[i]]).toLowerCase().split('' '')); } words.sort(); for (i = 0; i < words.length; i++) { var w = words[i]; if (!w || w === ''-'') continue; if (i + 1 < words.length && words[i + 1].indexOf(w) === 0) continue; emit([t, w], null); if (t === ''activity'' && doc.activityType === ''task'') emit([''task'', w], null); } }"
           }
         }
       }'

@@ -107,27 +107,43 @@ title: Tâches
         ↓OnInput [ngx.components.UIControlEvent-1797939403713]: 
           attrName: (ionInput)
           eventName: ionInput
-          ↓SearchRows [ngx.components.UIDynamicAction-1797962684503]: 
+          ↓SetSearch [ngx.components.UIDynamicAction-1798125000873]: 
             beanData: |
               '{
-               "ionBean": "FullSyncViewAction",
-               "noLoading": "plain:true",
-               "marker": "plain:TaskRows",
-               "fsview": "plain:CrmHub.crm.crm_core.tasks_by_status_due",
-               "__live": "plain:TaskRows",
-               "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
-               "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''activity'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
-               "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''activity'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-               "limit": "plain",
-               "skip": "plain"
+               "ionBean": "SetLocalAction",
+               "Property": "plain:textFilter",
+               "Value": "script:event?.detail?.value ?? ''''"
               }'
-            comment: 'Live read of tasks_by_status_due, one row per document. Typed text: the variable view selects search_fields, one row per word.'
-            ↓view [ngx.components.UIControlVariable-1797963936704]: 
-              comment: Replaces the view named in fsview.
-              varValue: 
-                - xmlizable: 
-                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                  - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''tasks_by_status_due'''
+            comment: A new search starts at the first page.
+            ↓SetFirstPage [ngx.components.UIDynamicAction-1798125001629]: 
+              beanData: |
+                '{
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:pager",
+                 "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                }'
+              ↓SearchRows [ngx.components.UIDynamicAction-1798125001631]: 
+                beanData: |
+                  '{
+                   "ionBean": "FullSyncViewAction",
+                   "noLoading": "plain:true",
+                   "marker": "plain:TaskRows",
+                   "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                   "__live": "plain:TaskRows",
+                   "include_docs": "plain:true",
+                   "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''task'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''task'', {}]",
+                   "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''task'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''task'']",
+                   "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                   "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+                   "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+                  }'
+                comment: Same read as LoadRows.
+                ↓view [ngx.components.UIControlVariable-1798125001633]: 
+                  comment: Replaces the view named in fsview.
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797874120923]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -149,7 +165,7 @@ title: Tâches
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"TaskRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":", 'task') || []","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TaskRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797874120928]: 
         varValue: 
           - xmlizable: 
@@ -185,6 +201,67 @@ title: Tâches
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
+    ↓Pager [ngx.components.UIUseShared-1798125003339]: 
+      comment: Page buttons and page size of the grid.
+      sharedcomponent: CrmHub.Application.NgxApp.GridPager
+      ↓pageIndex [ngx.components.UIUseVariable-1798125005093]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+      ↓pageSize [ngx.components.UIUseVariable-1798125005095]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+      ↓rowCount [ngx.components.UIUseVariable-1798125005097]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TaskRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓total [ngx.components.UIUseVariable-1798125005099]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TaskTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓filtered [ngx.components.UIUseVariable-1798125005101]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓OnPageChange [ngx.components.UIControlEvent-1798125005103]: 
+        attrName: (PageChange)
+        comment: Reads the page asked by the pager.
+        eventName: PageChange
+        ↓SetPage [ngx.components.UIDynamicAction-1798125005843]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:event"
+            }'
+          ↓ReadPage [ngx.components.UIDynamicAction-1798125006599]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:TaskRows",
+               "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+               "__live": "plain:TaskRows",
+               "include_docs": "plain:true",
+               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''task'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''task'', {}]",
+               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''task'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''task'']",
+               "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+               "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+               "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+              }'
+            comment: Same read as LoadRows.
+            ↓view [ngx.components.UIControlVariable-1798125006601]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
 ↓ActivitiesStyle [ngx.components.UIStyle-1797874120939]: 
   styleContent: 
     - xmlizable: 
@@ -213,18 +290,32 @@ title: Tâches
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
        "marker": "plain:TaskRows",
-       "fsview": "plain:CrmHub.crm.crm_core.tasks_by_status_due",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:TaskRows",
-       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
-       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
-       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-       "limit": "plain",
-       "skip": "plain"
+       "include_docs": "plain:true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''task'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''task'', {}]",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''task'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''task'']",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+       "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
       }'
-    comment: 'Live read of tasks_by_status_due, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
     ↓view [ngx.components.UIControlVariable-1797963935948]: 
       comment: Replaces the view named in fsview.
       varValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''tasks_by_status_due'''
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798125000021]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:TaskTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:TaskTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''task'']",
+       "endkey": "script:[''task'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.

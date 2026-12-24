@@ -25,3 +25,6 @@ gradle/
 gradle/**
 build.gradle
 settings.gradle
+
+# Demo data read by the import_* sequences.
+/dataset/

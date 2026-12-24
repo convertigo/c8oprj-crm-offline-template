@@ -141,27 +141,43 @@ title: Support
           ↓OnInput [ngx.components.UIControlEvent-1797938744588]: 
             attrName: (ionInput)
             eventName: ionInput
-            ↓SearchRows [ngx.components.UIDynamicAction-1797962679295]: 
+            ↓SetSearch [ngx.components.UIDynamicAction-1798124993553]: 
               beanData: |
                 '{
-                 "ionBean": "FullSyncViewAction",
-                 "noLoading": "plain:true",
-                 "marker": "plain:TicketRows",
-                 "fsview": "plain:CrmHub.crm.crm_core.tickets_by_stage",
-                 "__live": "plain:TicketRows",
-                 "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
-                 "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''ticket'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
-                 "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''ticket'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-                 "limit": "plain",
-                 "skip": "plain"
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:textFilter",
+                 "Value": "script:event?.detail?.value ?? ''''"
                 }'
-              comment: 'Live read of tickets_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
-              ↓view [ngx.components.UIControlVariable-1797963935192]: 
-                comment: Replaces the view named in fsview.
-                varValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''tickets_by_stage'''
+              comment: A new search starts at the first page.
+              ↓SetFirstPage [ngx.components.UIDynamicAction-1798124994309]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:pager",
+                   "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                  }'
+                ↓SearchRows [ngx.components.UIDynamicAction-1798124994311]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:TicketRows",
+                     "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                     "__live": "plain:TicketRows",
+                     "include_docs": "plain:true",
+                     "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''ticket'', {}]",
+                     "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''ticket'']",
+                     "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                     "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+                     "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+                    }'
+                  comment: Same read as LoadRows.
+                  ↓view [ngx.components.UIControlVariable-1798124994313]: 
+                    comment: Replaces the view named in fsview.
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797873943003]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -183,7 +199,7 @@ title: Support
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"TicketRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TicketRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797873943008]: 
         varValue: 
           - xmlizable: 
@@ -219,6 +235,67 @@ title: Support
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
+    ↓Pager [ngx.components.UIUseShared-1798124996019]: 
+      comment: Page buttons and page size of the grid.
+      sharedcomponent: CrmHub.Application.NgxApp.GridPager
+      ↓pageIndex [ngx.components.UIUseVariable-1798124997773]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+      ↓pageSize [ngx.components.UIUseVariable-1798124997775]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+      ↓rowCount [ngx.components.UIUseVariable-1798124997777]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TicketRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓total [ngx.components.UIUseVariable-1798124997779]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TicketTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓filtered [ngx.components.UIUseVariable-1798124997781]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓OnPageChange [ngx.components.UIControlEvent-1798124997783]: 
+        attrName: (PageChange)
+        comment: Reads the page asked by the pager.
+        eventName: PageChange
+        ↓SetPage [ngx.components.UIDynamicAction-1798124998523]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:event"
+            }'
+          ↓ReadPage [ngx.components.UIDynamicAction-1798124999279]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:TicketRows",
+               "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+               "__live": "plain:TicketRows",
+               "include_docs": "plain:true",
+               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''ticket'', {}]",
+               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''ticket'']",
+               "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+               "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+               "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+              }'
+            comment: Same read as LoadRows.
+            ↓view [ngx.components.UIControlVariable-1798124999281]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
 ↓ActivitiesStyle [ngx.components.UIStyle-1797873943019]: 
   styleContent: 
     - xmlizable: 
@@ -247,18 +324,32 @@ title: Support
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
        "marker": "plain:TicketRows",
-       "fsview": "plain:CrmHub.crm.crm_core.tickets_by_stage",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:TicketRows",
-       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
-       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
-       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-       "limit": "plain",
-       "skip": "plain"
+       "include_docs": "plain:true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''ticket'', {}]",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''ticket'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''ticket'']",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+       "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
       }'
-    comment: 'Live read of tickets_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
     ↓view [ngx.components.UIControlVariable-1797963934436]: 
       comment: Replaces the view named in fsview.
       varValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''tickets_by_stage'''
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798124992701]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:TicketTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:TicketTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''ticket'']",
+       "endkey": "script:[''ticket'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.

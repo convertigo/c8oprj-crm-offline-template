@@ -1,45 +1,30 @@
 accessibility: Private
-comment: Initialize the CRM FullSync database with idempotent sample data.
+comment: 'Initialize the CRM FullSync database: shared documents, then the import_* sequences that read the demo data of dataset/*.csv.'
+responseTimeout: 600
 ↓ResetIfRequested [steps.IfStep-1797796641585]: 
   comment: Optional full reset of the CRM database before seeding.
   condition: String(reset) == 'true'
   ↓ResetDatabase [steps.TransactionStep-1797796641591]: 
     sourceTransaction: CrmHub.crm.ResetDatabase
-↓BuildDocs [steps.SimpleStep-1797790379429]: 
-  comment: Build 255 CRM documents with deterministic ids.
+↓BuildSharedDocs [steps.SimpleStep-1797790379429]: 
+  comment: 'Build the shared documents: three pipelines and the user document of the connected account. The other documents come from dataset/*.csv.'
   expression: |
-    'var docs = [];
-    var owners = [''user:001'', ''user:002'', ''user:003'', ''user:004''];
-    var teams = [''team:sales-fr'', ''team:sales-fr'', ''team:sales-ch'', ''team:sales-ch''];
-    
-    function pad3(n) { var s = String(n); while (s.length < 3) { s = ''0'' + s; } return s; }
-    function iso(d) { return d.toISOString(); }
-    function day(base, offset) { var d = new Date(base); d.setUTCDate(d.getUTCDate() + offset); return d.toISOString().slice(0, 10); }
-    
-    var users = [
-      { id: ''user:001'', name: ''Sophie Martin'', email: ''sophie.martin@crmhub.example.test'', role: ''sales'' },
-      { id: ''user:002'', name: ''Lucas Bernard'', email: ''lucas.bernard@crmhub.example.test'', role: ''sales'' },
-      { id: ''user:003'', name: ''Nora Meier'', email: ''nora.meier@crmhub.example.test'', role: ''sales'' },
-      { id: ''user:004'', name: ''Thomas Roux'', email: ''thomas.roux@crmhub.example.test'', role: ''sales'' }
-    ];
-    for (var u = 0; u < users.length; u++) {
-      var user = users[u];
-      docs.push({
-        _id: user.id,
-        type: ''user'',
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        ownerId: user.id,
-        teamIds: [u < 2 ? ''team:sales-fr'' : ''team:sales-ch''],
+    'var account = owner ? String(owner) : ''olivierp@convertigo.com'';
+    function shared(id, type, name) {
+      return {
+        _id: id,
+        type: type,
+        name: name,
+        ownerId: account,
         createdAt: ''2026-01-02T08:00:00Z'',
         updatedAt: ''2026-06-01T08:00:00Z'',
         deleted: false,
         schemaVersion: 1
-      });
+      };
     }
-    
-    var stages = [
+    var sales = shared(''pipeline:sales'', ''pipeline'', ''Sales Pipeline'');
+    sales.teamIds = [''team:sales-fr'', ''team:sales-ch''];
+    sales.stages = [
       { id: ''stage:new'', name: ''New'', order: 1, probability: 10 },
       { id: ''stage:qualified'', name: ''Qualified'', order: 2, probability: 25 },
       { id: ''stage:proposal'', name: ''Proposal'', order: 3, probability: 50 },
@@ -47,487 +32,38 @@ comment: Initialize the CRM FullSync database with idempotent sample data.
       { id: ''stage:won'', name: ''Won'', order: 5, probability: 100 },
       { id: ''stage:lost'', name: ''Lost'', order: 6, probability: 0 }
     ];
-    var renewalStages = [
+    var renewal = shared(''pipeline:renewal'', ''pipeline'', ''Renewal Pipeline'');
+    renewal.teamIds = [''team:sales-ch''];
+    renewal.stages = [
       { id: ''stage:renewal_due'', name: ''Renewal due'', order: 1, probability: 40 },
       { id: ''stage:renewal_won'', name: ''Renewed'', order: 2, probability: 100 },
       { id: ''stage:renewal_lost'', name: ''Churned'', order: 3, probability: 0 }
     ];
-    docs.push({
-      _id: ''pipeline:sales'',
-      type: ''pipeline'',
-      name: ''Sales Pipeline'',
-      stages: stages,
-      ownerId: ''user:001'',
-      teamIds: [''team:sales-fr'', ''team:sales-ch''],
-      createdAt: ''2026-01-02T08:00:00Z'',
-      updatedAt: ''2026-06-01T08:00:00Z'',
-      deleted: false,
-      schemaVersion: 1
-    });
-    docs.push({
-      _id: ''pipeline:renewal'',
-      type: ''pipeline'',
-      name: ''Renewal Pipeline'',
-      stages: renewalStages,
-      ownerId: ''user:003'',
-      teamIds: [''team:sales-ch''],
-      createdAt: ''2026-01-02T08:00:00Z'',
-      updatedAt: ''2026-06-01T08:00:00Z'',
-      deleted: false,
-      schemaVersion: 1
-    });
-    
-    var companySeeds = [
-      [''Alpine Digital'', ''alpinedigital.example.test'', ''Software'', ''Annecy'', ''France''],
-      [''Helvetia Logistics'', ''helvetia-logistics.example.test'', ''Logistics'', ''Genève'', ''Suisse''],
-      [''Montreux Hospitality'', ''montreux-hospitality.example.test'', ''Hospitality'', ''Montreux'', ''Suisse''],
-      [''Jura Precision'', ''jura-precision.example.test'', ''Manufacturing'', ''Delémont'', ''Suisse''],
-      [''Leman Analytics'', ''leman-analytics.example.test'', ''Analytics'', ''Lausanne'', ''Suisse''],
-      [''Rhone Manufacturing'', ''rhone-manufacturing.example.test'', ''Manufacturing'', ''Lyon'', ''France''],
-      [''Alpeo Services'', ''alpeo-services.example.test'', ''Services'', ''Grenoble'', ''France''],
-      [''Cobalt Finance'', ''cobalt-finance.example.test'', ''Finance'', ''Paris'', ''France''],
-      [''Verde Energie'', ''verde-energie.example.test'', ''Energy'', ''Nantes'', ''France''],
-      [''Novara Health'', ''novara-health.example.test'', ''Healthcare'', ''Genève'', ''Suisse''],
-      [''Satis Conseil'', ''satis-conseil.example.test'', ''Consulting'', ''Lyon'', ''France''],
-      [''Bellerive Media'', ''bellerive-media.example.test'', ''Media'', ''Lausanne'', ''Suisse''],
-      [''Orion Robotics'', ''orion-robotics.example.test'', ''Robotics'', ''Zurich'', ''Suisse''],
-      [''Cerisier Retail'', ''cerisier-retail.example.test'', ''Retail'', ''Bordeaux'', ''France''],
-      [''Atlas Formation'', ''atlas-formation.example.test'', ''Education'', ''Paris'', ''France''],
-      [''Bellevue Immobilier'', ''bellevue-immobilier.example.test'', ''Real Estate'', ''Neuchâtel'', ''Suisse''],
-      [''Nordica Textile'', ''nordica-textile.example.test'', ''Textile'', ''Lille'', ''France''],
-      [''Aquila Transport'', ''aquila-transport.example.test'', ''Transport'', ''Basel'', ''Suisse''],
-      [''Silvania Agro'', ''silvania-agro.example.test'', ''Agriculture'', ''Dijon'', ''France''],
-      [''Lumiere Studio'', ''lumiere-studio.example.test'', ''Design'', ''Paris'', ''France''],
-      [''Mercure Assurances'', ''mercure-assurances.example.test'', ''Insurance'', ''Lyon'', ''France''],
-      [''Valmont Industries'', ''valmont-industries.example.test'', ''Industry'', ''Mulhouse'', ''France''],
-      [''Aurore Tourisme'', ''aurore-tourisme.example.test'', ''Tourism'', ''Nice'', ''France''],
-      [''Zenith Pharma'', ''zenith-pharma.example.test'', ''Pharma'', ''Basel'', ''Suisse'']
-    ];
-    var companies = [];
-    for (var c = 0; c < companySeeds.length; c++) {
-      var seed = companySeeds[c];
-      var ownerIndex = c % 4;
-      var company = {
-        _id: ''company:'' + pad3(c + 1),
-        type: ''company'',
-        name: seed[0],
-        domain: seed[1],
-        industry: seed[2],
-        city: seed[3],
-        country: seed[4],
-        ownerId: owners[ownerIndex],
-        teamIds: [teams[ownerIndex]],
-        createdAt: iso(new Date(Date.UTC(2026, 0, 5 + c))),
-        updatedAt: iso(new Date(Date.UTC(2026, 5, 1 + (c % 20)))),
-        deleted: false,
-        schemaVersion: 1
-      };
-      companies.push(company);
-      docs.push(company);
-    }
-    
-    var firstNames = [''Sophie'', ''Lucas'', ''Nora'', ''Thomas'', ''Camille'', ''Hugo'', ''Emma'', ''Nathan'', ''Léa'', ''Louis'', ''Chloé'', ''Gabriel'', ''Manon'', ''Arthur'', ''Inès'', ''Jules'', ''Sarah'', ''Adam'', ''Alice'', ''Raphaël''];
-    var lastNames = [''Martin'', ''Bernard'', ''Meier'', ''Roux'', ''Dubois'', ''Keller'', ''Moreau'', ''Schmid'', ''Laurent'', ''Weber'', ''Simon'', ''Frei'', ''Michel'', ''Brun'', ''Garcia'', ''Rossi'', ''Lambert'', ''Vogel'', ''Fournier'', ''Steiner''];
-    var jobTitles = [''Directrice commerciale'', ''Responsable opérations'', ''Directeur général'', ''Responsable achats'', ''Head of Sales'', ''Customer Success Manager'', ''CFO'', ''Marketing Manager''];
-    var contacts = [];
-    for (var i = 0; i < 60; i++) {
-      var first = firstNames[i % firstNames.length];
-      var last = lastNames[(i * 7) % lastNames.length];
-      var contactCompany = companies[i % companies.length];
-      var contactOwnerIndex = i % 4;
-      var contact = {
-        _id: ''contact:'' + pad3(i + 1),
-        type: ''contact'',
-        firstName: first,
-        lastName: last,
-        fullName: first + '' '' + last,
-        email: (first + ''.'' + last + ''.'' + (i + 1) + ''@example.test'').toLowerCase(),
-        phone: ''+33 1 55 '' + (''0'' + (10 + (i % 80))).slice(-2) + '' '' + (''0'' + (10 + (i % 70))).slice(-2) + '' '' + (''0'' + (10 + (i % 60))).slice(-2),
-        jobTitle: jobTitles[i % jobTitles.length],
-        companyId: contactCompany._id,
-        companyName: contactCompany.name,
-        ownerId: owners[contactOwnerIndex],
-        teamIds: [teams[contactOwnerIndex]],
-        createdAt: iso(new Date(Date.UTC(2026, 1, 1 + (i % 25)))),
-        updatedAt: iso(new Date(Date.UTC(2026, 5, 1 + (i % 20)))),
-        deleted: false,
-        schemaVersion: 1
-      };
-      contacts.push(contact);
-      docs.push(contact);
-    }
-    
-    var deals = [];
-    for (var d = 0; d < 45; d++) {
-      var dealCompany = companies[d % companies.length];
-      var dealContact = contacts[d % contacts.length];
-      var dealStage = stages[d % stages.length];
-      var dealStatus = dealStage.id === ''stage:won'' ? ''won'' : (dealStage.id === ''stage:lost'' ? ''lost'' : ''open'');
-      var dealOwnerIndex = d % 4;
-      var deal = {
-        _id: ''deal:'' + pad3(d + 1),
-        type: ''deal'',
-        name: dealCompany.name + '' - '' + dealStage.name + '' opportunity'',
-        amount: 5000 + (d % 25) * 4500 + (d % 7) * 1000,
-        currency: ''EUR'',
-        pipelineId: ''pipeline:sales'',
-        stageId: dealStage.id,
-        stageLabel: dealStage.name,
-        probability: dealStage.probability,
-        status: dealStatus,
-        closeDate: day(''2026-07-15'', d * 11),
-        companyId: dealCompany._id,
-        companyName: dealCompany.name,
-        contactIds: [dealContact._id],
-        ownerId: owners[dealOwnerIndex],
-        teamIds: [teams[dealOwnerIndex]],
-        createdAt: iso(new Date(Date.UTC(2026, 2, 1 + (d % 25)))),
-        updatedAt: iso(new Date(Date.UTC(2026, 5, 1 + (d % 20)))),
-        deleted: false,
-        schemaVersion: 1
-      };
-      deals.push(deal);
-      docs.push(deal);
-    }
-    
-    var activityTypes = [''call'', ''email'', ''meeting'', ''task'', ''note''];
-    var activityLabels = { call: ''Call'', email: ''Email'', meeting: ''Meeting'', task: ''Task'', note: ''Note'' };
-    var activities = [];
-    for (var a = 0; a < 120; a++) {
-      var activityType = activityTypes[a % activityTypes.length];
-      var activityContact = contacts[a % contacts.length];
-      var activityDeal = deals[a % deals.length];
-      var activityCompany = companies[a % companies.length];
-      var activityOwnerIndex = a % 4;
-      var isTask = activityType === ''task'';
-      var activity = {
-        _id: ''activity:'' + pad3(a + 1),
-        type: ''activity'',
-        activityType: activityType,
-        subject: activityLabels[activityType] + '' - '' + activityContact.fullName,
-        notes: activityLabels[activityType] + '' with '' + activityContact.fullName + '' at '' + activityCompany.name + ''.'',
-        status: isTask ? ''open'' : ''done'',
-        completed: !isTask,
-        contactId: activityContact._id,
-        dealId: activityDeal._id,
-        companyId: activityCompany._id,
-        companyName: activityCompany.name,
-        ownerId: owners[activityOwnerIndex],
-        teamIds: [teams[activityOwnerIndex]],
-        createdAt: iso(new Date(Date.UTC(2026, 3, 1 + (a % 25)))),
-        updatedAt: iso(new Date(Date.UTC(2026, 5, 1 + (a % 20)))),
-        deleted: false,
-        schemaVersion: 1
-      };
-      if (isTask) {
-        activity.dueAt = day(''2026-07-01'', a % 45);
-      } else {
-        activity.occurredAt = iso(new Date(Date.UTC(2026, 4, 1 + (a % 25), 9 + (a % 8), (a * 7) % 60)));
-      }
-      activities.push(activity);
-      docs.push(activity);
-    }
-    
-    docs.length;'
-↓EnrichDocs [steps.SimpleStep-1797793025455]: 
-  comment: Set ownerId and ~c8oAcl to the connected user on business documents; pipelines stay shared.
-  expression: |
-    'var acl = owner ? String(owner) : ''olivierp@convertigo.com'';
-    for (var i = 0; i < docs.length; i++) {
-      var d = docs[i];
-      delete d.ownerEmail;
-      delete d.shared;
-      if (d.type === ''pipeline'') {
-        d.ownerId = acl;
-        delete d[''~c8oAcl''];
-      } else if (d.type !== ''user'') {
-        d.ownerId = acl;
-        d[''~c8oAcl''] = acl;
-      }
-    }
-    docs.length;'
-↓SyncUserDoc [steps.SimpleStep-1797796212646]: 
-  comment: Keep exactly one CRM user document, keyed by the connected account id.
-  expression: |
-    'var account = owner ? String(owner) : ''olivierp@convertigo.com'';
-    var filtered = [];
-    for (var i = 0; i < docs.length; i++) {
-      if (docs[i].type !== ''user'') filtered.push(docs[i]);
-    }
-    docs = filtered;
-    docs.push({
-      _id: account,
-      type: ''user'',
-      email: account,
-      name: account,
-      ownerId: account,
-      teamIds: [],
-      status: ''confirmed'',
-      createdAt: ''2026-01-02T08:00:00Z'',
-      updatedAt: ''2026-06-01T08:00:00Z'',
-      deleted: false,
-      schemaVersion: 1
-    });
-    docs.length;'
-↓BuildModelDocs [steps.SimpleStep-1797868789822]: 
-  comment: Add line items, typed associations and task fields to the generated documents.
-  expression: |
-    'var catalogue = [
-      { id: ''product:001'', name: ''CRM Cloud - licence mensuelle'', sku: ''CRM-LIC-M'', category: ''Abonnement'', price: 49, unit: ''user/mois'' },
-      { id: ''product:002'', name: ''CRM Cloud - pack 10 licences'', sku: ''CRM-PACK10'', category: ''Abonnement'', price: 450, unit: ''pack'' },
-      { id: ''product:003'', name: ''Connecteur ERP'', sku: ''CONN-ERP'', category: ''Connecteur'', price: 2900, unit: ''unite'' },
-      { id: ''product:004'', name: ''Connecteur Marketing'', sku: ''CONN-MKT'', category: ''Connecteur'', price: 1900, unit: ''unite'' },
-      { id: ''product:005'', name: ''Formation utilisateurs'', sku: ''FORM-USR'', category: ''Service'', price: 900, unit: ''jour'' },
-      { id: ''product:006'', name: ''Support premium'', sku: ''SUP-PREM'', category: ''Support'', price: 1200, unit: ''mois'' },
-      { id: ''product:007'', name: ''Stockage additionnel 100 Go'', sku: ''STO-100'', category: ''Option'', price: 120, unit: ''mois'' },
-      { id: ''product:008'', name: ''Audit de migration'', sku: ''AUD-MIG'', category: ''Service'', price: 3500, unit: ''unite'' }
-    ];
-    var contactsByCompany = {};
-    var companyNames = {};
-    for (var i = 0; i < docs.length; i++) {
-      if (docs[i].type === ''contact'' && docs[i].companyId) {
-        if (!contactsByCompany[docs[i].companyId]) contactsByCompany[docs[i].companyId] = [];
-        contactsByCompany[docs[i].companyId].push(docs[i]);
-      }
-      if (docs[i].type === ''company'') companyNames[docs[i]._id] = docs[i].name;
-    }
-    var priorities = [''low'', ''normal'', ''high'', ''urgent''];
-    var dealIndex = 0;
-    var taskCount = 0;
-    for (var d = 0; d < docs.length; d++) {
-      var doc = docs[d];
-      if (doc.type === ''deal'') {
-        dealIndex++;
-        if (dealIndex <= 12) {
-          var lines = [];
-          var nb = 2 + (dealIndex % 2);
-          var total = 0;
-          for (var l = 0; l < nb; l++) {
-            var product = catalogue[(dealIndex + l) % catalogue.length];
-            var qty = 1 + ((dealIndex + l) % 4);
-            var discount = (dealIndex + l) % 3 === 0 ? 0.1 : 0;
-            var amount = Math.round(qty * product.price * (1 - discount));
-            lines.push({ position: l + 1, productId: product.id, productName: product.name, sku: product.sku, quantity: qty, unitPrice: product.price, discount: discount, amount: amount });
-            total = total + amount;
-          }
-          doc.lines = lines;
-          doc.linesTotal = total;
-          doc.amount = total;
-        } else {
-          doc.lines = [];
-          doc.linesTotal = 0;
-        }
-        var contacts = contactsByCompany[doc.companyId] || [];
-        var assoc = [];
-        for (var c = 0; c < contacts.length && c < 2; c++) {
-          var cn = contacts[c].fullName || ((contacts[c].firstName || '''') + '' '' + (contacts[c].lastName || ''''));
-          assoc.push({ toType: ''contact'', toId: contacts[c]._id, toName: cn, label: ''deal_contact'', isPrimary: c === 0 });
-        }
-        if (doc.companyId) {
-          assoc.push({ toType: ''company'', toId: doc.companyId, toName: companyNames[doc.companyId] || doc.companyId, label: ''deal_primary_company'', isPrimary: true });
-          doc.primaryCompanyId = doc.companyId;
-        }
-        doc.associations = assoc;
-      }
-      if (doc.type === ''activity'' && doc.activityType === ''task'') {
-        taskCount++;
-        doc.status = taskCount % 4 === 0 ? ''done'' : ''open'';
-        doc.priority = priorities[taskCount % priorities.length];
-        var due = new Date();
-        due.setUTCDate(due.getUTCDate() + (taskCount % 10) - 4);
-        doc.dueAt = due.toISOString().slice(0, 10);
-        doc.assignedTo = doc.ownerId;
-      }
-    }
-    
-    var serviceStages = [
+    var service = shared(''pipeline:service'', ''pipeline'', ''Service client'');
+    service.stages = [
       { id: ''stage:t_new'', name: ''Nouveau'', order: 1, probability: 10 },
       { id: ''stage:t_pending'', name: ''En cours'', order: 2, probability: 50 },
       { id: ''stage:t_resolved'', name: ''Résolu'', order: 3, probability: 100 },
       { id: ''stage:t_closed'', name: ''Fermé'', order: 4, probability: 0 }
     ];
-    docs.push({ _id: ''pipeline:service'', type: ''pipeline'', name: ''Service client'', stages: serviceStages, ownerId: owners[0], createdAt: ''2026-01-02T08:00:00Z'', updatedAt: ''2026-06-01T08:00:00Z'', deleted: false, schemaVersion: 1 });
-    
-    var productSeeds = [
-      { name: ''CRM Cloud - licence mensuelle'', sku: ''CRM-LIC-M'', category: ''Abonnement'', price: 49, unit: ''user/mois'' },
-      { name: ''CRM Cloud - pack 10 licences'', sku: ''CRM-PACK10'', category: ''Abonnement'', price: 450, unit: ''pack'' },
-      { name: ''Connecteur ERP'', sku: ''CONN-ERP'', category: ''Connecteur'', price: 2900, unit: ''unite'' },
-      { name: ''Connecteur Marketing'', sku: ''CONN-MKT'', category: ''Connecteur'', price: 1900, unit: ''unite'' },
-      { name: ''Formation utilisateurs'', sku: ''FORM-USR'', category: ''Service'', price: 900, unit: ''jour'' },
-      { name: ''Support premium'', sku: ''SUP-PREM'', category: ''Support'', price: 1200, unit: ''mois'' },
-      { name: ''Stockage additionnel 100 Go'', sku: ''STO-100'', category: ''Option'', price: 120, unit: ''mois'' },
-      { name: ''Audit de migration'', sku: ''AUD-MIG'', category: ''Service'', price: 3500, unit: ''unite'' }
-    ];
-    for (var p = 0; p < productSeeds.length; p++) {
-      var ps = productSeeds[p];
-      docs.push({
-        _id: ''product:'' + pad3(p + 1),
-        type: ''product'',
-        name: ps.name,
-        sku: ps.sku,
-        category: ps.category,
-        price: ps.price,
-        currency: ''EUR'',
-        unit: ps.unit,
-        deleted: false,
-        schemaVersion: 1,
-        createdAt: ''2026-02-01T08:00:00Z'',
-        updatedAt: ''2026-06-01T08:00:00Z''
-      });
-    }
-    
-    var ticketSubjects = [
-      ''Erreur de synchronisation mobile'',
-      ''Import CSV bloque'',
-      ''Acces refuse au tableau de bord'',
-      ''Lenteur sur la recherche'',
-      ''Doublon entreprise'',
-      ''Champ personnalise absent'',
-      ''Email de relance non envoye'',
-      ''Export PDF vide'',
-      ''Connecteur ERP en echec'',
-      ''Licence expiree non detectee'',
-      ''Relance automatique en double'',
-      ''Filtre pipeline inactif''
-    ];
-    var ticketPriorities = [''low'', ''normal'', ''high'', ''urgent''];
-    var ticketStatusById = { ''stage:t_new'': ''open'', ''stage:t_pending'': ''open'', ''stage:t_resolved'': ''resolved'', ''stage:t_closed'': ''closed'' };
-    for (var t = 0; t < ticketSubjects.length; t++) {
-      var tstage = serviceStages[t % serviceStages.length];
-      var tcompany = companies[t % companies.length];
-      var ticketDue = new Date();
-      ticketDue.setUTCDate(ticketDue.getUTCDate() + (t % 9) - 3);
-      docs.push({
-        _id: ''ticket:'' + pad3(t + 1),
-        type: ''ticket'',
-        subject: ticketSubjects[t],
-        pipelineId: ''pipeline:service'',
-        stageId: tstage.id,
-        status: ticketStatusById[tstage.id] || ''open'',
-        priority: ticketPriorities[t % ticketPriorities.length],
-        companyId: tcompany._id,
-        companyName: tcompany.name,
-        ownerId: owners[t % owners.length],
-        contactId: (contacts[t % contacts.length] || {})._id || '''',
-        createdAt: day(new Date(), -20 + t),
-        dueAt: ticketDue.toISOString().slice(0, 10),
-        closedAt: '''',
-        deleted: false,
-        schemaVersion: 1
-      });
-    }
-    var dealDocCount = docs.length;
-    var assocIndex = 0;
-    for (var ai = 0; ai < dealDocCount; ai++) {
-      var adoc = docs[ai];
-      if (adoc.type === ''deal'' && adoc.associations && adoc.associations.length) {
-        for (var aj = 0; aj < adoc.associations.length; aj++) {
-          var a = adoc.associations[aj];
-          assocIndex++;
-          docs.push({
-            _id: ''assoc:'' + pad3(assocIndex),
-            type: ''association'',
-            fromType: ''deal'',
-            fromId: adoc._id,
-            fromName: adoc.name || adoc._id,
-            toType: a.toType,
-            toId: a.toId,
-            toName: a.toName || a.toId,
-            label: a.label,
-            isPrimary: !!a.isPrimary,
-            deleted: false,
-            schemaVersion: 1,
-            createdAt: ''2026-02-01T08:00:00Z'',
-            updatedAt: ''2026-06-01T08:00:00Z''
-          });
-        }
-      }
-    }
+    var user = shared(account, ''user'', account);
+    user.email = account;
+    user.teamIds = [];
+    user.status = ''confirmed'';
+    var docs = [sales, renewal, service, user];
     docs.length;'
-↓LocalizeAndFillDocs [steps.SimpleStep-1797923589040]: 
-  comment: French labels for deals and activities, quote lines for every deal, priority and due date for every activity.
-  expression: |
-    'var catL = [
-      { id: ''product:001'', name: ''CRM Cloud - licence mensuelle'', sku: ''CRM-LIC-M'', price: 49 },
-      { id: ''product:002'', name: ''CRM Cloud - pack 10 licences'', sku: ''CRM-PACK10'', price: 450 },
-      { id: ''product:003'', name: ''Connecteur ERP'', sku: ''CONN-ERP'', price: 2900 },
-      { id: ''product:004'', name: ''Connecteur Marketing'', sku: ''CONN-MKT'', price: 1900 },
-      { id: ''product:005'', name: ''Formation utilisateurs'', sku: ''FORM-USR'', price: 900 },
-      { id: ''product:006'', name: ''Support premium'', sku: ''SUP-PREM'', price: 1200 },
-      { id: ''product:007'', name: ''Stockage additionnel 100 Go'', sku: ''STO-100'', price: 120 },
-      { id: ''product:008'', name: ''Audit de migration'', sku: ''AUD-MIG'', price: 3500 }
-    ];
-    var stageFr = { ''stage:new'': ''nouvelle'', ''stage:qualified'': ''qualifiée'', ''stage:proposal'': ''en proposition'', ''stage:negotiation'': ''en négociation'', ''stage:won'': ''gagnée'', ''stage:lost'': ''perdue'' };
-    var actFr = { call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'' };
-    var prioL = [''low'', ''normal'', ''high'', ''urgent''];
-    var dealNames = {};
-    var dIdx = 0;
-    var aIdx = 0;
-    for (var i = 0; i < docs.length; i++) {
-      var x = docs[i];
-      if (x.type === ''deal'') {
-        dIdx++;
-        x.name = x.companyName + '' - Opportunité '' + (stageFr[x.stageId] || '''');
-        dealNames[x._id] = x.name;
-        if (!x.lines || !x.lines.length) {
-          var nb = 2 + (dIdx % 2);
-          var lines = [];
-          var total = 0;
-          for (var l = 0; l < nb; l++) {
-            var p = catL[(dIdx + l) % catL.length];
-            var qty = 1 + ((dIdx + l) % 4);
-            var disc = (dIdx + l) % 3 === 0 ? 0.1 : 0;
-            var amt = Math.round(qty * p.price * (1 - disc));
-            lines.push({ position: l + 1, productId: p.id, productName: p.name, sku: p.sku, quantity: qty, unitPrice: p.price, discount: disc, amount: amt });
-            total = total + amt;
-          }
-          x.lines = lines;
-          x.linesTotal = total;
-          x.amount = total;
-        }
-      }
-      if (x.type === ''activity'') {
-        aIdx++;
-        var who = String(x.subject || '''').replace(/^[^-]+ - /, '''');
-        var lab = actFr[x.activityType] || x.activityType;
-        x.subject = lab + '' - '' + who;
-        x.notes = lab + '' avec '' + who + '' chez '' + x.companyName + ''.'';
-        if (x.activityType !== ''task'') {
-          x.priority = prioL[aIdx % prioL.length];
-          x.dueAt = String(x.occurredAt || '''').slice(0, 10);
-        }
-      }
-    }
-    for (var k = 0; k < docs.length; k++) {
-      if (docs[k].type === ''association'' && docs[k].fromType === ''deal'' && dealNames[docs[k].fromId]) {
-        docs[k].fromName = dealNames[docs[k].fromId];
-      }
-    }
-    docs.length;'
-↓EnrichModelDocs [steps.SimpleStep-1797923424594]: 
-  comment: Set ownerId and ~c8oAcl to the connected user on business documents; pipelines stay shared.
-  expression: |
-    'var acl = owner ? String(owner) : ''olivierp@convertigo.com'';
-    for (var i = 0; i < docs.length; i++) {
-      var d = docs[i];
-      delete d.ownerEmail;
-      delete d.shared;
-      if (d.type === ''pipeline'') {
-        d.ownerId = acl;
-        delete d[''~c8oAcl''];
-      } else if (d.type !== ''user'') {
-        d.ownerId = acl;
-        d[''~c8oAcl''] = acl;
-      }
-    }
-    docs.length;'
+↓Account [steps.ElementStep-1798126552006]: 
+  comment: Account that owns the imported documents, passed to every import.
+  expression: account
+  nodeName: account
+  output: false
 ↓JsonPayload [steps.ElementStep-1797792286324]: 
   comment: Serialize the generated documents as a JSON array, exposed as a source element.
   expression: JSON.stringify(docs)
   nodeName: payload
   output: false
 ↓SeedFullSync [steps.TransactionStep-1797790388026]: 
-  comment: Upsert the generated documents into the crm FullSync database.
+  comment: Create or update the shared documents in the crm FullSync database.
   sourceTransaction: CrmHub.crm.PostBulkDocuments
   ↓_use_json_base [variables.StepVariable-1797790388033]: 
     description: JSON array produced by JsonPayload.
@@ -539,9 +75,222 @@ comment: Initialize the CRM FullSync database with idempotent sample data.
             - ↑value: 1797792286324
           - java.lang.String: 
             - ↑value: ./text()
+↓sharedErrors [steps.SourceStep-1798126552025]: 
+  comment: Errors answered for the shared documents.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1797790388026
+        - java.lang.String: 
+          - ↑value: ./document//error
+  variableName: sharedErrors
+↓ImportCompanies [steps.SequenceStep-1798126552034]: 
+  comment: Import the companies of the CSV files.
+  sourceSequence: CrmHub.import_companies
+  ↓owner [variables.StepVariable-1798126552036]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓companiesCount [steps.SimpleSourceStep-1798126552044]: 
+  comment: Number of companies written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552034
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: companiesCount
+↓ImportContacts [steps.SequenceStep-1798126552052]: 
+  comment: Import the contacts of the CSV files.
+  sourceSequence: CrmHub.import_contacts
+  ↓owner [variables.StepVariable-1798126552054]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓contactsCount [steps.SimpleSourceStep-1798126552062]: 
+  comment: Number of contacts written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552052
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: contactsCount
+↓ImportProducts [steps.SequenceStep-1798126552071]: 
+  comment: Import the products of the CSV files.
+  sourceSequence: CrmHub.import_products
+  ↓owner [variables.StepVariable-1798126552073]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓productsCount [steps.SimpleSourceStep-1798126552082]: 
+  comment: Number of products written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552071
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: productsCount
+↓ImportDeals [steps.SequenceStep-1798126552092]: 
+  comment: Import the deals of the CSV files.
+  sourceSequence: CrmHub.import_deals
+  ↓owner [variables.StepVariable-1798126552098]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓dealsCount [steps.SimpleSourceStep-1798126552108]: 
+  comment: Number of deals written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552092
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: dealsCount
+↓ImportAssociations [steps.SequenceStep-1798126552118]: 
+  comment: Import the associations of the CSV files.
+  sourceSequence: CrmHub.import_associations
+  ↓owner [variables.StepVariable-1798126552120]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓associationsCount [steps.SimpleSourceStep-1798126552131]: 
+  comment: Number of associations written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552118
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: associationsCount
+↓ImportActivities [steps.SequenceStep-1798126552143]: 
+  comment: Import the activities of the CSV files.
+  sourceSequence: CrmHub.import_activities
+  ↓owner [variables.StepVariable-1798126552145]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓activitiesCount [steps.SimpleSourceStep-1798126552155]: 
+  comment: Number of activities written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552143
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: activitiesCount
+↓ImportTickets [steps.SequenceStep-1798126552167]: 
+  comment: Import the tickets of the CSV files.
+  sourceSequence: CrmHub.import_tickets
+  ↓owner [variables.StepVariable-1798126552169]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓ticketsCount [steps.SimpleSourceStep-1798126552177]: 
+  comment: Number of tickets written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126552167
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: ticketsCount
+↓CountDocs [steps.SimpleStep-1798126552186]: 
+  comment: Total written, and names of the imports that failed.
+  expression: |
+    'var imported = {
+      companies: Number(companiesCount || 0),
+      contacts: Number(contactsCount || 0),
+      products: Number(productsCount || 0),
+      deals: Number(dealsCount || 0),
+      associations: Number(associationsCount || 0),
+      activities: Number(activitiesCount || 0),
+      tickets: Number(ticketsCount || 0)
+    };
+    var failed = sharedErrors.getLength() > 0 ? [''shared documents''] : [];
+    var documents = docs.length;
+    for (var name in imported) {
+      documents += imported[name];
+      if (!imported[name]) { failed.push(name); }
+    }
+    documents;'
+↓CheckImports [steps.IfStep-1798126552200]: 
+  comment: Answer an error when one import wrote nothing.
+  condition: failed.length > 0
+  ↓ImportsError [steps.XMLErrorStep-1798126552202]: 
+    code: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+        - SmartType: 
+          - ↑mode: PLAIN
+          - →→: 1
+    details: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+        - SmartType: 
+          - ↑mode: JS
+          - →→: '''Failed: '' + failed.join('', '')'
+    message: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+        - SmartType: 
+          - ↑mode: PLAIN
+          - →→: The demo data are incomplete
 ↓Summary [steps.ElementStep-1797790451800]: 
   comment: JSON summary returned by the init sequence.
-  expression: 'JSON.stringify({ success: true, reset: String(reset) == ''true'', documents: docs.length, database: ''crm'', designDocument: ''crm_core'' })'
+  expression: 'JSON.stringify({ success: failed.length == 0, reset: String(reset) == ''true'', documents: documents, imported: imported, database: ''crm'', designDocument: ''crm_core'' })'
   nodeName: summary
 ↓reset [variables.RequestableVariable-1797796640330]: 
   description: When true, reset the crm FullSync database before re-seeding.

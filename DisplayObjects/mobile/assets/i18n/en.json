@@ -249,5 +249,11 @@
  "Enregistrement impossible.": "Unable to save.",
  "Suppression impossible.": "Unable to delete.",
  "Supprimer cette activité ?": "Delete this activity?",
- "Modifier l’activité": "Edit activity"
+ "Modifier l’activité": "Edit activity",
+ "Pr_c_dent": "Previous",
+ "Suivant": "Next",
+ "sur": "of",
+ "Premi_re": "First",
+ "Derni_re": "Last",
+ "Lignes par page": "Rows per page"
 }

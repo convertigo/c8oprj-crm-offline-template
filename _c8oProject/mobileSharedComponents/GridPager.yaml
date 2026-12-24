@@ -1,0 +1,197 @@
+comment: 'Previous / Next buttons under a grid that reads one page at a time. rowCount is the number of rows read: one more than pageSize means that a next page exists.'
+↓pageIndex [ngx.components.UICompVariable-1798124500848]: 
+  comment: 'integer: page shown, from 0'
+  value: 0
+↓pageSize [ngx.components.UICompVariable-1798124500850]: 
+  comment: 'integer: rows per page'
+  value: 20
+↓rowCount [ngx.components.UICompVariable-1798124500852]: 
+  comment: 'integer: rows read, at most pageSize + 1'
+  value: 0
+↓total [ngx.components.UICompVariable-1798124500854]: 
+  comment: 'integer: documents of the whole list'
+  value: 0
+↓filtered [ngx.components.UICompVariable-1798124500856]: 
+  comment: 'boolean: a search is typed, the total is not shown'
+  value: false
+↓PageChange [ngx.components.UICompEvent-1798124500858]: 
+  attrName: PageChange
+  comment: 'Fired by the four buttons and by the page size. Data: {pageIndex, pageSize}'
+↓Bar [ngx.components.UIDynamicElement-1798124500860]: 
+  beanData: '{"ionBean":"DivTag"}'
+  tagName: div
+  ↓Class [ngx.components.UIAttribute-1798124502590]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-pager
+  ↓Range [ngx.components.UIDynamicElement-1798124502592]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798124502594]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-pager-range
+    ↓Text [ngx.components.UIText-1798124502596]: 
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:(this.rowCount ? (this.pageIndex * this.pageSize + 1) + ''–'' + (this.pageIndex * this.pageSize + (this.rowCount > this.pageSize ? this.pageSize : this.rowCount)) : ''0'') + (!this.filtered && this.total ? '' '' + translate.instant(''sur'') + '' '' + this.total : '''')'
+  ↓PageSizeSelect [ngx.components.UIDynamicElement-1798124856387]: 
+    beanData: |
+      '{
+       "ionBean": "Select",
+       "ControlName": "plain:name1798124856387",
+       "Interface": "plain:popover",
+       "Justify": "plain:end",
+       "Label": "script:translate.instant(''Lignes par page'')",
+       "Value": "script:this.pageSize"
+      }'
+    tagName: ion-select
+    ↓Class [ngx.components.UIAttribute-1798124856389]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-pager-size
+    ↓Size20 [ngx.components.UIDynamicElement-1798124856391]: 
+      beanData: '{"ionBean":"SelectOption","Value":"plain:20"}'
+      tagName: ion-select-option
+      ↓Text [ngx.components.UIText-1798124856393]: 
+        textValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:20
+    ↓Size50 [ngx.components.UIDynamicElement-1798124856395]: 
+      beanData: '{"ionBean":"SelectOption","Value":"plain:50"}'
+      tagName: ion-select-option
+      ↓Text [ngx.components.UIText-1798124856397]: 
+        textValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:50
+    ↓Size100 [ngx.components.UIDynamicElement-1798124856399]: 
+      beanData: '{"ionBean":"SelectOption","Value":"plain:100"}'
+      tagName: ion-select-option
+      ↓Text [ngx.components.UIText-1798124856401]: 
+        textValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:100
+    ↓OnSizeChange [ngx.components.UIControlEvent-1798124856403]: 
+      attrName: (ionChange)
+      comment: Another page size starts again at the first page.
+      eventName: ionChange
+      ↓EmitPageChange [ngx.components.UIDynamicEmit-1798124857167]: 
+        beanData: |
+          '{
+           "ionBean": "EmitEventAction",
+           "event": "plain:CrmHub.Application.NgxApp.GridPager.PageChange",
+           "data": "script:{pageIndex: 0, pageSize: Number(event?.detail?.value) || 20}"
+          }'
+  ↓BtnFirst [ngx.components.UIDynamicElement-1798124858897]: 
+    beanData: |
+      '{
+       "ionBean": "Button",
+       "Disabled": "script:!(this.pageIndex > 0)",
+       "IonFill": "plain:outline",
+       "IonSize": "plain:small"
+      }'
+    tagName: ion-button
+    ↓Text [ngx.components.UIText-1798124858899]: 
+      i18n: true
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:Première
+    ↓OnClick [ngx.components.UIControlEvent-1798124858901]: 
+      ↓EmitPageChange [ngx.components.UIDynamicEmit-1798124859665]: 
+        beanData: |
+          '{
+           "ionBean": "EmitEventAction",
+           "event": "plain:CrmHub.Application.NgxApp.GridPager.PageChange",
+           "data": "script:{pageIndex: 0, pageSize: page.pageSize}"
+          }'
+  ↓BtnPrevious [ngx.components.UIDynamicElement-1798124502598]: 
+    beanData: |
+      '{
+       "ionBean": "Button",
+       "Disabled": "script:!(this.pageIndex > 0)",
+       "IonFill": "plain:outline",
+       "IonSize": "plain:small"
+      }'
+    tagName: ion-button
+    ↓Text [ngx.components.UIText-1798124502600]: 
+      i18n: true
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:Précédent
+    ↓OnClick [ngx.components.UIControlEvent-1798124502602]: 
+      ↓EmitPageChange [ngx.components.UIDynamicEmit-1798124503366]: 
+        beanData: |
+          '{
+           "ionBean": "EmitEventAction",
+           "event": "plain:CrmHub.Application.NgxApp.GridPager.PageChange",
+           "data": "script:{pageIndex: Math.max(0, page.pageIndex - 1), pageSize: page.pageSize}"
+          }'
+  ↓BtnNext [ngx.components.UIDynamicElement-1798124503368]: 
+    beanData: |
+      '{
+       "ionBean": "Button",
+       "Disabled": "script:!(this.rowCount > this.pageSize) || (!this.filtered && this.total > 0 && (this.pageIndex + 1) * this.pageSize >= this.total)",
+       "IonFill": "plain:outline",
+       "IonSize": "plain:small"
+      }'
+    tagName: ion-button
+    ↓Text [ngx.components.UIText-1798124503370]: 
+      i18n: true
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:Suivant
+    ↓OnClick [ngx.components.UIControlEvent-1798124503372]: 
+      ↓EmitPageChange [ngx.components.UIDynamicEmit-1798124503374]: 
+        beanData: |
+          '{
+           "ionBean": "EmitEventAction",
+           "event": "plain:CrmHub.Application.NgxApp.GridPager.PageChange",
+           "data": "script:{pageIndex: page.pageIndex + 1, pageSize: page.pageSize}"
+          }'
+  ↓BtnLast [ngx.components.UIDynamicElement-1798124861395]: 
+    beanData: |
+      '{
+       "ionBean": "Button",
+       "Disabled": "script:!!this.filtered || !this.total || !(this.rowCount > this.pageSize)",
+       "IonFill": "plain:outline",
+       "IonSize": "plain:small"
+      }'
+    comment: 'Needs the total: disabled during a search.'
+    tagName: ion-button
+    ↓Text [ngx.components.UIText-1798124861397]: 
+      i18n: true
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:Dernière
+    ↓OnClick [ngx.components.UIControlEvent-1798124861399]: 
+      ↓EmitPageChange [ngx.components.UIDynamicEmit-1798124862163]: 
+        beanData: |
+          '{
+           "ionBean": "EmitEventAction",
+           "event": "plain:CrmHub.Application.NgxApp.GridPager.PageChange",
+           "data": "script:{pageIndex: Math.max(0, Math.ceil(page.total \/ page.pageSize) - 1), pageSize: page.pageSize}"
+          }'
+  ↓PagerStyle [ngx.components.UIStyle-1798124503376]: 
+    styleContent: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+          →: |
+            'display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 12px;
+            .app-pager-range { margin-right: auto; font-size: 13px; color: var(--ion-color-medium-shade, #5b6472); font-variant-numeric: tabular-nums; }
+            .app-pager-size { width: auto; min-height: 32px; margin-right: 8px; font-size: 13px; }
+            ion-button { margin: 0; text-transform: none; }'

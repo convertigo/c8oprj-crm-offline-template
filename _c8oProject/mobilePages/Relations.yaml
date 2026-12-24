@@ -107,27 +107,42 @@ title: Relations
         ↓OnInput [ngx.components.UIControlEvent-1797939408577]: 
           attrName: (ionInput)
           eventName: ionInput
-          ↓SearchRows [ngx.components.UIDynamicAction-1797962694919]: 
+          ↓SetSearch [ngx.components.UIDynamicAction-1798125022833]: 
             beanData: |
               '{
-               "ionBean": "FullSyncViewAction",
-               "noLoading": "plain:true",
-               "marker": "plain:RelationRows",
-               "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
-               "__live": "plain:RelationRows",
-               "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
-               "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''association'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
-               "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''association'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-               "limit": "plain",
-               "skip": "plain"
+               "ionBean": "SetLocalAction",
+               "Property": "plain:textFilter",
+               "Value": "script:event?.detail?.value ?? ''''"
               }'
-            comment: 'Live read of associations_by_from, one row per document. Typed text: the variable view selects search_fields, one row per word.'
-            ↓view [ngx.components.UIControlVariable-1797963939728]: 
-              comment: Replaces the view named in fsview.
-              varValue: 
-                - xmlizable: 
-                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                  - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''associations_by_from'''
+            comment: A new search starts at the first page.
+            ↓SetFirstPage [ngx.components.UIDynamicAction-1798125023589]: 
+              beanData: |
+                '{
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:pager",
+                 "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                }'
+              ↓SearchRows [ngx.components.UIDynamicAction-1798125023591]: 
+                beanData: |
+                  '{
+                   "ionBean": "FullSyncViewAction",
+                   "noLoading": "plain:true",
+                   "marker": "plain:RelationRows",
+                   "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                   "__live": "plain:RelationRows",
+                   "include_docs": "plain:true",
+                   "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''association'']",
+                   "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''association'', {}]",
+                   "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                   "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)"
+                  }'
+                comment: Same read as LoadRows.
+                ↓view [ngx.components.UIControlVariable-1798125023593]: 
+                  comment: Replaces the view named in fsview.
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797874122009]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -149,7 +164,7 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"RelationRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797874122014]: 
         varValue: 
           - xmlizable: 
@@ -185,6 +200,66 @@ title: Relations
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
+    ↓Pager [ngx.components.UIUseShared-1798125025299]: 
+      comment: Page buttons and page size of the grid.
+      sharedcomponent: CrmHub.Application.NgxApp.GridPager
+      ↓pageIndex [ngx.components.UIUseVariable-1798125027053]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+      ↓pageSize [ngx.components.UIUseVariable-1798125027055]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+      ↓rowCount [ngx.components.UIUseVariable-1798125027057]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓total [ngx.components.UIUseVariable-1798125027059]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓filtered [ngx.components.UIUseVariable-1798125027061]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓OnPageChange [ngx.components.UIControlEvent-1798125027063]: 
+        attrName: (PageChange)
+        comment: Reads the page asked by the pager.
+        eventName: PageChange
+        ↓SetPage [ngx.components.UIDynamicAction-1798125027803]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:event"
+            }'
+          ↓ReadPage [ngx.components.UIDynamicAction-1798125028559]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:RelationRows",
+               "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+               "__live": "plain:RelationRows",
+               "include_docs": "plain:true",
+               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''association'']",
+               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''association'', {}]",
+               "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+               "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)"
+              }'
+            comment: Same read as LoadRows.
+            ↓view [ngx.components.UIControlVariable-1798125028561]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
 ↓ActivitiesStyle [ngx.components.UIStyle-1797874122025]: 
   styleContent: 
     - xmlizable: 
@@ -213,18 +288,31 @@ title: Relations
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
        "marker": "plain:RelationRows",
-       "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:RelationRows",
-       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
-       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
-       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-       "limit": "plain",
-       "skip": "plain"
+       "include_docs": "plain:true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''association'']",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''association'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''association'', {}]",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)"
       }'
-    comment: 'Live read of associations_by_from, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
     ↓view [ngx.components.UIControlVariable-1797963938972]: 
       comment: Replaces the view named in fsview.
       varValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''associations_by_from'''
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798125021981]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:RelationTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:RelationTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''association'']",
+       "endkey": "script:[''association'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.

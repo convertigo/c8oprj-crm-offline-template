@@ -1,0 +1,101 @@
+id,name,sku,category,price,unit,createdAt,updatedAt
+product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,Abonnement,49,user/mois,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:002,CRM Cloud - pack 10 licences,CRM-PACK10,Abonnement,450,pack,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:003,Connecteur ERP,CONN-ERP,Connecteur,2900,unite,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:004,Connecteur Marketing,CONN-MKT,Connecteur,1900,unite,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:005,Formation utilisateurs,FORM-USR,Service,900,jour,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:006,Support premium,SUP-PREM,Support,1200,mois,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:007,Stockage additionnel 100 Go,STO-100,Option,120,mois,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:008,Audit de migration,AUD-MIG,Service,3500,unite,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+product:009,Licence Comptabilité,LIC-CPT,Abonnement,20,user/mois,2026-05-14T09:00:00.000Z,2026-11-07T09:00:00.000Z
+product:010,Module Comptabilité,MOD-CPT,Option,310,mois,2025-08-25T09:00:00.000Z,2026-11-14T09:00:00.000Z
+product:011,Connecteur Comptabilité,CON-CPT,Connecteur,3230,unite,2025-09-07T09:00:00.000Z,2026-09-29T09:00:00.000Z
+product:012,Formation Comptabilité,FOR-CPT,Service,1030,jour,2025-05-05T09:00:00.000Z,2026-12-21T09:00:00.000Z
+product:013,Support Comptabilité,SUP-CPT,Support,150,mois,2025-06-28T09:00:00.000Z,2026-10-12T09:00:00.000Z
+product:014,Audit Comptabilité,AUD-CPT,Service,6250,unite,2025-10-19T09:00:00.000Z,2026-10-30T09:00:00.000Z
+product:015,Intégration Comptabilité,INT-CPT,Service,3010,unite,2026-02-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
+product:016,Pack Comptabilité,PCK-CPT,Abonnement,930,pack,2025-04-19T09:00:00.000Z,2026-10-14T09:00:00.000Z
+product:017,Atelier Comptabilité,ATE-CPT,Service,1060,jour,2025-05-09T09:00:00.000Z,2026-10-14T09:00:00.000Z
+product:018,Tableau de bord Comptabilité,TDB-CPT,Option,150,mois,2025-02-19T09:00:00.000Z,2026-12-13T09:00:00.000Z
+product:019,Licence Logistique,LIC-LOG,Abonnement,70,user/mois,2026-04-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:020,Module Logistique,MOD-LOG,Option,400,mois,2025-03-02T09:00:00.000Z,2026-11-18T09:00:00.000Z
+product:021,Connecteur Logistique,CON-LOG,Connecteur,3630,unite,2025-09-09T09:00:00.000Z,2026-11-16T09:00:00.000Z
+product:022,Formation Logistique,FOR-LOG,Service,1050,jour,2025-09-19T09:00:00.000Z,2026-12-24T09:00:00.000Z
+product:023,Support Logistique,SUP-LOG,Support,640,mois,2025-06-13T09:00:00.000Z,2026-10-08T09:00:00.000Z
+product:024,Audit Logistique,AUD-LOG,Service,1660,unite,2026-06-04T09:00:00.000Z,2026-11-15T09:00:00.000Z
+product:025,Intégration Logistique,INT-LOG,Service,7460,unite,2025-09-22T09:00:00.000Z,2026-10-13T09:00:00.000Z
+product:026,Pack Logistique,PCK-LOG,Abonnement,440,pack,2026-04-15T09:00:00.000Z,2026-11-17T09:00:00.000Z
+product:027,Atelier Logistique,ATE-LOG,Service,1300,jour,2026-05-09T09:00:00.000Z,2026-11-12T09:00:00.000Z
+product:028,Tableau de bord Logistique,TDB-LOG,Option,220,mois,2025-03-24T09:00:00.000Z,2026-10-04T09:00:00.000Z
+product:029,Licence Ressources humaines,LIC-RH,Abonnement,50,user/mois,2026-02-16T09:00:00.000Z,2026-09-27T09:00:00.000Z
+product:030,Module Ressources humaines,MOD-RH,Option,340,mois,2026-04-08T09:00:00.000Z,2026-10-28T09:00:00.000Z
+product:031,Connecteur Ressources humaines,CON-RH,Connecteur,2650,unite,2025-10-01T09:00:00.000Z,2026-10-27T09:00:00.000Z
+product:032,Formation Ressources humaines,FOR-RH,Service,1140,jour,2025-05-19T09:00:00.000Z,2026-11-27T09:00:00.000Z
+product:033,Support Ressources humaines,SUP-RH,Support,360,mois,2025-11-25T09:00:00.000Z,2026-11-27T09:00:00.000Z
+product:034,Audit Ressources humaines,AUD-RH,Service,4550,unite,2026-01-12T09:00:00.000Z,2026-10-16T09:00:00.000Z
+product:035,Intégration Ressources humaines,INT-RH,Service,6440,unite,2025-12-24T09:00:00.000Z,2026-12-03T09:00:00.000Z
+product:036,Pack Ressources humaines,PCK-RH,Abonnement,600,pack,2025-05-29T09:00:00.000Z,2026-10-22T09:00:00.000Z
+product:037,Atelier Ressources humaines,ATE-RH,Service,1210,jour,2025-01-27T09:00:00.000Z,2026-11-09T09:00:00.000Z
+product:038,Tableau de bord Ressources humaines,TDB-RH,Option,260,mois,2026-05-16T09:00:00.000Z,2026-10-13T09:00:00.000Z
+product:039,Licence Production,LIC-PRD,Abonnement,50,user/mois,2025-02-03T09:00:00.000Z,2026-11-27T09:00:00.000Z
+product:040,Module Production,MOD-PRD,Option,240,mois,2025-05-21T09:00:00.000Z,2026-10-17T09:00:00.000Z
+product:041,Connecteur Production,CON-PRD,Connecteur,1900,unite,2025-09-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
+product:042,Formation Production,FOR-PRD,Service,710,jour,2025-03-25T09:00:00.000Z,2026-11-25T09:00:00.000Z
+product:043,Support Production,SUP-PRD,Support,1010,mois,2025-09-17T09:00:00.000Z,2026-10-29T09:00:00.000Z
+product:044,Audit Production,AUD-PRD,Service,2740,unite,2026-05-22T09:00:00.000Z,2026-11-24T09:00:00.000Z
+product:045,Intégration Production,INT-PRD,Service,4700,unite,2025-05-26T09:00:00.000Z,2026-11-08T09:00:00.000Z
+product:046,Pack Production,PCK-PRD,Abonnement,1380,pack,2025-12-06T09:00:00.000Z,2026-12-01T09:00:00.000Z
+product:047,Atelier Production,ATE-PRD,Service,1220,jour,2025-09-06T09:00:00.000Z,2026-12-14T09:00:00.000Z
+product:048,Tableau de bord Production,TDB-PRD,Option,190,mois,2025-12-26T09:00:00.000Z,2026-12-14T09:00:00.000Z
+product:049,Licence E-commerce,LIC-ECO,Abonnement,90,user/mois,2025-05-01T09:00:00.000Z,2026-10-27T09:00:00.000Z
+product:050,Module E-commerce,MOD-ECO,Option,180,mois,2025-06-14T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:051,Connecteur E-commerce,CON-ECO,Connecteur,2190,unite,2025-05-04T09:00:00.000Z,2026-10-15T09:00:00.000Z
+product:052,Formation E-commerce,FOR-ECO,Service,1100,jour,2025-07-10T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:053,Support E-commerce,SUP-ECO,Support,550,mois,2025-02-25T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:054,Audit E-commerce,AUD-ECO,Service,2130,unite,2026-05-28T09:00:00.000Z,2026-10-09T09:00:00.000Z
+product:055,Intégration E-commerce,INT-ECO,Service,8610,unite,2025-06-28T09:00:00.000Z,2026-11-26T09:00:00.000Z
+product:056,Pack E-commerce,PCK-ECO,Abonnement,1150,pack,2025-02-02T09:00:00.000Z,2026-10-14T09:00:00.000Z
+product:057,Atelier E-commerce,ATE-ECO,Service,1060,jour,2026-05-14T09:00:00.000Z,2026-12-14T09:00:00.000Z
+product:058,Tableau de bord E-commerce,TDB-ECO,Option,50,mois,2026-05-04T09:00:00.000Z,2026-11-05T09:00:00.000Z
+product:059,Licence Facturation,LIC-FAC,Abonnement,30,user/mois,2025-05-06T09:00:00.000Z,2026-10-02T09:00:00.000Z
+product:060,Module Facturation,MOD-FAC,Option,230,mois,2025-11-27T09:00:00.000Z,2026-12-13T09:00:00.000Z
+product:061,Connecteur Facturation,CON-FAC,Connecteur,1360,unite,2025-06-30T09:00:00.000Z,2026-11-21T09:00:00.000Z
+product:062,Formation Facturation,FOR-FAC,Service,1070,jour,2025-09-20T09:00:00.000Z,2026-11-23T09:00:00.000Z
+product:063,Support Facturation,SUP-FAC,Support,470,mois,2026-02-08T09:00:00.000Z,2026-10-17T09:00:00.000Z
+product:064,Audit Facturation,AUD-FAC,Service,2290,unite,2025-12-24T09:00:00.000Z,2026-10-07T09:00:00.000Z
+product:065,Intégration Facturation,INT-FAC,Service,3230,unite,2025-12-05T09:00:00.000Z,2026-10-19T09:00:00.000Z
+product:066,Pack Facturation,PCK-FAC,Abonnement,590,pack,2025-03-06T09:00:00.000Z,2026-10-27T09:00:00.000Z
+product:067,Atelier Facturation,ATE-FAC,Service,1100,jour,2025-05-19T09:00:00.000Z,2026-12-10T09:00:00.000Z
+product:068,Tableau de bord Facturation,TDB-FAC,Option,200,mois,2025-09-01T09:00:00.000Z,2026-12-12T09:00:00.000Z
+product:069,Licence Qualité,LIC-QUA,Abonnement,80,user/mois,2026-03-06T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:070,Module Qualité,MOD-QUA,Option,360,mois,2026-01-10T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:071,Connecteur Qualité,CON-QUA,Connecteur,2530,unite,2025-03-07T09:00:00.000Z,2026-11-28T09:00:00.000Z
+product:072,Formation Qualité,FOR-QUA,Service,1240,jour,2025-09-01T09:00:00.000Z,2026-11-21T09:00:00.000Z
+product:073,Support Qualité,SUP-QUA,Support,590,mois,2025-07-22T09:00:00.000Z,2026-11-01T09:00:00.000Z
+product:074,Audit Qualité,AUD-QUA,Service,5150,unite,2025-11-06T09:00:00.000Z,2026-12-01T09:00:00.000Z
+product:075,Intégration Qualité,INT-QUA,Service,3230,unite,2025-05-27T09:00:00.000Z,2026-11-08T09:00:00.000Z
+product:076,Pack Qualité,PCK-QUA,Abonnement,710,pack,2026-05-28T09:00:00.000Z,2026-10-14T09:00:00.000Z
+product:077,Atelier Qualité,ATE-QUA,Service,640,jour,2025-03-11T09:00:00.000Z,2026-10-12T09:00:00.000Z
+product:078,Tableau de bord Qualité,TDB-QUA,Option,50,mois,2025-03-22T09:00:00.000Z,2026-10-26T09:00:00.000Z
+product:079,Licence Achats,LIC-ACH,Abonnement,80,user/mois,2025-06-02T09:00:00.000Z,2026-12-16T09:00:00.000Z
+product:080,Module Achats,MOD-ACH,Option,280,mois,2026-01-27T09:00:00.000Z,2026-10-02T09:00:00.000Z
+product:081,Connecteur Achats,CON-ACH,Connecteur,2940,unite,2025-12-04T09:00:00.000Z,2026-11-16T09:00:00.000Z
+product:082,Formation Achats,FOR-ACH,Service,1120,jour,2025-10-06T09:00:00.000Z,2026-11-09T09:00:00.000Z
+product:083,Support Achats,SUP-ACH,Support,240,mois,2025-04-01T09:00:00.000Z,2026-11-10T09:00:00.000Z
+product:084,Audit Achats,AUD-ACH,Service,2890,unite,2025-02-18T09:00:00.000Z,2026-11-22T09:00:00.000Z
+product:085,Intégration Achats,INT-ACH,Service,5420,unite,2026-04-29T09:00:00.000Z,2026-10-16T09:00:00.000Z
+product:086,Pack Achats,PCK-ACH,Abonnement,1940,pack,2025-11-05T09:00:00.000Z,2026-11-26T09:00:00.000Z
+product:087,Atelier Achats,ATE-ACH,Service,790,jour,2026-03-13T09:00:00.000Z,2026-12-17T09:00:00.000Z
+product:088,Tableau de bord Achats,TDB-ACH,Option,240,mois,2025-02-22T09:00:00.000Z,2026-10-03T09:00:00.000Z
+product:089,Licence Service client,LIC-SAV,Abonnement,50,user/mois,2025-12-11T09:00:00.000Z,2026-12-05T09:00:00.000Z
+product:090,Module Service client,MOD-SAV,Option,200,mois,2026-04-05T09:00:00.000Z,2026-12-23T09:00:00.000Z
+product:091,Connecteur Service client,CON-SAV,Connecteur,1730,unite,2025-02-20T09:00:00.000Z,2026-11-25T09:00:00.000Z
+product:092,Formation Service client,FOR-SAV,Service,1320,jour,2025-03-26T09:00:00.000Z,2026-12-06T09:00:00.000Z
+product:093,Support Service client,SUP-SAV,Support,710,mois,2026-04-25T09:00:00.000Z,2026-12-12T09:00:00.000Z
+product:094,Audit Service client,AUD-SAV,Service,5570,unite,2025-05-22T09:00:00.000Z,2026-12-14T09:00:00.000Z
+product:095,Intégration Service client,INT-SAV,Service,8450,unite,2025-04-09T09:00:00.000Z,2026-10-05T09:00:00.000Z
+product:096,Pack Service client,PCK-SAV,Abonnement,1250,pack,2025-01-31T09:00:00.000Z,2026-11-15T09:00:00.000Z
+product:097,Atelier Service client,ATE-SAV,Service,900,jour,2026-04-15T09:00:00.000Z,2026-11-01T09:00:00.000Z
+product:098,Tableau de bord Service client,TDB-SAV,Option,180,mois,2026-05-06T09:00:00.000Z,2026-10-17T09:00:00.000Z
+product:099,Licence Statistiques,LIC-STA,Abonnement,20,user/mois,2025-04-26T09:00:00.000Z,2026-10-04T09:00:00.000Z
+product:100,Module Statistiques,MOD-STA,Option,410,mois,2026-02-26T09:00:00.000Z,2026-11-13T09:00:00.000Z

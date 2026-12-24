@@ -327,27 +327,43 @@ title: Pipeline commercial
         ↓OnInput [ngx.components.UIControlEvent-1797939411009]: 
           attrName: (ionInput)
           eventName: ionInput
-          ↓SearchRows [ngx.components.UIDynamicAction-1797962700829]: 
+          ↓SetSearch [ngx.components.UIDynamicAction-1798125008193]: 
             beanData: |
               '{
-               "ionBean": "FullSyncViewAction",
-               "noLoading": "plain:true",
-               "marker": "plain:PipelineDealRows",
-               "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
-               "__live": "plain:PipelineDealRows",
-               "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
-               "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''deal'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
-               "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''deal'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-               "limit": "plain",
-               "skip": "plain"
+               "ionBean": "SetLocalAction",
+               "Property": "plain:textFilter",
+               "Value": "script:event?.detail?.value ?? ''''"
               }'
-            comment: 'Live read of deals_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
-            ↓view [ngx.components.UIControlVariable-1797963941240]: 
-              comment: Replaces the view named in fsview.
-              varValue: 
-                - xmlizable: 
-                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                  - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''deals_by_stage'''
+            comment: A new search starts at the first page.
+            ↓SetFirstPage [ngx.components.UIDynamicAction-1798125008949]: 
+              beanData: |
+                '{
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:pager",
+                 "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                }'
+              ↓SearchRows [ngx.components.UIDynamicAction-1798125008951]: 
+                beanData: |
+                  '{
+                   "ionBean": "FullSyncViewAction",
+                   "noLoading": "plain:true",
+                   "marker": "plain:PipelineDealRows",
+                   "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                   "__live": "plain:PipelineDealRows",
+                   "include_docs": "plain:true",
+                   "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''deal'', {}]",
+                   "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''deal'']",
+                   "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                   "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+                   "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+                  }'
+                comment: Same read as LoadRows.
+                ↓view [ngx.components.UIControlVariable-1798125008953]: 
+                  comment: Replaces the view named in fsview.
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
   ↓Sections [ngx.components.UIDynamicElement-1797838447177]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -518,7 +534,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
           ↓defaultColDef [ngx.components.UIUseVariable-1797838460054]: 
             varValue: 
               - xmlizable: 
@@ -554,6 +570,67 @@ title: Pipeline commercial
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: plain:false
+        ↓Pager [ngx.components.UIUseShared-1798125010659]: 
+          comment: Page buttons and page size of the grid.
+          sharedcomponent: CrmHub.Application.NgxApp.GridPager
+          ↓pageIndex [ngx.components.UIUseVariable-1798125012413]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+          ↓pageSize [ngx.components.UIUseVariable-1798125012415]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+          ↓rowCount [ngx.components.UIUseVariable-1798125012417]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+          ↓total [ngx.components.UIUseVariable-1798125012419]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+          ↓filtered [ngx.components.UIUseVariable-1798125012421]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:!!this.local?.textFilter
+          ↓OnPageChange [ngx.components.UIControlEvent-1798125012423]: 
+            attrName: (PageChange)
+            comment: Reads the page asked by the pager.
+            eventName: PageChange
+            ↓SetPage [ngx.components.UIDynamicAction-1798125013163]: 
+              beanData: |
+                '{
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:pager",
+                 "Value": "script:event"
+                }'
+              ↓ReadPage [ngx.components.UIDynamicAction-1798125013919]: 
+                beanData: |
+                  '{
+                   "ionBean": "FullSyncViewAction",
+                   "noLoading": "plain:true",
+                   "marker": "plain:PipelineDealRows",
+                   "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                   "__live": "plain:PipelineDealRows",
+                   "include_docs": "plain:true",
+                   "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''deal'', {}]",
+                   "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''deal'']",
+                   "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                   "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+                   "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+                  }'
+                comment: Same read as LoadRows.
+                ↓view [ngx.components.UIControlVariable-1798125013921]: 
+                  comment: Replaces the view named in fsview.
+                  varValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
 ↓OnEnter [ngx.components.UIPageEvent-1797839445566]: 
   comment: Load pipeline KPIs and stage bars from local FullSync views.
   ↓LoadDealCountKpi [ngx.components.UIDynamicAction-1797839446978]: 
@@ -586,18 +663,32 @@ title: Pipeline commercial
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
        "marker": "plain:PipelineDealRows",
-       "fsview": "plain:CrmHub.crm.crm_core.deals_by_stage",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:PipelineDealRows",
-       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
-       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
-       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-       "limit": "plain",
-       "skip": "plain"
+       "include_docs": "plain:true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''deal'', {}]",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''deal'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''deal'']",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+       "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
       }'
-    comment: 'Live read of deals_by_stage, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
     ↓view [ngx.components.UIControlVariable-1797963940484]: 
       comment: Replaces the view named in fsview.
       varValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''deals_by_stage'''
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798125007341]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:PipelineDealTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:PipelineDealTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''deal'']",
+       "endkey": "script:[''deal'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.

@@ -275,11 +275,8 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                   →: |
                     'try {
                       var so = page.router.sharedObject = page.router.sharedObject || {};
-                      so.indexing = true;
-                      so.indexProgress = 0;
-                      so.indexLabel = ''Indexation 0/7'';
-                      page.tick();
                       var views = [];
+                      views.push(''list_rows'');
                       views.push(''search_fields'');
                       views.push(''companies_by_owner'');
                       views.push(''contacts_by_owner'');
@@ -293,8 +290,13 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                       red.push(false);
                       red.push(false);
                       red.push(false);
+                      red.push(false);
                       red.push(true);
                       red.push(true);
+                      so.indexing = true;
+                      so.indexProgress = 0;
+                      so.indexLabel = ''Indexation 0/'' + views.length;
+                      page.tick();
                       var raf = window.requestAnimationFrame;
                       var later = function (fn) { raf(function () { raf(fn); }); };
                       var step = function (i) {

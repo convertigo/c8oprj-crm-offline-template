@@ -954,7 +954,7 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"OverviewCompanies"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"OverviewCompanies"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.companyPager?.pageSize || 20) || []","custom":"","useCustom":false}}
               ↓defaultColDef [ngx.components.UIUseVariable-1797838655972]: 
                 varValue: 
                   - xmlizable: 
@@ -1005,21 +1005,83 @@ title: Vue d’ensemble
                      "__live": "plain:SelectedCompany"
                     }'
                   comment: Live read of the clicked company, bound to fs://crm.get#SelectedCompany.
-                ↓ReadCompanyContacts [ngx.components.UIDynamicAction-1797962710921]: 
+                ↓SetCompany [ngx.components.UIDynamicAction-1798124874753]: 
                   beanData: |
                     '{
-                     "ionBean": "FullSyncViewAction",
-                     "noLoading": "plain:true",
-                     "marker": "plain:CompanyContacts",
-                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
-                     "__live": "plain:CompanyContacts",
-                     "include_docs": "plain:true",
-                     "startkey": "script:[event?.data?.id]",
-                     "endkey": "script:[event?.data?.id, {}]",
-                     "limit": "plain",
-                     "skip": "plain"
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:companyId",
+                     "Value": "script:event?.data?.id"
                     }'
-                  comment: Live read of the contacts of the clicked company.
+                  comment: Company whose contacts are paged.
+                  ↓SetFirstPage [ngx.components.UIDynamicAction-1798124875509]: 
+                    beanData: |
+                      '{
+                       "ionBean": "SetLocalAction",
+                       "Property": "plain:companyContactPager",
+                       "Value": "script:{pageIndex: 0, pageSize: page.local?.companyContactPager?.pageSize || 20}"
+                      }'
+                    ↓ReadCompanyContacts [ngx.components.UIDynamicAction-1798124875511]: 
+                      beanData: |
+                        '{
+                         "ionBean": "FullSyncViewAction",
+                         "noLoading": "plain:true",
+                         "marker": "plain:CompanyContacts",
+                         "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                         "__live": "plain:CompanyContacts",
+                         "include_docs": "plain:true",
+                         "startkey": "script:[page.local?.companyId]",
+                         "endkey": "script:[page.local?.companyId, {}]",
+                         "limit": "script:(page.local?.companyContactPager?.pageSize || 20) + 1",
+                         "skip": "script:(page.local?.companyContactPager?.pageIndex || 0) * (page.local?.companyContactPager?.pageSize || 20)"
+                        }'
+                      comment: Live read of one page of the contacts of the clicked company.
+            ↓Pager [ngx.components.UIUseShared-1798124865623]: 
+              comment: Page buttons and page size of the grid.
+              sharedcomponent: CrmHub.Application.NgxApp.GridPager
+              ↓pageIndex [ngx.components.UIUseVariable-1798124867377]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local?.companyPager?.pageIndex || 0
+              ↓pageSize [ngx.components.UIUseVariable-1798124867379]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local?.companyPager?.pageSize || 20
+              ↓rowCount [ngx.components.UIUseVariable-1798124867381]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"OverviewCompanies"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+              ↓total [ngx.components.UIUseVariable-1798124867383]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"OverviewCompanies"}],"path":"?.total_rows","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+              ↓OnPageChange [ngx.components.UIControlEvent-1798124867385]: 
+                attrName: (PageChange)
+                comment: Reads the page asked by the pager.
+                eventName: PageChange
+                ↓SetPage [ngx.components.UIDynamicAction-1798124868125]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:companyPager",
+                     "Value": "script:event"
+                    }'
+                  ↓ReadPage [ngx.components.UIDynamicAction-1798124868881]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "marker": "plain:OverviewCompanies",
+                       "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+                       "__live": "plain:OverviewCompanies",
+                       "include_docs": "plain:true",
+                       "limit": "script:(page.local?.companyPager?.pageSize || 20) + 1",
+                       "skip": "script:(page.local?.companyPager?.pageIndex || 0) * (page.local?.companyPager?.pageSize || 20)"
+                      }'
+                    comment: Same read as LoadCompanyKpi.
       ↓CompanyDetailCol [ngx.components.UIDynamicElement-1797838262356]: 
         beanData: |
           '{
@@ -1252,7 +1314,7 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"CompanyContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"CompanyContacts"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.companyContactPager?.pageSize || 20) || []","custom":"","useCustom":false}}
               ↓defaultColDef [ngx.components.UIUseVariable-1797840938632]: 
                 varValue: 
                   - xmlizable: 
@@ -1288,6 +1350,50 @@ title: Vue d’ensemble
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:false
+            ↓Pager [ngx.components.UIUseShared-1798124877217]: 
+              comment: 'Page buttons and page size of the grid. No total: total_rows counts the contacts of every company.'
+              sharedcomponent: CrmHub.Application.NgxApp.GridPager
+              ↓pageIndex [ngx.components.UIUseVariable-1798124878971]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local?.companyContactPager?.pageIndex || 0
+              ↓pageSize [ngx.components.UIUseVariable-1798124878973]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local?.companyContactPager?.pageSize || 20
+              ↓rowCount [ngx.components.UIUseVariable-1798124878975]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"CompanyContacts"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+              ↓OnPageChange [ngx.components.UIControlEvent-1798124878977]: 
+                attrName: (PageChange)
+                comment: Reads the page asked by the pager.
+                eventName: PageChange
+                ↓SetPage [ngx.components.UIDynamicAction-1798124879717]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:companyContactPager",
+                     "Value": "script:event"
+                    }'
+                  ↓ReadPage [ngx.components.UIDynamicAction-1798124880473]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "marker": "plain:CompanyContacts",
+                       "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                       "__live": "plain:CompanyContacts",
+                       "include_docs": "plain:true",
+                       "startkey": "script:[page.local?.companyId || ''-'']",
+                       "endkey": "script:[page.local?.companyId || ''-'', {}]",
+                       "limit": "script:(page.local?.companyContactPager?.pageSize || 20) + 1",
+                       "skip": "script:(page.local?.companyContactPager?.pageIndex || 0) * (page.local?.companyContactPager?.pageSize || 20)"
+                      }'
+                    comment: 'Same read as ReadCompanyContacts. No company clicked yet: no row.'
     ↓ContactsRow [ngx.components.UIDynamicElement-1797838262359]: 
       beanData: '{"ionBean":"GridRow","Height":"plain:auto"}'
       tagName: ion-row
@@ -1350,7 +1456,7 @@ title: Vue d’ensemble
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_owner","verb":"view","marker":"OverviewContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_owner","verb":"view","marker":"OverviewContacts"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.contactPager?.pageSize || 20) || []","custom":"","useCustom":false}}
               ↓defaultColDef [ngx.components.UIUseVariable-1797838679737]: 
                 varValue: 
                   - xmlizable: 
@@ -1386,6 +1492,53 @@ title: Vue d’ensemble
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: plain:false
+            ↓Pager [ngx.components.UIUseShared-1798124870587]: 
+              comment: Page buttons and page size of the grid.
+              sharedcomponent: CrmHub.Application.NgxApp.GridPager
+              ↓pageIndex [ngx.components.UIUseVariable-1798124872341]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local?.contactPager?.pageIndex || 0
+              ↓pageSize [ngx.components.UIUseVariable-1798124872343]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local?.contactPager?.pageSize || 20
+              ↓rowCount [ngx.components.UIUseVariable-1798124872345]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_owner","verb":"view","marker":"OverviewContacts"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+              ↓total [ngx.components.UIUseVariable-1798124872347]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_owner","verb":"view","marker":"OverviewContacts"}],"path":"?.total_rows","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+              ↓OnPageChange [ngx.components.UIControlEvent-1798124872349]: 
+                attrName: (PageChange)
+                comment: Reads the page asked by the pager.
+                eventName: PageChange
+                ↓SetPage [ngx.components.UIDynamicAction-1798124873089]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:contactPager",
+                     "Value": "script:event"
+                    }'
+                  ↓ReadPage [ngx.components.UIDynamicAction-1798124873845]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncViewAction",
+                       "noLoading": "plain:true",
+                       "marker": "plain:OverviewContacts",
+                       "fsview": "plain:CrmHub.crm.crm_core.contacts_by_owner",
+                       "__live": "plain:OverviewContacts",
+                       "include_docs": "plain:true",
+                       "limit": "script:(page.local?.contactPager?.pageSize || 20) + 1",
+                       "skip": "script:(page.local?.contactPager?.pageIndex || 0) * (page.local?.contactPager?.pageSize || 20)"
+                      }'
+                    comment: Same read as LoadContacts.
 ↓OnEnter [ngx.components.UIPageEvent-1797838918418]: 
   comment: Sync and load overview data.
   ↓LoadContactKpi [ngx.components.UIDynamicAction-1797838941185]: 
@@ -1408,9 +1561,10 @@ title: Vue d’ensemble
        "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
        "__live": "plain:OverviewCompanies",
        "include_docs": "plain:true",
-       "limit": "plain"
+       "limit": "script:(page.local?.companyPager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.companyPager?.pageIndex || 0) * (page.local?.companyPager?.pageSize || 20)"
       }'
-    comment: 'Companies, live: count of the KPI and rows of the grid.'
+    comment: 'Companies, live: total_rows is the count of the KPI, rows is one page of the grid.'
     ↓Prog1 [ngx.components.UICustomAction-1797948476183]: 
       actionValue: 
         - xmlizable: 
@@ -1505,16 +1659,16 @@ title: Vue d’ensemble
                             page.tick();
                             resolve();
                           } catch (e) { reject(e); }'
-                  ↓Warm_activities_by_owner [ngx.components.UIDynamicAction-1797948476945]: 
+                  ↓Warm_list_rows [ngx.components.UIDynamicAction-1797948476945]: 
                     beanData: |
                       '{
                        "ionBean": "FullSyncViewAction",
                        "noLoading": "plain:true",
-                       "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+                       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
                        "limit": "script:1",
                        "skip": "script:0"
                       }'
-                    comment: Warm the activities_by_owner index.
+                    comment: Warm the list_rows index. activities_by_owner is built by LoadRecentActivities.
                     ↓Prog5 [ngx.components.UICustomAction-1797948476947]: 
                       actionValue: 
                         - xmlizable: 
@@ -1667,10 +1821,10 @@ title: Vue d’ensemble
        "fsview": "plain:CrmHub.crm.crm_core.contacts_by_owner",
        "__live": "plain:OverviewContacts",
        "include_docs": "plain:true",
-       "limit": "plain",
-       "skip": "plain"
+       "limit": "script:(page.local?.contactPager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.contactPager?.pageIndex || 0) * (page.local?.contactPager?.pageSize || 20)"
       }'
-    comment: 'Contacts, live: rows of the contacts grid.'
+    comment: 'Contacts, live: one page of the contacts grid.'
 ↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
   comment: 'Overview vertical rhythm (16px between blocks), KPI columns and recent activities feed. Do not empty: the page has no other spacing rule.'
   styleContent: 

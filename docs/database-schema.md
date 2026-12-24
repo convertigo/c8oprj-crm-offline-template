@@ -2,10 +2,10 @@
 
 FullSync database `crm` (connector `CrmHub.cn:crm`), replicated locally (PouchDB) on the device.
 Design document: `crm_core` (32 views, see below).
-Demo data is produced by the sequence `CrmHub.init_crm` (408 documents).
+Demo data is produced by the sequence `CrmHub.init_crm` (8 254 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
 
-> **Sources.** Document fields come from the `init_crm` code (steps `BuildDocs`, `BuildModelDocs`,
-> `LocalizeAndFillDocs`, `SyncUserDoc`, `EnrichDocs`/`EnrichModelDocs`).
+> **Sources.** Document fields come from the columns of `dataset/*.csv` and from the `import_*` sequences
+> (shared functions in `js/csv_import.js`). The pipelines and the user come from the step `BuildSharedDocs` of `init_crm`.
 > Views (keys, values, `reduce`) are copied from the `crm_core` design document, defined in
 > `_c8oProject/connectors/crm.yaml` (read-only).
 > Demo data values (names, categories, labels) are in French; field names and identifiers are not.
@@ -14,7 +14,7 @@ Demo data is produced by the sequence `CrmHub.init_crm` (408 documents).
 
 | Field | Type | Description |
 |---|---|---|
-| `_id` | string | `<type>:<3-digit number>` (`contact:001`, `deal:045`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
+| `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
 | `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `association`. |
 | `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, default `olivierp@convertigo.com`). |
 | `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Set on every type except `user` and `pipeline` (pipelines are shared). |
@@ -23,8 +23,21 @@ Demo data is produced by the sequence `CrmHub.init_crm` (408 documents).
 | `deleted` | boolean | Soft delete. |
 | `schemaVersion` | number | Always `1`. |
 
-Demo data breakdown (408 documents):
-1 user · 3 pipelines · 24 companies · 60 contacts · 45 deals · 120 activities · 8 products · 12 tickets · 135 associations.
+Demo data breakdown (8 254 documents):
+
+| Sequence | Files of `dataset/` | Documents |
+|---|---|---|
+| `init_crm` | — | 1 user, 3 pipelines |
+| `import_companies` | `companies.csv` | 300 |
+| `import_contacts` | `contacts.csv` | 1 200 |
+| `import_products` | `products.csv` | 100 |
+| `import_deals` | `deals.csv`, `deal_lines.csv` (2 008 lines), `associations.csv` | 800 |
+| `import_associations` | `associations.csv` | 2 350 |
+| `import_activities` | `activities.csv` | 3 000, including 480 tasks |
+| `import_tickets` | `tickets.csv` | 500 |
+
+To change the demo data, edit the CSV files (UTF-8, comma, first line = field names) and run `init_crm` again.
+An empty cell leaves the field out. Dates are moved by the number of days elapsed since `CSV_REFERENCE_DATE` (`js/csv_import.js`).
 
 ## 2. Document types
 
@@ -43,16 +56,16 @@ Stages:
 - `pipeline:renewal`: `stage:renewal_due`, `stage:renewal_won`, `stage:renewal_lost`.
 - `pipeline:service`: `stage:t_new`, `stage:t_pending`, `stage:t_resolved`, `stage:t_closed`.
 
-### `company` (24 documents)
+### `company` (300 documents)
 `name`, `domain`, `industry`, `city`, `country`.
 
-### `contact` (60 documents)
+### `contact` (1 200 documents)
 `firstName`, `lastName`, `fullName`, `email`, `phone`, `jobTitle`, `companyId` → `company`, `companyName` (denormalized).
 
-### `deal` (45 documents) — opportunity
+### `deal` (800 documents) — opportunity
 | Field | Description |
 |---|---|
-| `name` | "<Company> - Opportunité <stage>" |
+| `name` | "<Company> - <main product>" (the first 45: "<Company> - Opportunité <stage>") |
 | `amount`, `currency` | Amount (equal to `linesTotal` when there are lines), `EUR` |
 | `pipelineId`, `stageId`, `stageLabel` | Pipeline and stage (`stage:*`) |
 | `probability`, `status` | `status` ∈ `open`, `won`, `lost` |
@@ -64,7 +77,7 @@ Stages:
 | `associations[]` | `{ toType, toId, toName, label, isPrimary }` (embedded copy of the `association` documents) |
 | `primaryCompanyId` | Primary company |
 
-### `activity` (120 documents)
+### `activity` (3 000 documents)
 | Field | Description |
 |---|---|
 | `activityType` | `call`, `email`, `meeting`, `task`, `note` |
@@ -79,13 +92,13 @@ Stages:
 
 Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo`; the other types have `occurredAt`, a priority, and a `dueAt` equal to the activity date.
 
-### `product` (8 documents) — catalogue
+### `product` (100 documents) — catalogue
 `name`, `sku`, `category` (Abonnement, Connecteur, Service, Support, Option), `price`, `currency` (`EUR`), `unit`.
 
-### `ticket` (12 documents) — support
+### `ticket` (500 documents) — support
 `subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`.
 
-### `association` (135 documents)
+### `association` (2 350 documents)
 Typed link between objects: `fromType` (`deal`), `fromId`, `fromName`, `toType` (`contact` or `company`), `toId`, `toName`, `label` (`deal_contact`, `deal_primary_company`), `isPrimary`.
 
 ## 3. Relations
@@ -174,4 +187,4 @@ so their key date is their `createdAt`.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. Renaming them at the source requires updating the copies.
 - **Pipeline value**: the `deals_all_*` views aggregate every stage, including `won` and `lost`; the "Pipeline" KPI therefore includes them.
 - **View without data**: `line_items_by_deal` reads documents of type `line_item`, which do not exist; quote lines are embedded in `deal.lines[]`. Either remove the view or write `line_item` documents.
-- **Reset**: `init_crm` with `reset: true` (and `allowDataReset` on the MCP side) empties the database before seeding it again; without `reset`, existing documents are not overwritten.
+- **Reset**: `init_crm` with `reset: true` (and `allowDataReset` on the MCP side) empties the database before seeding it again; without `reset`, the documents that have the id of a CSV line are overwritten (changes made to them are lost) and the others are kept.

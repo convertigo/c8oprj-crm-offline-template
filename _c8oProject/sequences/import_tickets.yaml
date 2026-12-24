@@ -1,0 +1,89 @@
+accessibility: Private
+comment: Import dataset/tickets.csv into the crm FullSync database.
+responseTimeout: 300
+↓LoadHelpers [steps.SimpleStep-1798126551953]: 
+  comment: 'Shared CSV functions: csvRows, csvDocs, csvGroupBy.'
+  expression: include("js/csv_import.js")
+↓ReadCsv [steps.ReadCSVStep-1798126551955]: 
+  comment: Read dataset/tickets.csv; the first line gives the names of the columns.
+  dataFile: '".//dataset/tickets.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓lines [steps.SourceStep-1798126551957]: 
+  comment: Lines of tickets.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126551955
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: lines
+↓BuildDocs [steps.SimpleStep-1798126551959]: 
+  comment: 'Build the ticket documents. The ids of the CSV are kept: a new import updates the same documents.'
+  expression: |
+    'var docs = csvDocs(csvRows(lines, { dates: [''createdAt'', ''dueAt'', ''closedAt''] }), ''ticket'', owner);
+    for (var i = 0; i < docs.length; i++) {
+      docs[i].closedAt = docs[i].closedAt || '''';
+    }
+    docs.length;'
+↓JsonPayload [steps.ElementStep-1798126551961]: 
+  comment: Documents as a JSON array, source of PostDocs.
+  expression: JSON.stringify(docs)
+  nodeName: payload
+  output: false
+↓PostDocs [steps.TransactionStep-1798126551963]: 
+  comment: Create or update the documents in the crm FullSync database.
+  sourceTransaction: CrmHub.crm.PostBulkDocuments
+  ↓_use_json_base [variables.StepVariable-1798126551965]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126551961
+          - java.lang.String: 
+            - ↑value: ./text()
+↓rejected [steps.SourceStep-1798126551967]: 
+  comment: Errors answered by the database, for the call or for one document.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126551963
+        - java.lang.String: 
+          - ↑value: ./document//error
+  variableName: rejected
+↓CheckPost [steps.IfThenElseStep-1798126551969]: 
+  comment: Every line of the file must be written.
+  condition: docs.length > 0 && rejected.getLength() == 0
+  ↓Then [steps.ThenStep-1798126551971]: 
+    ↓Imported [steps.ElementStep-1798126551973]: 
+      comment: Number of documents written.
+      expression: docs.length
+      nodeName: imported
+  ↓Else [steps.ElseStep-1798126551975]: 
+    ↓ImportError [steps.XMLErrorStep-1798126551977]: 
+      code: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: 1
+      details: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: JS
+            - →→: rejected.getLength() + ' error(s) for ' + docs.length + ' document(s)'
+      message: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: Import of ticket documents failed
+↓owner [variables.RequestableVariable-1798126551979]: 
+  description: Account that owns the imported documents (ownerId and ACL).
+  required: true

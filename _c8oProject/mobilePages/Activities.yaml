@@ -137,27 +137,43 @@ title: Activités
           ↓OnInput [ngx.components.UIControlEvent-1797938935753]: 
             attrName: (ionInput)
             eventName: ionInput
-            ↓SearchRows [ngx.components.UIDynamicAction-1797962689711]: 
+            ↓SetSearch [ngx.components.UIDynamicAction-1798124504968]: 
               beanData: |
                 '{
-                 "ionBean": "FullSyncViewAction",
-                 "noLoading": "plain:true",
-                 "marker": "plain:ActivityRows",
-                 "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
-                 "__live": "plain:ActivityRows",
-                 "include_docs": "script:String(event?.detail?.value ?? '''').trim() ? false : true",
-                 "startkey": "script:String(event?.detail?.value ?? '''').trim() ? [''activity'', String(event?.detail?.value ?? '''').trim().toLowerCase()] : undefined",
-                 "endkey": "script:String(event?.detail?.value ?? '''').trim() ? [''activity'', String(event?.detail?.value ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-                 "limit": "plain",
-                 "skip": "plain"
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:textFilter",
+                 "Value": "script:event?.detail?.value ?? ''''"
                 }'
-              comment: 'Live read of activities_by_owner, one row per document. Typed text: the variable view selects search_fields, one row per word.'
-              ↓view [ngx.components.UIControlVariable-1797963938216]: 
-                comment: Replaces the view named in fsview.
-                varValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: 'script:String(event?.detail?.value ?? '''').trim() ? ''search_fields'' : ''activities_by_owner'''
+              comment: A new search starts at the first page.
+              ↓SetFirstPage [ngx.components.UIDynamicAction-1798124505724]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:pager",
+                   "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                  }'
+                ↓SearchRows [ngx.components.UIDynamicAction-1798124505726]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:ActivityRows",
+                     "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                     "__live": "plain:ActivityRows",
+                     "include_docs": "plain:true",
+                     "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''activity'', {}]",
+                     "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''activity'']",
+                     "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                     "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+                     "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+                    }'
+                  comment: Same read as LoadRows.
+                  ↓view [ngx.components.UIControlVariable-1798124505728]: 
+                    comment: Replaces the view named in fsview.
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? ''search_fields'' : ''list_rows'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1797838479217]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -179,7 +195,7 @@ title: Activités
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"search_fields","verb":"view","marker":"ActivityRows"}],"path":"?.rows","prefix":"router.sharedObject?.uniqueRows?.(","suffix":") || []","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"ActivityRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
       ↓defaultColDef [ngx.components.UIUseVariable-1797838481043]: 
         varValue: 
           - xmlizable: 
@@ -233,6 +249,67 @@ title: Activités
                   } catch (e) { reject(e); }'
         ↓GoForm [ngx.components.UIDynamicAction-1797927759101]: 
           beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activity-form"}'
+    ↓Pager [ngx.components.UIUseShared-1798124507434]: 
+      comment: Page buttons and page size of the grid.
+      sharedcomponent: CrmHub.Application.NgxApp.GridPager
+      ↓pageIndex [ngx.components.UIUseVariable-1798124509188]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+      ↓pageSize [ngx.components.UIUseVariable-1798124863917]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+      ↓rowCount [ngx.components.UIUseVariable-1798124509190]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"ActivityRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓total [ngx.components.UIUseVariable-1798124509192]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"ActivityTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓filtered [ngx.components.UIUseVariable-1798124509194]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓OnPageChange [ngx.components.UIControlEvent-1798124509196]: 
+        attrName: (PageChange)
+        comment: Reads the page asked by the pager.
+        eventName: PageChange
+        ↓SetPage [ngx.components.UIDynamicAction-1798124509936]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:event"
+            }'
+          ↓ReadPage [ngx.components.UIDynamicAction-1798124510692]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:ActivityRows",
+               "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+               "__live": "plain:ActivityRows",
+               "include_docs": "plain:true",
+               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''activity'', {}]",
+               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''activity'']",
+               "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+               "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+               "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
+              }'
+            comment: Same read as LoadRows.
+            ↓view [ngx.components.UIControlVariable-1798124510694]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? ''search_fields'' : ''list_rows'''
 ↓ActivitiesStyle [ngx.components.UIStyle-1797838483635]: 
   styleContent: 
     - xmlizable: 
@@ -261,18 +338,32 @@ title: Activités
        "ionBean": "FullSyncViewAction",
        "noLoading": "plain:true",
        "marker": "plain:ActivityRows",
-       "fsview": "plain:CrmHub.crm.crm_core.activities_by_owner",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:ActivityRows",
-       "include_docs": "script:String(page.local?.textFilter ?? '''').trim() ? false : true",
-       "startkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : undefined",
-       "endkey": "script:String(page.local?.textFilter ?? '''').trim() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : undefined",
-       "limit": "plain",
-       "skip": "plain"
+       "include_docs": "plain:true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''activity'', {}]",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''activity'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''activity'']",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+       "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
       }'
-    comment: 'Live read of activities_by_owner, one row per document. Typed text: the variable view selects search_fields, one row per word.'
+    comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
     ↓view [ngx.components.UIControlVariable-1797963937460]: 
       comment: Replaces the view named in fsview.
       varValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''activities_by_owner'''
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? ''search_fields'' : ''list_rows'''
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798124504116]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:ActivityTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:ActivityTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''activity'']",
+       "endkey": "script:[''activity'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.

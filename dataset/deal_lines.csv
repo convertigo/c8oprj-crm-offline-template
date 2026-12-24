@@ -1,0 +1,2009 @@
+dealId,position,productId,productName,sku,quantity,unitPrice,discount,amount
+deal:001,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:001,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:001,3,product:004,Connecteur Marketing,CONN-MKT,4,1900,0.1,6840
+deal:002,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:002,2,product:004,Connecteur Marketing,CONN-MKT,4,1900,0.1,6840
+deal:003,1,product:004,Connecteur Marketing,CONN-MKT,4,1900,0.1,6840
+deal:003,2,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:003,3,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:004,1,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:004,2,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:005,1,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:005,2,product:007,Stockage additionnel 100 Go,STO-100,3,120,0.1,324
+deal:005,3,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:006,1,product:007,Stockage additionnel 100 Go,STO-100,3,120,0.1,324
+deal:006,2,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:007,1,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:007,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:007,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:008,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:008,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:009,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:009,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:009,3,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:010,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:010,2,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:011,1,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:011,2,product:005,Formation utilisateurs,FORM-USR,1,900,0.1,810
+deal:011,3,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:012,1,product:005,Formation utilisateurs,FORM-USR,1,900,0.1,810
+deal:012,2,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:013,1,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:013,2,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:013,3,product:008,Audit de migration,AUD-MIG,4,3500,0.1,12600
+deal:014,1,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:014,2,product:008,Audit de migration,AUD-MIG,4,3500,0.1,12600
+deal:015,1,product:008,Audit de migration,AUD-MIG,4,3500,0.1,12600
+deal:015,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:015,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:016,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:016,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:017,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:017,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0.1,7830
+deal:017,3,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:018,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0.1,7830
+deal:018,2,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:019,1,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:019,2,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:019,3,product:006,Support premium,SUP-PREM,2,1200,0.1,2160
+deal:020,1,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:020,2,product:006,Support premium,SUP-PREM,2,1200,0.1,2160
+deal:021,1,product:006,Support premium,SUP-PREM,2,1200,0.1,2160
+deal:021,2,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:021,3,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:022,1,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:022,2,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:023,1,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:023,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0.1,44
+deal:023,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:024,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0.1,44
+deal:024,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:025,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:025,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:025,3,product:004,Connecteur Marketing,CONN-MKT,4,1900,0.1,6840
+deal:026,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:026,2,product:004,Connecteur Marketing,CONN-MKT,4,1900,0.1,6840
+deal:027,1,product:004,Connecteur Marketing,CONN-MKT,4,1900,0.1,6840
+deal:027,2,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:027,3,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:028,1,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:028,2,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:029,1,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:029,2,product:007,Stockage additionnel 100 Go,STO-100,3,120,0.1,324
+deal:029,3,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:030,1,product:007,Stockage additionnel 100 Go,STO-100,3,120,0.1,324
+deal:030,2,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:031,1,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:031,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:031,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:032,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:032,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:033,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:033,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:033,3,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:034,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:034,2,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:035,1,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:035,2,product:005,Formation utilisateurs,FORM-USR,1,900,0.1,810
+deal:035,3,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:036,1,product:005,Formation utilisateurs,FORM-USR,1,900,0.1,810
+deal:036,2,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:037,1,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:037,2,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:037,3,product:008,Audit de migration,AUD-MIG,4,3500,0.1,12600
+deal:038,1,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:038,2,product:008,Audit de migration,AUD-MIG,4,3500,0.1,12600
+deal:039,1,product:008,Audit de migration,AUD-MIG,4,3500,0.1,12600
+deal:039,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:039,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:040,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,1,49,0,49
+deal:040,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:041,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:041,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0.1,7830
+deal:041,3,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:042,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0.1,7830
+deal:042,2,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:043,1,product:004,Connecteur Marketing,CONN-MKT,4,1900,0,7600
+deal:043,2,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:043,3,product:006,Support premium,SUP-PREM,2,1200,0.1,2160
+deal:044,1,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:044,2,product:006,Support premium,SUP-PREM,2,1200,0.1,2160
+deal:045,1,product:006,Support premium,SUP-PREM,2,1200,0.1,2160
+deal:045,2,product:007,Stockage additionnel 100 Go,STO-100,3,120,0,360
+deal:045,3,product:008,Audit de migration,AUD-MIG,4,3500,0,14000
+deal:046,1,product:061,Connecteur Facturation,CON-FAC,3,1360,0.15,3468
+deal:046,2,product:049,Licence E-commerce,LIC-ECO,31,90,0.05,2651
+deal:046,3,product:038,Tableau de bord Ressources humaines,TDB-RH,6,260,0.15,1326
+deal:047,1,product:081,Connecteur Achats,CON-ACH,3,2940,0.15,7497
+deal:048,1,product:081,Connecteur Achats,CON-ACH,1,2940,0.05,2793
+deal:048,2,product:024,Audit Logistique,AUD-LOG,2,1660,0.15,2822
+deal:048,3,product:034,Audit Ressources humaines,AUD-RH,3,4550,0.15,11603
+deal:048,4,product:027,Atelier Logistique,ATE-LOG,10,1300,0,13000
+deal:049,1,product:004,Connecteur Marketing,CONN-MKT,1,1900,0.05,1805
+deal:049,2,product:076,Pack Qualité,PCK-QUA,1,710,0,710
+deal:049,3,product:075,Intégration Qualité,INT-QUA,1,3230,0,3230
+deal:049,4,product:005,Formation utilisateurs,FORM-USR,12,900,0.15,9180
+deal:050,1,product:066,Pack Facturation,PCK-FAC,2,590,0.05,1121
+deal:051,1,product:023,Support Logistique,SUP-LOG,4,640,0,2560
+deal:051,2,product:087,Atelier Achats,ATE-ACH,8,790,0.15,5372
+deal:051,3,product:050,Module E-commerce,MOD-ECO,6,180,0,1080
+deal:051,4,product:020,Module Logistique,MOD-LOG,11,400,0.1,3960
+deal:052,1,product:022,Formation Logistique,FOR-LOG,6,1050,0.15,5355
+deal:053,1,product:053,Support E-commerce,SUP-ECO,8,550,0,4400
+deal:053,2,product:052,Formation E-commerce,FOR-ECO,2,1100,0,2200
+deal:053,3,product:043,Support Production,SUP-PRD,8,1010,0.1,7272
+deal:054,1,product:052,Formation E-commerce,FOR-ECO,7,1100,0.05,7315
+deal:055,1,product:058,Tableau de bord E-commerce,TDB-ECO,6,50,0.15,255
+deal:055,2,product:016,Pack Comptabilité,PCK-CPT,2,930,0.15,1581
+deal:055,3,product:095,Intégration Service client,INT-SAV,3,8450,0.1,22815
+deal:055,4,product:072,Formation Qualité,FOR-QUA,8,1240,0,9920
+deal:056,1,product:093,Support Service client,SUP-SAV,2,710,0,1420
+deal:056,2,product:016,Pack Comptabilité,PCK-CPT,1,930,0.1,837
+deal:057,1,product:099,Licence Statistiques,LIC-STA,33,20,0.1,594
+deal:057,2,product:090,Module Service client,MOD-SAV,1,200,0,200
+deal:058,1,product:012,Formation Comptabilité,FOR-CPT,6,1030,0,6180
+deal:058,2,product:015,Intégration Comptabilité,INT-CPT,1,3010,0.05,2860
+deal:058,3,product:040,Module Production,MOD-PRD,8,240,0.05,1824
+deal:058,4,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.15,10625
+deal:059,1,product:085,Intégration Achats,INT-ACH,1,5420,0.1,4878
+deal:059,2,product:019,Licence Logistique,LIC-LOG,43,70,0.15,2559
+deal:059,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,8,49,0.05,372
+deal:059,4,product:025,Intégration Logistique,INT-LOG,2,7460,0,14920
+deal:060,1,product:062,Formation Facturation,FOR-FAC,9,1070,0,9630
+deal:060,2,product:020,Module Logistique,MOD-LOG,12,400,0,4800
+deal:060,3,product:099,Licence Statistiques,LIC-STA,52,20,0.05,988
+deal:060,4,product:058,Tableau de bord E-commerce,TDB-ECO,4,50,0,200
+deal:061,1,product:012,Formation Comptabilité,FOR-CPT,6,1030,0.1,5562
+deal:061,2,product:004,Connecteur Marketing,CONN-MKT,1,1900,0,1900
+deal:062,1,product:070,Module Qualité,MOD-QUA,1,360,0.1,324
+deal:062,2,product:090,Module Service client,MOD-SAV,6,200,0,1200
+deal:063,1,product:062,Formation Facturation,FOR-FAC,12,1070,0.05,12198
+deal:064,1,product:062,Formation Facturation,FOR-FAC,8,1070,0.1,7704
+deal:065,1,product:033,Support Ressources humaines,SUP-RH,4,360,0,1440
+deal:065,2,product:026,Pack Logistique,PCK-LOG,3,440,0,1320
+deal:065,3,product:004,Connecteur Marketing,CONN-MKT,2,1900,0,3800
+deal:065,4,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:066,1,product:096,Pack Service client,PCK-SAV,3,1250,0,3750
+deal:066,2,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:066,3,product:073,Support Qualité,SUP-QUA,6,590,0.05,3363
+deal:066,4,product:064,Audit Facturation,AUD-FAC,1,2290,0,2290
+deal:067,1,product:030,Module Ressources humaines,MOD-RH,2,340,0.1,612
+deal:067,2,product:042,Formation Production,FOR-PRD,5,710,0,3550
+deal:068,1,product:063,Support Facturation,SUP-FAC,4,470,0.15,1598
+deal:068,2,product:017,Atelier Comptabilité,ATE-CPT,9,1060,0.1,8586
+deal:068,3,product:004,Connecteur Marketing,CONN-MKT,2,1900,0,3800
+deal:069,1,product:088,Tableau de bord Achats,TDB-ACH,4,240,0.15,816
+deal:069,2,product:060,Module Facturation,MOD-FAC,2,230,0.1,414
+deal:069,3,product:057,Atelier E-commerce,ATE-ECO,3,1060,0.1,2862
+deal:069,4,product:072,Formation Qualité,FOR-QUA,2,1240,0.05,2356
+deal:070,1,product:050,Module E-commerce,MOD-ECO,12,180,0,2160
+deal:070,2,product:081,Connecteur Achats,CON-ACH,1,2940,0,2940
+deal:071,1,product:045,Intégration Production,INT-PRD,1,4700,0.1,4230
+deal:072,1,product:039,Licence Production,LIC-PRD,35,50,0,1750
+deal:072,2,product:078,Tableau de bord Qualité,TDB-QUA,11,50,0.15,468
+deal:072,3,product:049,Licence E-commerce,LIC-ECO,19,90,0,1710
+deal:072,4,product:087,Atelier Achats,ATE-ACH,6,790,0.05,4503
+deal:073,1,product:061,Connecteur Facturation,CON-FAC,2,1360,0,2720
+deal:073,2,product:056,Pack E-commerce,PCK-ECO,1,1150,0.1,1035
+deal:074,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:074,2,product:083,Support Achats,SUP-ACH,7,240,0,1680
+deal:074,3,product:030,Module Ressources humaines,MOD-RH,8,340,0.1,2448
+deal:074,4,product:006,Support premium,SUP-PREM,5,1200,0,6000
+deal:075,1,product:069,Licence Qualité,LIC-QUA,52,80,0,4160
+deal:076,1,product:080,Module Achats,MOD-ACH,6,280,0.15,1428
+deal:076,2,product:029,Licence Ressources humaines,LIC-RH,33,50,0,1650
+deal:077,1,product:032,Formation Ressources humaines,FOR-RH,3,1140,0.05,3249
+deal:077,2,product:054,Audit E-commerce,AUD-ECO,2,2130,0.1,3834
+deal:077,3,product:083,Support Achats,SUP-ACH,10,240,0,2400
+deal:078,1,product:062,Formation Facturation,FOR-FAC,5,1070,0,5350
+deal:078,2,product:098,Tableau de bord Service client,TDB-SAV,10,180,0,1800
+deal:078,3,product:052,Formation E-commerce,FOR-ECO,2,1100,0,2200
+deal:078,4,product:088,Tableau de bord Achats,TDB-ACH,11,240,0,2640
+deal:079,1,product:015,Intégration Comptabilité,INT-CPT,3,3010,0,9030
+deal:080,1,product:076,Pack Qualité,PCK-QUA,3,710,0.1,1917
+deal:081,1,product:009,Licence Comptabilité,LIC-CPT,39,20,0.1,702
+deal:082,1,product:014,Audit Comptabilité,AUD-CPT,2,6250,0,12500
+deal:082,2,product:082,Formation Achats,FOR-ACH,10,1120,0.05,10640
+deal:082,3,product:025,Intégration Logistique,INT-LOG,1,7460,0.05,7087
+deal:083,1,product:030,Module Ressources humaines,MOD-RH,12,340,0.1,3672
+deal:083,2,product:022,Formation Logistique,FOR-LOG,10,1050,0,10500
+deal:083,3,product:007,Stockage additionnel 100 Go,STO-100,1,120,0.1,108
+deal:083,4,product:051,Connecteur E-commerce,CON-ECO,1,2190,0,2190
+deal:084,1,product:040,Module Production,MOD-PRD,4,240,0.15,816
+deal:084,2,product:076,Pack Qualité,PCK-QUA,3,710,0.05,2024
+deal:084,3,product:020,Module Logistique,MOD-LOG,7,400,0.1,2520
+deal:085,1,product:046,Pack Production,PCK-PRD,1,1380,0.15,1173
+deal:085,2,product:096,Pack Service client,PCK-SAV,2,1250,0,2500
+deal:086,1,product:004,Connecteur Marketing,CONN-MKT,1,1900,0,1900
+deal:086,2,product:094,Audit Service client,AUD-SAV,1,5570,0,5570
+deal:086,3,product:009,Licence Comptabilité,LIC-CPT,7,20,0,140
+deal:086,4,product:006,Support premium,SUP-PREM,6,1200,0.1,6480
+deal:087,1,product:004,Connecteur Marketing,CONN-MKT,1,1900,0.1,1710
+deal:087,2,product:097,Atelier Service client,ATE-SAV,3,900,0,2700
+deal:087,3,product:039,Licence Production,LIC-PRD,48,50,0,2400
+deal:088,1,product:064,Audit Facturation,AUD-FAC,1,2290,0,2290
+deal:088,2,product:080,Module Achats,MOD-ACH,4,280,0.15,952
+deal:088,3,product:039,Licence Production,LIC-PRD,58,50,0.15,2465
+deal:089,1,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0.15,8237
+deal:090,1,product:072,Formation Qualité,FOR-QUA,4,1240,0.15,4216
+deal:090,2,product:030,Module Ressources humaines,MOD-RH,6,340,0.15,1734
+deal:091,1,product:046,Pack Production,PCK-PRD,2,1380,0,2760
+deal:092,1,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.15,10625
+deal:092,2,product:070,Module Qualité,MOD-QUA,9,360,0,3240
+deal:093,1,product:090,Module Service client,MOD-SAV,3,200,0.1,540
+deal:093,2,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:093,3,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:093,4,product:034,Audit Ressources humaines,AUD-RH,3,4550,0.15,11603
+deal:094,1,product:069,Licence Qualité,LIC-QUA,46,80,0.05,3496
+deal:094,2,product:087,Atelier Achats,ATE-ACH,9,790,0,7110
+deal:095,1,product:012,Formation Comptabilité,FOR-CPT,11,1030,0,11330
+deal:095,2,product:015,Intégration Comptabilité,INT-CPT,1,3010,0,3010
+deal:095,3,product:080,Module Achats,MOD-ACH,7,280,0.1,1764
+deal:095,4,product:019,Licence Logistique,LIC-LOG,24,70,0,1680
+deal:096,1,product:075,Intégration Qualité,INT-QUA,1,3230,0,3230
+deal:096,2,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:096,3,product:072,Formation Qualité,FOR-QUA,7,1240,0,8680
+deal:097,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,1,450,0.1,405
+deal:097,2,product:003,Connecteur ERP,CONN-ERP,1,2900,0,2900
+deal:097,3,product:063,Support Facturation,SUP-FAC,11,470,0,5170
+deal:098,1,product:041,Connecteur Production,CON-PRD,2,1900,0.15,3230
+deal:098,2,product:073,Support Qualité,SUP-QUA,1,590,0.15,502
+deal:099,1,product:053,Support E-commerce,SUP-ECO,4,550,0,2200
+deal:099,2,product:094,Audit Service client,AUD-SAV,3,5570,0.05,15875
+deal:099,3,product:027,Atelier Logistique,ATE-LOG,5,1300,0,6500
+deal:100,1,product:017,Atelier Comptabilité,ATE-CPT,2,1060,0.05,2014
+deal:100,2,product:058,Tableau de bord E-commerce,TDB-ECO,4,50,0.1,180
+deal:100,3,product:031,Connecteur Ressources humaines,CON-RH,3,2650,0.1,7155
+deal:100,4,product:024,Audit Logistique,AUD-LOG,2,1660,0.15,2822
+deal:101,1,product:009,Licence Comptabilité,LIC-CPT,49,20,0.1,882
+deal:101,2,product:017,Atelier Comptabilité,ATE-CPT,5,1060,0,5300
+deal:101,3,product:008,Audit de migration,AUD-MIG,1,3500,0,3500
+deal:102,1,product:024,Audit Logistique,AUD-LOG,3,1660,0.1,4482
+deal:103,1,product:087,Atelier Achats,ATE-ACH,4,790,0,3160
+deal:103,2,product:008,Audit de migration,AUD-MIG,3,3500,0.15,8925
+deal:103,3,product:075,Intégration Qualité,INT-QUA,1,3230,0.05,3069
+deal:104,1,product:070,Module Qualité,MOD-QUA,3,360,0,1080
+deal:105,1,product:010,Module Comptabilité,MOD-CPT,8,310,0,2480
+deal:105,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:105,3,product:069,Licence Qualité,LIC-QUA,24,80,0.05,1824
+deal:106,1,product:060,Module Facturation,MOD-FAC,1,230,0,230
+deal:106,2,product:089,Licence Service client,LIC-SAV,16,50,0,800
+deal:106,3,product:067,Atelier Facturation,ATE-FAC,11,1100,0,12100
+deal:107,1,product:100,Module Statistiques,MOD-STA,5,410,0,2050
+deal:107,2,product:077,Atelier Qualité,ATE-QUA,11,640,0.1,6336
+deal:107,3,product:076,Pack Qualité,PCK-QUA,1,710,0,710
+deal:107,4,product:008,Audit de migration,AUD-MIG,2,3500,0.05,6650
+deal:108,1,product:015,Intégration Comptabilité,INT-CPT,1,3010,0.05,2860
+deal:108,2,product:006,Support premium,SUP-PREM,5,1200,0.15,5100
+deal:109,1,product:070,Module Qualité,MOD-QUA,4,360,0,1440
+deal:109,2,product:076,Pack Qualité,PCK-QUA,2,710,0,1420
+deal:110,1,product:097,Atelier Service client,ATE-SAV,9,900,0.15,6885
+deal:111,1,product:040,Module Production,MOD-PRD,7,240,0.1,1512
+deal:111,2,product:097,Atelier Service client,ATE-SAV,5,900,0,4500
+deal:111,3,product:031,Connecteur Ressources humaines,CON-RH,1,2650,0,2650
+deal:112,1,product:058,Tableau de bord E-commerce,TDB-ECO,1,50,0.15,43
+deal:112,2,product:078,Tableau de bord Qualité,TDB-QUA,2,50,0.05,95
+deal:112,3,product:071,Connecteur Qualité,CON-QUA,3,2530,0.05,7211
+deal:112,4,product:085,Intégration Achats,INT-ACH,2,5420,0.05,10298
+deal:113,1,product:085,Intégration Achats,INT-ACH,2,5420,0,10840
+deal:113,2,product:033,Support Ressources humaines,SUP-RH,3,360,0.1,972
+deal:113,3,product:050,Module E-commerce,MOD-ECO,4,180,0,720
+deal:113,4,product:030,Module Ressources humaines,MOD-RH,12,340,0.05,3876
+deal:114,1,product:023,Support Logistique,SUP-LOG,1,640,0,640
+deal:114,2,product:062,Formation Facturation,FOR-FAC,6,1070,0.15,5457
+deal:115,1,product:066,Pack Facturation,PCK-FAC,3,590,0.05,1682
+deal:115,2,product:059,Licence Facturation,LIC-FAC,36,30,0,1080
+deal:115,3,product:093,Support Service client,SUP-SAV,8,710,0,5680
+deal:116,1,product:039,Licence Production,LIC-PRD,34,50,0.15,1445
+deal:117,1,product:034,Audit Ressources humaines,AUD-RH,3,4550,0,13650
+deal:117,2,product:036,Pack Ressources humaines,PCK-RH,2,600,0.05,1140
+deal:117,3,product:030,Module Ressources humaines,MOD-RH,2,340,0.15,578
+deal:117,4,product:076,Pack Qualité,PCK-QUA,2,710,0,1420
+deal:118,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:118,2,product:028,Tableau de bord Logistique,TDB-LOG,7,220,0,1540
+deal:119,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0,8700
+deal:119,2,product:034,Audit Ressources humaines,AUD-RH,2,4550,0,9100
+deal:119,3,product:078,Tableau de bord Qualité,TDB-QUA,4,50,0.1,180
+deal:120,1,product:055,Intégration E-commerce,INT-ECO,1,8610,0,8610
+deal:121,1,product:059,Licence Facturation,LIC-FAC,7,30,0,210
+deal:121,2,product:027,Atelier Logistique,ATE-LOG,3,1300,0.05,3705
+deal:121,3,product:050,Module E-commerce,MOD-ECO,4,180,0.1,648
+deal:121,4,product:088,Tableau de bord Achats,TDB-ACH,9,240,0,2160
+deal:122,1,product:028,Tableau de bord Logistique,TDB-LOG,3,220,0.05,627
+deal:123,1,product:060,Module Facturation,MOD-FAC,5,230,0.05,1093
+deal:124,1,product:033,Support Ressources humaines,SUP-RH,1,360,0,360
+deal:124,2,product:048,Tableau de bord Production,TDB-PRD,2,190,0,380
+deal:125,1,product:027,Atelier Logistique,ATE-LOG,1,1300,0,1300
+deal:125,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.05,855
+deal:125,3,product:029,Licence Ressources humaines,LIC-RH,21,50,0.05,998
+deal:126,1,product:042,Formation Production,FOR-PRD,8,710,0.05,5396
+deal:126,2,product:049,Licence E-commerce,LIC-ECO,56,90,0,5040
+deal:126,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0,1350
+deal:127,1,product:098,Tableau de bord Service client,TDB-SAV,9,180,0.15,1377
+deal:127,2,product:050,Module E-commerce,MOD-ECO,3,180,0,540
+deal:128,1,product:091,Connecteur Service client,CON-SAV,2,1730,0,3460
+deal:129,1,product:058,Tableau de bord E-commerce,TDB-ECO,6,50,0.05,285
+deal:129,2,product:076,Pack Qualité,PCK-QUA,2,710,0.15,1207
+deal:129,3,product:068,Tableau de bord Facturation,TDB-FAC,4,200,0.05,760
+deal:129,4,product:019,Licence Logistique,LIC-LOG,44,70,0.05,2926
+deal:130,1,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.1,11250
+deal:130,2,product:057,Atelier E-commerce,ATE-ECO,6,1060,0.05,6042
+deal:130,3,product:060,Module Facturation,MOD-FAC,11,230,0,2530
+deal:131,1,product:028,Tableau de bord Logistique,TDB-LOG,3,220,0.1,594
+deal:131,2,product:090,Module Service client,MOD-SAV,1,200,0,200
+deal:131,3,product:083,Support Achats,SUP-ACH,4,240,0.1,864
+deal:131,4,product:099,Licence Statistiques,LIC-STA,48,20,0.05,912
+deal:132,1,product:090,Module Service client,MOD-SAV,8,200,0.1,1440
+deal:133,1,product:050,Module E-commerce,MOD-ECO,8,180,0.15,1224
+deal:133,2,product:056,Pack E-commerce,PCK-ECO,3,1150,0.15,2933
+deal:134,1,product:097,Atelier Service client,ATE-SAV,10,900,0.05,8550
+deal:134,2,product:008,Audit de migration,AUD-MIG,2,3500,0.1,6300
+deal:134,3,product:083,Support Achats,SUP-ACH,3,240,0.1,648
+deal:135,1,product:061,Connecteur Facturation,CON-FAC,1,1360,0,1360
+deal:135,2,product:041,Connecteur Production,CON-PRD,3,1900,0,5700
+deal:135,3,product:089,Licence Service client,LIC-SAV,13,50,0.1,585
+deal:136,1,product:008,Audit de migration,AUD-MIG,3,3500,0,10500
+deal:136,2,product:037,Atelier Ressources humaines,ATE-RH,12,1210,0.05,13794
+deal:137,1,product:006,Support premium,SUP-PREM,12,1200,0.15,12240
+deal:138,1,product:013,Support Comptabilité,SUP-CPT,10,150,0,1500
+deal:138,2,product:035,Intégration Ressources humaines,INT-RH,2,6440,0.05,12236
+deal:138,3,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:139,1,product:035,Intégration Ressources humaines,INT-RH,3,6440,0.05,18354
+deal:139,2,product:098,Tableau de bord Service client,TDB-SAV,8,180,0,1440
+deal:140,1,product:076,Pack Qualité,PCK-QUA,1,710,0,710
+deal:140,2,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:140,3,product:004,Connecteur Marketing,CONN-MKT,3,1900,0,5700
+deal:140,4,product:063,Support Facturation,SUP-FAC,1,470,0,470
+deal:141,1,product:077,Atelier Qualité,ATE-QUA,10,640,0,6400
+deal:141,2,product:098,Tableau de bord Service client,TDB-SAV,8,180,0,1440
+deal:141,3,product:097,Atelier Service client,ATE-SAV,12,900,0,10800
+deal:142,1,product:049,Licence E-commerce,LIC-ECO,11,90,0,990
+deal:142,2,product:062,Formation Facturation,FOR-FAC,7,1070,0.1,6741
+deal:143,1,product:069,Licence Qualité,LIC-QUA,16,80,0,1280
+deal:143,2,product:048,Tableau de bord Production,TDB-PRD,2,190,0.15,323
+deal:144,1,product:009,Licence Comptabilité,LIC-CPT,39,20,0.1,702
+deal:144,2,product:088,Tableau de bord Achats,TDB-ACH,10,240,0,2400
+deal:145,1,product:078,Tableau de bord Qualité,TDB-QUA,2,50,0.1,90
+deal:145,2,product:092,Formation Service client,FOR-SAV,11,1320,0.1,13068
+deal:146,1,product:055,Intégration E-commerce,INT-ECO,3,8610,0,25830
+deal:146,2,product:042,Formation Production,FOR-PRD,11,710,0,7810
+deal:147,1,product:042,Formation Production,FOR-PRD,12,710,0,8520
+deal:147,2,product:065,Intégration Facturation,INT-FAC,1,3230,0.1,2907
+deal:147,3,product:079,Licence Achats,LIC-ACH,23,80,0,1840
+deal:147,4,product:004,Connecteur Marketing,CONN-MKT,1,1900,0,1900
+deal:148,1,product:047,Atelier Production,ATE-PRD,7,1220,0,8540
+deal:148,2,product:095,Intégration Service client,INT-SAV,1,8450,0.05,8028
+deal:149,1,product:039,Licence Production,LIC-PRD,7,50,0,350
+deal:149,2,product:027,Atelier Logistique,ATE-LOG,11,1300,0,14300
+deal:149,3,product:061,Connecteur Facturation,CON-FAC,3,1360,0.1,3672
+deal:149,4,product:097,Atelier Service client,ATE-SAV,4,900,0.15,3060
+deal:150,1,product:063,Support Facturation,SUP-FAC,8,470,0.1,3384
+deal:150,2,product:091,Connecteur Service client,CON-SAV,2,1730,0,3460
+deal:151,1,product:042,Formation Production,FOR-PRD,4,710,0.15,2414
+deal:152,1,product:042,Formation Production,FOR-PRD,6,710,0,4260
+deal:152,2,product:057,Atelier E-commerce,ATE-ECO,12,1060,0.05,12084
+deal:152,3,product:014,Audit Comptabilité,AUD-CPT,1,6250,0,6250
+deal:152,4,product:094,Audit Service client,AUD-SAV,1,5570,0.1,5013
+deal:153,1,product:088,Tableau de bord Achats,TDB-ACH,7,240,0.1,1512
+deal:153,2,product:037,Atelier Ressources humaines,ATE-RH,11,1210,0.15,11314
+deal:153,3,product:083,Support Achats,SUP-ACH,7,240,0.05,1596
+deal:153,4,product:072,Formation Qualité,FOR-QUA,4,1240,0,4960
+deal:154,1,product:087,Atelier Achats,ATE-ACH,5,790,0,3950
+deal:154,2,product:073,Support Qualité,SUP-QUA,7,590,0.1,3717
+deal:154,3,product:045,Intégration Production,INT-PRD,3,4700,0,14100
+deal:155,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:155,2,product:009,Licence Comptabilité,LIC-CPT,54,20,0,1080
+deal:155,3,product:019,Licence Logistique,LIC-LOG,49,70,0,3430
+deal:155,4,product:069,Licence Qualité,LIC-QUA,55,80,0,4400
+deal:156,1,product:092,Formation Service client,FOR-SAV,10,1320,0,13200
+deal:156,2,product:007,Stockage additionnel 100 Go,STO-100,9,120,0,1080
+deal:156,3,product:024,Audit Logistique,AUD-LOG,3,1660,0.1,4482
+deal:156,4,product:091,Connecteur Service client,CON-SAV,3,1730,0,5190
+deal:157,1,product:086,Pack Achats,PCK-ACH,2,1940,0,3880
+deal:158,1,product:079,Licence Achats,LIC-ACH,8,80,0.15,544
+deal:158,2,product:057,Atelier E-commerce,ATE-ECO,7,1060,0.05,7049
+deal:159,1,product:038,Tableau de bord Ressources humaines,TDB-RH,8,260,0,2080
+deal:159,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0,1350
+deal:159,3,product:045,Intégration Production,INT-PRD,2,4700,0,9400
+deal:160,1,product:021,Connecteur Logistique,CON-LOG,2,3630,0.05,6897
+deal:161,1,product:063,Support Facturation,SUP-FAC,1,470,0.1,423
+deal:161,2,product:094,Audit Service client,AUD-SAV,3,5570,0.15,14204
+deal:161,3,product:072,Formation Qualité,FOR-QUA,8,1240,0.1,8928
+deal:162,1,product:041,Connecteur Production,CON-PRD,2,1900,0.15,3230
+deal:163,1,product:019,Licence Logistique,LIC-LOG,39,70,0,2730
+deal:164,1,product:016,Pack Comptabilité,PCK-CPT,3,930,0.1,2511
+deal:164,2,product:006,Support premium,SUP-PREM,5,1200,0.1,5400
+deal:164,3,product:071,Connecteur Qualité,CON-QUA,2,2530,0,5060
+deal:165,1,product:069,Licence Qualité,LIC-QUA,54,80,0,4320
+deal:166,1,product:079,Licence Achats,LIC-ACH,52,80,0.1,3744
+deal:167,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0,9100
+deal:167,2,product:012,Formation Comptabilité,FOR-CPT,11,1030,0,11330
+deal:167,3,product:072,Formation Qualité,FOR-QUA,11,1240,0,13640
+deal:167,4,product:098,Tableau de bord Service client,TDB-SAV,3,180,0.15,459
+deal:168,1,product:066,Pack Facturation,PCK-FAC,2,590,0,1180
+deal:168,2,product:048,Tableau de bord Production,TDB-PRD,8,190,0.15,1292
+deal:169,1,product:032,Formation Ressources humaines,FOR-RH,2,1140,0,2280
+deal:169,2,product:045,Intégration Production,INT-PRD,1,4700,0,4700
+deal:169,3,product:070,Module Qualité,MOD-QUA,7,360,0.15,2142
+deal:169,4,product:092,Formation Service client,FOR-SAV,8,1320,0.1,9504
+deal:170,1,product:047,Atelier Production,ATE-PRD,4,1220,0,4880
+deal:170,2,product:082,Formation Achats,FOR-ACH,5,1120,0,5600
+deal:170,3,product:019,Licence Logistique,LIC-LOG,7,70,0,490
+deal:170,4,product:048,Tableau de bord Production,TDB-PRD,10,190,0,1900
+deal:171,1,product:022,Formation Logistique,FOR-LOG,2,1050,0.15,1785
+deal:171,2,product:098,Tableau de bord Service client,TDB-SAV,4,180,0,720
+deal:172,1,product:087,Atelier Achats,ATE-ACH,3,790,0.1,2133
+deal:173,1,product:023,Support Logistique,SUP-LOG,10,640,0,6400
+deal:173,2,product:086,Pack Achats,PCK-ACH,1,1940,0.1,1746
+deal:174,1,product:074,Audit Qualité,AUD-QUA,3,5150,0,15450
+deal:174,2,product:050,Module E-commerce,MOD-ECO,6,180,0.15,918
+deal:174,3,product:018,Tableau de bord Comptabilité,TDB-CPT,8,150,0.15,1020
+deal:175,1,product:003,Connecteur ERP,CONN-ERP,1,2900,0.15,2465
+deal:175,2,product:023,Support Logistique,SUP-LOG,9,640,0.15,4896
+deal:175,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,33,49,0.1,1455
+deal:175,4,product:054,Audit E-commerce,AUD-ECO,3,2130,0.05,6071
+deal:176,1,product:057,Atelier E-commerce,ATE-ECO,10,1060,0,10600
+deal:176,2,product:054,Audit E-commerce,AUD-ECO,3,2130,0.15,5432
+deal:177,1,product:018,Tableau de bord Comptabilité,TDB-CPT,7,150,0.05,998
+deal:178,1,product:072,Formation Qualité,FOR-QUA,8,1240,0,9920
+deal:178,2,product:084,Audit Achats,AUD-ACH,1,2890,0,2890
+deal:178,3,product:052,Formation E-commerce,FOR-ECO,4,1100,0,4400
+deal:178,4,product:029,Licence Ressources humaines,LIC-RH,16,50,0.15,680
+deal:179,1,product:048,Tableau de bord Production,TDB-PRD,1,190,0.1,171
+deal:179,2,product:056,Pack E-commerce,PCK-ECO,3,1150,0.15,2933
+deal:179,3,product:005,Formation utilisateurs,FORM-USR,4,900,0.05,3420
+deal:179,4,product:030,Module Ressources humaines,MOD-RH,11,340,0.05,3553
+deal:180,1,product:014,Audit Comptabilité,AUD-CPT,3,6250,0.05,17813
+deal:181,1,product:014,Audit Comptabilité,AUD-CPT,1,6250,0.1,5625
+deal:181,2,product:095,Intégration Service client,INT-SAV,3,8450,0,25350
+deal:182,1,product:051,Connecteur E-commerce,CON-ECO,1,2190,0,2190
+deal:182,2,product:041,Connecteur Production,CON-PRD,2,1900,0,3800
+deal:182,3,product:067,Atelier Facturation,ATE-FAC,6,1100,0.15,5610
+deal:182,4,product:018,Tableau de bord Comptabilité,TDB-CPT,9,150,0,1350
+deal:183,1,product:060,Module Facturation,MOD-FAC,8,230,0,1840
+deal:183,2,product:067,Atelier Facturation,ATE-FAC,6,1100,0,6600
+deal:184,1,product:004,Connecteur Marketing,CONN-MKT,3,1900,0,5700
+deal:184,2,product:065,Intégration Facturation,INT-FAC,3,3230,0,9690
+deal:185,1,product:088,Tableau de bord Achats,TDB-ACH,6,240,0,1440
+deal:186,1,product:015,Intégration Comptabilité,INT-CPT,3,3010,0.1,8127
+deal:186,2,product:100,Module Statistiques,MOD-STA,7,410,0,2870
+deal:186,3,product:039,Licence Production,LIC-PRD,46,50,0,2300
+deal:186,4,product:028,Tableau de bord Logistique,TDB-LOG,5,220,0.1,990
+deal:187,1,product:020,Module Logistique,MOD-LOG,7,400,0.1,2520
+deal:187,2,product:078,Tableau de bord Qualité,TDB-QUA,6,50,0,300
+deal:187,3,product:018,Tableau de bord Comptabilité,TDB-CPT,3,150,0.15,383
+deal:187,4,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:188,1,product:072,Formation Qualité,FOR-QUA,9,1240,0,11160
+deal:188,2,product:010,Module Comptabilité,MOD-CPT,6,310,0,1860
+deal:188,3,product:076,Pack Qualité,PCK-QUA,3,710,0,2130
+deal:189,1,product:058,Tableau de bord E-commerce,TDB-ECO,11,50,0,550
+deal:189,2,product:016,Pack Comptabilité,PCK-CPT,3,930,0,2790
+deal:189,3,product:050,Module E-commerce,MOD-ECO,2,180,0,360
+deal:190,1,product:032,Formation Ressources humaines,FOR-RH,9,1140,0,10260
+deal:190,2,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150
+deal:190,3,product:072,Formation Qualité,FOR-QUA,2,1240,0,2480
+deal:190,4,product:034,Audit Ressources humaines,AUD-RH,1,4550,0,4550
+deal:191,1,product:060,Module Facturation,MOD-FAC,1,230,0.1,207
+deal:191,2,product:071,Connecteur Qualité,CON-QUA,1,2530,0,2530
+deal:191,3,product:067,Atelier Facturation,ATE-FAC,5,1100,0,5500
+deal:191,4,product:084,Audit Achats,AUD-ACH,1,2890,0,2890
+deal:192,1,product:025,Intégration Logistique,INT-LOG,2,7460,0.15,12682
+deal:192,2,product:014,Audit Comptabilité,AUD-CPT,1,6250,0,6250
+deal:192,3,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:192,4,product:041,Connecteur Production,CON-PRD,3,1900,0,5700
+deal:193,1,product:048,Tableau de bord Production,TDB-PRD,7,190,0,1330
+deal:193,2,product:093,Support Service client,SUP-SAV,9,710,0,6390
+deal:194,1,product:059,Licence Facturation,LIC-FAC,45,30,0,1350
+deal:194,2,product:096,Pack Service client,PCK-SAV,2,1250,0.05,2375
+deal:195,1,product:057,Atelier E-commerce,ATE-ECO,7,1060,0,7420
+deal:195,2,product:072,Formation Qualité,FOR-QUA,9,1240,0.1,10044
+deal:195,3,product:062,Formation Facturation,FOR-FAC,2,1070,0.15,1819
+deal:196,1,product:013,Support Comptabilité,SUP-CPT,9,150,0.05,1283
+deal:197,1,product:026,Pack Logistique,PCK-LOG,3,440,0,1320
+deal:197,2,product:028,Tableau de bord Logistique,TDB-LOG,11,220,0.05,2299
+deal:197,3,product:066,Pack Facturation,PCK-FAC,1,590,0.1,531
+deal:198,1,product:032,Formation Ressources humaines,FOR-RH,8,1140,0.05,8664
+deal:198,2,product:020,Module Logistique,MOD-LOG,4,400,0,1600
+deal:198,3,product:084,Audit Achats,AUD-ACH,2,2890,0,5780
+deal:199,1,product:068,Tableau de bord Facturation,TDB-FAC,12,200,0,2400
+deal:199,2,product:040,Module Production,MOD-PRD,5,240,0.05,1140
+deal:199,3,product:069,Licence Qualité,LIC-QUA,32,80,0,2560
+deal:200,1,product:015,Intégration Comptabilité,INT-CPT,2,3010,0.05,5719
+deal:200,2,product:089,Licence Service client,LIC-SAV,56,50,0,2800
+deal:200,3,product:075,Intégration Qualité,INT-QUA,3,3230,0.15,8237
+deal:201,1,product:066,Pack Facturation,PCK-FAC,3,590,0.05,1682
+deal:201,2,product:098,Tableau de bord Service client,TDB-SAV,4,180,0,720
+deal:201,3,product:009,Licence Comptabilité,LIC-CPT,45,20,0.1,810
+deal:202,1,product:046,Pack Production,PCK-PRD,2,1380,0,2760
+deal:202,2,product:068,Tableau de bord Facturation,TDB-FAC,9,200,0.15,1530
+deal:202,3,product:043,Support Production,SUP-PRD,12,1010,0.05,11514
+deal:203,1,product:017,Atelier Comptabilité,ATE-CPT,6,1060,0,6360
+deal:203,2,product:041,Connecteur Production,CON-PRD,2,1900,0.15,3230
+deal:203,3,product:063,Support Facturation,SUP-FAC,1,470,0,470
+deal:204,1,product:060,Module Facturation,MOD-FAC,1,230,0,230
+deal:204,2,product:050,Module E-commerce,MOD-ECO,10,180,0.1,1620
+deal:204,3,product:020,Module Logistique,MOD-LOG,3,400,0.1,1080
+deal:205,1,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:205,2,product:015,Intégration Comptabilité,INT-CPT,3,3010,0,9030
+deal:205,3,product:019,Licence Logistique,LIC-LOG,7,70,0,490
+deal:206,1,product:045,Intégration Production,INT-PRD,1,4700,0.15,3995
+deal:206,2,product:052,Formation E-commerce,FOR-ECO,7,1100,0,7700
+deal:206,3,product:007,Stockage additionnel 100 Go,STO-100,12,120,0.15,1224
+deal:206,4,product:029,Licence Ressources humaines,LIC-RH,59,50,0,2950
+deal:207,1,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0,3230
+deal:207,2,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:207,3,product:080,Module Achats,MOD-ACH,9,280,0.15,2142
+deal:207,4,product:057,Atelier E-commerce,ATE-ECO,6,1060,0,6360
+deal:208,1,product:098,Tableau de bord Service client,TDB-SAV,4,180,0.05,684
+deal:208,2,product:069,Licence Qualité,LIC-QUA,41,80,0,3280
+deal:209,1,product:089,Licence Service client,LIC-SAV,5,50,0,250
+deal:209,2,product:021,Connecteur Logistique,CON-LOG,3,3630,0.05,10346
+deal:210,1,product:069,Licence Qualité,LIC-QUA,6,80,0,480
+deal:210,2,product:038,Tableau de bord Ressources humaines,TDB-RH,7,260,0,1820
+deal:211,1,product:036,Pack Ressources humaines,PCK-RH,2,600,0.15,1020
+deal:211,2,product:094,Audit Service client,AUD-SAV,3,5570,0,16710
+deal:211,3,product:011,Connecteur Comptabilité,CON-CPT,2,3230,0,6460
+deal:211,4,product:089,Licence Service client,LIC-SAV,28,50,0,1400
+deal:212,1,product:025,Intégration Logistique,INT-LOG,2,7460,0,14920
+deal:212,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0,1350
+deal:213,1,product:079,Licence Achats,LIC-ACH,53,80,0,4240
+deal:213,2,product:021,Connecteur Logistique,CON-LOG,2,3630,0,7260
+deal:213,3,product:096,Pack Service client,PCK-SAV,3,1250,0.05,3563
+deal:214,1,product:004,Connecteur Marketing,CONN-MKT,3,1900,0.05,5415
+deal:215,1,product:079,Licence Achats,LIC-ACH,32,80,0.1,2304
+deal:216,1,product:030,Module Ressources humaines,MOD-RH,1,340,0.05,323
+deal:217,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0,9100
+deal:218,1,product:062,Formation Facturation,FOR-FAC,7,1070,0,7490
+deal:218,2,product:069,Licence Qualité,LIC-QUA,23,80,0,1840
+deal:218,3,product:068,Tableau de bord Facturation,TDB-FAC,8,200,0.15,1360
+deal:218,4,product:018,Tableau de bord Comptabilité,TDB-CPT,12,150,0.15,1530
+deal:219,1,product:041,Connecteur Production,CON-PRD,3,1900,0.05,5415
+deal:219,2,product:040,Module Production,MOD-PRD,2,240,0.05,456
+deal:219,3,product:030,Module Ressources humaines,MOD-RH,1,340,0.05,323
+deal:219,4,product:096,Pack Service client,PCK-SAV,2,1250,0.1,2250
+deal:220,1,product:059,Licence Facturation,LIC-FAC,43,30,0.05,1226
+deal:220,2,product:081,Connecteur Achats,CON-ACH,3,2940,0,8820
+deal:220,3,product:093,Support Service client,SUP-SAV,5,710,0.15,3018
+deal:220,4,product:078,Tableau de bord Qualité,TDB-QUA,6,50,0,300
+deal:221,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:221,2,product:030,Module Ressources humaines,MOD-RH,12,340,0,4080
+deal:221,3,product:084,Audit Achats,AUD-ACH,3,2890,0.1,7803
+deal:221,4,product:097,Atelier Service client,ATE-SAV,7,900,0,6300
+deal:222,1,product:098,Tableau de bord Service client,TDB-SAV,11,180,0,1980
+deal:222,2,product:034,Audit Ressources humaines,AUD-RH,2,4550,0.15,7735
+deal:222,3,product:003,Connecteur ERP,CONN-ERP,2,2900,0,5800
+deal:222,4,product:031,Connecteur Ressources humaines,CON-RH,1,2650,0.05,2518
+deal:223,1,product:023,Support Logistique,SUP-LOG,12,640,0.1,6912
+deal:223,2,product:080,Module Achats,MOD-ACH,7,280,0.1,1764
+deal:224,1,product:008,Audit de migration,AUD-MIG,1,3500,0,3500
+deal:224,2,product:050,Module E-commerce,MOD-ECO,3,180,0,540
+deal:224,3,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:224,4,product:040,Module Production,MOD-PRD,2,240,0.15,408
+deal:225,1,product:026,Pack Logistique,PCK-LOG,1,440,0.15,374
+deal:225,2,product:031,Connecteur Ressources humaines,CON-RH,2,2650,0.15,4505
+deal:225,3,product:033,Support Ressources humaines,SUP-RH,1,360,0,360
+deal:225,4,product:030,Module Ressources humaines,MOD-RH,10,340,0.1,3060
+deal:226,1,product:006,Support premium,SUP-PREM,4,1200,0,4800
+deal:226,2,product:082,Formation Achats,FOR-ACH,3,1120,0,3360
+deal:226,3,product:059,Licence Facturation,LIC-FAC,35,30,0,1050
+deal:227,1,product:039,Licence Production,LIC-PRD,24,50,0.15,1020
+deal:227,2,product:041,Connecteur Production,CON-PRD,2,1900,0,3800
+deal:228,1,product:074,Audit Qualité,AUD-QUA,3,5150,0,15450
+deal:229,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:229,2,product:100,Module Statistiques,MOD-STA,11,410,0.15,3834
+deal:229,3,product:082,Formation Achats,FOR-ACH,9,1120,0.05,9576
+deal:230,1,product:086,Pack Achats,PCK-ACH,2,1940,0,3880
+deal:230,2,product:038,Tableau de bord Ressources humaines,TDB-RH,1,260,0.05,247
+deal:230,3,product:014,Audit Comptabilité,AUD-CPT,1,6250,0.1,5625
+deal:231,1,product:029,Licence Ressources humaines,LIC-RH,14,50,0,700
+deal:231,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,18,49,0.1,794
+deal:231,3,product:019,Licence Logistique,LIC-LOG,21,70,0,1470
+deal:232,1,product:007,Stockage additionnel 100 Go,STO-100,8,120,0,960
+deal:232,2,product:039,Licence Production,LIC-PRD,48,50,0.1,2160
+deal:232,3,product:041,Connecteur Production,CON-PRD,2,1900,0,3800
+deal:233,1,product:008,Audit de migration,AUD-MIG,3,3500,0,10500
+deal:234,1,product:030,Module Ressources humaines,MOD-RH,8,340,0.15,2312
+deal:234,2,product:088,Tableau de bord Achats,TDB-ACH,5,240,0,1200
+deal:234,3,product:038,Tableau de bord Ressources humaines,TDB-RH,7,260,0,1820
+deal:234,4,product:018,Tableau de bord Comptabilité,TDB-CPT,3,150,0.15,383
+deal:235,1,product:074,Audit Qualité,AUD-QUA,1,5150,0,5150
+deal:235,2,product:052,Formation E-commerce,FOR-ECO,8,1100,0,8800
+deal:235,3,product:035,Intégration Ressources humaines,INT-RH,3,6440,0.15,16422
+deal:235,4,product:003,Connecteur ERP,CONN-ERP,2,2900,0.05,5510
+deal:236,1,product:006,Support premium,SUP-PREM,6,1200,0.05,6840
+deal:237,1,product:035,Intégration Ressources humaines,INT-RH,1,6440,0,6440
+deal:238,1,product:079,Licence Achats,LIC-ACH,14,80,0,1120
+deal:239,1,product:033,Support Ressources humaines,SUP-RH,11,360,0,3960
+deal:240,1,product:068,Tableau de bord Facturation,TDB-FAC,2,200,0.1,360
+deal:240,2,product:063,Support Facturation,SUP-FAC,6,470,0,2820
+deal:240,3,product:087,Atelier Achats,ATE-ACH,8,790,0,6320
+deal:240,4,product:043,Support Production,SUP-PRD,10,1010,0.05,9595
+deal:241,1,product:066,Pack Facturation,PCK-FAC,2,590,0,1180
+deal:241,2,product:096,Pack Service client,PCK-SAV,3,1250,0,3750
+deal:241,3,product:061,Connecteur Facturation,CON-FAC,1,1360,0,1360
+deal:242,1,product:027,Atelier Logistique,ATE-LOG,3,1300,0,3900
+deal:242,2,product:083,Support Achats,SUP-ACH,1,240,0.15,204
+deal:242,3,product:065,Intégration Facturation,INT-FAC,2,3230,0.1,5814
+deal:243,1,product:096,Pack Service client,PCK-SAV,3,1250,0,3750
+deal:243,2,product:033,Support Ressources humaines,SUP-RH,12,360,0,4320
+deal:243,3,product:028,Tableau de bord Logistique,TDB-LOG,8,220,0,1760
+deal:243,4,product:030,Module Ressources humaines,MOD-RH,2,340,0.05,646
+deal:244,1,product:043,Support Production,SUP-PRD,11,1010,0,11110
+deal:245,1,product:084,Audit Achats,AUD-ACH,3,2890,0.1,7803
+deal:245,2,product:053,Support E-commerce,SUP-ECO,8,550,0,4400
+deal:245,3,product:041,Connecteur Production,CON-PRD,1,1900,0.05,1805
+deal:246,1,product:031,Connecteur Ressources humaines,CON-RH,2,2650,0,5300
+deal:246,2,product:068,Tableau de bord Facturation,TDB-FAC,2,200,0,400
+deal:246,3,product:049,Licence E-commerce,LIC-ECO,55,90,0.05,4703
+deal:247,1,product:081,Connecteur Achats,CON-ACH,1,2940,0,2940
+deal:247,2,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:247,3,product:073,Support Qualité,SUP-QUA,8,590,0.15,4012
+deal:248,1,product:057,Atelier E-commerce,ATE-ECO,11,1060,0.15,9911
+deal:249,1,product:054,Audit E-commerce,AUD-ECO,1,2130,0,2130
+deal:249,2,product:005,Formation utilisateurs,FORM-USR,12,900,0,10800
+deal:250,1,product:079,Licence Achats,LIC-ACH,35,80,0.15,2380
+deal:251,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0.1,1215
+deal:251,2,product:037,Atelier Ressources humaines,ATE-RH,8,1210,0,9680
+deal:252,1,product:091,Connecteur Service client,CON-SAV,3,1730,0.05,4931
+deal:252,2,product:095,Intégration Service client,INT-SAV,2,8450,0.1,15210
+deal:253,1,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0.05,3069
+deal:253,2,product:020,Module Logistique,MOD-LOG,11,400,0,4400
+deal:254,1,product:067,Atelier Facturation,ATE-FAC,3,1100,0.1,2970
+deal:255,1,product:047,Atelier Production,ATE-PRD,11,1220,0.1,12078
+deal:255,2,product:029,Licence Ressources humaines,LIC-RH,58,50,0,2900
+deal:256,1,product:050,Module E-commerce,MOD-ECO,4,180,0.05,684
+deal:257,1,product:023,Support Logistique,SUP-LOG,11,640,0,7040
+deal:257,2,product:039,Licence Production,LIC-PRD,25,50,0,1250
+deal:257,3,product:088,Tableau de bord Achats,TDB-ACH,3,240,0,720
+deal:257,4,product:041,Connecteur Production,CON-PRD,2,1900,0,3800
+deal:258,1,product:037,Atelier Ressources humaines,ATE-RH,8,1210,0.15,8228
+deal:258,2,product:027,Atelier Logistique,ATE-LOG,8,1300,0.1,9360
+deal:258,3,product:045,Intégration Production,INT-PRD,3,4700,0,14100
+deal:258,4,product:005,Formation utilisateurs,FORM-USR,3,900,0,2700
+deal:259,1,product:060,Module Facturation,MOD-FAC,7,230,0.05,1530
+deal:259,2,product:079,Licence Achats,LIC-ACH,31,80,0.15,2108
+deal:259,3,product:065,Intégration Facturation,INT-FAC,1,3230,0,3230
+deal:259,4,product:019,Licence Logistique,LIC-LOG,13,70,0,910
+deal:260,1,product:035,Intégration Ressources humaines,INT-RH,1,6440,0,6440
+deal:260,2,product:024,Audit Logistique,AUD-LOG,3,1660,0,4980
+deal:260,3,product:097,Atelier Service client,ATE-SAV,9,900,0.15,6885
+deal:260,4,product:077,Atelier Qualité,ATE-QUA,2,640,0.15,1088
+deal:261,1,product:078,Tableau de bord Qualité,TDB-QUA,5,50,0.05,238
+deal:261,2,product:086,Pack Achats,PCK-ACH,2,1940,0.15,3298
+deal:262,1,product:015,Intégration Comptabilité,INT-CPT,2,3010,0.15,5117
+deal:262,2,product:037,Atelier Ressources humaines,ATE-RH,9,1210,0.05,10346
+deal:262,3,product:030,Module Ressources humaines,MOD-RH,4,340,0,1360
+deal:262,4,product:082,Formation Achats,FOR-ACH,7,1120,0.1,7056
+deal:263,1,product:055,Intégration E-commerce,INT-ECO,3,8610,0.05,24539
+deal:264,1,product:088,Tableau de bord Achats,TDB-ACH,2,240,0.05,456
+deal:265,1,product:061,Connecteur Facturation,CON-FAC,2,1360,0.15,2312
+deal:265,2,product:067,Atelier Facturation,ATE-FAC,10,1100,0.05,10450
+deal:266,1,product:070,Module Qualité,MOD-QUA,12,360,0.1,3888
+deal:266,2,product:027,Atelier Logistique,ATE-LOG,7,1300,0.05,8645
+deal:266,3,product:050,Module E-commerce,MOD-ECO,6,180,0,1080
+deal:266,4,product:045,Intégration Production,INT-PRD,1,4700,0,4700
+deal:267,1,product:036,Pack Ressources humaines,PCK-RH,2,600,0.15,1020
+deal:267,2,product:065,Intégration Facturation,INT-FAC,2,3230,0,6460
+deal:268,1,product:063,Support Facturation,SUP-FAC,12,470,0,5640
+deal:268,2,product:019,Licence Logistique,LIC-LOG,36,70,0.1,2268
+deal:268,3,product:074,Audit Qualité,AUD-QUA,3,5150,0.05,14678
+deal:268,4,product:069,Licence Qualité,LIC-QUA,37,80,0,2960
+deal:269,1,product:022,Formation Logistique,FOR-LOG,10,1050,0.1,9450
+deal:269,2,product:063,Support Facturation,SUP-FAC,11,470,0,5170
+deal:269,3,product:083,Support Achats,SUP-ACH,1,240,0.05,228
+deal:270,1,product:042,Formation Production,FOR-PRD,7,710,0.05,4722
+deal:270,2,product:016,Pack Comptabilité,PCK-CPT,3,930,0.15,2372
+deal:271,1,product:067,Atelier Facturation,ATE-FAC,4,1100,0,4400
+deal:272,1,product:038,Tableau de bord Ressources humaines,TDB-RH,11,260,0,2860
+deal:272,2,product:097,Atelier Service client,ATE-SAV,5,900,0,4500
+deal:272,3,product:017,Atelier Comptabilité,ATE-CPT,11,1060,0,11660
+deal:273,1,product:046,Pack Production,PCK-PRD,1,1380,0.05,1311
+deal:273,2,product:016,Pack Comptabilité,PCK-CPT,2,930,0,1860
+deal:274,1,product:026,Pack Logistique,PCK-LOG,3,440,0.1,1188
+deal:275,1,product:042,Formation Production,FOR-PRD,12,710,0,8520
+deal:276,1,product:039,Licence Production,LIC-PRD,51,50,0.05,2423
+deal:276,2,product:043,Support Production,SUP-PRD,4,1010,0.1,3636
+deal:276,3,product:091,Connecteur Service client,CON-SAV,2,1730,0,3460
+deal:276,4,product:086,Pack Achats,PCK-ACH,1,1940,0,1940
+deal:277,1,product:054,Audit E-commerce,AUD-ECO,1,2130,0.1,1917
+deal:277,2,product:078,Tableau de bord Qualité,TDB-QUA,3,50,0,150
+deal:277,3,product:095,Intégration Service client,INT-SAV,2,8450,0,16900
+deal:278,1,product:090,Module Service client,MOD-SAV,2,200,0,400
+deal:278,2,product:077,Atelier Qualité,ATE-QUA,7,640,0,4480
+deal:278,3,product:063,Support Facturation,SUP-FAC,4,470,0.1,1692
+deal:279,1,product:096,Pack Service client,PCK-SAV,1,1250,0.15,1063
+deal:279,2,product:024,Audit Logistique,AUD-LOG,2,1660,0.15,2822
+deal:280,1,product:013,Support Comptabilité,SUP-CPT,3,150,0,450
+deal:280,2,product:042,Formation Production,FOR-PRD,12,710,0.05,8094
+deal:280,3,product:080,Module Achats,MOD-ACH,6,280,0,1680
+deal:281,1,product:031,Connecteur Ressources humaines,CON-RH,1,2650,0,2650
+deal:281,2,product:015,Intégration Comptabilité,INT-CPT,3,3010,0.05,8579
+deal:282,1,product:092,Formation Service client,FOR-SAV,5,1320,0,6600
+deal:282,2,product:085,Intégration Achats,INT-ACH,1,5420,0,5420
+deal:282,3,product:030,Module Ressources humaines,MOD-RH,10,340,0.05,3230
+deal:282,4,product:024,Audit Logistique,AUD-LOG,2,1660,0.05,3154
+deal:283,1,product:007,Stockage additionnel 100 Go,STO-100,11,120,0.05,1254
+deal:283,2,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:283,3,product:089,Licence Service client,LIC-SAV,14,50,0.05,665
+deal:284,1,product:044,Audit Production,AUD-PRD,2,2740,0,5480
+deal:285,1,product:008,Audit de migration,AUD-MIG,1,3500,0.1,3150
+deal:285,2,product:063,Support Facturation,SUP-FAC,10,470,0.1,4230
+deal:286,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0.1,8190
+deal:286,2,product:046,Pack Production,PCK-PRD,3,1380,0,4140
+deal:287,1,product:057,Atelier E-commerce,ATE-ECO,6,1060,0.1,5724
+deal:287,2,product:052,Formation E-commerce,FOR-ECO,9,1100,0.15,8415
+deal:288,1,product:040,Module Production,MOD-PRD,4,240,0.1,864
+deal:288,2,product:047,Atelier Production,ATE-PRD,1,1220,0.05,1159
+deal:289,1,product:082,Formation Achats,FOR-ACH,10,1120,0,11200
+deal:289,2,product:009,Licence Comptabilité,LIC-CPT,13,20,0.15,221
+deal:289,3,product:099,Licence Statistiques,LIC-STA,54,20,0.05,1026
+deal:289,4,product:075,Intégration Qualité,INT-QUA,3,3230,0.05,9206
+deal:290,1,product:088,Tableau de bord Achats,TDB-ACH,9,240,0,2160
+deal:291,1,product:059,Licence Facturation,LIC-FAC,8,30,0,240
+deal:291,2,product:095,Intégration Service client,INT-SAV,3,8450,0,25350
+deal:291,3,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:292,1,product:082,Formation Achats,FOR-ACH,11,1120,0,12320
+deal:293,1,product:024,Audit Logistique,AUD-LOG,1,1660,0,1660
+deal:293,2,product:008,Audit de migration,AUD-MIG,2,3500,0.1,6300
+deal:293,3,product:074,Audit Qualité,AUD-QUA,3,5150,0.05,14678
+deal:294,1,product:076,Pack Qualité,PCK-QUA,2,710,0,1420
+deal:294,2,product:089,Licence Service client,LIC-SAV,48,50,0,2400
+deal:295,1,product:091,Connecteur Service client,CON-SAV,1,1730,0.15,1471
+deal:295,2,product:062,Formation Facturation,FOR-FAC,3,1070,0.15,2729
+deal:295,3,product:077,Atelier Qualité,ATE-QUA,12,640,0.05,7296
+deal:296,1,product:053,Support E-commerce,SUP-ECO,5,550,0,2750
+deal:296,2,product:049,Licence E-commerce,LIC-ECO,57,90,0,5130
+deal:296,3,product:088,Tableau de bord Achats,TDB-ACH,5,240,0.1,1080
+deal:296,4,product:058,Tableau de bord E-commerce,TDB-ECO,9,50,0.1,405
+deal:297,1,product:060,Module Facturation,MOD-FAC,6,230,0,1380
+deal:298,1,product:062,Formation Facturation,FOR-FAC,4,1070,0.15,3638
+deal:298,2,product:068,Tableau de bord Facturation,TDB-FAC,2,200,0,400
+deal:298,3,product:046,Pack Production,PCK-PRD,3,1380,0.05,3933
+deal:299,1,product:063,Support Facturation,SUP-FAC,11,470,0.15,4395
+deal:299,2,product:019,Licence Logistique,LIC-LOG,32,70,0.05,2128
+deal:300,1,product:069,Licence Qualité,LIC-QUA,57,80,0.05,4332
+deal:300,2,product:023,Support Logistique,SUP-LOG,1,640,0,640
+deal:301,1,product:100,Module Statistiques,MOD-STA,9,410,0.05,3506
+deal:302,1,product:051,Connecteur E-commerce,CON-ECO,2,2190,0.1,3942
+deal:302,2,product:003,Connecteur ERP,CONN-ERP,3,2900,0.05,8265
+deal:302,3,product:053,Support E-commerce,SUP-ECO,7,550,0,3850
+deal:303,1,product:094,Audit Service client,AUD-SAV,2,5570,0,11140
+deal:303,2,product:016,Pack Comptabilité,PCK-CPT,1,930,0.1,837
+deal:304,1,product:017,Atelier Comptabilité,ATE-CPT,1,1060,0,1060
+deal:304,2,product:015,Intégration Comptabilité,INT-CPT,1,3010,0,3010
+deal:305,1,product:069,Licence Qualité,LIC-QUA,8,80,0,640
+deal:305,2,product:050,Module E-commerce,MOD-ECO,9,180,0.05,1539
+deal:305,3,product:017,Atelier Comptabilité,ATE-CPT,6,1060,0,6360
+deal:306,1,product:088,Tableau de bord Achats,TDB-ACH,3,240,0,720
+deal:306,2,product:086,Pack Achats,PCK-ACH,2,1940,0,3880
+deal:306,3,product:089,Licence Service client,LIC-SAV,19,50,0.15,808
+deal:307,1,product:061,Connecteur Facturation,CON-FAC,2,1360,0.05,2584
+deal:307,2,product:013,Support Comptabilité,SUP-CPT,12,150,0,1800
+deal:307,3,product:058,Tableau de bord E-commerce,TDB-ECO,10,50,0,500
+deal:307,4,product:080,Module Achats,MOD-ACH,4,280,0,1120
+deal:308,1,product:011,Connecteur Comptabilité,CON-CPT,2,3230,0,6460
+deal:308,2,product:030,Module Ressources humaines,MOD-RH,7,340,0,2380
+deal:308,3,product:060,Module Facturation,MOD-FAC,6,230,0.15,1173
+deal:309,1,product:073,Support Qualité,SUP-QUA,4,590,0,2360
+deal:309,2,product:004,Connecteur Marketing,CONN-MKT,2,1900,0,3800
+deal:309,3,product:020,Module Logistique,MOD-LOG,10,400,0,4000
+deal:310,1,product:099,Licence Statistiques,LIC-STA,23,20,0.05,437
+deal:310,2,product:097,Atelier Service client,ATE-SAV,1,900,0.1,810
+deal:310,3,product:083,Support Achats,SUP-ACH,7,240,0.15,1428
+deal:310,4,product:079,Licence Achats,LIC-ACH,43,80,0,3440
+deal:311,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0,9100
+deal:311,2,product:054,Audit E-commerce,AUD-ECO,3,2130,0,6390
+deal:312,1,product:047,Atelier Production,ATE-PRD,9,1220,0,10980
+deal:312,2,product:053,Support E-commerce,SUP-ECO,3,550,0,1650
+deal:313,1,product:016,Pack Comptabilité,PCK-CPT,1,930,0.15,791
+deal:314,1,product:042,Formation Production,FOR-PRD,2,710,0,1420
+deal:315,1,product:079,Licence Achats,LIC-ACH,60,80,0.05,4560
+deal:316,1,product:072,Formation Qualité,FOR-QUA,8,1240,0.05,9424
+deal:316,2,product:008,Audit de migration,AUD-MIG,3,3500,0,10500
+deal:317,1,product:051,Connecteur E-commerce,CON-ECO,3,2190,0.05,6242
+deal:318,1,product:057,Atelier E-commerce,ATE-ECO,5,1060,0,5300
+deal:319,1,product:057,Atelier E-commerce,ATE-ECO,3,1060,0.1,2862
+deal:319,2,product:023,Support Logistique,SUP-LOG,4,640,0,2560
+deal:319,3,product:052,Formation E-commerce,FOR-ECO,5,1100,0.15,4675
+deal:319,4,product:027,Atelier Logistique,ATE-LOG,9,1300,0,11700
+deal:320,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0,600
+deal:320,2,product:054,Audit E-commerce,AUD-ECO,1,2130,0.05,2024
+deal:320,3,product:013,Support Comptabilité,SUP-CPT,2,150,0.1,270
+deal:320,4,product:094,Audit Service client,AUD-SAV,1,5570,0.05,5292
+deal:321,1,product:012,Formation Comptabilité,FOR-CPT,8,1030,0.05,7828
+deal:322,1,product:021,Connecteur Logistique,CON-LOG,2,3630,0,7260
+deal:323,1,product:061,Connecteur Facturation,CON-FAC,3,1360,0,4080
+deal:324,1,product:032,Formation Ressources humaines,FOR-RH,10,1140,0.15,9690
+deal:324,2,product:064,Audit Facturation,AUD-FAC,3,2290,0.15,5840
+deal:325,1,product:020,Module Logistique,MOD-LOG,11,400,0,4400
+deal:325,2,product:035,Intégration Ressources humaines,INT-RH,3,6440,0,19320
+deal:325,3,product:052,Formation E-commerce,FOR-ECO,10,1100,0.05,10450
+deal:326,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0.1,1215
+deal:326,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,52,49,0.15,2166
+deal:326,3,product:097,Atelier Service client,ATE-SAV,9,900,0.15,6885
+deal:327,1,product:006,Support premium,SUP-PREM,7,1200,0.05,7980
+deal:327,2,product:086,Pack Achats,PCK-ACH,3,1940,0,5820
+deal:327,3,product:084,Audit Achats,AUD-ACH,1,2890,0,2890
+deal:328,1,product:027,Atelier Logistique,ATE-LOG,3,1300,0,3900
+deal:328,2,product:063,Support Facturation,SUP-FAC,1,470,0,470
+deal:329,1,product:018,Tableau de bord Comptabilité,TDB-CPT,8,150,0,1200
+deal:329,2,product:019,Licence Logistique,LIC-LOG,58,70,0.05,3857
+deal:329,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,58,49,0,2842
+deal:330,1,product:048,Tableau de bord Production,TDB-PRD,7,190,0,1330
+deal:331,1,product:032,Formation Ressources humaines,FOR-RH,4,1140,0,4560
+deal:331,2,product:081,Connecteur Achats,CON-ACH,3,2940,0.15,7497
+deal:331,3,product:078,Tableau de bord Qualité,TDB-QUA,4,50,0,200
+deal:331,4,product:037,Atelier Ressources humaines,ATE-RH,5,1210,0.05,5748
+deal:332,1,product:082,Formation Achats,FOR-ACH,8,1120,0.1,8064
+deal:333,1,product:093,Support Service client,SUP-SAV,3,710,0.1,1917
+deal:333,2,product:003,Connecteur ERP,CONN-ERP,2,2900,0.1,5220
+deal:333,3,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:334,1,product:055,Intégration E-commerce,INT-ECO,3,8610,0.15,21956
+deal:334,2,product:066,Pack Facturation,PCK-FAC,1,590,0.05,561
+deal:334,3,product:077,Atelier Qualité,ATE-QUA,9,640,0,5760
+deal:334,4,product:028,Tableau de bord Logistique,TDB-LOG,9,220,0,1980
+deal:335,1,product:076,Pack Qualité,PCK-QUA,2,710,0.05,1349
+deal:335,2,product:013,Support Comptabilité,SUP-CPT,2,150,0.1,270
+deal:336,1,product:010,Module Comptabilité,MOD-CPT,12,310,0,3720
+deal:336,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:337,1,product:088,Tableau de bord Achats,TDB-ACH,11,240,0,2640
+deal:337,2,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:337,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,53,49,0.15,2207
+deal:338,1,product:082,Formation Achats,FOR-ACH,7,1120,0,7840
+deal:338,2,product:053,Support E-commerce,SUP-ECO,10,550,0,5500
+deal:338,3,product:074,Audit Qualité,AUD-QUA,1,5150,0.15,4378
+deal:338,4,product:069,Licence Qualité,LIC-QUA,29,80,0.15,1972
+deal:339,1,product:098,Tableau de bord Service client,TDB-SAV,9,180,0,1620
+deal:339,2,product:047,Atelier Production,ATE-PRD,2,1220,0,2440
+deal:340,1,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:341,1,product:006,Support premium,SUP-PREM,9,1200,0,10800
+deal:341,2,product:065,Intégration Facturation,INT-FAC,2,3230,0,6460
+deal:342,1,product:017,Atelier Comptabilité,ATE-CPT,11,1060,0,11660
+deal:342,2,product:023,Support Logistique,SUP-LOG,12,640,0.05,7296
+deal:342,3,product:085,Intégration Achats,INT-ACH,2,5420,0.15,9214
+deal:343,1,product:047,Atelier Production,ATE-PRD,1,1220,0,1220
+deal:343,2,product:089,Licence Service client,LIC-SAV,35,50,0,1750
+deal:344,1,product:047,Atelier Production,ATE-PRD,6,1220,0,7320
+deal:345,1,product:004,Connecteur Marketing,CONN-MKT,1,1900,0.1,1710
+deal:345,2,product:023,Support Logistique,SUP-LOG,12,640,0,7680
+deal:345,3,product:062,Formation Facturation,FOR-FAC,8,1070,0.1,7704
+deal:346,1,product:009,Licence Comptabilité,LIC-CPT,25,20,0.05,475
+deal:346,2,product:063,Support Facturation,SUP-FAC,11,470,0.1,4653
+deal:346,3,product:031,Connecteur Ressources humaines,CON-RH,1,2650,0,2650
+deal:347,1,product:046,Pack Production,PCK-PRD,3,1380,0,4140
+deal:348,1,product:092,Formation Service client,FOR-SAV,6,1320,0,7920
+deal:349,1,product:014,Audit Comptabilité,AUD-CPT,1,6250,0,6250
+deal:350,1,product:084,Audit Achats,AUD-ACH,1,2890,0.05,2746
+deal:350,2,product:080,Module Achats,MOD-ACH,10,280,0.05,2660
+deal:350,3,product:010,Module Comptabilité,MOD-CPT,10,310,0,3100
+deal:351,1,product:015,Intégration Comptabilité,INT-CPT,1,3010,0,3010
+deal:351,2,product:037,Atelier Ressources humaines,ATE-RH,10,1210,0.05,11495
+deal:351,3,product:086,Pack Achats,PCK-ACH,2,1940,0.15,3298
+deal:351,4,product:088,Tableau de bord Achats,TDB-ACH,2,240,0.15,408
+deal:352,1,product:054,Audit E-commerce,AUD-ECO,1,2130,0,2130
+deal:352,2,product:086,Pack Achats,PCK-ACH,1,1940,0,1940
+deal:352,3,product:045,Intégration Production,INT-PRD,1,4700,0,4700
+deal:353,1,product:027,Atelier Logistique,ATE-LOG,6,1300,0,7800
+deal:354,1,product:087,Atelier Achats,ATE-ACH,9,790,0.05,6755
+deal:354,2,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0,3230
+deal:354,3,product:081,Connecteur Achats,CON-ACH,3,2940,0.1,7938
+deal:354,4,product:013,Support Comptabilité,SUP-CPT,3,150,0.05,428
+deal:355,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0.15,510
+deal:355,2,product:086,Pack Achats,PCK-ACH,3,1940,0,5820
+deal:355,3,product:061,Connecteur Facturation,CON-FAC,1,1360,0,1360
+deal:355,4,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.1,11250
+deal:356,1,product:044,Audit Production,AUD-PRD,2,2740,0,5480
+deal:356,2,product:057,Atelier E-commerce,ATE-ECO,5,1060,0.15,4505
+deal:357,1,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:357,2,product:072,Formation Qualité,FOR-QUA,12,1240,0,14880
+deal:358,1,product:047,Atelier Production,ATE-PRD,4,1220,0.15,4148
+deal:358,2,product:053,Support E-commerce,SUP-ECO,8,550,0.1,3960
+deal:359,1,product:029,Licence Ressources humaines,LIC-RH,51,50,0.1,2295
+deal:359,2,product:044,Audit Production,AUD-PRD,3,2740,0,8220
+deal:359,3,product:091,Connecteur Service client,CON-SAV,3,1730,0,5190
+deal:359,4,product:067,Atelier Facturation,ATE-FAC,10,1100,0,11000
+deal:360,1,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:360,2,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0,9690
+deal:360,3,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:361,1,product:038,Tableau de bord Ressources humaines,TDB-RH,2,260,0,520
+deal:361,2,product:099,Licence Statistiques,LIC-STA,9,20,0,180
+deal:361,3,product:058,Tableau de bord E-commerce,TDB-ECO,3,50,0.05,143
+deal:362,1,product:045,Intégration Production,INT-PRD,1,4700,0.15,3995
+deal:362,2,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:362,3,product:028,Tableau de bord Logistique,TDB-LOG,4,220,0,880
+deal:362,4,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0.15,2746
+deal:363,1,product:011,Connecteur Comptabilité,CON-CPT,2,3230,0.15,5491
+deal:364,1,product:041,Connecteur Production,CON-PRD,3,1900,0,5700
+deal:365,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,53,49,0.1,2337
+deal:365,2,product:063,Support Facturation,SUP-FAC,11,470,0,5170
+deal:366,1,product:045,Intégration Production,INT-PRD,1,4700,0,4700
+deal:366,2,product:092,Formation Service client,FOR-SAV,6,1320,0,7920
+deal:366,3,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:366,4,product:005,Formation utilisateurs,FORM-USR,10,900,0.05,8550
+deal:367,1,product:007,Stockage additionnel 100 Go,STO-100,2,120,0.1,216
+deal:368,1,product:035,Intégration Ressources humaines,INT-RH,2,6440,0.1,11592
+deal:368,2,product:033,Support Ressources humaines,SUP-RH,10,360,0,3600
+deal:368,3,product:049,Licence E-commerce,LIC-ECO,50,90,0.15,3825
+deal:369,1,product:032,Formation Ressources humaines,FOR-RH,2,1140,0.15,1938
+deal:369,2,product:068,Tableau de bord Facturation,TDB-FAC,9,200,0.15,1530
+deal:370,1,product:062,Formation Facturation,FOR-FAC,12,1070,0,12840
+deal:370,2,product:085,Intégration Achats,INT-ACH,3,5420,0,16260
+deal:370,3,product:078,Tableau de bord Qualité,TDB-QUA,2,50,0,100
+deal:370,4,product:038,Tableau de bord Ressources humaines,TDB-RH,7,260,0.05,1729
+deal:371,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:371,2,product:075,Intégration Qualité,INT-QUA,2,3230,0.15,5491
+deal:371,3,product:076,Pack Qualité,PCK-QUA,1,710,0,710
+deal:371,4,product:083,Support Achats,SUP-ACH,3,240,0,720
+deal:372,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150
+deal:372,2,product:075,Intégration Qualité,INT-QUA,2,3230,0,6460
+deal:373,1,product:061,Connecteur Facturation,CON-FAC,2,1360,0.05,2584
+deal:374,1,product:033,Support Ressources humaines,SUP-RH,12,360,0.15,3672
+deal:374,2,product:046,Pack Production,PCK-PRD,1,1380,0.05,1311
+deal:375,1,product:010,Module Comptabilité,MOD-CPT,1,310,0.1,279
+deal:375,2,product:030,Module Ressources humaines,MOD-RH,10,340,0.05,3230
+deal:375,3,product:036,Pack Ressources humaines,PCK-RH,2,600,0,1200
+deal:375,4,product:026,Pack Logistique,PCK-LOG,3,440,0.05,1254
+deal:376,1,product:062,Formation Facturation,FOR-FAC,5,1070,0,5350
+deal:376,2,product:016,Pack Comptabilité,PCK-CPT,2,930,0,1860
+deal:376,3,product:018,Tableau de bord Comptabilité,TDB-CPT,9,150,0,1350
+deal:377,1,product:083,Support Achats,SUP-ACH,11,240,0.05,2508
+deal:377,2,product:048,Tableau de bord Production,TDB-PRD,4,190,0.15,646
+deal:377,3,product:041,Connecteur Production,CON-PRD,3,1900,0.15,4845
+deal:378,1,product:071,Connecteur Qualité,CON-QUA,2,2530,0.1,4554
+deal:378,2,product:052,Formation E-commerce,FOR-ECO,3,1100,0.15,2805
+deal:379,1,product:007,Stockage additionnel 100 Go,STO-100,9,120,0.1,972
+deal:379,2,product:064,Audit Facturation,AUD-FAC,2,2290,0,4580
+deal:380,1,product:010,Module Comptabilité,MOD-CPT,6,310,0,1860
+deal:380,2,product:020,Module Logistique,MOD-LOG,4,400,0.05,1520
+deal:380,3,product:078,Tableau de bord Qualité,TDB-QUA,6,50,0.15,255
+deal:380,4,product:012,Formation Comptabilité,FOR-CPT,12,1030,0.05,11742
+deal:381,1,product:088,Tableau de bord Achats,TDB-ACH,5,240,0.15,1020
+deal:381,2,product:035,Intégration Ressources humaines,INT-RH,2,6440,0,12880
+deal:381,3,product:038,Tableau de bord Ressources humaines,TDB-RH,2,260,0,520
+deal:382,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900
+deal:382,2,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:382,3,product:089,Licence Service client,LIC-SAV,7,50,0,350
+deal:383,1,product:078,Tableau de bord Qualité,TDB-QUA,7,50,0.1,315
+deal:383,2,product:034,Audit Ressources humaines,AUD-RH,1,4550,0.05,4323
+deal:384,1,product:014,Audit Comptabilité,AUD-CPT,2,6250,0,12500
+deal:384,2,product:027,Atelier Logistique,ATE-LOG,10,1300,0,13000
+deal:384,3,product:021,Connecteur Logistique,CON-LOG,3,3630,0,10890
+deal:384,4,product:072,Formation Qualité,FOR-QUA,4,1240,0,4960
+deal:385,1,product:049,Licence E-commerce,LIC-ECO,42,90,0,3780
+deal:385,2,product:067,Atelier Facturation,ATE-FAC,2,1100,0,2200
+deal:385,3,product:020,Module Logistique,MOD-LOG,6,400,0,2400
+deal:386,1,product:013,Support Comptabilité,SUP-CPT,1,150,0,150
+deal:386,2,product:075,Intégration Qualité,INT-QUA,1,3230,0,3230
+deal:386,3,product:064,Audit Facturation,AUD-FAC,3,2290,0.1,6183
+deal:386,4,product:066,Pack Facturation,PCK-FAC,2,590,0.1,1062
+deal:387,1,product:061,Connecteur Facturation,CON-FAC,3,1360,0,4080
+deal:387,2,product:029,Licence Ressources humaines,LIC-RH,31,50,0,1550
+deal:387,3,product:053,Support E-commerce,SUP-ECO,9,550,0,4950
+deal:388,1,product:029,Licence Ressources humaines,LIC-RH,42,50,0,2100
+deal:388,2,product:057,Atelier E-commerce,ATE-ECO,5,1060,0.1,4770
+deal:388,3,product:021,Connecteur Logistique,CON-LOG,3,3630,0.05,10346
+deal:389,1,product:084,Audit Achats,AUD-ACH,2,2890,0.05,5491
+deal:390,1,product:061,Connecteur Facturation,CON-FAC,2,1360,0.15,2312
+deal:390,2,product:084,Audit Achats,AUD-ACH,2,2890,0.15,4913
+deal:390,3,product:083,Support Achats,SUP-ACH,8,240,0,1920
+deal:391,1,product:016,Pack Comptabilité,PCK-CPT,3,930,0.1,2511
+deal:391,2,product:024,Audit Logistique,AUD-LOG,1,1660,0,1660
+deal:392,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:392,2,product:044,Audit Production,AUD-PRD,1,2740,0,2740
+deal:392,3,product:019,Licence Logistique,LIC-LOG,36,70,0.1,2268
+deal:392,4,product:016,Pack Comptabilité,PCK-CPT,2,930,0,1860
+deal:393,1,product:041,Connecteur Production,CON-PRD,2,1900,0,3800
+deal:393,2,product:044,Audit Production,AUD-PRD,2,2740,0.15,4658
+deal:393,3,product:086,Pack Achats,PCK-ACH,2,1940,0.15,3298
+deal:394,1,product:100,Module Statistiques,MOD-STA,10,410,0.15,3485
+deal:394,2,product:076,Pack Qualité,PCK-QUA,2,710,0.1,1278
+deal:394,3,product:013,Support Comptabilité,SUP-CPT,4,150,0,600
+deal:394,4,product:065,Intégration Facturation,INT-FAC,2,3230,0,6460
+deal:395,1,product:027,Atelier Logistique,ATE-LOG,2,1300,0.1,2340
+deal:395,2,product:029,Licence Ressources humaines,LIC-RH,18,50,0,900
+deal:396,1,product:091,Connecteur Service client,CON-SAV,2,1730,0,3460
+deal:396,2,product:054,Audit E-commerce,AUD-ECO,2,2130,0.1,3834
+deal:396,3,product:048,Tableau de bord Production,TDB-PRD,7,190,0,1330
+deal:396,4,product:084,Audit Achats,AUD-ACH,1,2890,0,2890
+deal:397,1,product:043,Support Production,SUP-PRD,8,1010,0.1,7272
+deal:398,1,product:035,Intégration Ressources humaines,INT-RH,2,6440,0,12880
+deal:398,2,product:079,Licence Achats,LIC-ACH,29,80,0.1,2088
+deal:398,3,product:015,Intégration Comptabilité,INT-CPT,1,3010,0,3010
+deal:398,4,product:070,Module Qualité,MOD-QUA,11,360,0.05,3762
+deal:399,1,product:048,Tableau de bord Production,TDB-PRD,11,190,0,2090
+deal:399,2,product:032,Formation Ressources humaines,FOR-RH,3,1140,0,3420
+deal:400,1,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0,3230
+deal:400,2,product:055,Intégration E-commerce,INT-ECO,2,8610,0,17220
+deal:400,3,product:094,Audit Service client,AUD-SAV,1,5570,0.05,5292
+deal:401,1,product:095,Intégration Service client,INT-SAV,1,8450,0,8450
+deal:401,2,product:028,Tableau de bord Logistique,TDB-LOG,1,220,0,220
+deal:402,1,product:028,Tableau de bord Logistique,TDB-LOG,8,220,0,1760
+deal:402,2,product:067,Atelier Facturation,ATE-FAC,5,1100,0,5500
+deal:402,3,product:049,Licence E-commerce,LIC-ECO,27,90,0,2430
+deal:402,4,product:060,Module Facturation,MOD-FAC,4,230,0,920
+deal:403,1,product:062,Formation Facturation,FOR-FAC,12,1070,0.05,12198
+deal:403,2,product:024,Audit Logistique,AUD-LOG,1,1660,0,1660
+deal:403,3,product:074,Audit Qualité,AUD-QUA,3,5150,0,15450
+deal:403,4,product:049,Licence E-commerce,LIC-ECO,10,90,0.15,765
+deal:404,1,product:090,Module Service client,MOD-SAV,1,200,0,200
+deal:404,2,product:005,Formation utilisateurs,FORM-USR,10,900,0,9000
+deal:404,3,product:080,Module Achats,MOD-ACH,7,280,0,1960
+deal:404,4,product:072,Formation Qualité,FOR-QUA,9,1240,0,11160
+deal:405,1,product:100,Module Statistiques,MOD-STA,6,410,0,2460
+deal:405,2,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:406,1,product:035,Intégration Ressources humaines,INT-RH,1,6440,0,6440
+deal:406,2,product:039,Licence Production,LIC-PRD,47,50,0,2350
+deal:406,3,product:089,Licence Service client,LIC-SAV,34,50,0.1,1530
+deal:406,4,product:029,Licence Ressources humaines,LIC-RH,33,50,0,1650
+deal:407,1,product:084,Audit Achats,AUD-ACH,1,2890,0.05,2746
+deal:407,2,product:060,Module Facturation,MOD-FAC,11,230,0,2530
+deal:407,3,product:005,Formation utilisateurs,FORM-USR,1,900,0,900
+deal:407,4,product:006,Support premium,SUP-PREM,1,1200,0,1200
+deal:408,1,product:087,Atelier Achats,ATE-ACH,6,790,0.1,4266
+deal:408,2,product:089,Licence Service client,LIC-SAV,9,50,0.15,383
+deal:408,3,product:024,Audit Logistique,AUD-LOG,2,1660,0,3320
+deal:408,4,product:062,Formation Facturation,FOR-FAC,5,1070,0,5350
+deal:409,1,product:023,Support Logistique,SUP-LOG,4,640,0.15,2176
+deal:410,1,product:024,Audit Logistique,AUD-LOG,3,1660,0,4980
+deal:410,2,product:096,Pack Service client,PCK-SAV,2,1250,0,2500
+deal:411,1,product:017,Atelier Comptabilité,ATE-CPT,9,1060,0.1,8586
+deal:411,2,product:021,Connecteur Logistique,CON-LOG,3,3630,0,10890
+deal:411,3,product:044,Audit Production,AUD-PRD,2,2740,0.1,4932
+deal:411,4,product:034,Audit Ressources humaines,AUD-RH,1,4550,0.1,4095
+deal:412,1,product:058,Tableau de bord E-commerce,TDB-ECO,1,50,0.05,48
+deal:412,2,product:049,Licence E-commerce,LIC-ECO,16,90,0.15,1224
+deal:412,3,product:008,Audit de migration,AUD-MIG,2,3500,0.1,6300
+deal:412,4,product:099,Licence Statistiques,LIC-STA,31,20,0,620
+deal:413,1,product:040,Module Production,MOD-PRD,7,240,0.05,1596
+deal:413,2,product:024,Audit Logistique,AUD-LOG,3,1660,0.05,4731
+deal:414,1,product:078,Tableau de bord Qualité,TDB-QUA,9,50,0,450
+deal:414,2,product:080,Module Achats,MOD-ACH,1,280,0.1,252
+deal:414,3,product:050,Module E-commerce,MOD-ECO,9,180,0.05,1539
+deal:414,4,product:091,Connecteur Service client,CON-SAV,3,1730,0,5190
+deal:415,1,product:087,Atelier Achats,ATE-ACH,2,790,0,1580
+deal:415,2,product:061,Connecteur Facturation,CON-FAC,3,1360,0.1,3672
+deal:415,3,product:052,Formation E-commerce,FOR-ECO,1,1100,0,1100
+deal:416,1,product:077,Atelier Qualité,ATE-QUA,5,640,0.1,2880
+deal:417,1,product:010,Module Comptabilité,MOD-CPT,10,310,0,3100
+deal:417,2,product:072,Formation Qualité,FOR-QUA,12,1240,0,14880
+deal:418,1,product:028,Tableau de bord Logistique,TDB-LOG,10,220,0,2200
+deal:419,1,product:038,Tableau de bord Ressources humaines,TDB-RH,11,260,0.05,2717
+deal:419,2,product:027,Atelier Logistique,ATE-LOG,8,1300,0,10400
+deal:420,1,product:011,Connecteur Comptabilité,CON-CPT,2,3230,0.15,5491
+deal:420,2,product:029,Licence Ressources humaines,LIC-RH,20,50,0.05,950
+deal:421,1,product:010,Module Comptabilité,MOD-CPT,9,310,0,2790
+deal:422,1,product:059,Licence Facturation,LIC-FAC,34,30,0.15,867
+deal:422,2,product:018,Tableau de bord Comptabilité,TDB-CPT,6,150,0.15,765
+deal:423,1,product:047,Atelier Production,ATE-PRD,8,1220,0.15,8296
+deal:424,1,product:024,Audit Logistique,AUD-LOG,2,1660,0.15,2822
+deal:424,2,product:045,Intégration Production,INT-PRD,2,4700,0.15,7990
+deal:424,3,product:053,Support E-commerce,SUP-ECO,2,550,0.05,1045
+deal:424,4,product:031,Connecteur Ressources humaines,CON-RH,3,2650,0,7950
+deal:425,1,product:021,Connecteur Logistique,CON-LOG,2,3630,0.1,6534
+deal:425,2,product:084,Audit Achats,AUD-ACH,3,2890,0.05,8237
+deal:426,1,product:069,Licence Qualité,LIC-QUA,16,80,0.05,1216
+deal:426,2,product:089,Licence Service client,LIC-SAV,38,50,0.1,1710
+deal:426,3,product:067,Atelier Facturation,ATE-FAC,2,1100,0,2200
+deal:427,1,product:031,Connecteur Ressources humaines,CON-RH,1,2650,0,2650
+deal:428,1,product:032,Formation Ressources humaines,FOR-RH,9,1140,0.1,9234
+deal:428,2,product:044,Audit Production,AUD-PRD,2,2740,0.1,4932
+deal:429,1,product:037,Atelier Ressources humaines,ATE-RH,9,1210,0.1,9801
+deal:429,2,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:430,1,product:054,Audit E-commerce,AUD-ECO,2,2130,0.1,3834
+deal:430,2,product:063,Support Facturation,SUP-FAC,10,470,0.15,3995
+deal:430,3,product:061,Connecteur Facturation,CON-FAC,3,1360,0,4080
+deal:430,4,product:022,Formation Logistique,FOR-LOG,7,1050,0,7350
+deal:431,1,product:093,Support Service client,SUP-SAV,5,710,0.15,3018
+deal:431,2,product:051,Connecteur E-commerce,CON-ECO,3,2190,0,6570
+deal:431,3,product:077,Atelier Qualité,ATE-QUA,4,640,0.05,2432
+deal:432,1,product:059,Licence Facturation,LIC-FAC,38,30,0.05,1083
+deal:432,2,product:053,Support E-commerce,SUP-ECO,7,550,0,3850
+deal:433,1,product:023,Support Logistique,SUP-LOG,8,640,0,5120
+deal:433,2,product:067,Atelier Facturation,ATE-FAC,4,1100,0.15,3740
+deal:434,1,product:060,Module Facturation,MOD-FAC,7,230,0.15,1369
+deal:434,2,product:055,Intégration E-commerce,INT-ECO,3,8610,0,25830
+deal:434,3,product:024,Audit Logistique,AUD-LOG,1,1660,0.05,1577
+deal:435,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0,600
+deal:436,1,product:091,Connecteur Service client,CON-SAV,1,1730,0.15,1471
+deal:436,2,product:054,Audit E-commerce,AUD-ECO,2,2130,0,4260
+deal:437,1,product:046,Pack Production,PCK-PRD,3,1380,0.05,3933
+deal:437,2,product:087,Atelier Achats,ATE-ACH,6,790,0,4740
+deal:438,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,49,49,0.1,2161
+deal:438,2,product:055,Intégration E-commerce,INT-ECO,3,8610,0,25830
+deal:439,1,product:018,Tableau de bord Comptabilité,TDB-CPT,10,150,0.05,1425
+deal:439,2,product:028,Tableau de bord Logistique,TDB-LOG,4,220,0.15,748
+deal:439,3,product:085,Intégration Achats,INT-ACH,2,5420,0.1,9756
+deal:440,1,product:059,Licence Facturation,LIC-FAC,15,30,0.1,405
+deal:440,2,product:005,Formation utilisateurs,FORM-USR,4,900,0,3600
+deal:440,3,product:076,Pack Qualité,PCK-QUA,1,710,0.1,639
+deal:440,4,product:085,Intégration Achats,INT-ACH,1,5420,0.05,5149
+deal:441,1,product:038,Tableau de bord Ressources humaines,TDB-RH,6,260,0,1560
+deal:441,2,product:072,Formation Qualité,FOR-QUA,3,1240,0.1,3348
+deal:441,3,product:099,Licence Statistiques,LIC-STA,22,20,0,440
+deal:441,4,product:097,Atelier Service client,ATE-SAV,11,900,0.05,9405
+deal:442,1,product:094,Audit Service client,AUD-SAV,1,5570,0.05,5292
+deal:442,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,60,49,0.05,2793
+deal:442,3,product:006,Support premium,SUP-PREM,3,1200,0,3600
+deal:442,4,product:084,Audit Achats,AUD-ACH,2,2890,0.15,4913
+deal:443,1,product:007,Stockage additionnel 100 Go,STO-100,4,120,0,480
+deal:443,2,product:076,Pack Qualité,PCK-QUA,2,710,0.1,1278
+deal:443,3,product:052,Formation E-commerce,FOR-ECO,3,1100,0,3300
+deal:444,1,product:081,Connecteur Achats,CON-ACH,1,2940,0.15,2499
+deal:444,2,product:080,Module Achats,MOD-ACH,10,280,0,2800
+deal:445,1,product:079,Licence Achats,LIC-ACH,46,80,0.15,3128
+deal:445,2,product:049,Licence E-commerce,LIC-ECO,52,90,0,4680
+deal:445,3,product:096,Pack Service client,PCK-SAV,3,1250,0,3750
+deal:446,1,product:046,Pack Production,PCK-PRD,2,1380,0.05,2622
+deal:446,2,product:027,Atelier Logistique,ATE-LOG,7,1300,0.15,7735
+deal:447,1,product:091,Connecteur Service client,CON-SAV,1,1730,0.15,1471
+deal:447,2,product:099,Licence Statistiques,LIC-STA,7,20,0,140
+deal:447,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.05,855
+deal:448,1,product:025,Intégration Logistique,INT-LOG,3,7460,0.15,19023
+deal:448,2,product:066,Pack Facturation,PCK-FAC,1,590,0,590
+deal:449,1,product:096,Pack Service client,PCK-SAV,3,1250,0.15,3188
+deal:449,2,product:079,Licence Achats,LIC-ACH,53,80,0.05,4028
+deal:449,3,product:026,Pack Logistique,PCK-LOG,2,440,0.1,792
+deal:449,4,product:077,Atelier Qualité,ATE-QUA,6,640,0.05,3648
+deal:450,1,product:042,Formation Production,FOR-PRD,1,710,0,710
+deal:450,2,product:088,Tableau de bord Achats,TDB-ACH,9,240,0,2160
+deal:450,3,product:041,Connecteur Production,CON-PRD,2,1900,0.15,3230
+deal:450,4,product:014,Audit Comptabilité,AUD-CPT,2,6250,0,12500
+deal:451,1,product:088,Tableau de bord Achats,TDB-ACH,7,240,0,1680
+deal:452,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0.15,1148
+deal:452,2,product:045,Intégration Production,INT-PRD,3,4700,0.05,13395
+deal:453,1,product:023,Support Logistique,SUP-LOG,5,640,0.15,2720
+deal:454,1,product:065,Intégration Facturation,INT-FAC,1,3230,0,3230
+deal:454,2,product:032,Formation Ressources humaines,FOR-RH,2,1140,0.1,2052
+deal:454,3,product:035,Intégration Ressources humaines,INT-RH,1,6440,0.1,5796
+deal:455,1,product:083,Support Achats,SUP-ACH,8,240,0,1920
+deal:455,2,product:070,Module Qualité,MOD-QUA,4,360,0,1440
+deal:455,3,product:060,Module Facturation,MOD-FAC,7,230,0,1610
+deal:456,1,product:068,Tableau de bord Facturation,TDB-FAC,11,200,0,2200
+deal:456,2,product:059,Licence Facturation,LIC-FAC,35,30,0.05,998
+deal:456,3,product:046,Pack Production,PCK-PRD,1,1380,0,1380
+deal:456,4,product:081,Connecteur Achats,CON-ACH,2,2940,0.15,4998
+deal:457,1,product:037,Atelier Ressources humaines,ATE-RH,9,1210,0.05,10346
+deal:457,2,product:074,Audit Qualité,AUD-QUA,2,5150,0.1,9270
+deal:457,3,product:073,Support Qualité,SUP-QUA,1,590,0,590
+deal:457,4,product:031,Connecteur Ressources humaines,CON-RH,2,2650,0.15,4505
+deal:458,1,product:073,Support Qualité,SUP-QUA,9,590,0.05,5045
+deal:458,2,product:081,Connecteur Achats,CON-ACH,2,2940,0,5880
+deal:459,1,product:059,Licence Facturation,LIC-FAC,9,30,0.1,243
+deal:459,2,product:088,Tableau de bord Achats,TDB-ACH,10,240,0.15,2040
+deal:459,3,product:095,Intégration Service client,INT-SAV,3,8450,0,25350
+deal:459,4,product:027,Atelier Logistique,ATE-LOG,4,1300,0.05,4940
+deal:460,1,product:047,Atelier Production,ATE-PRD,9,1220,0,10980
+deal:460,2,product:072,Formation Qualité,FOR-QUA,4,1240,0,4960
+deal:460,3,product:030,Module Ressources humaines,MOD-RH,4,340,0.05,1292
+deal:461,1,product:034,Audit Ressources humaines,AUD-RH,3,4550,0.05,12968
+deal:461,2,product:022,Formation Logistique,FOR-LOG,5,1050,0.1,4725
+deal:461,3,product:078,Tableau de bord Qualité,TDB-QUA,9,50,0,450
+deal:461,4,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:462,1,product:074,Audit Qualité,AUD-QUA,2,5150,0,10300
+deal:462,2,product:004,Connecteur Marketing,CONN-MKT,1,1900,0,1900
+deal:462,3,product:053,Support E-commerce,SUP-ECO,7,550,0,3850
+deal:463,1,product:008,Audit de migration,AUD-MIG,3,3500,0,10500
+deal:464,1,product:010,Module Comptabilité,MOD-CPT,1,310,0.15,264
+deal:464,2,product:022,Formation Logistique,FOR-LOG,6,1050,0,6300
+deal:464,3,product:073,Support Qualité,SUP-QUA,8,590,0,4720
+deal:465,1,product:051,Connecteur E-commerce,CON-ECO,1,2190,0.1,1971
+deal:465,2,product:056,Pack E-commerce,PCK-ECO,2,1150,0.15,1955
+deal:466,1,product:009,Licence Comptabilité,LIC-CPT,44,20,0,880
+deal:466,2,product:045,Intégration Production,INT-PRD,2,4700,0,9400
+deal:466,3,product:100,Module Statistiques,MOD-STA,3,410,0,1230
+deal:467,1,product:014,Audit Comptabilité,AUD-CPT,1,6250,0.15,5313
+deal:467,2,product:027,Atelier Logistique,ATE-LOG,6,1300,0.15,6630
+deal:467,3,product:072,Formation Qualité,FOR-QUA,12,1240,0,14880
+deal:467,4,product:052,Formation E-commerce,FOR-ECO,9,1100,0.15,8415
+deal:468,1,product:046,Pack Production,PCK-PRD,3,1380,0,4140
+deal:468,2,product:034,Audit Ressources humaines,AUD-RH,3,4550,0,13650
+deal:468,3,product:076,Pack Qualité,PCK-QUA,2,710,0,1420
+deal:468,4,product:078,Tableau de bord Qualité,TDB-QUA,11,50,0.15,468
+deal:469,1,product:067,Atelier Facturation,ATE-FAC,4,1100,0,4400
+deal:469,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,22,49,0.1,970
+deal:469,3,product:044,Audit Production,AUD-PRD,3,2740,0,8220
+deal:469,4,product:039,Licence Production,LIC-PRD,39,50,0.15,1658
+deal:470,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0.05,8645
+deal:470,2,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0,3230
+deal:471,1,product:019,Licence Logistique,LIC-LOG,54,70,0,3780
+deal:471,2,product:079,Licence Achats,LIC-ACH,11,80,0,880
+deal:472,1,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:473,1,product:067,Atelier Facturation,ATE-FAC,6,1100,0.1,5940
+deal:473,2,product:030,Module Ressources humaines,MOD-RH,11,340,0.05,3553
+deal:473,3,product:051,Connecteur E-commerce,CON-ECO,3,2190,0,6570
+deal:474,1,product:066,Pack Facturation,PCK-FAC,1,590,0,590
+deal:474,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,49,49,0,2401
+deal:474,3,product:087,Atelier Achats,ATE-ACH,8,790,0.05,6004
+deal:475,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0.05,1283
+deal:475,2,product:025,Intégration Logistique,INT-LOG,3,7460,0,22380
+deal:475,3,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:476,1,product:030,Module Ressources humaines,MOD-RH,9,340,0.15,2601
+deal:477,1,product:065,Intégration Facturation,INT-FAC,3,3230,0,9690
+deal:477,2,product:090,Module Service client,MOD-SAV,9,200,0.05,1710
+deal:478,1,product:043,Support Production,SUP-PRD,8,1010,0.05,7676
+deal:478,2,product:047,Atelier Production,ATE-PRD,4,1220,0.15,4148
+deal:478,3,product:042,Formation Production,FOR-PRD,10,710,0,7100
+deal:478,4,product:019,Licence Logistique,LIC-LOG,55,70,0,3850
+deal:479,1,product:037,Atelier Ressources humaines,ATE-RH,5,1210,0,6050
+deal:479,2,product:086,Pack Achats,PCK-ACH,1,1940,0.1,1746
+deal:480,1,product:083,Support Achats,SUP-ACH,9,240,0,2160
+deal:480,2,product:073,Support Qualité,SUP-QUA,1,590,0.05,561
+deal:480,3,product:016,Pack Comptabilité,PCK-CPT,1,930,0,930
+deal:480,4,product:035,Intégration Ressources humaines,INT-RH,1,6440,0,6440
+deal:481,1,product:035,Intégration Ressources humaines,INT-RH,2,6440,0.1,11592
+deal:481,2,product:013,Support Comptabilité,SUP-CPT,8,150,0.1,1080
+deal:482,1,product:005,Formation utilisateurs,FORM-USR,3,900,0,2700
+deal:482,2,product:028,Tableau de bord Logistique,TDB-LOG,6,220,0.05,1254
+deal:483,1,product:065,Intégration Facturation,INT-FAC,3,3230,0,9690
+deal:483,2,product:043,Support Production,SUP-PRD,11,1010,0.15,9444
+deal:484,1,product:082,Formation Achats,FOR-ACH,4,1120,0.05,4256
+deal:484,2,product:046,Pack Production,PCK-PRD,1,1380,0,1380
+deal:484,3,product:043,Support Production,SUP-PRD,8,1010,0.15,6868
+deal:485,1,product:079,Licence Achats,LIC-ACH,23,80,0,1840
+deal:486,1,product:021,Connecteur Logistique,CON-LOG,1,3630,0,3630
+deal:486,2,product:079,Licence Achats,LIC-ACH,24,80,0,1920
+deal:487,1,product:094,Audit Service client,AUD-SAV,3,5570,0,16710
+deal:488,1,product:050,Module E-commerce,MOD-ECO,8,180,0.05,1368
+deal:488,2,product:005,Formation utilisateurs,FORM-USR,2,900,0.05,1710
+deal:488,3,product:018,Tableau de bord Comptabilité,TDB-CPT,11,150,0.15,1403
+deal:489,1,product:020,Module Logistique,MOD-LOG,11,400,0.15,3740
+deal:489,2,product:068,Tableau de bord Facturation,TDB-FAC,3,200,0,600
+deal:489,3,product:076,Pack Qualité,PCK-QUA,1,710,0.05,675
+deal:490,1,product:055,Intégration E-commerce,INT-ECO,1,8610,0,8610
+deal:491,1,product:022,Formation Logistique,FOR-LOG,11,1050,0.15,9818
+deal:491,2,product:039,Licence Production,LIC-PRD,52,50,0,2600
+deal:491,3,product:069,Licence Qualité,LIC-QUA,36,80,0,2880
+deal:492,1,product:097,Atelier Service client,ATE-SAV,7,900,0,6300
+deal:492,2,product:018,Tableau de bord Comptabilité,TDB-CPT,1,150,0,150
+deal:492,3,product:050,Module E-commerce,MOD-ECO,2,180,0.1,324
+deal:493,1,product:080,Module Achats,MOD-ACH,5,280,0.1,1260
+deal:493,2,product:090,Module Service client,MOD-SAV,7,200,0,1400
+deal:493,3,product:055,Intégration E-commerce,INT-ECO,1,8610,0.05,8180
+deal:494,1,product:039,Licence Production,LIC-PRD,18,50,0,900
+deal:494,2,product:064,Audit Facturation,AUD-FAC,2,2290,0.15,3893
+deal:494,3,product:098,Tableau de bord Service client,TDB-SAV,11,180,0,1980
+deal:495,1,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:496,1,product:028,Tableau de bord Logistique,TDB-LOG,8,220,0.05,1672
+deal:496,2,product:039,Licence Production,LIC-PRD,25,50,0.1,1125
+deal:496,3,product:046,Pack Production,PCK-PRD,1,1380,0.05,1311
+deal:497,1,product:055,Intégration E-commerce,INT-ECO,1,8610,0,8610
+deal:497,2,product:056,Pack E-commerce,PCK-ECO,3,1150,0.15,2933
+deal:497,3,product:081,Connecteur Achats,CON-ACH,1,2940,0.1,2646
+deal:498,1,product:004,Connecteur Marketing,CONN-MKT,3,1900,0.05,5415
+deal:499,1,product:037,Atelier Ressources humaines,ATE-RH,5,1210,0,6050
+deal:499,2,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150
+deal:499,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,33,49,0,1617
+deal:499,4,product:073,Support Qualité,SUP-QUA,5,590,0.05,2803
+deal:500,1,product:049,Licence E-commerce,LIC-ECO,27,90,0.05,2309
+deal:500,2,product:068,Tableau de bord Facturation,TDB-FAC,2,200,0,400
+deal:500,3,product:017,Atelier Comptabilité,ATE-CPT,9,1060,0.05,9063
+deal:501,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0.1,540
+deal:501,2,product:020,Module Logistique,MOD-LOG,2,400,0.1,720
+deal:502,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,43,49,0.05,2002
+deal:502,2,product:066,Pack Facturation,PCK-FAC,1,590,0,590
+deal:502,3,product:012,Formation Comptabilité,FOR-CPT,3,1030,0,3090
+deal:503,1,product:009,Licence Comptabilité,LIC-CPT,27,20,0.1,486
+deal:503,2,product:094,Audit Service client,AUD-SAV,3,5570,0.15,14204
+deal:503,3,product:030,Module Ressources humaines,MOD-RH,11,340,0.1,3366
+deal:504,1,product:047,Atelier Production,ATE-PRD,4,1220,0,4880
+deal:504,2,product:009,Licence Comptabilité,LIC-CPT,33,20,0.05,627
+deal:505,1,product:068,Tableau de bord Facturation,TDB-FAC,9,200,0,1800
+deal:505,2,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:505,3,product:020,Module Logistique,MOD-LOG,11,400,0.1,3960
+deal:506,1,product:032,Formation Ressources humaines,FOR-RH,9,1140,0.15,8721
+deal:507,1,product:089,Licence Service client,LIC-SAV,31,50,0,1550
+deal:508,1,product:007,Stockage additionnel 100 Go,STO-100,6,120,0.05,684
+deal:509,1,product:004,Connecteur Marketing,CONN-MKT,1,1900,0,1900
+deal:510,1,product:047,Atelier Production,ATE-PRD,12,1220,0,14640
+deal:510,2,product:085,Intégration Achats,INT-ACH,2,5420,0,10840
+deal:510,3,product:028,Tableau de bord Logistique,TDB-LOG,11,220,0.15,2057
+deal:510,4,product:025,Intégration Logistique,INT-LOG,2,7460,0,14920
+deal:511,1,product:045,Intégration Production,INT-PRD,2,4700,0.1,8460
+deal:511,2,product:023,Support Logistique,SUP-LOG,6,640,0,3840
+deal:512,1,product:028,Tableau de bord Logistique,TDB-LOG,1,220,0.05,209
+deal:512,2,product:020,Module Logistique,MOD-LOG,7,400,0,2800
+deal:513,1,product:067,Atelier Facturation,ATE-FAC,2,1100,0.05,2090
+deal:513,2,product:086,Pack Achats,PCK-ACH,2,1940,0,3880
+deal:513,3,product:035,Intégration Ressources humaines,INT-RH,1,6440,0.05,6118
+deal:513,4,product:093,Support Service client,SUP-SAV,8,710,0,5680
+deal:514,1,product:099,Licence Statistiques,LIC-STA,6,20,0.05,114
+deal:515,1,product:055,Intégration E-commerce,INT-ECO,3,8610,0.1,23247
+deal:515,2,product:065,Intégration Facturation,INT-FAC,2,3230,0.05,6137
+deal:515,3,product:063,Support Facturation,SUP-FAC,5,470,0,2350
+deal:515,4,product:049,Licence E-commerce,LIC-ECO,56,90,0.05,4788
+deal:516,1,product:095,Intégration Service client,INT-SAV,2,8450,0.05,16055
+deal:517,1,product:011,Connecteur Comptabilité,CON-CPT,2,3230,0,6460
+deal:517,2,product:076,Pack Qualité,PCK-QUA,3,710,0.15,1811
+deal:518,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150
+deal:518,2,product:077,Atelier Qualité,ATE-QUA,5,640,0,3200
+deal:518,3,product:099,Licence Statistiques,LIC-STA,54,20,0,1080
+deal:519,1,product:045,Intégration Production,INT-PRD,1,4700,0,4700
+deal:519,2,product:046,Pack Production,PCK-PRD,1,1380,0,1380
+deal:519,3,product:053,Support E-commerce,SUP-ECO,11,550,0,6050
+deal:520,1,product:045,Intégration Production,INT-PRD,3,4700,0,14100
+deal:521,1,product:066,Pack Facturation,PCK-FAC,3,590,0,1770
+deal:521,2,product:059,Licence Facturation,LIC-FAC,23,30,0.05,656
+deal:521,3,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:522,1,product:086,Pack Achats,PCK-ACH,2,1940,0,3880
+deal:522,2,product:013,Support Comptabilité,SUP-CPT,6,150,0.05,855
+deal:522,3,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150
+deal:523,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:523,2,product:036,Pack Ressources humaines,PCK-RH,1,600,0.1,540
+deal:523,3,product:096,Pack Service client,PCK-SAV,2,1250,0,2500
+deal:524,1,product:086,Pack Achats,PCK-ACH,1,1940,0,1940
+deal:524,2,product:022,Formation Logistique,FOR-LOG,11,1050,0.05,10973
+deal:525,1,product:026,Pack Logistique,PCK-LOG,1,440,0.05,418
+deal:526,1,product:063,Support Facturation,SUP-FAC,1,470,0,470
+deal:527,1,product:045,Intégration Production,INT-PRD,1,4700,0.05,4465
+deal:527,2,product:075,Intégration Qualité,INT-QUA,1,3230,0,3230
+deal:528,1,product:006,Support premium,SUP-PREM,4,1200,0,4800
+deal:529,1,product:039,Licence Production,LIC-PRD,6,50,0,300
+deal:529,2,product:050,Module E-commerce,MOD-ECO,6,180,0.1,972
+deal:529,3,product:018,Tableau de bord Comptabilité,TDB-CPT,8,150,0,1200
+deal:529,4,product:097,Atelier Service client,ATE-SAV,1,900,0.05,855
+deal:530,1,product:031,Connecteur Ressources humaines,CON-RH,2,2650,0,5300
+deal:530,2,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:530,3,product:033,Support Ressources humaines,SUP-RH,2,360,0,720
+deal:530,4,product:067,Atelier Facturation,ATE-FAC,11,1100,0,12100
+deal:531,1,product:097,Atelier Service client,ATE-SAV,1,900,0,900
+deal:532,1,product:090,Module Service client,MOD-SAV,12,200,0,2400
+deal:532,2,product:076,Pack Qualité,PCK-QUA,3,710,0,2130
+deal:532,3,product:011,Connecteur Comptabilité,CON-CPT,1,3230,0.1,2907
+deal:533,1,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:533,2,product:055,Intégration E-commerce,INT-ECO,2,8610,0,17220
+deal:534,1,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:534,2,product:077,Atelier Qualité,ATE-QUA,7,640,0,4480
+deal:535,1,product:057,Atelier E-commerce,ATE-ECO,9,1060,0,9540
+deal:536,1,product:093,Support Service client,SUP-SAV,11,710,0,7810
+deal:536,2,product:016,Pack Comptabilité,PCK-CPT,2,930,0.1,1674
+deal:537,1,product:028,Tableau de bord Logistique,TDB-LOG,12,220,0.05,2508
+deal:537,2,product:074,Audit Qualité,AUD-QUA,2,5150,0,10300
+deal:537,3,product:090,Module Service client,MOD-SAV,7,200,0.1,1260
+deal:538,1,product:055,Intégration E-commerce,INT-ECO,2,8610,0,17220
+deal:539,1,product:041,Connecteur Production,CON-PRD,2,1900,0.1,3420
+deal:539,2,product:071,Connecteur Qualité,CON-QUA,3,2530,0,7590
+deal:539,3,product:016,Pack Comptabilité,PCK-CPT,1,930,0,930
+deal:540,1,product:079,Licence Achats,LIC-ACH,10,80,0,800
+deal:541,1,product:016,Pack Comptabilité,PCK-CPT,2,930,0,1860
+deal:541,2,product:078,Tableau de bord Qualité,TDB-QUA,7,50,0,350
+deal:541,3,product:007,Stockage additionnel 100 Go,STO-100,1,120,0,120
+deal:541,4,product:082,Formation Achats,FOR-ACH,12,1120,0,13440
+deal:542,1,product:065,Intégration Facturation,INT-FAC,3,3230,0.1,8721
+deal:543,1,product:084,Audit Achats,AUD-ACH,2,2890,0.1,5202
+deal:544,1,product:012,Formation Comptabilité,FOR-CPT,3,1030,0.1,2781
+deal:544,2,product:037,Atelier Ressources humaines,ATE-RH,4,1210,0,4840
+deal:545,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0.1,8190
+deal:546,1,product:069,Licence Qualité,LIC-QUA,28,80,0.05,2128
+deal:547,1,product:048,Tableau de bord Production,TDB-PRD,10,190,0.1,1710
+deal:547,2,product:023,Support Logistique,SUP-LOG,3,640,0.1,1728
+deal:548,1,product:069,Licence Qualité,LIC-QUA,7,80,0.15,476
+deal:548,2,product:035,Intégration Ressources humaines,INT-RH,1,6440,0,6440
+deal:548,3,product:078,Tableau de bord Qualité,TDB-QUA,7,50,0.15,298
+deal:548,4,product:006,Support premium,SUP-PREM,11,1200,0.15,11220
+deal:549,1,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:549,2,product:050,Module E-commerce,MOD-ECO,11,180,0.05,1881
+deal:550,1,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0.1,8721
+deal:550,2,product:061,Connecteur Facturation,CON-FAC,3,1360,0.15,3468
+deal:550,3,product:007,Stockage additionnel 100 Go,STO-100,1,120,0,120
+deal:551,1,product:065,Intégration Facturation,INT-FAC,2,3230,0,6460
+deal:552,1,product:041,Connecteur Production,CON-PRD,3,1900,0,5700
+deal:552,2,product:012,Formation Comptabilité,FOR-CPT,2,1030,0.1,1854
+deal:553,1,product:015,Intégration Comptabilité,INT-CPT,1,3010,0.15,2559
+deal:553,2,product:054,Audit E-commerce,AUD-ECO,1,2130,0,2130
+deal:553,3,product:041,Connecteur Production,CON-PRD,1,1900,0.05,1805
+deal:554,1,product:016,Pack Comptabilité,PCK-CPT,3,930,0,2790
+deal:555,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,52,49,0.1,2293
+deal:555,2,product:088,Tableau de bord Achats,TDB-ACH,6,240,0.05,1368
+deal:555,3,product:004,Connecteur Marketing,CONN-MKT,3,1900,0.05,5415
+deal:555,4,product:055,Intégration E-commerce,INT-ECO,3,8610,0.15,21956
+deal:556,1,product:015,Intégration Comptabilité,INT-CPT,3,3010,0.1,8127
+deal:557,1,product:059,Licence Facturation,LIC-FAC,60,30,0.05,1710
+deal:557,2,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:558,1,product:013,Support Comptabilité,SUP-CPT,7,150,0.15,893
+deal:559,1,product:025,Intégration Logistique,INT-LOG,1,7460,0.15,6341
+deal:560,1,product:031,Connecteur Ressources humaines,CON-RH,2,2650,0,5300
+deal:560,2,product:057,Atelier E-commerce,ATE-ECO,6,1060,0,6360
+deal:561,1,product:057,Atelier E-commerce,ATE-ECO,9,1060,0,9540
+deal:561,2,product:092,Formation Service client,FOR-SAV,3,1320,0,3960
+deal:562,1,product:062,Formation Facturation,FOR-FAC,9,1070,0.05,9149
+deal:562,2,product:076,Pack Qualité,PCK-QUA,3,710,0,2130
+deal:563,1,product:067,Atelier Facturation,ATE-FAC,12,1100,0.05,12540
+deal:563,2,product:008,Audit de migration,AUD-MIG,1,3500,0,3500
+deal:563,3,product:078,Tableau de bord Qualité,TDB-QUA,5,50,0.15,213
+deal:564,1,product:071,Connecteur Qualité,CON-QUA,2,2530,0.15,4301
+deal:565,1,product:040,Module Production,MOD-PRD,8,240,0.05,1824
+deal:566,1,product:042,Formation Production,FOR-PRD,11,710,0,7810
+deal:566,2,product:013,Support Comptabilité,SUP-CPT,7,150,0.05,998
+deal:566,3,product:063,Support Facturation,SUP-FAC,10,470,0.05,4465
+deal:567,1,product:089,Licence Service client,LIC-SAV,47,50,0,2350
+deal:567,2,product:039,Licence Production,LIC-PRD,54,50,0,2700
+deal:567,3,product:094,Audit Service client,AUD-SAV,2,5570,0,11140
+deal:567,4,product:080,Module Achats,MOD-ACH,11,280,0.1,2772
+deal:568,1,product:058,Tableau de bord E-commerce,TDB-ECO,7,50,0.05,333
+deal:569,1,product:040,Module Production,MOD-PRD,12,240,0.1,2592
+deal:569,2,product:026,Pack Logistique,PCK-LOG,1,440,0.05,418
+deal:569,3,product:098,Tableau de bord Service client,TDB-SAV,11,180,0.1,1782
+deal:570,1,product:072,Formation Qualité,FOR-QUA,6,1240,0,7440
+deal:570,2,product:034,Audit Ressources humaines,AUD-RH,2,4550,0,9100
+deal:570,3,product:092,Formation Service client,FOR-SAV,7,1320,0.1,8316
+deal:571,1,product:007,Stockage additionnel 100 Go,STO-100,5,120,0,600
+deal:571,2,product:067,Atelier Facturation,ATE-FAC,2,1100,0.15,1870
+deal:571,3,product:046,Pack Production,PCK-PRD,2,1380,0.1,2484
+deal:572,1,product:035,Intégration Ressources humaines,INT-RH,1,6440,0,6440
+deal:572,2,product:049,Licence E-commerce,LIC-ECO,60,90,0,5400
+deal:572,3,product:051,Connecteur E-commerce,CON-ECO,3,2190,0,6570
+deal:572,4,product:075,Intégration Qualité,INT-QUA,2,3230,0,6460
+deal:573,1,product:015,Intégration Comptabilité,INT-CPT,1,3010,0.05,2860
+deal:573,2,product:078,Tableau de bord Qualité,TDB-QUA,4,50,0.15,170
+deal:573,3,product:088,Tableau de bord Achats,TDB-ACH,2,240,0,480
+deal:573,4,product:032,Formation Ressources humaines,FOR-RH,8,1140,0,9120
+deal:574,1,product:015,Intégration Comptabilité,INT-CPT,3,3010,0.15,7676
+deal:574,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,11,49,0.15,458
+deal:574,3,product:020,Module Logistique,MOD-LOG,9,400,0,3600
+deal:575,1,product:065,Intégration Facturation,INT-FAC,1,3230,0,3230
+deal:575,2,product:094,Audit Service client,AUD-SAV,1,5570,0,5570
+deal:576,1,product:090,Module Service client,MOD-SAV,12,200,0,2400
+deal:576,2,product:037,Atelier Ressources humaines,ATE-RH,1,1210,0.1,1089
+deal:576,3,product:065,Intégration Facturation,INT-FAC,2,3230,0,6460
+deal:576,4,product:035,Intégration Ressources humaines,INT-RH,2,6440,0,12880
+deal:577,1,product:036,Pack Ressources humaines,PCK-RH,2,600,0,1200
+deal:577,2,product:037,Atelier Ressources humaines,ATE-RH,11,1210,0,13310
+deal:577,3,product:069,Licence Qualité,LIC-QUA,49,80,0,3920
+deal:578,1,product:035,Intégration Ressources humaines,INT-RH,2,6440,0,12880
+deal:578,2,product:071,Connecteur Qualité,CON-QUA,1,2530,0.05,2404
+deal:579,1,product:028,Tableau de bord Logistique,TDB-LOG,8,220,0.05,1672
+deal:579,2,product:019,Licence Logistique,LIC-LOG,15,70,0,1050
+deal:580,1,product:059,Licence Facturation,LIC-FAC,53,30,0.1,1431
+deal:580,2,product:047,Atelier Production,ATE-PRD,6,1220,0.15,6222
+deal:581,1,product:014,Audit Comptabilité,AUD-CPT,3,6250,0,18750
+deal:581,2,product:046,Pack Production,PCK-PRD,2,1380,0.15,2346
+deal:582,1,product:079,Licence Achats,LIC-ACH,50,80,0.05,3800
+deal:582,2,product:006,Support premium,SUP-PREM,1,1200,0.15,1020
+deal:582,3,product:015,Intégration Comptabilité,INT-CPT,2,3010,0,6020
+deal:583,1,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.05,11875
+deal:583,2,product:033,Support Ressources humaines,SUP-RH,12,360,0.05,4104
+deal:584,1,product:066,Pack Facturation,PCK-FAC,1,590,0,590
+deal:585,1,product:067,Atelier Facturation,ATE-FAC,8,1100,0,8800
+deal:585,2,product:084,Audit Achats,AUD-ACH,2,2890,0.15,4913
+deal:585,3,product:092,Formation Service client,FOR-SAV,9,1320,0,11880
+deal:586,1,product:015,Intégration Comptabilité,INT-CPT,1,3010,0,3010
+deal:587,1,product:070,Module Qualité,MOD-QUA,2,360,0.15,612
+deal:588,1,product:061,Connecteur Facturation,CON-FAC,3,1360,0,4080
+deal:588,2,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,51,49,0,2499
+deal:588,3,product:082,Formation Achats,FOR-ACH,12,1120,0,13440
+deal:589,1,product:010,Module Comptabilité,MOD-CPT,7,310,0,2170
+deal:590,1,product:066,Pack Facturation,PCK-FAC,3,590,0,1770
+deal:590,2,product:096,Pack Service client,PCK-SAV,2,1250,0.15,2125
+deal:590,3,product:085,Intégration Achats,INT-ACH,3,5420,0,16260
+deal:591,1,product:064,Audit Facturation,AUD-FAC,2,2290,0.15,3893
+deal:591,2,product:027,Atelier Logistique,ATE-LOG,6,1300,0.1,7020
+deal:591,3,product:050,Module E-commerce,MOD-ECO,6,180,0,1080
+deal:592,1,product:010,Module Comptabilité,MOD-CPT,3,310,0.15,791
+deal:592,2,product:008,Audit de migration,AUD-MIG,2,3500,0,7000
+deal:592,3,product:049,Licence E-commerce,LIC-ECO,28,90,0.15,2142
+deal:592,4,product:079,Licence Achats,LIC-ACH,19,80,0,1520
+deal:593,1,product:095,Intégration Service client,INT-SAV,2,8450,0,16900
+deal:593,2,product:073,Support Qualité,SUP-QUA,3,590,0,1770
+deal:594,1,product:026,Pack Logistique,PCK-LOG,1,440,0.1,396
+deal:595,1,product:032,Formation Ressources humaines,FOR-RH,7,1140,0,7980
+deal:595,2,product:073,Support Qualité,SUP-QUA,8,590,0,4720
+deal:596,1,product:033,Support Ressources humaines,SUP-RH,5,360,0,1800
+deal:596,2,product:019,Licence Logistique,LIC-LOG,32,70,0,2240
+deal:596,3,product:009,Licence Comptabilité,LIC-CPT,26,20,0,520
+deal:597,1,product:036,Pack Ressources humaines,PCK-RH,3,600,0,1800
+deal:598,1,product:077,Atelier Qualité,ATE-QUA,9,640,0,5760
+deal:598,2,product:034,Audit Ressources humaines,AUD-RH,1,4550,0,4550
+deal:598,3,product:010,Module Comptabilité,MOD-CPT,1,310,0,310
+deal:598,4,product:062,Formation Facturation,FOR-FAC,12,1070,0,12840
+deal:599,1,product:071,Connecteur Qualité,CON-QUA,3,2530,0,7590
+deal:599,2,product:020,Module Logistique,MOD-LOG,1,400,0.15,340
+deal:600,1,product:053,Support E-commerce,SUP-ECO,4,550,0,2200
+deal:600,2,product:010,Module Comptabilité,MOD-CPT,1,310,0,310
+deal:600,3,product:021,Connecteur Logistique,CON-LOG,1,3630,0.15,3086
+deal:601,1,product:058,Tableau de bord E-commerce,TDB-ECO,9,50,0,450
+deal:601,2,product:059,Licence Facturation,LIC-FAC,13,30,0,390
+deal:601,3,product:017,Atelier Comptabilité,ATE-CPT,9,1060,0,9540
+deal:601,4,product:028,Tableau de bord Logistique,TDB-LOG,9,220,0,1980
+deal:602,1,product:073,Support Qualité,SUP-QUA,1,590,0.15,502
+deal:603,1,product:081,Connecteur Achats,CON-ACH,2,2940,0,5880
+deal:603,2,product:039,Licence Production,LIC-PRD,39,50,0,1950
+deal:603,3,product:013,Support Comptabilité,SUP-CPT,2,150,0.15,255
+deal:604,1,product:082,Formation Achats,FOR-ACH,2,1120,0,2240
+deal:604,2,product:074,Audit Qualité,AUD-QUA,1,5150,0.1,4635
+deal:604,3,product:016,Pack Comptabilité,PCK-CPT,2,930,0,1860
+deal:605,1,product:004,Connecteur Marketing,CONN-MKT,2,1900,0.1,3420
+deal:605,2,product:016,Pack Comptabilité,PCK-CPT,3,930,0.1,2511
+deal:605,3,product:062,Formation Facturation,FOR-FAC,4,1070,0,4280
+deal:605,4,product:021,Connecteur Logistique,CON-LOG,2,3630,0.15,6171
+deal:606,1,product:078,Tableau de bord Qualité,TDB-QUA,9,50,0.05,428
+deal:606,2,product:050,Module E-commerce,MOD-ECO,4,180,0,720
+deal:606,3,product:082,Formation Achats,FOR-ACH,2,1120,0.1,2016
+deal:607,1,product:081,Connecteur Achats,CON-ACH,3,2940,0,8820
+deal:607,2,product:080,Module Achats,MOD-ACH,8,280,0,2240
+deal:607,3,product:028,Tableau de bord Logistique,TDB-LOG,1,220,0,220
+deal:608,1,product:018,Tableau de bord Comptabilité,TDB-CPT,7,150,0.05,998
+deal:608,2,product:092,Formation Service client,FOR-SAV,11,1320,0.1,13068
+deal:608,3,product:057,Atelier E-commerce,ATE-ECO,1,1060,0,1060
+deal:609,1,product:039,Licence Production,LIC-PRD,29,50,0,1450
+deal:609,2,product:054,Audit E-commerce,AUD-ECO,3,2130,0.15,5432
+deal:609,3,product:072,Formation Qualité,FOR-QUA,1,1240,0,1240
+deal:610,1,product:003,Connecteur ERP,CONN-ERP,1,2900,0,2900
+deal:610,2,product:100,Module Statistiques,MOD-STA,4,410,0.15,1394
+deal:611,1,product:052,Formation E-commerce,FOR-ECO,12,1100,0.05,12540
+deal:612,1,product:085,Intégration Achats,INT-ACH,3,5420,0.1,14634
+deal:613,1,product:013,Support Comptabilité,SUP-CPT,5,150,0.1,675
+deal:613,2,product:049,Licence E-commerce,LIC-ECO,59,90,0,5310
+deal:614,1,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:614,2,product:019,Licence Logistique,LIC-LOG,29,70,0,2030
+deal:614,3,product:003,Connecteur ERP,CONN-ERP,1,2900,0.15,2465
+deal:614,4,product:064,Audit Facturation,AUD-FAC,3,2290,0,6870
+deal:615,1,product:086,Pack Achats,PCK-ACH,1,1940,0,1940
+deal:615,2,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.1,11250
+deal:615,3,product:016,Pack Comptabilité,PCK-CPT,1,930,0.15,791
+deal:616,1,product:047,Atelier Production,ATE-PRD,9,1220,0,10980
+deal:616,2,product:054,Audit E-commerce,AUD-ECO,3,2130,0,6390
+deal:617,1,product:075,Intégration Qualité,INT-QUA,2,3230,0.15,5491
+deal:617,2,product:098,Tableau de bord Service client,TDB-SAV,9,180,0.1,1458
+deal:617,3,product:029,Licence Ressources humaines,LIC-RH,16,50,0.1,720
+deal:618,1,product:057,Atelier E-commerce,ATE-ECO,2,1060,0,2120
+deal:618,2,product:027,Atelier Logistique,ATE-LOG,3,1300,0.15,3315
+deal:618,3,product:029,Licence Ressources humaines,LIC-RH,13,50,0.1,585
+deal:619,1,product:065,Intégration Facturation,INT-FAC,3,3230,0.05,9206
+deal:619,2,product:038,Tableau de bord Ressources humaines,TDB-RH,12,260,0.05,2964
+deal:619,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:620,1,product:020,Module Logistique,MOD-LOG,9,400,0,3600
+deal:620,2,product:047,Atelier Production,ATE-PRD,7,1220,0.05,8113
+deal:620,3,product:019,Licence Logistique,LIC-LOG,52,70,0,3640
+deal:620,4,product:025,Intégration Logistique,INT-LOG,1,7460,0.1,6714
+deal:621,1,product:079,Licence Achats,LIC-ACH,16,80,0,1280
+deal:621,2,product:014,Audit Comptabilité,AUD-CPT,1,6250,0,6250
+deal:622,1,product:029,Licence Ressources humaines,LIC-RH,22,50,0.1,990
+deal:622,2,product:049,Licence E-commerce,LIC-ECO,32,90,0.05,2736
+deal:622,3,product:026,Pack Logistique,PCK-LOG,2,440,0.15,748
+deal:622,4,product:043,Support Production,SUP-PRD,2,1010,0,2020
+deal:623,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0,1350
+deal:623,2,product:066,Pack Facturation,PCK-FAC,2,590,0,1180
+deal:624,1,product:050,Module E-commerce,MOD-ECO,10,180,0,1800
+deal:624,2,product:035,Intégration Ressources humaines,INT-RH,2,6440,0.1,11592
+deal:624,3,product:058,Tableau de bord E-commerce,TDB-ECO,4,50,0.05,190
+deal:624,4,product:021,Connecteur Logistique,CON-LOG,2,3630,0.1,6534
+deal:625,1,product:006,Support premium,SUP-PREM,1,1200,0,1200
+deal:626,1,product:012,Formation Comptabilité,FOR-CPT,9,1030,0.15,7880
+deal:626,2,product:077,Atelier Qualité,ATE-QUA,5,640,0.05,3040
+deal:627,1,product:043,Support Production,SUP-PRD,12,1010,0.15,10302
+deal:627,2,product:060,Module Facturation,MOD-FAC,11,230,0,2530
+deal:628,1,product:007,Stockage additionnel 100 Go,STO-100,4,120,0.05,456
+deal:628,2,product:005,Formation utilisateurs,FORM-USR,9,900,0,8100
+deal:628,3,product:038,Tableau de bord Ressources humaines,TDB-RH,3,260,0.1,702
+deal:628,4,product:079,Licence Achats,LIC-ACH,12,80,0.05,912
+deal:629,1,product:028,Tableau de bord Logistique,TDB-LOG,1,220,0,220
+deal:629,2,product:040,Module Production,MOD-PRD,12,240,0.05,2736
+deal:629,3,product:032,Formation Ressources humaines,FOR-RH,2,1140,0.05,2166
+deal:630,1,product:004,Connecteur Marketing,CONN-MKT,2,1900,0.15,3230
+deal:630,2,product:047,Atelier Production,ATE-PRD,7,1220,0,8540
+deal:631,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0.1,2070
+deal:631,2,product:097,Atelier Service client,ATE-SAV,5,900,0,4500
+deal:632,1,product:038,Tableau de bord Ressources humaines,TDB-RH,5,260,0,1300
+deal:633,1,product:087,Atelier Achats,ATE-ACH,5,790,0.1,3555
+deal:634,1,product:024,Audit Logistique,AUD-LOG,2,1660,0,3320
+deal:634,2,product:095,Intégration Service client,INT-SAV,2,8450,0,16900
+deal:634,3,product:019,Licence Logistique,LIC-LOG,54,70,0.15,3213
+deal:635,1,product:003,Connecteur ERP,CONN-ERP,2,2900,0,5800
+deal:636,1,product:095,Intégration Service client,INT-SAV,1,8450,0.15,7183
+deal:636,2,product:051,Connecteur E-commerce,CON-ECO,2,2190,0.05,4161
+deal:636,3,product:066,Pack Facturation,PCK-FAC,2,590,0.15,1003
+deal:637,1,product:058,Tableau de bord E-commerce,TDB-ECO,2,50,0,100
+deal:638,1,product:098,Tableau de bord Service client,TDB-SAV,10,180,0.15,1530
+deal:638,2,product:070,Module Qualité,MOD-QUA,9,360,0,3240
+deal:638,3,product:082,Formation Achats,FOR-ACH,11,1120,0,12320
+deal:638,4,product:094,Audit Service client,AUD-SAV,2,5570,0.15,9469
+deal:639,1,product:054,Audit E-commerce,AUD-ECO,3,2130,0.15,5432
+deal:639,2,product:005,Formation utilisateurs,FORM-USR,7,900,0,6300
+deal:639,3,product:042,Formation Production,FOR-PRD,8,710,0.15,4828
+deal:639,4,product:092,Formation Service client,FOR-SAV,6,1320,0.15,6732
+deal:640,1,product:094,Audit Service client,AUD-SAV,2,5570,0.1,10026
+deal:641,1,product:052,Formation E-commerce,FOR-ECO,10,1100,0,11000
+deal:641,2,product:005,Formation utilisateurs,FORM-USR,5,900,0,4500
+deal:642,1,product:013,Support Comptabilité,SUP-CPT,10,150,0,1500
+deal:642,2,product:014,Audit Comptabilité,AUD-CPT,1,6250,0,6250
+deal:643,1,product:029,Licence Ressources humaines,LIC-RH,21,50,0,1050
+deal:643,2,product:039,Licence Production,LIC-PRD,18,50,0,900
+deal:643,3,product:010,Module Comptabilité,MOD-CPT,2,310,0,620
+deal:643,4,product:065,Intégration Facturation,INT-FAC,3,3230,0.15,8237
+deal:644,1,product:021,Connecteur Logistique,CON-LOG,3,3630,0.1,9801
+deal:644,2,product:061,Connecteur Facturation,CON-FAC,3,1360,0,4080
+deal:644,3,product:031,Connecteur Ressources humaines,CON-RH,1,2650,0,2650
+deal:645,1,product:033,Support Ressources humaines,SUP-RH,3,360,0.15,918
+deal:645,2,product:024,Audit Logistique,AUD-LOG,1,1660,0.1,1494
+deal:645,3,product:009,Licence Comptabilité,LIC-CPT,38,20,0.15,646
+deal:645,4,product:076,Pack Qualité,PCK-QUA,3,710,0,2130
+deal:646,1,product:068,Tableau de bord Facturation,TDB-FAC,8,200,0.1,1440
+deal:647,1,product:039,Licence Production,LIC-PRD,55,50,0.05,2613
+deal:647,2,product:017,Atelier Comptabilité,ATE-CPT,2,1060,0.05,2014
+deal:648,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,3,450,0.05,1283
+deal:648,2,product:021,Connecteur Logistique,CON-LOG,2,3630,0,7260
+deal:649,1,product:093,Support Service client,SUP-SAV,2,710,0,1420
+deal:649,2,product:045,Intégration Production,INT-PRD,2,4700,0,9400
+deal:649,3,product:032,Formation Ressources humaines,FOR-RH,7,1140,0,7980
+deal:650,1,product:090,Module Service client,MOD-SAV,11,200,0,2200
+deal:650,2,product:084,Audit Achats,AUD-ACH,2,2890,0,5780
+deal:650,3,product:058,Tableau de bord E-commerce,TDB-ECO,2,50,0.05,95
+deal:651,1,product:058,Tableau de bord E-commerce,TDB-ECO,2,50,0,100
+deal:652,1,product:021,Connecteur Logistique,CON-LOG,2,3630,0.05,6897
+deal:652,2,product:045,Intégration Production,INT-PRD,2,4700,0,9400
+deal:652,3,product:076,Pack Qualité,PCK-QUA,1,710,0.15,604
+deal:653,1,product:044,Audit Production,AUD-PRD,3,2740,0,8220
+deal:653,2,product:009,Licence Comptabilité,LIC-CPT,5,20,0,100
+deal:653,3,product:006,Support premium,SUP-PREM,12,1200,0.05,13680
+deal:653,4,product:045,Intégration Production,INT-PRD,2,4700,0,9400
+deal:654,1,product:049,Licence E-commerce,LIC-ECO,31,90,0.15,2372
+deal:654,2,product:091,Connecteur Service client,CON-SAV,1,1730,0.15,1471
+deal:654,3,product:009,Licence Comptabilité,LIC-CPT,59,20,0,1180
+deal:654,4,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:655,1,product:008,Audit de migration,AUD-MIG,2,3500,0,7000
+deal:655,2,product:024,Audit Logistique,AUD-LOG,1,1660,0.15,1411
+deal:655,3,product:091,Connecteur Service client,CON-SAV,3,1730,0,5190
+deal:656,1,product:094,Audit Service client,AUD-SAV,2,5570,0,11140
+deal:657,1,product:029,Licence Ressources humaines,LIC-RH,17,50,0.15,723
+deal:657,2,product:028,Tableau de bord Logistique,TDB-LOG,6,220,0.15,1122
+deal:657,3,product:032,Formation Ressources humaines,FOR-RH,11,1140,0.15,10659
+deal:658,1,product:085,Intégration Achats,INT-ACH,3,5420,0.15,13821
+deal:658,2,product:061,Connecteur Facturation,CON-FAC,2,1360,0.05,2584
+deal:659,1,product:073,Support Qualité,SUP-QUA,7,590,0.05,3924
+deal:660,1,product:024,Audit Logistique,AUD-LOG,2,1660,0.1,2988
+deal:660,2,product:065,Intégration Facturation,INT-FAC,3,3230,0.15,8237
+deal:660,3,product:062,Formation Facturation,FOR-FAC,8,1070,0,8560
+deal:661,1,product:008,Audit de migration,AUD-MIG,1,3500,0.1,3150
+deal:661,2,product:023,Support Logistique,SUP-LOG,10,640,0,6400
+deal:661,3,product:044,Audit Production,AUD-PRD,3,2740,0,8220
+deal:662,1,product:099,Licence Statistiques,LIC-STA,41,20,0,820
+deal:662,2,product:046,Pack Production,PCK-PRD,3,1380,0,4140
+deal:662,3,product:057,Atelier E-commerce,ATE-ECO,2,1060,0.15,1802
+deal:662,4,product:005,Formation utilisateurs,FORM-USR,8,900,0,7200
+deal:663,1,product:046,Pack Production,PCK-PRD,3,1380,0,4140
+deal:663,2,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0.05,9206
+deal:663,3,product:073,Support Qualité,SUP-QUA,5,590,0.05,2803
+deal:664,1,product:024,Audit Logistique,AUD-LOG,1,1660,0.1,1494
+deal:664,2,product:029,Licence Ressources humaines,LIC-RH,25,50,0.15,1063
+deal:665,1,product:032,Formation Ressources humaines,FOR-RH,5,1140,0.05,5415
+deal:665,2,product:012,Formation Comptabilité,FOR-CPT,7,1030,0.1,6489
+deal:665,3,product:098,Tableau de bord Service client,TDB-SAV,10,180,0.1,1620
+deal:665,4,product:099,Licence Statistiques,LIC-STA,23,20,0,460
+deal:666,1,product:094,Audit Service client,AUD-SAV,1,5570,0,5570
+deal:666,2,product:085,Intégration Achats,INT-ACH,3,5420,0,16260
+deal:667,1,product:009,Licence Comptabilité,LIC-CPT,6,20,0.1,108
+deal:668,1,product:065,Intégration Facturation,INT-FAC,1,3230,0.05,3069
+deal:669,1,product:064,Audit Facturation,AUD-FAC,3,2290,0.05,6527
+deal:669,2,product:043,Support Production,SUP-PRD,2,1010,0.1,1818
+deal:670,1,product:024,Audit Logistique,AUD-LOG,3,1660,0.1,4482
+deal:671,1,product:017,Atelier Comptabilité,ATE-CPT,8,1060,0.05,8056
+deal:672,1,product:036,Pack Ressources humaines,PCK-RH,2,600,0.15,1020
+deal:672,2,product:064,Audit Facturation,AUD-FAC,1,2290,0,2290
+deal:672,3,product:069,Licence Qualité,LIC-QUA,11,80,0.05,836
+deal:672,4,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:673,1,product:017,Atelier Comptabilité,ATE-CPT,10,1060,0.05,10070
+deal:673,2,product:057,Atelier E-commerce,ATE-ECO,9,1060,0.15,8109
+deal:674,1,product:033,Support Ressources humaines,SUP-RH,5,360,0.15,1530
+deal:674,2,product:052,Formation E-commerce,FOR-ECO,4,1100,0.05,4180
+deal:674,3,product:061,Connecteur Facturation,CON-FAC,2,1360,0.1,2448
+deal:675,1,product:016,Pack Comptabilité,PCK-CPT,2,930,0,1860
+deal:675,2,product:085,Intégration Achats,INT-ACH,2,5420,0.15,9214
+deal:675,3,product:082,Formation Achats,FOR-ACH,10,1120,0,11200
+deal:676,1,product:090,Module Service client,MOD-SAV,6,200,0,1200
+deal:676,2,product:054,Audit E-commerce,AUD-ECO,1,2130,0,2130
+deal:676,3,product:099,Licence Statistiques,LIC-STA,57,20,0.15,969
+deal:677,1,product:028,Tableau de bord Logistique,TDB-LOG,9,220,0,1980
+deal:677,2,product:083,Support Achats,SUP-ACH,4,240,0,960
+deal:677,3,product:070,Module Qualité,MOD-QUA,9,360,0,3240
+deal:677,4,product:032,Formation Ressources humaines,FOR-RH,3,1140,0.15,2907
+deal:678,1,product:017,Atelier Comptabilité,ATE-CPT,5,1060,0,5300
+deal:679,1,product:056,Pack E-commerce,PCK-ECO,3,1150,0.15,2933
+deal:679,2,product:075,Intégration Qualité,INT-QUA,3,3230,0,9690
+deal:679,3,product:059,Licence Facturation,LIC-FAC,59,30,0.05,1682
+deal:679,4,product:039,Licence Production,LIC-PRD,35,50,0,1750
+deal:680,1,product:061,Connecteur Facturation,CON-FAC,1,1360,0.15,1156
+deal:681,1,product:035,Intégration Ressources humaines,INT-RH,3,6440,0.15,16422
+deal:681,2,product:054,Audit E-commerce,AUD-ECO,3,2130,0,6390
+deal:681,3,product:092,Formation Service client,FOR-SAV,8,1320,0.15,8976
+deal:681,4,product:075,Intégration Qualité,INT-QUA,3,3230,0.15,8237
+deal:682,1,product:067,Atelier Facturation,ATE-FAC,4,1100,0,4400
+deal:683,1,product:051,Connecteur E-commerce,CON-ECO,3,2190,0,6570
+deal:683,2,product:019,Licence Logistique,LIC-LOG,24,70,0,1680
+deal:684,1,product:055,Intégration E-commerce,INT-ECO,2,8610,0,17220
+deal:685,1,product:067,Atelier Facturation,ATE-FAC,7,1100,0.1,6930
+deal:685,2,product:066,Pack Facturation,PCK-FAC,3,590,0,1770
+deal:685,3,product:004,Connecteur Marketing,CONN-MKT,2,1900,0.05,3610
+deal:685,4,product:051,Connecteur E-commerce,CON-ECO,3,2190,0.15,5585
+deal:686,1,product:076,Pack Qualité,PCK-QUA,3,710,0,2130
+deal:687,1,product:022,Formation Logistique,FOR-LOG,8,1050,0.15,7140
+deal:687,2,product:041,Connecteur Production,CON-PRD,3,1900,0,5700
+deal:687,3,product:020,Module Logistique,MOD-LOG,12,400,0.1,4320
+deal:687,4,product:027,Atelier Logistique,ATE-LOG,7,1300,0,9100
+deal:688,1,product:025,Intégration Logistique,INT-LOG,3,7460,0.1,20142
+deal:688,2,product:005,Formation utilisateurs,FORM-USR,4,900,0,3600
+deal:688,3,product:059,Licence Facturation,LIC-FAC,39,30,0.1,1053
+deal:688,4,product:095,Intégration Service client,INT-SAV,2,8450,0,16900
+deal:689,1,product:021,Connecteur Logistique,CON-LOG,3,3630,0.1,9801
+deal:689,2,product:067,Atelier Facturation,ATE-FAC,12,1100,0.05,12540
+deal:689,3,product:034,Audit Ressources humaines,AUD-RH,1,4550,0.15,3868
+deal:690,1,product:098,Tableau de bord Service client,TDB-SAV,6,180,0,1080
+deal:690,2,product:054,Audit E-commerce,AUD-ECO,1,2130,0.05,2024
+deal:690,3,product:052,Formation E-commerce,FOR-ECO,6,1100,0.15,5610
+deal:691,1,product:092,Formation Service client,FOR-SAV,6,1320,0,7920
+deal:691,2,product:080,Module Achats,MOD-ACH,2,280,0,560
+deal:691,3,product:062,Formation Facturation,FOR-FAC,6,1070,0,6420
+deal:692,1,product:091,Connecteur Service client,CON-SAV,2,1730,0,3460
+deal:693,1,product:040,Module Production,MOD-PRD,6,240,0.1,1296
+deal:693,2,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:693,3,product:100,Module Statistiques,MOD-STA,7,410,0.15,2440
+deal:693,4,product:053,Support E-commerce,SUP-ECO,4,550,0,2200
+deal:694,1,product:039,Licence Production,LIC-PRD,45,50,0.15,1913
+deal:695,1,product:065,Intégration Facturation,INT-FAC,2,3230,0.1,5814
+deal:695,2,product:054,Audit E-commerce,AUD-ECO,1,2130,0,2130
+deal:695,3,product:082,Formation Achats,FOR-ACH,6,1120,0,6720
+deal:696,1,product:076,Pack Qualité,PCK-QUA,3,710,0.05,2024
+deal:696,2,product:048,Tableau de bord Production,TDB-PRD,2,190,0,380
+deal:697,1,product:081,Connecteur Achats,CON-ACH,2,2940,0.15,4998
+deal:698,1,product:083,Support Achats,SUP-ACH,9,240,0,2160
+deal:698,2,product:081,Connecteur Achats,CON-ACH,2,2940,0,5880
+deal:698,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,55,49,0.15,2291
+deal:699,1,product:080,Module Achats,MOD-ACH,4,280,0,1120
+deal:700,1,product:015,Intégration Comptabilité,INT-CPT,1,3010,0,3010
+deal:701,1,product:039,Licence Production,LIC-PRD,26,50,0,1300
+deal:702,1,product:082,Formation Achats,FOR-ACH,10,1120,0.05,10640
+deal:702,2,product:081,Connecteur Achats,CON-ACH,2,2940,0,5880
+deal:703,1,product:003,Connecteur ERP,CONN-ERP,2,2900,0.15,4930
+deal:703,2,product:016,Pack Comptabilité,PCK-CPT,3,930,0,2790
+deal:703,3,product:012,Formation Comptabilité,FOR-CPT,9,1030,0.15,7880
+deal:703,4,product:014,Audit Comptabilité,AUD-CPT,2,6250,0,12500
+deal:704,1,product:096,Pack Service client,PCK-SAV,2,1250,0.15,2125
+deal:704,2,product:088,Tableau de bord Achats,TDB-ACH,4,240,0.05,912
+deal:704,3,product:092,Formation Service client,FOR-SAV,3,1320,0,3960
+deal:705,1,product:086,Pack Achats,PCK-ACH,1,1940,0.05,1843
+deal:705,2,product:034,Audit Ressources humaines,AUD-RH,1,4550,0,4550
+deal:705,3,product:040,Module Production,MOD-PRD,1,240,0,240
+deal:705,4,product:054,Audit E-commerce,AUD-ECO,3,2130,0,6390
+deal:706,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150
+deal:706,2,product:072,Formation Qualité,FOR-QUA,3,1240,0,3720
+deal:706,3,product:024,Audit Logistique,AUD-LOG,1,1660,0.15,1411
+deal:707,1,product:023,Support Logistique,SUP-LOG,9,640,0,5760
+deal:707,2,product:004,Connecteur Marketing,CONN-MKT,2,1900,0,3800
+deal:707,3,product:047,Atelier Production,ATE-PRD,2,1220,0,2440
+deal:708,1,product:063,Support Facturation,SUP-FAC,8,470,0.1,3384
+deal:708,2,product:029,Licence Ressources humaines,LIC-RH,36,50,0,1800
+deal:708,3,product:087,Atelier Achats,ATE-ACH,5,790,0,3950
+deal:709,1,product:078,Tableau de bord Qualité,TDB-QUA,9,50,0.05,428
+deal:709,2,product:096,Pack Service client,PCK-SAV,1,1250,0.05,1188
+deal:710,1,product:085,Intégration Achats,INT-ACH,3,5420,0.05,15447
+deal:710,2,product:049,Licence E-commerce,LIC-ECO,55,90,0.15,4208
+deal:710,3,product:030,Module Ressources humaines,MOD-RH,5,340,0,1700
+deal:711,1,product:061,Connecteur Facturation,CON-FAC,2,1360,0,2720
+deal:711,2,product:076,Pack Qualité,PCK-QUA,1,710,0.15,604
+deal:711,3,product:099,Licence Statistiques,LIC-STA,48,20,0,960
+deal:712,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0.05,570
+deal:712,2,product:063,Support Facturation,SUP-FAC,2,470,0.1,846
+deal:713,1,product:044,Audit Production,AUD-PRD,1,2740,0,2740
+deal:714,1,product:081,Connecteur Achats,CON-ACH,3,2940,0,8820
+deal:714,2,product:029,Licence Ressources humaines,LIC-RH,14,50,0,700
+deal:715,1,product:022,Formation Logistique,FOR-LOG,3,1050,0,3150
+deal:715,2,product:078,Tableau de bord Qualité,TDB-QUA,11,50,0,550
+deal:715,3,product:039,Licence Production,LIC-PRD,57,50,0,2850
+deal:715,4,product:092,Formation Service client,FOR-SAV,3,1320,0,3960
+deal:716,1,product:072,Formation Qualité,FOR-QUA,1,1240,0,1240
+deal:716,2,product:033,Support Ressources humaines,SUP-RH,5,360,0,1800
+deal:716,3,product:100,Module Statistiques,MOD-STA,4,410,0,1640
+deal:716,4,product:093,Support Service client,SUP-SAV,3,710,0,2130
+deal:717,1,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:718,1,product:029,Licence Ressources humaines,LIC-RH,36,50,0,1800
+deal:719,1,product:093,Support Service client,SUP-SAV,10,710,0.05,6745
+deal:719,2,product:085,Intégration Achats,INT-ACH,3,5420,0,16260
+deal:719,3,product:027,Atelier Logistique,ATE-LOG,10,1300,0.05,12350
+deal:720,1,product:077,Atelier Qualité,ATE-QUA,5,640,0.15,2720
+deal:720,2,product:057,Atelier E-commerce,ATE-ECO,11,1060,0.1,10494
+deal:720,3,product:014,Audit Comptabilité,AUD-CPT,2,6250,0.05,11875
+deal:720,4,product:089,Licence Service client,LIC-SAV,14,50,0,700
+deal:721,1,product:016,Pack Comptabilité,PCK-CPT,2,930,0.15,1581
+deal:721,2,product:057,Atelier E-commerce,ATE-ECO,9,1060,0.05,9063
+deal:721,3,product:035,Intégration Ressources humaines,INT-RH,3,6440,0,19320
+deal:722,1,product:036,Pack Ressources humaines,PCK-RH,2,600,0,1200
+deal:722,2,product:064,Audit Facturation,AUD-FAC,3,2290,0.05,6527
+deal:722,3,product:100,Module Statistiques,MOD-STA,5,410,0,2050
+deal:723,1,product:005,Formation utilisateurs,FORM-USR,7,900,0,6300
+deal:723,2,product:054,Audit E-commerce,AUD-ECO,2,2130,0.05,4047
+deal:723,3,product:058,Tableau de bord E-commerce,TDB-ECO,12,50,0,600
+deal:723,4,product:026,Pack Logistique,PCK-LOG,1,440,0.1,396
+deal:724,1,product:003,Connecteur ERP,CONN-ERP,3,2900,0.15,7395
+deal:724,2,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:724,3,product:069,Licence Qualité,LIC-QUA,38,80,0.05,2888
+deal:725,1,product:030,Module Ressources humaines,MOD-RH,1,340,0,340
+deal:725,2,product:017,Atelier Comptabilité,ATE-CPT,3,1060,0,3180
+deal:725,3,product:089,Licence Service client,LIC-SAV,33,50,0.1,1485
+deal:726,1,product:032,Formation Ressources humaines,FOR-RH,2,1140,0,2280
+deal:726,2,product:099,Licence Statistiques,LIC-STA,15,20,0,300
+deal:727,1,product:030,Module Ressources humaines,MOD-RH,7,340,0,2380
+deal:727,2,product:092,Formation Service client,FOR-SAV,6,1320,0,7920
+deal:727,3,product:020,Module Logistique,MOD-LOG,10,400,0,4000
+deal:727,4,product:083,Support Achats,SUP-ACH,9,240,0.05,2052
+deal:728,1,product:057,Atelier E-commerce,ATE-ECO,8,1060,0.1,7632
+deal:729,1,product:083,Support Achats,SUP-ACH,6,240,0,1440
+deal:729,2,product:066,Pack Facturation,PCK-FAC,2,590,0,1180
+deal:729,3,product:017,Atelier Comptabilité,ATE-CPT,12,1060,0,12720
+deal:729,4,product:035,Intégration Ressources humaines,INT-RH,1,6440,0.15,5474
+deal:730,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,1,450,0.05,428
+deal:730,2,product:096,Pack Service client,PCK-SAV,3,1250,0.1,3375
+deal:730,3,product:007,Stockage additionnel 100 Go,STO-100,9,120,0.1,972
+deal:730,4,product:100,Module Statistiques,MOD-STA,12,410,0,4920
+deal:731,1,product:088,Tableau de bord Achats,TDB-ACH,8,240,0.15,1632
+deal:732,1,product:094,Audit Service client,AUD-SAV,1,5570,0,5570
+deal:732,2,product:013,Support Comptabilité,SUP-CPT,10,150,0.1,1350
+deal:732,3,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0,9690
+deal:733,1,product:041,Connecteur Production,CON-PRD,1,1900,0.1,1710
+deal:733,2,product:082,Formation Achats,FOR-ACH,10,1120,0,11200
+deal:733,3,product:075,Intégration Qualité,INT-QUA,3,3230,0.15,8237
+deal:733,4,product:024,Audit Logistique,AUD-LOG,1,1660,0.15,1411
+deal:734,1,product:071,Connecteur Qualité,CON-QUA,1,2530,0,2530
+deal:735,1,product:004,Connecteur Marketing,CONN-MKT,1,1900,0.05,1805
+deal:735,2,product:038,Tableau de bord Ressources humaines,TDB-RH,3,260,0.05,741
+deal:735,3,product:029,Licence Ressources humaines,LIC-RH,50,50,0.15,2125
+deal:736,1,product:074,Audit Qualité,AUD-QUA,1,5150,0,5150
+deal:736,2,product:007,Stockage additionnel 100 Go,STO-100,8,120,0,960
+deal:736,3,product:053,Support E-commerce,SUP-ECO,7,550,0.05,3658
+deal:736,4,product:027,Atelier Logistique,ATE-LOG,8,1300,0.1,9360
+deal:737,1,product:096,Pack Service client,PCK-SAV,2,1250,0.05,2375
+deal:737,2,product:090,Module Service client,MOD-SAV,6,200,0,1200
+deal:737,3,product:097,Atelier Service client,ATE-SAV,10,900,0,9000
+deal:737,4,product:048,Tableau de bord Production,TDB-PRD,12,190,0.15,1938
+deal:738,1,product:092,Formation Service client,FOR-SAV,11,1320,0,14520
+deal:739,1,product:050,Module E-commerce,MOD-ECO,8,180,0.15,1224
+deal:739,2,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0.15,8237
+deal:739,3,product:043,Support Production,SUP-PRD,5,1010,0,5050
+deal:740,1,product:048,Tableau de bord Production,TDB-PRD,8,190,0,1520
+deal:740,2,product:017,Atelier Comptabilité,ATE-CPT,1,1060,0.05,1007
+deal:741,1,product:098,Tableau de bord Service client,TDB-SAV,5,180,0.1,810
+deal:741,2,product:080,Module Achats,MOD-ACH,4,280,0,1120
+deal:741,3,product:048,Tableau de bord Production,TDB-PRD,11,190,0,2090
+deal:742,1,product:047,Atelier Production,ATE-PRD,11,1220,0.1,12078
+deal:742,2,product:015,Intégration Comptabilité,INT-CPT,3,3010,0,9030
+deal:743,1,product:035,Intégration Ressources humaines,INT-RH,3,6440,0.1,17388
+deal:743,2,product:069,Licence Qualité,LIC-QUA,25,80,0,2000
+deal:743,3,product:092,Formation Service client,FOR-SAV,5,1320,0,6600
+deal:744,1,product:024,Audit Logistique,AUD-LOG,1,1660,0,1660
+deal:744,2,product:034,Audit Ressources humaines,AUD-RH,2,4550,0.15,7735
+deal:745,1,product:010,Module Comptabilité,MOD-CPT,9,310,0.1,2511
+deal:745,2,product:047,Atelier Production,ATE-PRD,7,1220,0.1,7686
+deal:746,1,product:100,Module Statistiques,MOD-STA,1,410,0.1,369
+deal:747,1,product:098,Tableau de bord Service client,TDB-SAV,9,180,0.05,1539
+deal:748,1,product:025,Intégration Logistique,INT-LOG,1,7460,0.1,6714
+deal:748,2,product:098,Tableau de bord Service client,TDB-SAV,11,180,0,1980
+deal:748,3,product:053,Support E-commerce,SUP-ECO,3,550,0,1650
+deal:748,4,product:041,Connecteur Production,CON-PRD,2,1900,0.05,3610
+deal:749,1,product:084,Audit Achats,AUD-ACH,3,2890,0,8670
+deal:749,2,product:100,Module Statistiques,MOD-STA,5,410,0,2050
+deal:749,3,product:063,Support Facturation,SUP-FAC,7,470,0,3290
+deal:750,1,product:060,Module Facturation,MOD-FAC,4,230,0,920
+deal:751,1,product:067,Atelier Facturation,ATE-FAC,9,1100,0.05,9405
+deal:751,2,product:008,Audit de migration,AUD-MIG,1,3500,0.1,3150
+deal:751,3,product:069,Licence Qualité,LIC-QUA,41,80,0.1,2952
+deal:752,1,product:059,Licence Facturation,LIC-FAC,33,30,0.15,842
+deal:752,2,product:029,Licence Ressources humaines,LIC-RH,30,50,0.05,1425
+deal:753,1,product:039,Licence Production,LIC-PRD,17,50,0,850
+deal:753,2,product:095,Intégration Service client,INT-SAV,3,8450,0,25350
+deal:753,3,product:033,Support Ressources humaines,SUP-RH,3,360,0.05,1026
+deal:753,4,product:094,Audit Service client,AUD-SAV,3,5570,0,16710
+deal:754,1,product:006,Support premium,SUP-PREM,3,1200,0.15,3060
+deal:754,2,product:046,Pack Production,PCK-PRD,2,1380,0,2760
+deal:754,3,product:079,Licence Achats,LIC-ACH,48,80,0.1,3456
+deal:754,4,product:034,Audit Ressources humaines,AUD-RH,2,4550,0,9100
+deal:755,1,product:087,Atelier Achats,ATE-ACH,6,790,0,4740
+deal:755,2,product:097,Atelier Service client,ATE-SAV,4,900,0,3600
+deal:756,1,product:072,Formation Qualité,FOR-QUA,7,1240,0.05,8246
+deal:757,1,product:092,Formation Service client,FOR-SAV,1,1320,0.15,1122
+deal:758,1,product:072,Formation Qualité,FOR-QUA,2,1240,0.05,2356
+deal:758,2,product:032,Formation Ressources humaines,FOR-RH,7,1140,0.1,7182
+deal:759,1,product:028,Tableau de bord Logistique,TDB-LOG,1,220,0.15,187
+deal:759,2,product:043,Support Production,SUP-PRD,10,1010,0,10100
+deal:759,3,product:046,Pack Production,PCK-PRD,2,1380,0,2760
+deal:759,4,product:053,Support E-commerce,SUP-ECO,6,550,0.05,3135
+deal:760,1,product:020,Module Logistique,MOD-LOG,8,400,0.15,2720
+deal:760,2,product:076,Pack Qualité,PCK-QUA,3,710,0.05,2024
+deal:760,3,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,52,49,0,2548
+deal:761,1,product:053,Support E-commerce,SUP-ECO,1,550,0.05,523
+deal:762,1,product:076,Pack Qualité,PCK-QUA,1,710,0.05,675
+deal:763,1,product:073,Support Qualité,SUP-QUA,11,590,0.1,5841
+deal:763,2,product:008,Audit de migration,AUD-MIG,3,3500,0.15,8925
+deal:764,1,product:039,Licence Production,LIC-PRD,43,50,0.1,1935
+deal:764,2,product:049,Licence E-commerce,LIC-ECO,31,90,0,2790
+deal:764,3,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.05,855
+deal:764,4,product:048,Tableau de bord Production,TDB-PRD,12,190,0,2280
+deal:765,1,product:034,Audit Ressources humaines,AUD-RH,2,4550,0.1,8190
+deal:765,2,product:020,Module Logistique,MOD-LOG,11,400,0,4400
+deal:765,3,product:033,Support Ressources humaines,SUP-RH,3,360,0,1080
+deal:765,4,product:042,Formation Production,FOR-PRD,4,710,0.1,2556
+deal:766,1,product:097,Atelier Service client,ATE-SAV,7,900,0.05,5985
+deal:766,2,product:077,Atelier Qualité,ATE-QUA,2,640,0,1280
+deal:766,3,product:016,Pack Comptabilité,PCK-CPT,2,930,0.05,1767
+deal:767,1,product:080,Module Achats,MOD-ACH,2,280,0.05,532
+deal:768,1,product:056,Pack E-commerce,PCK-ECO,3,1150,0,3450
+deal:769,1,product:023,Support Logistique,SUP-LOG,6,640,0.05,3648
+deal:769,2,product:041,Connecteur Production,CON-PRD,2,1900,0.1,3420
+deal:769,3,product:028,Tableau de bord Logistique,TDB-LOG,1,220,0,220
+deal:770,1,product:100,Module Statistiques,MOD-STA,10,410,0.1,3690
+deal:770,2,product:016,Pack Comptabilité,PCK-CPT,3,930,0.15,2372
+deal:770,3,product:052,Formation E-commerce,FOR-ECO,8,1100,0,8800
+deal:770,4,product:064,Audit Facturation,AUD-FAC,3,2290,0.15,5840
+deal:771,1,product:010,Module Comptabilité,MOD-CPT,4,310,0.1,1116
+deal:771,2,product:046,Pack Production,PCK-PRD,1,1380,0.1,1242
+deal:771,3,product:069,Licence Qualité,LIC-QUA,14,80,0,1120
+deal:771,4,product:037,Atelier Ressources humaines,ATE-RH,6,1210,0.15,6171
+deal:772,1,product:010,Module Comptabilité,MOD-CPT,3,310,0,930
+deal:772,2,product:093,Support Service client,SUP-SAV,9,710,0,6390
+deal:772,3,product:096,Pack Service client,PCK-SAV,2,1250,0.05,2375
+deal:772,4,product:006,Support premium,SUP-PREM,5,1200,0,6000
+deal:773,1,product:074,Audit Qualité,AUD-QUA,1,5150,0,5150
+deal:773,2,product:021,Connecteur Logistique,CON-LOG,2,3630,0.1,6534
+deal:773,3,product:063,Support Facturation,SUP-FAC,4,470,0.05,1786
+deal:773,4,product:068,Tableau de bord Facturation,TDB-FAC,8,200,0,1600
+deal:774,1,product:082,Formation Achats,FOR-ACH,12,1120,0,13440
+deal:774,2,product:006,Support premium,SUP-PREM,2,1200,0,2400
+deal:774,3,product:052,Formation E-commerce,FOR-ECO,9,1100,0.05,9405
+deal:775,1,product:047,Atelier Production,ATE-PRD,10,1220,0.15,10370
+deal:776,1,product:040,Module Production,MOD-PRD,10,240,0,2400
+deal:777,1,product:060,Module Facturation,MOD-FAC,7,230,0.15,1369
+deal:777,2,product:096,Pack Service client,PCK-SAV,1,1250,0,1250
+deal:778,1,product:042,Formation Production,FOR-PRD,5,710,0.1,3195
+deal:778,2,product:057,Atelier E-commerce,ATE-ECO,10,1060,0.15,9010
+deal:778,3,product:093,Support Service client,SUP-SAV,4,710,0,2840
+deal:779,1,product:046,Pack Production,PCK-PRD,3,1380,0,4140
+deal:779,2,product:091,Connecteur Service client,CON-SAV,2,1730,0.15,2941
+deal:779,3,product:043,Support Production,SUP-PRD,11,1010,0.15,9444
+deal:779,4,product:067,Atelier Facturation,ATE-FAC,2,1100,0,2200
+deal:780,1,product:082,Formation Achats,FOR-ACH,6,1120,0.15,5712
+deal:780,2,product:052,Formation E-commerce,FOR-ECO,6,1100,0,6600
+deal:781,1,product:060,Module Facturation,MOD-FAC,6,230,0,1380
+deal:781,2,product:041,Connecteur Production,CON-PRD,2,1900,0.05,3610
+deal:782,1,product:083,Support Achats,SUP-ACH,1,240,0.05,228
+deal:782,2,product:079,Licence Achats,LIC-ACH,45,80,0,3600
+deal:783,1,product:031,Connecteur Ressources humaines,CON-RH,2,2650,0,5300
+deal:783,2,product:050,Module E-commerce,MOD-ECO,9,180,0,1620
+deal:783,3,product:077,Atelier Qualité,ATE-QUA,11,640,0.05,6688
+deal:784,1,product:058,Tableau de bord E-commerce,TDB-ECO,1,50,0,50
+deal:785,1,product:018,Tableau de bord Comptabilité,TDB-CPT,11,150,0,1650
+deal:785,2,product:079,Licence Achats,LIC-ACH,50,80,0.15,3400
+deal:785,3,product:046,Pack Production,PCK-PRD,3,1380,0.1,3726
+deal:786,1,product:017,Atelier Comptabilité,ATE-CPT,1,1060,0.15,901
+deal:786,2,product:095,Intégration Service client,INT-SAV,1,8450,0,8450
+deal:786,3,product:100,Module Statistiques,MOD-STA,5,410,0.05,1948
+deal:787,1,product:060,Module Facturation,MOD-FAC,3,230,0.05,656
+deal:788,1,product:011,Connecteur Comptabilité,CON-CPT,2,3230,0.05,6137
+deal:788,2,product:065,Intégration Facturation,INT-FAC,3,3230,0,9690
+deal:789,1,product:091,Connecteur Service client,CON-SAV,3,1730,0.05,4931
+deal:789,2,product:082,Formation Achats,FOR-ACH,8,1120,0,8960
+deal:789,3,product:041,Connecteur Production,CON-PRD,3,1900,0.15,4845
+deal:790,1,product:074,Audit Qualité,AUD-QUA,3,5150,0.05,14678
+deal:791,1,product:068,Tableau de bord Facturation,TDB-FAC,5,200,0,1000
+deal:791,2,product:011,Connecteur Comptabilité,CON-CPT,3,3230,0,9690
+deal:791,3,product:043,Support Production,SUP-PRD,2,1010,0,2020
+deal:791,4,product:026,Pack Logistique,PCK-LOG,1,440,0,440
+deal:792,1,product:057,Atelier E-commerce,ATE-ECO,6,1060,0.15,5406
+deal:792,2,product:066,Pack Facturation,PCK-FAC,3,590,0.15,1505
+deal:793,1,product:082,Formation Achats,FOR-ACH,12,1120,0,13440
+deal:793,2,product:027,Atelier Logistique,ATE-LOG,9,1300,0.15,9945
+deal:794,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0.05,570
+deal:795,1,product:083,Support Achats,SUP-ACH,1,240,0,240
+deal:796,1,product:060,Module Facturation,MOD-FAC,2,230,0.05,437
+deal:796,2,product:038,Tableau de bord Ressources humaines,TDB-RH,9,260,0,2340
+deal:797,1,product:064,Audit Facturation,AUD-FAC,2,2290,0,4580
+deal:797,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0.1,810
+deal:797,3,product:074,Audit Qualité,AUD-QUA,2,5150,0.05,9785
+deal:797,4,product:055,Intégration E-commerce,INT-ECO,3,8610,0,25830
+deal:798,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300
+deal:798,2,product:024,Audit Logistique,AUD-LOG,3,1660,0,4980
+deal:798,3,product:050,Module E-commerce,MOD-ECO,8,180,0.05,1368
+deal:798,4,product:046,Pack Production,PCK-PRD,3,1380,0.1,3726
+deal:799,1,product:037,Atelier Ressources humaines,ATE-RH,3,1210,0,3630
+deal:799,2,product:092,Formation Service client,FOR-SAV,1,1320,0.05,1254
+deal:800,1,product:039,Licence Production,LIC-PRD,54,50,0,2700
+deal:800,2,product:026,Pack Logistique,PCK-LOG,3,440,0.05,1254
+deal:800,3,product:099,Licence Statistiques,LIC-STA,38,20,0.15,646
+deal:800,4,product:056,Pack E-commerce,PCK-ECO,2,1150,0.05,2185

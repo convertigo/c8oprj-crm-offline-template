@@ -249,5 +249,11 @@
  "Enregistrement impossible.": "Enregistrement impossible.",
  "Suppression impossible.": "Suppression impossible.",
  "Supprimer cette activité ?": "Supprimer cette activité ?",
- "Modifier l’activité": "Modifier l’activité"
+ "Modifier l’activité": "Modifier l’activité",
+ "Pr_c_dent": "Précédent",
+ "Suivant": "Suivant",
+ "sur": "sur",
+ "Premi_re": "Première",
+ "Derni_re": "Dernière",
+ "Lignes par page": "Lignes par page"
 }

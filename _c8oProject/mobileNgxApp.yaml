@@ -62,6 +62,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Menu [ngx.components.UIDynamicMenu-1500890597895]: 🗏 mobileMenus/Menu.yaml
 ↓StartSync [ngx.components.UIActionStack-1797963748040]: 🗏 mobileSharedActions/StartSync.yaml
 ↓AppHeader [ngx.components.UISharedRegularComponent-1797798271834]: 🗏 mobileSharedComponents/AppHeader.yaml
+↓GridPager [ngx.components.UISharedRegularComponent-1798124499070]: 🗏 mobileSharedComponents/GridPager.yaml
 ↓SignIn [ngx.components.PageComponent-1797793054838]: 🗏 mobilePages/SignIn.yaml
 ↓Overview [ngx.components.PageComponent-1797838262178]: 🗏 mobilePages/Overview.yaml
 ↓Pipeline [ngx.components.PageComponent-1797838329241]: 🗏 mobilePages/Pipeline.yaml
@@ -3678,6 +3679,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
             'try {
               const so = page.router.sharedObject;
               const seen = new WeakMap();
+              const paged = new WeakMap();
+              const none = [];
               so.sumRows = function (rows, weights) {
                 let sum = 0;
                 (rows || []).forEach(function (r) { sum += (Number(r.value) || 0) * (weights ? (weights[r.key[1]] || 0) : 1); });
@@ -3689,18 +3692,23 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 return max;
               };
               so.uniqueRows = function (rows, activityType) {
-                if (!rows) return [];
+                if (!rows) return none;
                 if (seen.has(rows)) return seen.get(rows);
                 const ids = {};
                 const list = [];
                 rows.forEach(function (r) {
                   const value = r.doc || r.value;
-                  if (ids[r.id] || (activityType && value.activityType !== activityType)) return;
+                  if (!value || ids[r.id] || (activityType && value.activityType !== activityType)) return;
                   ids[r.id] = true;
-                  list.push({ id: r.id, value: value });
+                  list.push({ id: r.id, value: value, doc: r.doc });
                 });
                 seen.set(rows, list);
                 return list;
+              };
+              so.pageRows = function (rows, size) {
+                if (!rows) return none;
+                if (!paged.has(rows)) paged.set(rows, so.uniqueRows(rows.slice(0, size)));
+                return paged.get(rows);
               };
               so.shortDate = function (iso, lang) {
                 if (!iso) return '''';
@@ -3709,7 +3717,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, short date. No data is stored here.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. No data is stored here.'
 ↓OnNetworkReachable [ngx.components.UIAppEvent-1797797579447]: 
   appEvent: onNetworkReachable
   comment: 'Network reachable: mark the app online and start the sync if needed.'

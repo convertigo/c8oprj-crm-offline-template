@@ -1,0 +1,145 @@
+accessibility: Private
+comment: Import dataset/deals.csv, with its lines (deal_lines.csv) and its links (associations.csv), into the crm FullSync database.
+responseTimeout: 300
+↓LoadHelpers [steps.SimpleStep-1798126551858]: 
+  comment: 'Shared CSV functions: csvRows, csvDocs, csvGroupBy.'
+  expression: include("js/csv_import.js")
+↓ReadDeals [steps.ReadCSVStep-1798126551860]: 
+  comment: Read dataset/deals.csv; the first line gives the names of the columns.
+  dataFile: '".//dataset/deals.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓lines [steps.SourceStep-1798126551862]: 
+  comment: Lines of deals.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126551860
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: lines
+↓ReadDealLines [steps.ReadCSVStep-1798126551864]: 
+  comment: Read dataset/deal_lines.csv; the first line gives the names of the columns.
+  dataFile: '".//dataset/deal_lines.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓dealLines [steps.SourceStep-1798126551866]: 
+  comment: Lines of deal_lines.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126551864
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: dealLines
+↓ReadAssociations [steps.ReadCSVStep-1798126551868]: 
+  comment: Read dataset/associations.csv; the first line gives the names of the columns.
+  dataFile: '".//dataset/associations.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓dealAssociations [steps.SourceStep-1798126551870]: 
+  comment: Lines of associations.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126551868
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: dealAssociations
+↓BuildDocs [steps.SimpleStep-1798126551872]: 
+  comment: 'Build the deal documents. The ids of the CSV are kept: a new import updates the same documents.'
+  expression: |
+    'var docs = csvDocs(csvRows(lines, {
+      numbers: [''amount'', ''probability''],
+      dates: [''closeDate'', ''createdAt'', ''updatedAt'']
+    }), ''deal'', owner);
+    var linesByDeal = csvGroupBy(csvRows(dealLines, {
+      numbers: [''position'', ''quantity'', ''unitPrice'', ''discount'', ''amount'']
+    }), ''dealId'');
+    var linksByDeal = csvGroupBy(csvRows(dealAssociations, { booleans: [''isPrimary''] }), ''fromId'');
+    for (var i = 0; i < docs.length; i++) {
+      var deal = docs[i];
+      var links = linksByDeal[deal._id] || [];
+      deal.currency = ''EUR'';
+      deal.contactIds = deal.contactId ? [deal.contactId] : [];
+      delete deal.contactId;
+      deal.lines = linesByDeal[deal._id] || [];
+      deal.linesTotal = deal.amount;
+      deal.primaryCompanyId = deal.companyId;
+      deal.associations = [];
+      for (var j = 0; j < links.length; j++) {
+        deal.associations.push({
+          toType: links[j].toType,
+          toId: links[j].toId,
+          toName: links[j].toName,
+          label: links[j].label,
+          isPrimary: links[j].isPrimary
+        });
+      }
+    }
+    docs.length;'
+↓JsonPayload [steps.ElementStep-1798126551874]: 
+  comment: Documents as a JSON array, source of PostDocs.
+  expression: JSON.stringify(docs)
+  nodeName: payload
+  output: false
+↓PostDocs [steps.TransactionStep-1798126551876]: 
+  comment: Create or update the documents in the crm FullSync database.
+  sourceTransaction: CrmHub.crm.PostBulkDocuments
+  ↓_use_json_base [variables.StepVariable-1798126551878]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126551874
+          - java.lang.String: 
+            - ↑value: ./text()
+↓rejected [steps.SourceStep-1798126551880]: 
+  comment: Errors answered by the database, for the call or for one document.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798126551876
+        - java.lang.String: 
+          - ↑value: ./document//error
+  variableName: rejected
+↓CheckPost [steps.IfThenElseStep-1798126551882]: 
+  comment: Every line of the file must be written.
+  condition: docs.length > 0 && rejected.getLength() == 0
+  ↓Then [steps.ThenStep-1798126551884]: 
+    ↓Imported [steps.ElementStep-1798126551886]: 
+      comment: Number of documents written.
+      expression: docs.length
+      nodeName: imported
+  ↓Else [steps.ElseStep-1798126551888]: 
+    ↓ImportError [steps.XMLErrorStep-1798126551890]: 
+      code: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: 1
+      details: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: JS
+            - →→: rejected.getLength() + ' error(s) for ' + docs.length + ' document(s)'
+      message: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: Import of deal documents failed
+↓owner [variables.RequestableVariable-1798126551892]: 
+  description: Account that owns the imported documents (ownerId and ACL).
+  required: true
