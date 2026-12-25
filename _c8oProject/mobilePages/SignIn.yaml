@@ -10,8 +10,10 @@ title: Connexion
     sharedcomponent: lib_UserManager_ui_ngx.MobileApplication.Application.LoginComponent
 ↓OnLogin [ngx.components.UIEventSubscriber-1797793066651]: 
   topic: login
-  ↓PullMyData [ngx.components.UIDynamicAction-1797793071351]: 
-    beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
-    comment: Continuous two-way sync of the CRM documents of the authenticated user.
-    ↓GoHome [ngx.components.UIDynamicAction-1797793072059]: 
-      beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.Overview"}'
+  ↓GoHome [ngx.components.UIDynamicAction-1797793072059]: 
+    beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.Overview"}'
+    comment: 'Opens the overview at once: the first sync goes on there, with its progress bar, instead of holding the sign-in page until the end of the copy.'
+    ↓InvokeStartSync [ngx.components.UIDynamicInvoke-1798178636130]: 
+      beanData: '{"ionBean":"InvokeAction"}'
+      comment: Does nothing when the header of the overview has already started the sync.
+      stack: CrmHub.Application.NgxApp.StartSync

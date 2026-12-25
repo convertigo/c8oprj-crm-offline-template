@@ -59,6 +59,7 @@ componentScriptContent:
         /*Begin_c8o_AppFunction*/
         	/*End_c8o_AppFunction*/
         '
+isPWA: true
 splitPaneLayout: '''lg'''
 tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Menu [ngx.components.UIDynamicMenu-1500890597895]: 🗏 mobileMenus/Menu.yaml
@@ -3774,6 +3775,33 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               resolve();
             } catch (e) { reject(e); }'
     comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. No data is stored here.'
+  ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
+    actionValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+          →: |
+            'try {
+              const translate = (page as any).translate;
+              const jobs = [''fr'', ''en'', ''es'', ''it''].map(async function (lang) {
+                const key = ''crm-texts-'' + lang;
+                try {
+                  const answer = await fetch(''assets/i18n/'' + lang + ''.json'');
+                  if (!answer.ok) throw new Error(''HTTP '' + answer.status);
+                  const text = await answer.text();
+                  JSON.parse(text);
+                  if (window.localStorage.getItem(key) !== text) window.localStorage.setItem(key, text);
+                } catch (e) {
+                  const saved = window.localStorage.getItem(key);
+                  if (saved && translate) translate.setTranslation(lang, JSON.parse(saved));
+                }
+              });
+              Promise.all(jobs).then(function () {
+                page.tick();
+                resolve();
+              }).catch(reject);
+            } catch (e) { reject(e); }'
+    comment: 'Keeps a copy of the four dictionaries on the device. The service worker does not store assets/i18n: when a dictionary cannot be read (no network), the saved copy is given to the translation service.'
 ↓OnNetworkReachable [ngx.components.UIAppEvent-1797797579447]: 
   appEvent: onNetworkReachable
   comment: 'Network reachable: mark the app online and start the sync if needed.'
