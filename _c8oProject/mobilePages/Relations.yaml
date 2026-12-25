@@ -76,6 +76,31 @@ title: Relations
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnNew [ngx.components.UIDynamicElement-1798210842779]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:primary",
+           "IonFill": "plain:solid"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798210842780]: 
+          i18n: true
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Nouvelle relation
+        ↓OnClick [ngx.components.UIControlEvent-1798210842781]: 
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798210842782]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:editRelationId",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓OpenForm [ngx.components.UIDynamicAction-1798210842783]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/relation-form"}'
   ↓Filters [ngx.components.UIDynamicElement-1797939397587]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -159,7 +184,7 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Objet source''),valueGetter:''data.value.fromName || data.value.fromId || \''\'''',sort:''asc'',minWidth:230},{headerName:translate.instant(''Relation''),valueGetter:''colDef.refData[data.value.label] || data.value.label || \''\'''',refData:{''deal_contact'':translate.instant(''Contact associé''),''deal_primary_company'':translate.instant(''Entreprise principale'')},valueFormatter:''value'',minWidth:170},{headerName:translate.instant(''Type cible''),field:''value.toType'',minWidth:120},{headerName:translate.instant(''Cible''),valueGetter:''data.value.toName || data.value.toId || \''\'''',minWidth:200},{headerName:translate.instant(''Principale''),valueGetter:''data.value.isPrimary ? colDef.refData.yes : \''\'''',refData:{''yes'':translate.instant(''Oui'')},valueFormatter:''value'',minWidth:110}]'
+            - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Objet source''),valueGetter:''data.value.fromName || data.value.fromId || \''\'''',sort:''asc'',minWidth:230},{headerName:translate.instant(''Relation''),valueGetter:''colDef.refData[data.value.label] || data.value.label || \''\'''',refData:{''deal_contact'':translate.instant(''Contact associé''),''deal_primary_company'':translate.instant(''Entreprise principale''),''deal_company'':translate.instant(''Entreprise associée'')},valueFormatter:''value'',minWidth:170},{headerName:translate.instant(''Type cible''),valueGetter:''colDef.refData[data.value.toType] || data.value.toType || \''\'''',refData:{''contact'':translate.instant(''Contact''),''company'':translate.instant(''Entreprise'')},valueFormatter:''value'',minWidth:120},{headerName:translate.instant(''Cible''),valueGetter:''data.value.toName || data.value.toId || \''\'''',minWidth:200},{headerName:translate.instant(''Principale''),valueGetter:''data.value.isPrimary ? colDef.refData.yes : \''\'''',refData:{''yes'':translate.instant(''Oui'')},valueFormatter:''value'',minWidth:110}]'
       ↓rowData [ngx.components.UIUseVariable-1797874122013]: 
         varValue: 
           - xmlizable: 
@@ -200,6 +225,20 @@ title: Relations
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
+      ↓SelectRow [ngx.components.UIControlEvent-1798210843946]: 
+        attrName: (RowClicked)
+        comment: Opens the clicked record in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UIDynamicAction-1798210843947]: 
+          beanData: |
+            '{
+             "ionBean": "SetGlobalAction",
+             "Property": "plain:editRelationId",
+             "Value": "script:event?.data?.id || ''''"
+            }'
+          comment: Record to edit.
+          ↓GoForm [ngx.components.UIDynamicAction-1798210843948]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/relation-form"}'
     ↓Pager [ngx.components.UIUseShared-1798125025299]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager
@@ -217,7 +256,7 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20)?.length || 0","custom":"","useCustom":false}}
       ↓total [ngx.components.UIUseVariable-1798125027059]: 
         varValue: 
           - xmlizable: 
@@ -228,6 +267,11 @@ title: Relations
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓more [ngx.components.UIUseVariable-1798211369402]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows?.length","prefix":"(","suffix":" || 0) > (this.local?.pager?.pageSize || 20)","custom":"","useCustom":false}}
       ↓OnPageChange [ngx.components.UIControlEvent-1798125027063]: 
         attrName: (PageChange)
         comment: Reads the page asked by the pager.

@@ -1,0 +1,660 @@
+comment: 'Create, edit or delete one relation between an opportunity and a contact of its company, or another company. Same model as TicketForm. The deal keeps a copy of its relations: OnRelationChanged of the application updates it.'
+icon: create
+inAutoMenu: false
+segment: relation-form
+title: Relation
+↓UseAppHeader [ngx.components.UIUseShared-1798210841080]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798210841081]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: 'script:(local?.relation?.editing ? translate.instant(''Modifier la relation'') : translate.instant(''Nouvelle relation''))'
+↓Content [ngx.components.UIDynamicElement-1798210841082]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798210841083]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798210841084]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798210841085]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798210841086]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798210841087]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798210841088]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798210841089]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798210841090]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:(local?.relation?.editing ? translate.instant(''Modifier la relation'') : translate.instant(''Nouvelle relation''))'
+  ↓IfLoaded [ngx.components.UIControlDirective-1798210841091]: 
+    comment: The form edits local.relation, set when the page opens.
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!!local?.relation
+    ↓RelationForm [ngx.components.UIForm-1798210841092]: 
+      identifier: relationForm
+      ↓FormGrid [ngx.components.UIDynamicElement-1798210841093]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓FiCompany [ngx.components.UIDynamicElement-1798211326348]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798211326350]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelCompany [ngx.components.UIDynamicElement-1798211326352]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:__companyId",
+               "Disabled": "script:!!local?.relation?.editing",
+               "DoubleBinding": "script:local?.relation?.companyId",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:(''Entreprise de l’opportunité'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓OnCompanyChange [ngx.components.UIControlEvent-1798211326354]: 
+              attrName: (ionChange)
+              eventName: ionChange
+              ↓ClearChoices [ngx.components.UIDynamicAction-1798211327106]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:relation",
+                   "Value": "script:{...page.local.relation, fromId: '''', contactId: ''''}"
+                  }'
+                comment: The former choices do not belong to the new company.
+                ↓LoadDeals [ngx.components.UIDynamicAction-1798211327874]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:RelationFormDeals",
+                     "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+                     "__live": "plain:RelationFormDeals",
+                     "startkey": "script:[page.local?.relation?.companyId || '''']",
+                     "endkey": "script:[page.local?.relation?.companyId || '''', {}]"
+                    }'
+                  comment: Opportunities of the company, live.
+                ↓LoadContacts [ngx.components.UIDynamicAction-1798211327876]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:RelationFormContacts",
+                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                     "__live": "plain:RelationFormContacts",
+                     "startkey": "script:[page.local?.relation?.companyId || '''']",
+                     "endkey": "script:[page.local?.relation?.companyId || '''', {}]"
+                    }'
+                  comment: Contacts of the company, live.
+            ↓CompanyLoop [ngx.components.UIControlDirective-1798211327878]: 
+              comment: Control names starting with __ are not written in the document.
+              directiveItemName: co
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"RelationFormCompanies"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+              ↓CompanyOption [ngx.components.UIDynamicElement-1798211329592]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:co.id"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798211329594]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:co?.value?.name || ''
+        ↓FiDeal [ngx.components.UIDynamicElement-1798211331308]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798211331310]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelDeal [ngx.components.UIDynamicElement-1798211331312]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:fromId",
+               "Disabled": "script:!!local?.relation?.editing || !local?.relation?.companyId",
+               "DoubleBinding": "script:local?.relation?.fromId",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:(''Opportunité'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate",
+               "SelectedText": "script:local?.relation?.editing ? (local?.relation?.fromName || '''') : ''''"
+              }'
+            tagName: ion-select
+            ↓DealLoop [ngx.components.UIControlDirective-1798211331314]: 
+              directiveItemName: dl
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_by_company","verb":"view","marker":"RelationFormDeals"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+              ↓DealOption [ngx.components.UIDynamicElement-1798211333028]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:dl.id"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798211333030]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:dl?.value?.name || ''
+        ↓FiToType [ngx.components.UIDynamicElement-1798211334744]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798211334746]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelToType [ngx.components.UIDynamicElement-1798211334748]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:toType",
+               "Disabled": "script:!!local?.relation?.locked",
+               "DoubleBinding": "script:local?.relation?.toType",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:(''Type cible'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓ContactType [ngx.components.UIDynamicElement-1798211334750]: 
+              beanData: '{"ionBean":"SelectOption","Value":"plain:contact"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1798211334752]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Contact')
+            ↓CompanyType [ngx.components.UIDynamicElement-1798211334754]: 
+              beanData: '{"ionBean":"SelectOption","Value":"plain:company"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1798211334756]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Entreprise')
+        ↓IfContact [ngx.components.UIControlDirective-1798211336470]: 
+          comment: Contacts of the company of the opportunity.
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:local?.relation?.toType === 'contact'
+          ↓FiContact [ngx.components.UIDynamicElement-1798211338184]: 
+            beanData: '{"ionBean":"FormItem"}'
+            tagName: ion-item
+            ↓Class [ngx.components.UIAttribute-1798211338186]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-form-field
+            ↓SelContact [ngx.components.UIDynamicElement-1798211338188]: 
+              beanData: |
+                '{
+                 "ionBean": "Select",
+                 "ControlName": "plain:__contactId",
+                 "Disabled": "script:!local?.relation?.companyId",
+                 "DoubleBinding": "script:local?.relation?.contactId",
+                 "CancelText": "script:''Annuler'' | translate",
+                 "OkText": "script:''OK'' | translate",
+                 "Label": "script:(''Contact'' | translate) + '' *''",
+                 "LabelPlacement": "plain:stacked",
+                 "Placeholder": "script:''Sélectionner'' | translate"
+                }'
+              tagName: ion-select
+              ↓ContactLoop [ngx.components.UIControlDirective-1798211338190]: 
+                directiveItemName: ct
+                directiveSource: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"RelationFormContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+                ↓ContactOption [ngx.components.UIDynamicElement-1798211338192]: 
+                  beanData: '{"ionBean":"SelectOption","Value":"script:ct.id"}'
+                  tagName: ion-select-option
+                  ↓Text [ngx.components.UIText-1798211338194]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:ct?.value?.name || ''
+        ↓IfCompany [ngx.components.UIControlDirective-1798211339908]: 
+          comment: 'Another company of the opportunity: partner, end customer.'
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:local?.relation?.toType === 'company'
+          ↓FiLinkedCompany [ngx.components.UIDynamicElement-1798211341622]: 
+            beanData: '{"ionBean":"FormItem"}'
+            tagName: ion-item
+            ↓Class [ngx.components.UIAttribute-1798211341624]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-form-field
+            ↓SelLinkedCompany [ngx.components.UIDynamicElement-1798211341626]: 
+              beanData: |
+                '{
+                 "ionBean": "Select",
+                 "ControlName": "plain:__linkedCompanyId",
+                 "Disabled": "script:!!local?.relation?.locked",
+                 "DoubleBinding": "script:local?.relation?.linkedCompanyId",
+                 "CancelText": "script:''Annuler'' | translate",
+                 "OkText": "script:''OK'' | translate",
+                 "Label": "script:(''Entreprise associée'' | translate) + '' *''",
+                 "LabelPlacement": "plain:stacked",
+                 "Placeholder": "script:''Sélectionner'' | translate"
+                }'
+              tagName: ion-select
+              ↓LinkedLoop [ngx.components.UIControlDirective-1798211341628]: 
+                directiveItemName: lc
+                directiveSource: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"RelationFormCompanies"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+                ↓LinkedOption [ngx.components.UIDynamicElement-1798211341630]: 
+                  beanData: '{"ionBean":"SelectOption","Value":"script:lc.id"}'
+                  tagName: ion-select-option
+                  ↓Text [ngx.components.UIText-1798211341632]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:lc?.value?.name || ''
+        ↓Class [ngx.components.UIAttribute-1798210841097]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form
+        ↓ErrorMsg [ngx.components.UIDynamicElement-1798210841137]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798210841138]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-error
+          ↓Text [ngx.components.UIText-1798210841139]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:local?.relation?.error ?? ''
+        ↓FormActions [ngx.components.UIDynamicElement-1798210841140]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798210841141]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-actions
+          ↓IfEditing [ngx.components.UIControlDirective-1798210841142]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:!!local?.relation?.editing && !local?.relation?.locked
+            ↓BtnDelete [ngx.components.UIDynamicElement-1798210841143]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:danger",
+                 "IonFill": "plain:outline"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798210841144]: 
+                i18n: true
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Supprimer
+              ↓OnClick [ngx.components.UIControlEvent-1798210841145]: 
+                ↓DeleteRelation [ngx.components.UIDynamicInvoke-1798211342440]: 
+                  beanData: '{"ionBean":"InvokeAction"}'
+                  comment: Asks, then moves the relation to the trash.
+                  stack: CrmHub.Application.NgxApp.DeleteRecord
+                  ↓recordId [ngx.components.UIControlVariable-1798211343208]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation._id
+                  ↓question [ngx.components.UIControlVariable-1798211343210]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.translate.instant('Supprimer cette relation ?')
+                  ↓details [ngx.components.UIControlVariable-1798211343212]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation.fromName + ' – ' + this.local.relation.toName
+                  ↓backUrl [ngx.components.UIControlVariable-1798211343214]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:/relations
+          ↓BtnCancel [ngx.components.UIDynamicElement-1798210841151]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "IonColor": "plain:medium",
+               "IonFill": "plain:outline"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798210841152]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Annuler
+            ↓OnClick [ngx.components.UIControlEvent-1798210841153]: 
+              ↓Back [ngx.components.UIDynamicAction-1798210841154]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/relations"}'
+          ↓BtnSave [ngx.components.UIDynamicElement-1798210841155]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "ButtonFormType": "plain:submit",
+               "Disabled": "script:!!local?.relation?.locked",
+               "IonColor": "plain:primary",
+               "IonFill": "plain:solid"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798210841156]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Enregistrer
+      ↓OnSubmit [ngx.components.UIControlEvent-1798211347434]: 
+        attrName: (ngSubmit)
+        comment: Saves the form with Post Data, without code.
+        eventName: onSubmit
+        ↓OnSaveError [ngx.components.UIActionErrorEvent-1798211349754]: 
+          ↓TellSaveFailed [ngx.components.UIDynamicAction-1798211350474]: 
+            beanData: |
+              '{
+               "ionBean": "ToastAction",
+               "IonColor": "plain:danger",
+               "message": "script:page.translate.instant(''Enregistrement impossible.'')"
+              }'
+          ↓AllowRetry [ngx.components.UIDynamicAction-1798211350476]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:relation",
+               "Value": "script:{...page.local.relation, saving: false}"
+              }'
+            comment: The form stays open.
+        ↓IfMissing [ngx.components.UIDynamicAction-1798211348186]: 
+          beanData: '{"ionBean":"IfAction","condition":"script:page.local.relation.locked || !page.local.relation.fromId || !(page.local.relation.toType === ''contact'' ? page.local.relation.contactId : page.local.relation.linkedCompanyId) || (page.local.relation.toType === ''company'' && !page.local.relation.locked && page.local.relation.linkedCompanyId === page.local.relation.companyId)"}'
+          ↓TellMissing [ngx.components.UIDynamicAction-1798211348954]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:relation",
+               "Value": "script:{...page.local.relation, error: page.translate.instant(page.local.relation.locked ? ''L’entreprise principale se change dans la fiche de l’opportunité.'' : (page.local.relation.toType === ''company'' && !page.local.relation.locked && page.local.relation.linkedCompanyId === page.local.relation.companyId) ? ''Cette entreprise est déjà l’entreprise principale de l’opportunité.'' : ''Opportunité et élément lié sont obligatoires.'')}"
+              }'
+            comment: Message shown above the buttons.
+        ↓IfComplete [ngx.components.UIDynamicAction-1798211348956]: 
+          beanData: '{"ionBean":"IfAction","condition":"script:!page.local.relation.saving && !(page.local.relation.locked || !page.local.relation.fromId || !(page.local.relation.toType === ''contact'' ? page.local.relation.contactId : page.local.relation.linkedCompanyId) || (page.local.relation.toType === ''company'' && !page.local.relation.locked && page.local.relation.linkedCompanyId === page.local.relation.companyId))"}'
+          ↓MarkSaving [ngx.components.UIDynamicAction-1798211348958]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:relation",
+               "Value": "script:{...page.local.relation, saving: true, error: '''', toId: (page.local.relation.toType === ''contact'' ? page.local.relation.contactId : page.local.relation.linkedCompanyId)}"
+              }'
+            comment: A second click is ignored.
+            ↓CheckDuplicate [ngx.components.UIDynamicAction-1798211348960]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
+                 "startkey": "script:[''deal'', page.local.relation.fromId]",
+                 "endkey": "script:[''deal'', page.local.relation.fromId]"
+                }'
+              comment: Other relations of the same opportunity.
+              ↓IfDuplicate [ngx.components.UIDynamicAction-1798211348962]: 
+                beanData: '{"ionBean":"IfAction","condition":"script:parent.out?.rows?.some((r: any) => r.id !== page.local.relation._id && r.value.toId === page.local.relation.toId)"}'
+                ↓TellDuplicate [ngx.components.UIDynamicAction-1798211348964]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:relation",
+                     "Value": "script:{...page.local.relation, saving: false, error: page.translate.instant(''Cette relation existe déjà.'')}"
+                    }'
+                  comment: Message shown above the buttons.
+              ↓IfUnique [ngx.components.UIDynamicAction-1798211348966]: 
+                beanData: '{"ionBean":"IfAction","condition":"script:!parent.out?.rows?.some((r: any) => r.id !== page.local.relation._id && r.value.toId === page.local.relation.toId)"}'
+                ↓SaveRecord [ngx.components.UIDynamicAction-1798211348968]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncPostAction",
+                     "requestable": "plain:CrmHub.crm",
+                     "noLoading": "plain:true",
+                     "_id": "script:page.local.relation._id",
+                     "_use_policy": "plain:merge"
+                    }'
+                  comment: Local write, sent by the sync. Post Data writes every field of the form by its control name; the variables add the fields that are not typed.
+                  ↓fromType [ngx.components.UIControlVariable-1798211348970]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:deal
+                  ↓fromId [ngx.components.UIControlVariable-1798211348972]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation.fromId
+                  ↓fromName [ngx.components.UIControlVariable-1798211348974]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:this.listen([''fs://crm.view#RelationFormDeals''])?.rows?.find((r: any) => r.id === this.local.relation.fromId)?.value?.name || this.local.relation.fromName || '''''
+                  ↓toType [ngx.components.UIControlVariable-1798211348976]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation.toType
+                  ↓toId [ngx.components.UIControlVariable-1798211348978]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation.toId
+                  ↓toName [ngx.components.UIControlVariable-1798211348980]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:this.listen([''fs://crm.view#'' + (this.local.relation.toType === ''contact'' ? ''RelationFormContacts'' : ''RelationFormCompanies'')])?.rows?.find((r: any) => r.id === this.local.relation.toId)?.value?.name || this.local.relation.toName || '''''
+                  ↓label [ngx.components.UIControlVariable-1798211348982]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:this.local.relation.toType === ''contact'' ? ''deal_contact'' : ''deal_company'''
+                  ↓isPrimary [ngx.components.UIControlVariable-1798211348984]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:this.local.relation.toType === ''contact'' && !stack[''CheckDuplicate''].out?.rows?.some((r: any) => r.id !== this.local.relation._id && r.value.toType === ''contact'' && r.value.isPrimary)'
+                  ↓type [ngx.components.UIControlVariable-1798211348986]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:association
+                  ↓ownerId [ngx.components.UIControlVariable-1798211348988]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation.ownerId || this.router.sharedObject?.user
+                  ↓createdAt [ngx.components.UIControlVariable-1798211348990]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.relation.createdAt || new Date().toISOString()
+                  ↓updatedAt [ngx.components.UIControlVariable-1798211348992]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:new Date().toISOString()
+                  ↓deleted [ngx.components.UIControlVariable-1798211348994]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:false
+                  ↓schemaVersion [ngx.components.UIControlVariable-1798211348996]: 
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:1
+                  ↓GoBack [ngx.components.UIDynamicAction-1798211348998]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/relations"}'
+                  ↓TellSaved [ngx.components.UIDynamicAction-1798211349000]: 
+                    beanData: |
+                      '{
+                       "ionBean": "ToastAction",
+                       "IonColor": "plain:success",
+                       "message": "script:page.translate.instant(''Relation enregistrée.'')"
+                      }'
+                  ↓PublishChanged [ngx.components.UIDynamicAction-1798211349002]: 
+                    beanData: |
+                      '{
+                       "ionBean": "PublishEventAction",
+                       "topic": "plain:relationChanged",
+                       "data": "script:{id: page.local.relation._id}"
+                      }'
+                    comment: 'Handled by OnRelationChanged of the application: updates the copy kept in the opportunity.'
+↓RelationFormStyle [ngx.components.UIStyle-1798210841178]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 880px; padding: 16px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-form-field { min-width: 0; }
+          .app-form-wide { grid-column: 1 / -1; }
+          .app-form-error { grid-column: 1 / -1; color: var(--ion-color-danger, #d63f3f); font-weight: 600; }
+          .app-form-error:empty { display: none; }
+          .app-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+          @media (max-width: 767px) { .app-form { grid-template-columns: 1fr; } .app-form-wide { grid-column: auto; } }'
+↓OnEnter [ngx.components.UIPageEvent-1798210841179]: 
+  comment: Prepares the form and loads its lists.
+  ↓LoadCompanies [ngx.components.UIDynamicAction-1798211344134]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:RelationFormCompanies",
+       "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+       "__live": "plain:RelationFormCompanies"
+      }'
+    comment: Companies of the selects, live.
+  ↓NewRecord [ngx.components.UIDynamicAction-1798211344886]: 
+    beanData: |
+      '{
+       "ionBean": "SetLocalAction",
+       "Property": "plain:relation",
+       "Value": "script:{_id: page.router.sharedObject?.editRelationId || ''association:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editRelationId, companyId: '''', fromId: '''', toType: ''contact'', contactId: '''', linkedCompanyId: ''''}"
+      }'
+    comment: 'Default values. The _id is fixed here: saving twice writes the same document.'
+    ↓IfEditing [ngx.components.UIDynamicAction-1798211345654]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:page.local.relation.editing"}'
+      ↓ReadRelation [ngx.components.UIDynamicAction-1798211345656]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncGetAction",
+           "requestable": "plain:CrmHub.crm",
+           "noLoading": "plain:true",
+           "marker": "plain:RelationFormDoc",
+           "_id": "script:page.local.relation._id"
+          }'
+        comment: The record to edit.
+        ↓ReadDeal [ngx.components.UIDynamicAction-1798211345658]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncGetAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "marker": "plain:RelationFormDeal",
+             "_id": "script:parent.out.fromId"
+            }'
+          comment: Gives the company of the opportunity.
+          ↓FillForm [ngx.components.UIDynamicAction-1798211345660]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:relation",
+               "Value": "script:((r: any) => ({...r, editing: true, companyId: parent.out.companyId, contactId: r.toType === ''contact'' ? r.toId : '''', linkedCompanyId: r.toType === ''company'' ? r.toId : '''', locked: r.label === ''deal_primary_company'', error: r.label === ''deal_primary_company'' ? page.translate.instant(''L’entreprise principale se change dans la fiche de l’opportunité.'') : ''''}))(stack[''ReadRelation''].out)"
+              }'
+            comment: The form shows the fields of the document. The primary company of a deal is read only here.
+            ↓LoadDeals [ngx.components.UIDynamicAction-1798211345662]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "marker": "plain:RelationFormDeals",
+                 "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+                 "__live": "plain:RelationFormDeals",
+                 "startkey": "script:[page.local?.relation?.companyId || '''']",
+                 "endkey": "script:[page.local?.relation?.companyId || '''', {}]"
+                }'
+              comment: Opportunities of the company, live.
+            ↓LoadContacts [ngx.components.UIDynamicAction-1798211345664]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "marker": "plain:RelationFormContacts",
+                 "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                 "__live": "plain:RelationFormContacts",
+                 "startkey": "script:[page.local?.relation?.companyId || '''']",
+                 "endkey": "script:[page.local?.relation?.companyId || '''', {}]"
+                }'
+              comment: Contacts of the company, live.

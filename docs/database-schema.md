@@ -95,11 +95,17 @@ Stages:
 | `associations[]` | `{ toType, toId, toName, label, isPrimary }` (embedded copy of the `association` documents) |
 | `primaryCompanyId` | Primary company |
 
+The opportunity form (`/deal-form`) writes these fields:
+- `stageLabel`, `probability` and `status` follow the stage chosen in `pipeline:sales`;
+- `amount` is typed when there is no line; with lines it is `linesTotal`, the sum of quantity × unit price less the discount in percent;
+- `productName`, `sku` and `unitPrice` are a **snapshot** taken when the product is chosen: a later change in the catalogue does not alter existing deals;
+- `associations[]` is computed from the company and the contacts, then copied to the `association` documents (see below).
+
 ### `activity` (3 000 documents)
 | Field | Description |
 |---|---|
 | `activityType` | `call`, `email`, `meeting`, `task`, `note` |
-| `subject` | "<Type> - <Contact>" |
+| `subject` | Title typed in the form, or "<Type> - <Contact>" when it is left empty |
 | `notes` | Free text |
 | `status`, `completed` | `open`/`done`; boolean |
 | `priority` | `low`, `normal`, `high`, `urgent` |
@@ -117,7 +123,13 @@ Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo
 `subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`, `description` (optional, typed in the ticket form). `status` and `closedAt` follow the stage chosen in the form.
 
 ### `association` (2 350 documents)
-Typed link between objects: `fromType` (`deal`), `fromId`, `fromName`, `toType` (`contact` or `company`), `toId`, `toName`, `label` (`deal_contact`, `deal_primary_company`), `isPrimary`.
+Typed link between objects: `fromType` (`deal`), `fromId`, `fromName`, `toType` (`contact` or `company`), `toId`, `toName`, `label` (`deal_contact`, `deal_primary_company`, `deal_company`), `isPrimary`. `deal_company` is an additional company, never the primary one.
+
+The same links exist in `deal.associations[]`. Two application events keep both sides equal:
+- `dealSaved` (opportunity form) → `NgxApp.OnDealSaved` writes one document per link, with the id `association:<deal id without prefix>-<company or contact id>`, and moves to the trash those no longer chosen;
+- `relationChanged` (relation form, deletion, restoration) → `NgxApp.OnRelationChanged` updates `associations[]` and `contactIds[]` of the deal.
+
+The primary company is changed only in the opportunity form. A former primary company restored from the trash comes back as `deal_company`.
 
 ## 3. Relations
 
@@ -199,7 +211,7 @@ so their key date is their `createdAt`.
 | `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
 | `list_rows` | `['trash', deletedAt]` | `null`, read with `include_docs` — reduce `_count` | Trash page (deleted documents of every type) |
 | `search_fields` | `[type, text]` — each field in lower case, from every one of its words to its end (single words for `notes`) | `null`, read with `include_docs` | Every paged table during a search (`startkey` = text, `endkey` = text + `\ufff0`) |
-| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company and contact forms: number of linked records before a deletion (`group_level=3`), copy of a new name |
+| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company, contact, product and opportunity forms: number of linked records before a deletion (`group_level=3`); copy of a new name |
 
 ### Catalogue and relations
 | View | Key | Value | Used by |
@@ -212,6 +224,7 @@ so their key date is their `createdAt`.
 - **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
 - **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. The company and contact forms publish the event `recordRenamed` when a name changes; `NgxApp.OnRecordRenamed` reads `linked_records` and copies the new name. Names written in free text (activity subjects, deal names) are history and stay as they were.
+- **Writing with `merge`**: Post Data merges arrays item by item, so a shorter array keeps its old end. A variable `_use_merge_<field>` = `override` replaces the array (used for `lines`, `contactIds` and `associations`). Every control of a submitted form is written under its name, except names that start with `__` (used for controls that are not fields of the document).
 - **Pipeline value**: the `deals_all_*` views aggregate every stage, including `won` and `lost`; the "Pipeline" KPI therefore includes them.
 - **View without data**: `line_items_by_deal` reads documents of type `line_item`, which do not exist; quote lines are embedded in `deal.lines[]`. Either remove the view or write `line_item` documents.
 - **Reset**: `init_crm` with `reset: true` (and `allowDataReset` on the MCP side) empties the database before seeding it again; without `reset`, the documents that have the id of a CSV line are overwritten (changes made to them are lost) and the others are kept.

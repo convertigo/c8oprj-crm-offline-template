@@ -259,7 +259,7 @@ title: Contacts
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"ContactRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"ContactRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20)?.length || 0","custom":"","useCustom":false}}
       ↓total [ngx.components.UIUseVariable-1798189460398]: 
         varValue: 
           - xmlizable: 
@@ -270,6 +270,11 @@ title: Contacts
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓more [ngx.components.UIUseVariable-1798211365878]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"ContactRows"}],"path":"?.rows?.length","prefix":"(","suffix":" || 0) > (this.local?.pager?.pageSize || 20)","custom":"","useCustom":false}}
       ↓OnPageChange [ngx.components.UIControlEvent-1798189460400]: 
         attrName: (PageChange)
         comment: Reads the page asked by the pager.

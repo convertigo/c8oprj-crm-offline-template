@@ -97,7 +97,7 @@ title: Corbeille
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:translate.instant('Type'),valueGetter:'colDef.refData[data.value.type] || data.value.type',refData:{'company':translate.instant('Entreprise'),'contact':translate.instant('Contact'),'deal':translate.instant('Transaction'),'activity':translate.instant('Activité'),'ticket':translate.instant('Ticket'),'product':translate.instant('Produit'),'association':translate.instant('Relation')},valueFormatter:'value',minWidth:110,maxWidth:160},{headerName:translate.instant('Élément'),valueGetter:'data.value.subject || data.value.name || data.value.fullName || data.value.fromName || data.id',minWidth:220},{headerName:translate.instant('Entreprise'),valueGetter:'data.value.companyName || \'\'',minWidth:160},{headerName:translate.instant('Supprimé le'),valueGetter:'data.value.deletedAt || data.value.updatedAt || \'\'',valueFormatter:'value.substring(0, 10)',sort:'desc',minWidth:120,maxWidth:170}]
+            - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Type''),valueGetter:''colDef.refData[data.value.type] || data.value.type'',refData:{''company'':translate.instant(''Entreprise''),''contact'':translate.instant(''Contact''),''deal'':translate.instant(''Transaction''),''activity'':translate.instant(''Activité''),''ticket'':translate.instant(''Ticket''),''product'':translate.instant(''Produit''),''association'':translate.instant(''Relation'')},valueFormatter:''value'',minWidth:110,maxWidth:160},{headerName:translate.instant(''Élément''),valueGetter:''data.value.subject || data.value.name || data.value.fullName || (data.value.fromName ? data.value.fromName + \'' – \'' + data.value.toName : data.id)'',minWidth:220},{headerName:translate.instant(''Entreprise''),valueGetter:''data.value.companyName || \''\'''',minWidth:160},{headerName:translate.instant(''Supprimé le''),valueGetter:''data.value.deletedAt || data.value.updatedAt || \''\'''',valueFormatter:''value.substring(0, 10)'',sort:''desc'',minWidth:120,maxWidth:170}]'
       ↓rowData [ngx.components.UIUseVariable-1798186360432]: 
         varValue: 
           - xmlizable: 
@@ -160,7 +160,7 @@ title: Corbeille
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: script:event?.data?.value?.subject || event?.data?.value?.name || event?.data?.value?.fullName || event?.data?.value?.fromName || ''
+                - MobileSmartSourceType: 'script:((r: any) => r?.subject || r?.name || r?.fullName || (r?.fromName ? r.fromName + '' – '' + r.toName : ''''))(event?.data?.value)'
     ↓Pager [ngx.components.UIUseShared-1798186360440]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager

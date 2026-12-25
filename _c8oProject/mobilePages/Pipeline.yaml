@@ -101,6 +101,40 @@ title: Pipeline commercial
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:Pipeline commercial
+    ↓HeaderActions [ngx.components.UIDynamicElement-1798210843115]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798210843116]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnNew [ngx.components.UIDynamicElement-1798210843117]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:primary",
+           "IonFill": "plain:solid"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798210843118]: 
+          i18n: true
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Nouvelle opportunité
+        ↓OnClick [ngx.components.UIControlEvent-1798210843119]: 
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798210843120]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:editDealId",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓OpenForm [ngx.components.UIDynamicAction-1798210843121]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/deal-form"}'
   ↓Kpis [ngx.components.UIDynamicElement-1797838439878]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -529,7 +563,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Opportunité''),field:''value.name'',minWidth:200},{headerName:translate.instant(''Étape''),valueGetter:''colDef.refData[data.value.stageId] || data.value.stageId || \''\'''',refData:{''stage:new'':translate.instant(''Nouveau''),''stage:qualified'':translate.instant(''Qualifié''),''stage:proposal'':translate.instant(''Proposition''),''stage:negotiation'':translate.instant(''Négociation''),''stage:won'':translate.instant(''Gagné''),''stage:lost'':translate.instant(''Perdu'')},valueFormatter:''value'',minWidth:110},{headerName:translate.instant(''Devis''),valueGetter:''(data.value.lines || []).length ? (Number(data.value.linesTotal != null ? data.value.linesTotal : data.value.amount) || 0) : null'',valueFormatter:''value == null ? \''—\'' : value.toLocaleString(\''fr-FR\'') + \'' €\'''',minWidth:120},{headerName:translate.instant(''Lignes''),valueGetter:''(data.value.lines || []).length'',valueFormatter:''value ? value + \'' \'' + (value > 1 ? colDef.cellRendererParams.many : colDef.cellRendererParams.one) : \''—\'''',minWidth:100,cellRendererParams:{one:translate.instant(''ligne''),many:translate.instant(''lignes'')}},{headerName:translate.instant(''Contacts''),valueGetter:''(data.value.associations || []).filter(a => a.toType == \''contact\'').map(a => a.toName || a.toId).join(\'', \'') || \''—\'''',minWidth:190},{headerName:translate.instant(''Entreprise''),valueGetter:''((data.value.associations || []).filter(a => a.toType == \''company\'' && a.isPrimary).pop() || {}).toName || data.value.companyName || \''—\'''',minWidth:150},{headerName:translate.instant(''Date de clôture''),field:''value.closeDate'',sort:''desc'',minWidth:120}]'
+                - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Opportunité''),field:''value.name'',minWidth:200},{headerName:translate.instant(''Étape''),valueGetter:''colDef.refData[data.value.stageId] || data.value.stageId || \''\'''',refData:{''stage:new'':translate.instant(''Nouveau''),''stage:qualified'':translate.instant(''Qualifié''),''stage:proposal'':translate.instant(''Proposition''),''stage:negotiation'':translate.instant(''Négociation''),''stage:won'':translate.instant(''Gagné''),''stage:lost'':translate.instant(''Perdu'')},valueFormatter:''value'',minWidth:110},{headerName:translate.instant(''Montant''),valueGetter:''Number(data.value.amount) || 0'',valueFormatter:''value == null ? \''—\'' : value.toLocaleString(\''fr-FR\'') + \'' €\'''',minWidth:120},{headerName:translate.instant(''Lignes''),valueGetter:''(data.value.lines || []).length'',valueFormatter:''value ? value + \'' \'' + (value > 1 ? colDef.cellRendererParams.many : colDef.cellRendererParams.one) : \''—\'''',minWidth:100,cellRendererParams:{one:translate.instant(''ligne''),many:translate.instant(''lignes'')}},{headerName:translate.instant(''Contacts''),valueGetter:''(data.value.associations || []).filter(a => a.toType == \''contact\'').map(a => a.toName || a.toId).join(\'', \'') || \''—\'''',minWidth:190},{headerName:translate.instant(''Entreprise''),valueGetter:''((data.value.associations || []).filter(a => a.toType == \''company\'' && a.isPrimary).pop() || {}).toName || data.value.companyName || \''—\'''',minWidth:150},{headerName:translate.instant(''Date de clôture''),field:''value.closeDate'',sort:''desc'',minWidth:120}]'
           ↓rowData [ngx.components.UIUseVariable-1797838460052]: 
             varValue: 
               - xmlizable: 
@@ -570,6 +604,20 @@ title: Pipeline commercial
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: plain:false
+          ↓SelectRow [ngx.components.UIControlEvent-1798210844247]: 
+            attrName: (RowClicked)
+            comment: Opens the clicked record in the form.
+            eventName: RowClicked
+            ↓StoreEditId [ngx.components.UIDynamicAction-1798210844248]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:editDealId",
+                 "Value": "script:event?.data?.id || ''''"
+                }'
+              comment: Record to edit.
+              ↓GoForm [ngx.components.UIDynamicAction-1798210844249]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/deal-form"}'
         ↓Pager [ngx.components.UIUseShared-1798125010659]: 
           comment: Page buttons and page size of the grid.
           sharedcomponent: CrmHub.Application.NgxApp.GridPager
@@ -587,7 +635,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20)?.length || 0","custom":"","useCustom":false}}
           ↓total [ngx.components.UIUseVariable-1798125012419]: 
             varValue: 
               - xmlizable: 
@@ -598,6 +646,11 @@ title: Pipeline commercial
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: script:!!this.local?.textFilter
+          ↓more [ngx.components.UIUseVariable-1798211367640]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows?.length","prefix":"(","suffix":" || 0) > (this.local?.pager?.pageSize || 20)","custom":"","useCustom":false}}
           ↓OnPageChange [ngx.components.UIControlEvent-1798125012423]: 
             attrName: (PageChange)
             comment: Reads the page asked by the pager.

@@ -59,3 +59,11 @@ comment: Takes one record out of the trash, after a confirmation. Works offline,
            "IonColor": "plain:success",
            "message": "script:page.translate.instant(''Élément restauré.'')"
           }'
+      ↓PublishRelationChanged [ngx.components.UIDynamicAction-1798211286603]: 
+        beanData: |
+          '{
+           "ionBean": "PublishEventAction",
+           "topic": "plain:relationChanged",
+           "data": "script:{id: params.recordId}"
+          }'
+        comment: OnRelationChanged of the application does nothing for the other types.

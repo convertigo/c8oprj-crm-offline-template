@@ -85,6 +85,9 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓TicketForm [ngx.components.PageComponent-1798186359681]: 🗏 mobilePages/TicketForm.yaml
 ↓CompanyForm [ngx.components.PageComponent-1798189460777]: 🗏 mobilePages/CompanyForm.yaml
 ↓ContactForm [ngx.components.PageComponent-1798189461295]: 🗏 mobilePages/ContactForm.yaml
+↓RelationForm [ngx.components.PageComponent-1798210841079]: 🗏 mobilePages/RelationForm.yaml
+↓DealForm [ngx.components.PageComponent-1798210840220]: 🗏 mobilePages/DealForm.yaml
+↓ProductForm [ngx.components.PageComponent-1798210839071]: 🗏 mobilePages/ProductForm.yaml
 ↓Trash [ngx.components.PageComponent-1798186360398]: 🗏 mobilePages/Trash.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
@@ -305,8 +308,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'
@@ -3775,14 +3778,47 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 if (!paged.has(rows)) paged.set(rows, so.uniqueRows(rows.slice(0, size)));
                 return paged.get(rows);
               };
-              so.rowCount = function (rows, size) {
-                if (!rows) return 0;
-                return rows.length > size ? rows.length : so.pageRows(rows, size).length;
-              };
               so.shortDate = function (iso, lang) {
                 if (!iso) return '''';
                 const day = new Date(String(iso).substring(0, 10) + ''T12:00:00'');
                 return day.toLocaleDateString(lang || ''fr'', { day: ''2-digit'', month: ''short'' });
+              };
+              so.linesTotal = function (lines) {
+                const cents = (lines || []).reduce(function (sum, l) { return sum + Math.round((Number(l.quantity) || 0) * (Number(l.unitPrice) || 0) * (100 - (Number(l.discountPercent) || 0))); }, 0);
+                return cents / 100;
+              };
+              so.priceLines = function (lines) {
+                return (lines || []).map(function (l, i) {
+                  return { position: i + 1, productId: l.productId, productName: l.productName, sku: l.sku, quantity: Number(l.quantity), unitPrice: Number(l.unitPrice), discount: Math.round((Number(l.discountPercent) || 0) * 100) / 10000, amount: so.linesTotal([l]) };
+                });
+              };
+              so.dealLinks = function (deal, contacts) {
+                const before = deal.associations || [];
+                const ids = deal.contactIds || [];
+                const main = before.find(function (a) { return a.toType === ''contact'' && a.isPrimary && ids.includes(a.toId); });
+                const mainId = main ? main.toId : ids[0];
+                const links = ids.map(function (id) {
+                  const row = (contacts || []).find(function (r) { return r.id === id; });
+                  const old = before.find(function (a) { return a.toId === id; });
+                  return { toType: ''contact'', toId: id, toName: row ? row.value.name : (old ? old.toName : ''''), label: ''deal_contact'', isPrimary: id === mainId };
+                });
+                links.push({ toType: ''company'', toId: deal.companyId, toName: deal.companyName, label: ''deal_primary_company'', isPrimary: true });
+                return links.concat(before.filter(function (a) { return a.label === ''deal_company'' && a.toId !== deal.companyId; }));
+              };
+              so.relationChanges = function (rows, deal) {
+                const known = (rows || []).map(function (r) { return r.doc; }).filter(function (d) { return d && d.type === ''association'' && d.fromId === deal.id; });
+                known.sort(function (a, b) { return Number(!!a.deleted) - Number(!!b.deleted); });
+                const kept = {};
+                const list = [];
+                deal.associations.forEach(function (a) {
+                  const doc = known.find(function (d) { return d.toId === a.toId && !kept[d._id]; });
+                  const id = doc ? doc._id : ''association:'' + deal.id.replace(/^deal:/, '''') + ''-'' + a.toId.replace('':'', ''-'');
+                  kept[id] = true;
+                  if (doc && !doc.deleted && doc.fromName === deal.name && doc.toName === a.toName && doc.label === a.label && !!doc.isPrimary === !!a.isPrimary) return;
+                  list.push({ id: id, link: a, createdAt: doc && doc.createdAt, ownerId: doc && doc.ownerId });
+                });
+                known.forEach(function (d) { if (!d.deleted && !kept[d._id]) list.push({ id: d._id, formerLabel: d.label === ''deal_primary_company'' ? ''deal_company'' : d.label }); });
+                return list;
               };
               const followed = new WeakMap();
               so.syncPercent = function (progress) {
@@ -3808,7 +3844,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page and their number, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 
@@ -4726,3 +4762,185 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: 'script:linked.doc.associations?.map((a: any) => a.toId === stack[''root''].out.id ? {...a, toName: stack[''root''].out.name} : a)'
+↓OnRelationChanged [ngx.components.UIEventSubscriber-1798211280589]: 
+  comment: Published after a relation is saved, deleted or restored, with its id. Copies the relations of the deal in the deal itself.
+  topic: relationChanged
+  ↓OnDealUpdateError [ngx.components.UIActionErrorEvent-1798211284347]: 
+    ↓TellDealFailed [ngx.components.UIDynamicAction-1798211285067]: 
+      beanData: |
+        '{
+         "ionBean": "ToastAction",
+         "IonColor": "plain:danger",
+         "message": "script:page.translate.instant(''Les relations de l’opportunité ne sont pas à jour.'')"
+        }'
+  ↓ReadRelation [ngx.components.UIDynamicAction-1798211281341]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:ChangedRelation",
+       "_id": "script:stack[''root''].out.id"
+      }'
+    comment: The relation that changed.
+    ↓IfDealRelation [ngx.components.UIDynamicAction-1798211282109]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:parent.out?.type === ''association'' && parent.out?.fromType === ''deal''"}'
+      ↓ReadRelations [ngx.components.UIDynamicAction-1798211282111]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "fsview": "plain:CrmHub.crm.crm_core.associations_by_from",
+           "startkey": "script:[''deal'', stack[''ReadRelation''].out.fromId]",
+           "endkey": "script:[''deal'', stack[''ReadRelation''].out.fromId]"
+          }'
+        comment: Relations of the deal, without the trash.
+        ↓UpdateDeal [ngx.components.UIDynamicAction-1798211282113]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncPostAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "_id": "script:stack[''ReadRelation''].out.fromId",
+             "_use_policy": "plain:merge"
+            }'
+          comment: 'Merge with override: the two arrays are replaced, the rest of the deal is kept.'
+          ↓contactIds [ngx.components.UIControlVariable-1798211282115]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:stack[''ReadRelations''].out.rows.filter((r: any) => r.value.label === ''deal_contact'').map((r: any) => r.value.toId).filter((id: any, i: number, all: any[]) => all.indexOf(id) === i)'
+          ↓associations [ngx.components.UIControlVariable-1798211282117]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:stack[''ReadRelations''].out.rows.map((r: any) => ({toType: r.value.toType, toId: r.value.toId, toName: r.value.toName, label: r.value.label, isPrimary: r.value.isPrimary}))'
+          ↓_use_merge_contactIds [ngx.components.UIControlVariable-1798211282119]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:override
+          ↓_use_merge_associations [ngx.components.UIControlVariable-1798211282121]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:override
+          ↓updatedAt [ngx.components.UIControlVariable-1798211282123]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:new Date().toISOString()
+↓OnDealSaved [ngx.components.UIEventSubscriber-1798211277367]: 
+  comment: 'Published by the deal form. Writes the association documents of the deal: new ones, changed ones, and to the trash those no longer chosen.'
+  topic: dealSaved
+  ↓OnRelationsError [ngx.components.UIActionErrorEvent-1798211282875]: 
+    ↓TellRelationsFailed [ngx.components.UIDynamicAction-1798211283595]: 
+      beanData: |
+        '{
+         "ionBean": "ToastAction",
+         "IonColor": "plain:danger",
+         "message": "script:page.translate.instant(''Les relations de l’opportunité ne sont pas à jour.'')"
+        }'
+  ↓ReadLinked [ngx.components.UIDynamicAction-1798211278119]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.linked_records",
+       "include_docs": "plain:true",
+       "startkey": "script:[stack[''root''].out.id]",
+       "endkey": "script:[stack[''root''].out.id, {}]",
+       "limit": "script:10000"
+      }'
+    comment: 'Records linked to the deal, trash included: a relation chosen again takes back its document.'
+    ↓ForEachChange [ngx.components.UIDynamicIterate-1798211278887]: 
+      beanData: '{"ionBean":"IterateAction","items":"script:page.router.sharedObject.relationChanges(parent.out?.rows, stack[''root''].out)"}'
+      comment: One relation at a time.
+      ↓OnChange [ngx.components.UIActionLoopEvent-1798211279671]: 
+        varIndexName: position
+        varItemName: change
+        ↓SaveRelation [ngx.components.UIDynamicAction-1798211280391]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncPostAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "_id": "script:change.id",
+             "_use_policy": "plain:merge"
+            }'
+          comment: 'Merge: an undefined value is not written. A relation moved to the trash is no longer the primary one: restored later, it comes back as an associated company or contact.'
+          ↓type [ngx.components.UIControlVariable-1798211280393]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:association
+          ↓fromType [ngx.components.UIControlVariable-1798211280395]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? ''deal'' : undefined'
+          ↓fromId [ngx.components.UIControlVariable-1798211280397]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? stack[''root''].out.id : undefined'
+          ↓fromName [ngx.components.UIControlVariable-1798211280399]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? stack[''root''].out.name : undefined'
+          ↓toType [ngx.components.UIControlVariable-1798211280401]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? change.link.toType : undefined'
+          ↓toId [ngx.components.UIControlVariable-1798211280403]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? change.link.toId : undefined'
+          ↓toName [ngx.components.UIControlVariable-1798211280405]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? change.link.toName : undefined'
+          ↓label [ngx.components.UIControlVariable-1798211280407]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? change.link.label : change.formerLabel'
+          ↓isPrimary [ngx.components.UIControlVariable-1798211280409]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:!!change.link?.isPrimary
+          ↓ownerId [ngx.components.UIControlVariable-1798211280411]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? (change.ownerId || this.router.sharedObject?.user) : undefined'
+          ↓createdAt [ngx.components.UIControlVariable-1798211280413]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? (change.createdAt || new Date().toISOString()) : undefined'
+          ↓schemaVersion [ngx.components.UIControlVariable-1798211280415]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? 1 : undefined'
+          ↓updatedAt [ngx.components.UIControlVariable-1798211280417]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:new Date().toISOString()
+          ↓deleted [ngx.components.UIControlVariable-1798211280419]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:!change.link
+          ↓deletedAt [ngx.components.UIControlVariable-1798211280421]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:change.link ? '''' : new Date().toISOString()'

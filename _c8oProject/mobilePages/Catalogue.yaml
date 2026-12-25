@@ -76,6 +76,31 @@ title: Catalogue
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnNew [ngx.components.UIDynamicElement-1798210842115]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:primary",
+           "IonFill": "plain:solid"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798210842116]: 
+          i18n: true
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Nouveau produit
+        ↓OnClick [ngx.components.UIControlEvent-1798210842117]: 
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798210842118]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:editProductId",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓OpenForm [ngx.components.UIDynamicAction-1798210842119]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/product-form"}'
   ↓Filters [ngx.components.UIDynamicElement-1797939395881]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -200,6 +225,20 @@ title: Catalogue
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
+      ↓SelectRow [ngx.components.UIControlEvent-1798210843395]: 
+        attrName: (RowClicked)
+        comment: Opens the clicked record in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UIDynamicAction-1798210843396]: 
+          beanData: |
+            '{
+             "ionBean": "SetGlobalAction",
+             "Property": "plain:editProductId",
+             "Value": "script:event?.data?.id || ''''"
+            }'
+          comment: Record to edit.
+          ↓GoForm [ngx.components.UIDynamicAction-1798210843397]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/product-form"}'
     ↓Pager [ngx.components.UIUseShared-1798125017979]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager
@@ -217,7 +256,7 @@ title: Catalogue
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CatalogueRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CatalogueRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20)?.length || 0","custom":"","useCustom":false}}
       ↓total [ngx.components.UIUseVariable-1798125019739]: 
         varValue: 
           - xmlizable: 
@@ -228,6 +267,11 @@ title: Catalogue
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓more [ngx.components.UIUseVariable-1798211362354]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CatalogueRows"}],"path":"?.rows?.length","prefix":"(","suffix":" || 0) > (this.local?.pager?.pageSize || 20)","custom":"","useCustom":false}}
       ↓OnPageChange [ngx.components.UIControlEvent-1798125019743]: 
         attrName: (PageChange)
         comment: Reads the page asked by the pager.

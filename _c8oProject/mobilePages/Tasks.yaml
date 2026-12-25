@@ -76,6 +76,39 @@ title: Tâches
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnNew [ngx.components.UIDynamicElement-1798210842428]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:primary",
+           "IonFill": "plain:solid"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798210842429]: 
+          i18n: true
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Nouvelle tâche
+        ↓OnClick [ngx.components.UIControlEvent-1798210842430]: 
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798210842431]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:editActivityId",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓SetOrigin [ngx.components.UIDynamicAction-1798211040599]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:activityOrigin",
+                 "Value": "script:''\/tasks''"
+                }'
+              comment: The activity form opens with the type Task and comes back here.
+              ↓OpenForm [ngx.components.UIDynamicAction-1798211040601]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activity-form"}'
   ↓Filters [ngx.components.UIDynamicElement-1797939394175]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -160,7 +193,7 @@ title: Tâches
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: script:[{headerName:translate.instant('Tâche'),valueGetter:'(data.value.subject || \'\').replace(/^[A-Za-zÀ-ÿ]+ - /, \'\')',minWidth:240},{headerName:translate.instant('Statut'),valueGetter:'colDef.refData[(data.value.status || \'open\')] || (data.value.status || \'open\') || \'\'',refData:{'open':translate.instant('À faire'),'done':translate.instant('Terminée')},valueFormatter:'value',minWidth:110},{headerName:translate.instant('Priorité'),valueGetter:'colDef.refData[data.value.priority] || data.value.priority || \'\'',refData:{'low':translate.instant('Basse'),'normal':translate.instant('Normale'),'high':translate.instant('Haute'),'urgent':translate.instant('Urgente')},valueFormatter:'value',minWidth:105},{headerName:translate.instant('Échéance'),field:'value.dueAt',sort:'desc',minWidth:115},{headerName:translate.instant('Assigné à'),valueGetter:'data.value.assignedTo || data.value.ownerId || \'\'',minWidth:240},{headerName:translate.instant('Lié à'),field:'id',minWidth:150}]
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Tâche'),valueGetter:'(data.value.subject || \'\').replace(/^Tâche - /, \'\')',minWidth:240},{headerName:translate.instant('Statut'),valueGetter:'colDef.refData[(data.value.status || \'open\')] || (data.value.status || \'open\') || \'\'',refData:{'open':translate.instant('À faire'),'done':translate.instant('Terminée')},valueFormatter:'value',minWidth:110},{headerName:translate.instant('Priorité'),valueGetter:'colDef.refData[data.value.priority] || data.value.priority || \'\'',refData:{'low':translate.instant('Basse'),'normal':translate.instant('Normale'),'high':translate.instant('Haute'),'urgent':translate.instant('Urgente')},valueFormatter:'value',minWidth:105},{headerName:translate.instant('Échéance'),field:'value.dueAt',sort:'desc',minWidth:115},{headerName:translate.instant('Entreprise'),field:'value.companyName',minWidth:160},{headerName:translate.instant('Assigné à'),valueGetter:'data.value.assignedTo || data.value.ownerId || \'\'',minWidth:240}]
       ↓rowData [ngx.components.UIUseVariable-1797874120927]: 
         varValue: 
           - xmlizable: 
@@ -201,6 +234,28 @@ title: Tâches
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
+      ↓SelectRow [ngx.components.UIControlEvent-1798210843671]: 
+        attrName: (RowClicked)
+        comment: Opens the clicked record in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UIDynamicAction-1798210843672]: 
+          beanData: |
+            '{
+             "ionBean": "SetGlobalAction",
+             "Property": "plain:editActivityId",
+             "Value": "script:event?.data?.id || ''''"
+            }'
+          comment: Record to edit.
+          ↓SetOrigin [ngx.components.UIDynamicAction-1798211041537]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:activityOrigin",
+               "Value": "script:''\/tasks''"
+              }'
+            comment: The activity form opens with the type Task and comes back here.
+            ↓GoForm [ngx.components.UIDynamicAction-1798211041539]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activity-form"}'
     ↓Pager [ngx.components.UIUseShared-1798125003339]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager
@@ -218,7 +273,7 @@ title: Tâches
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TaskRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TaskRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20)?.length || 0","custom":"","useCustom":false}}
       ↓total [ngx.components.UIUseVariable-1798125005099]: 
         varValue: 
           - xmlizable: 
@@ -229,6 +284,11 @@ title: Tâches
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓more [ngx.components.UIUseVariable-1798211371164]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TaskRows"}],"path":"?.rows?.length","prefix":"(","suffix":" || 0) > (this.local?.pager?.pageSize || 20)","custom":"","useCustom":false}}
       ↓OnPageChange [ngx.components.UIControlEvent-1798125005103]: 
         attrName: (PageChange)
         comment: Reads the page asked by the pager.

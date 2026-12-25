@@ -9,7 +9,7 @@ title: Activité
     varValue: 
       - xmlizable: 
         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-        - MobileSmartSourceType: 'script:(local?.activity?.editing ? translate.instant(''Modifier l’activité'') : translate.instant(''Nouvelle activité''))'
+        - MobileSmartSourceType: 'script:(local?.activity?.activityType === ''task'' ? (local?.activity?.editing ? translate.instant(''Modifier la tâche'') : translate.instant(''Nouvelle tâche'')) : (local?.activity?.editing ? translate.instant(''Modifier l’activité'') : translate.instant(''Nouvelle activité'')))'
 ↓Content [ngx.components.UIDynamicElement-1797928031262]: 
   beanData: '{"ionBean":"Content"}'
   tagName: ion-content
@@ -50,7 +50,7 @@ title: Activité
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: 'script:(local?.activity?.editing ? translate.instant(''Modifier l’activité'') : translate.instant(''Nouvelle activité''))'
+              - MobileSmartSourceType: 'script:(local?.activity?.activityType === ''task'' ? (local?.activity?.editing ? translate.instant(''Modifier la tâche'') : translate.instant(''Nouvelle tâche'')) : (local?.activity?.editing ? translate.instant(''Modifier l’activité'') : translate.instant(''Nouvelle activité'')))'
   ↓IfLoaded [ngx.components.UIControlDirective-1798188248880]: 
     comment: The form edits local.activity, set when the page opens.
     directiveName: If
@@ -63,6 +63,26 @@ title: Activité
       ↓FormGrid [ngx.components.UIDynamicElement-1797928036586]: 
         beanData: '{"ionBean":"DivTag"}'
         tagName: div
+        ↓FiSubject [ngx.components.UIDynamicElement-1798211047181]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798211047183]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field app-form-wide
+          ↓InSubject [ngx.components.UIDynamicElement-1798211047185]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:subject",
+               "DoubleBinding": "script:local?.activity?.subject",
+               "Label": "script:''Titre'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Rempli automatiquement si vide'' | translate"
+              }'
+            tagName: ion-input
         ↓Class [ngx.components.UIAttribute-1797928036588]: 
           attrName: class
           attrValue: 
@@ -442,7 +462,7 @@ title: Activité
                     varValue: 
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: plain:/activities
+                        - MobileSmartSourceType: script:this.local.activity.backUrl || '/activities'
           ↓BtnCancel [ngx.components.UIDynamicElement-1797928039180]: 
             beanData: |
               '{
@@ -459,7 +479,7 @@ title: Activité
                   - MobileSmartSourceType: plain:Annuler
             ↓OnClick [ngx.components.UIControlEvent-1797928039184]: 
               ↓Back [ngx.components.UIDynamicAction-1797928039186]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activities"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.activity.backUrl || ''\/activities''"}'
           ↓BtnSave [ngx.components.UIDynamicElement-1797928039188]: 
             beanData: |
               '{
@@ -530,7 +550,7 @@ title: Activité
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: 'script:({call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note''} as any)[this.local.activity.activityType] + '' - '' + this.listen([''fs://crm.view#FormContacts''])?.rows?.find((r: any) => r.id === this.local.activity.contactId)?.value?.name'
+                    - MobileSmartSourceType: 'script:((typed: string) => typed && typed !== this.local.activity.autoSubject ? typed : ({call: ''Appel'', email: ''Email'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note''} as any)[this.local.activity.activityType] + '' - '' + this.listen([''fs://crm.view#FormContacts''])?.rows?.find((r: any) => r.id === this.local.activity.contactId)?.value?.name)((this.local.activity.subject || '''').trim())'
               ↓companyName [ngx.components.UIControlVariable-1798188349755]: 
                 varValue: 
                   - xmlizable: 
@@ -592,7 +612,7 @@ title: Activité
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: script:1
               ↓GoBack [ngx.components.UIDynamicAction-1798188349779]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/activities"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.activity.backUrl || ''\/activities''"}'
 ↓ActivityFormStyle [ngx.components.UIStyle-1797928039196]: 
   styleContent: 
     - xmlizable: 
@@ -630,7 +650,7 @@ title: Activité
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:activity",
-       "Value": "script:{_id: page.router.sharedObject?.editActivityId || ''activity:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editActivityId, activityType: ''call'', companyId: '''', contactId: '''', dueAt: new Date().toLocaleDateString(''sv''), priority: ''normal'', status: ''done'', notes: ''''}"
+       "Value": "script:{_id: page.router.sharedObject?.editActivityId || ''activity:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editActivityId, backUrl: page.router.sharedObject?.activityOrigin || ''\/activities'', activityType: page.router.sharedObject?.activityOrigin === ''\/tasks'' ? ''task'' : ''call'', subject: '''', companyId: '''', contactId: '''', dueAt: new Date().toLocaleDateString(''sv''), priority: ''normal'', status: page.router.sharedObject?.activityOrigin === ''\/tasks'' ? ''open'' : ''done'', notes: ''''}"
       }'
     comment: 'Default values. The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798188252170]: 
@@ -650,7 +670,7 @@ title: Activité
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:activity",
-             "Value": "script:{...parent.out, editing: true, savedCompanyId: parent.out.companyId, dueAt: ((parent.out.activityType !== ''task'' && parent.out.occurredAt) || parent.out.dueAt || '''').substring(0, 10)}"
+             "Value": "script:{...parent.out, editing: true, backUrl: page.local.activity.backUrl, autoSubject: \/^(Appel|Email|Réunion|Tâche|Note) - \/.test(parent.out.subject || '''') ? parent.out.subject : '''', savedCompanyId: parent.out.companyId, dueAt: ((parent.out.activityType !== ''task'' && parent.out.occurredAt) || parent.out.dueAt || '''').substring(0, 10)}"
             }'
           comment: The form shows the fields of the document.
           ↓LoadContacts [ngx.components.UIDynamicAction-1798188252176]: 
@@ -666,3 +686,11 @@ title: Activité
                "endkey": "script:[page.local?.activity?.companyId || '''', {}]"
               }'
             comment: Contacts of the company, live.
+    ↓ForgetOrigin [ngx.components.UIDynamicAction-1798211047953]: 
+      beanData: |
+        '{
+         "ionBean": "SetGlobalAction",
+         "Property": "plain:activityOrigin",
+         "Value": "script:''''"
+        }'
+      comment: 'Used once: the Activities page opens the form without it.'
