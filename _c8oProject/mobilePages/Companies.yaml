@@ -1,0 +1,362 @@
+comment: Companies, by name. A click on a row opens the form.
+icon: business
+preloadPriority: high
+scriptContent: 
+  - xmlizable: 
+    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+      →: |
+        /*Begin_c8o_PageImport*/
+        /*End_c8o_PageImport*/
+        /*Begin_c8o_PageDeclaration*/
+        	/*End_c8o_PageDeclaration*/
+        /*Begin_c8o_PageConstructor*/
+        		/*End_c8o_PageConstructor*/
+        /*Begin_c8o_PageFunction*/
+        	/*End_c8o_PageFunction*/
+        
+segment: companies
+title: Entreprises
+↓UseAppHeader [ngx.components.UIUseShared-1798189459821]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798189459822]: 
+    comment: Title for the shared header.
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Entreprises
+↓Content [ngx.components.UIDynamicElement-1798189459823]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798189459824]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798189459825]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798189459826]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798189459827]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798189459828]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798189459829]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798189459830]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798189459831]: 
+          i18n: true
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Entreprises
+    ↓HeaderActions [ngx.components.UIDynamicElement-1798189459832]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798189459833]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnNew [ngx.components.UIDynamicElement-1798189459834]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:primary",
+           "IonFill": "plain:solid"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798189459835]: 
+          i18n: true
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Nouvelle entreprise
+        ↓OnClick [ngx.components.UIControlEvent-1798189459836]: 
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798189459837]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:editCompanyId",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓OpenForm [ngx.components.UIDynamicAction-1798189459838]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/company-form"}'
+  ↓Filters [ngx.components.UIDynamicElement-1798189459839]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798189459840]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-filters
+    ↓FilterForm [ngx.components.UIForm-1798189459841]: 
+      identifier: activityFilterForm
+      ↓FiCompanyId [ngx.components.UIDynamicElement-1798189459842]: 
+        beanData: '{"ionBean":"FormItem"}'
+        tagName: ion-item
+        ↓Class [ngx.components.UIAttribute-1798189459843]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-filter app-filter-search
+        ↓InCompanyId [ngx.components.UIDynamicElement-1798189459844]: 
+          beanData: |
+            '{
+             "ionBean": "Input",
+             "ControlName": "plain:filterCompanyId",
+             "DoubleBinding": "script:local.textFilter",
+             "Label": "script:''Rechercher'' | translate",
+             "LabelPlacement": "plain:stacked"
+            }'
+          tagName: ion-input
+          ↓OnInput [ngx.components.UIControlEvent-1798189459845]: 
+            attrName: (ionInput)
+            eventName: ionInput
+            ↓SetSearch [ngx.components.UIDynamicAction-1798189459846]: 
+              beanData: |
+                '{
+                 "ionBean": "SetLocalAction",
+                 "Property": "plain:textFilter",
+                 "Value": "script:event?.detail?.value ?? ''''"
+                }'
+              comment: A new search starts at the first page.
+              ↓SetFirstPage [ngx.components.UIDynamicAction-1798189459847]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:pager",
+                   "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                  }'
+                ↓SearchRows [ngx.components.UIDynamicAction-1798189459848]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:CompanyRows",
+                     "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                     "__live": "plain:CompanyRows",
+                     "include_docs": "plain:true",
+                     "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''company'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''company'']",
+                     "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''company'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''company'', {}]",
+                     "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                     "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+                     "descending": "script:false"
+                    }'
+                  comment: Same read as LoadRows.
+                  ↓view [ngx.components.UIControlVariable-1798189459849]: 
+                    comment: Replaces the view named in fsview.
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+  ↓RecGridBox [ngx.components.UIDynamicElement-1798189459850]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798189459851]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-grid
+    ↓CompaniesGrid [ngx.components.UIUseShared-1798189459852]: 
+      identifier: companiesGrid
+      sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+      ↓columnDefs [ngx.components.UIUseVariable-1798189459853]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Nom'),field:'value.name',minWidth:200},{headerName:translate.instant('Domaine'),field:'value.domain',minWidth:180},{headerName:translate.instant('Secteur'),field:'value.industry',minWidth:140},{headerName:translate.instant('Ville'),field:'value.city',minWidth:130},{headerName:translate.instant('Pays'),field:'value.country',minWidth:110}]
+      ↓rowData [ngx.components.UIUseVariable-1798189459854]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CompanyRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
+      ↓defaultColDef [ngx.components.UIUseVariable-1798189459855]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:{sortable:true,filter:true,resizable:true,editable:false,flex:1,minWidth:120}
+      ↓rowModelType [ngx.components.UIUseVariable-1798189459856]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'clientSide'
+      ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1798189459857]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
+      ↓pagination [ngx.components.UIUseVariable-1798189459858]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:false
+      ↓height [ngx.components.UIUseVariable-1798189459859]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'420px'
+      ↓localeText [ngx.components.UIUseVariable-1798189459860]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'fr'
+      ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1798189459861]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:false
+      ↓SelectRow [ngx.components.UIControlEvent-1798189459862]: 
+        attrName: (RowClicked)
+        comment: Opens the clicked record in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UIDynamicAction-1798189459863]: 
+          beanData: |
+            '{
+             "ionBean": "SetGlobalAction",
+             "Property": "plain:editCompanyId",
+             "Value": "script:event?.data?.id || ''''"
+            }'
+          comment: Record to edit.
+          ↓GoForm [ngx.components.UIDynamicAction-1798189459864]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/company-form"}'
+    ↓Pager [ngx.components.UIUseShared-1798189459865]: 
+      comment: Page buttons and page size of the grid.
+      sharedcomponent: CrmHub.Application.NgxApp.GridPager
+      ↓pageIndex [ngx.components.UIUseVariable-1798189459866]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+      ↓pageSize [ngx.components.UIUseVariable-1798189459867]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+      ↓rowCount [ngx.components.UIUseVariable-1798189459868]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CompanyRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
+      ↓total [ngx.components.UIUseVariable-1798189459869]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CompanyTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓filtered [ngx.components.UIUseVariable-1798189459870]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:!!this.local?.textFilter
+      ↓OnPageChange [ngx.components.UIControlEvent-1798189459871]: 
+        attrName: (PageChange)
+        comment: Reads the page asked by the pager.
+        eventName: PageChange
+        ↓SetPage [ngx.components.UIDynamicAction-1798189459872]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:event"
+            }'
+          ↓ReadPage [ngx.components.UIDynamicAction-1798189459873]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:CompanyRows",
+               "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+               "__live": "plain:CompanyRows",
+               "include_docs": "plain:true",
+               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''company'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''company'']",
+               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''company'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''company'', {}]",
+               "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+               "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+               "descending": "script:false"
+              }'
+            comment: Same read as LoadRows.
+            ↓view [ngx.components.UIControlVariable-1798189459874]: 
+              comment: Replaces the view named in fsview.
+              varValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+↓CompaniesStyle [ngx.components.UIStyle-1798189459875]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-header-actions { display: flex; gap: 8px; align-items: center; }
+          .app-filters { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; padding: 12px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-filters > form { display: contents; }
+          .app-filter { flex: 1 1 240px; }
+          .app-filters .app-filter { flex: 1 1 0; min-width: 160px; max-width: none; }
+          .app-filters ion-button { flex: 0 0 auto; margin: 0 0 4px; }
+          .app-grid { width: 100%; }
+          .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
+          .app-empty-icon { font-size: 32px; }
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-page-heading { flex: 0 0 auto; } .app-filters .app-filter { flex: 0 0 auto; } .app-filters ion-button { margin: 4px 0 0; } }'
+↓OnEnter [ngx.components.UIPageEvent-1798189459876]: 
+  comment: Live FullSync read of the page.
+  ↓LoadRows [ngx.components.UIDynamicAction-1798189459877]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:CompanyRows",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:CompanyRows",
+       "include_docs": "plain:true",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''company'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''company'']",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''company'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''company'', {}]",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
+       "descending": "script:false"
+      }'
+    comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
+    ↓view [ngx.components.UIControlVariable-1798189459878]: 
+      comment: Replaces the view named in fsview.
+      varValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798189459879]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:CompanyTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:CompanyTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''company'']",
+       "endkey": "script:[''company'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.

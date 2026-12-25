@@ -149,7 +149,7 @@ A view without `reduce` is read with `reduce=false`.
 |---|---|---|---|
 | `contacts_by_owner` | `[ownerId, lastName]` | `{ name, email, companyId, companyName }` | Overview |
 | `contacts_by_company` | `[companyId, lastName]` | `{ name, email, jobTitle, ownerId }` | Overview: company contacts (`startkey [id]`, `endkey [id, {}]`) |
-| `contacts_by_email` | lower-case e-mail | contact `_id` | — |
+| `contacts_by_email` | lower-case e-mail | contact `_id` | Contact form: refuses an e-mail already used by another contact |
 | `contacts_count_by_owner` | `ownerId` | `1` — reduce `_count` | Contacts KPI (`group=true`) |
 
 ### Deals
@@ -196,8 +196,10 @@ so their key date is their `createdAt`.
 ### Lists
 | View | Key | Value / reduce | Used by |
 |---|---|---|---|
-| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association` | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
+| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
 | `list_rows` | `['trash', deletedAt]` | `null`, read with `include_docs` — reduce `_count` | Trash page (deleted documents of every type) |
+| `search_fields` | `[type, text]` — each field in lower case, from every one of its words to its end (single words for `notes`) | `null`, read with `include_docs` | Every paged table during a search (`startkey` = text, `endkey` = text + `\ufff0`) |
+| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company and contact forms: number of linked records before a deletion (`group_level=3`), copy of a new name |
 
 ### Catalogue and relations
 | View | Key | Value | Used by |
@@ -209,7 +211,7 @@ so their key date is their `createdAt`.
 ## 5. Points of attention
 - **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
 - **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
-- **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. Renaming them at the source requires updating the copies.
+- **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. The company and contact forms publish the event `recordRenamed` when a name changes; `NgxApp.OnRecordRenamed` reads `linked_records` and copies the new name. Names written in free text (activity subjects, deal names) are history and stay as they were.
 - **Pipeline value**: the `deals_all_*` views aggregate every stage, including `won` and `lost`; the "Pipeline" KPI therefore includes them.
 - **View without data**: `line_items_by_deal` reads documents of type `line_item`, which do not exist; quote lines are embedded in `deal.lines[]`. Either remove the view or write `line_item` documents.
 - **Reset**: `init_crm` with `reset: true` (and `allowDataReset` on the MCP side) empties the database before seeding it again; without `reset`, the documents that have the id of a CSV line are overwritten (changes made to them are lost) and the others are kept.

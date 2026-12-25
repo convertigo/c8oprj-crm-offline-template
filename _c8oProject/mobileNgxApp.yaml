@@ -71,6 +71,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓HowItWorksCards [ngx.components.UISharedRegularComponent-1798139803329]: 🗏 mobileSharedComponents/HowItWorksCards.yaml
 ↓SignIn [ngx.components.PageComponent-1797793054838]: 🗏 mobilePages/SignIn.yaml
 ↓Overview [ngx.components.PageComponent-1797838262178]: 🗏 mobilePages/Overview.yaml
+↓Companies [ngx.components.PageComponent-1798189459820]: 🗏 mobilePages/Companies.yaml
+↓Contacts [ngx.components.PageComponent-1798189460349]: 🗏 mobilePages/Contacts.yaml
 ↓Pipeline [ngx.components.PageComponent-1797838329241]: 🗏 mobilePages/Pipeline.yaml
 ↓Activities [ngx.components.PageComponent-1797838342971]: 🗏 mobilePages/Activities.yaml
 ↓Tickets [ngx.components.PageComponent-1797873942974]: 🗏 mobilePages/Tickets.yaml
@@ -81,6 +83,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Welcome [ngx.components.PageComponent-1798139810633]: 🗏 mobilePages/Welcome.yaml
 ↓HowItWorks [ngx.components.PageComponent-1798139824933]: 🗏 mobilePages/HowItWorks.yaml
 ↓TicketForm [ngx.components.PageComponent-1798186359681]: 🗏 mobilePages/TicketForm.yaml
+↓CompanyForm [ngx.components.PageComponent-1798189460777]: 🗏 mobilePages/CompanyForm.yaml
+↓ContactForm [ngx.components.PageComponent-1798189461295]: 🗏 mobilePages/ContactForm.yaml
 ↓Trash [ngx.components.PageComponent-1798186360398]: 🗏 mobilePages/Trash.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
@@ -301,8 +305,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'
@@ -3771,6 +3775,10 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 if (!paged.has(rows)) paged.set(rows, so.uniqueRows(rows.slice(0, size)));
                 return paged.get(rows);
               };
+              so.rowCount = function (rows, size) {
+                if (!rows) return 0;
+                return rows.length > size ? rows.length : so.pageRows(rows, size).length;
+              };
               so.shortDate = function (iso, lang) {
                 if (!iso) return '''';
                 const day = new Date(String(iso).substring(0, 10) + ''T12:00:00'');
@@ -3800,7 +3808,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page and their number, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 
@@ -4659,3 +4667,62 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
           .welcome-counts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 12px; padding: 0; list-style: none; }
           .welcome-count { font-weight: 700; margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
           '
+↓OnRecordRenamed [ngx.components.UIEventSubscriber-1798189538191]: 
+  comment: 'Published by the forms when a company or a contact gets a new name. Copies the name to the linked records. Kept out of the form: a Post Data run by a form also writes the fields of this form.'
+  topic: recordRenamed
+  ↓OnRenameError [ngx.components.UIActionErrorEvent-1798189588386]: 
+    ↓TellRenameFailed [ngx.components.UIDynamicAction-1798189589106]: 
+      beanData: |
+        '{
+         "ionBean": "ToastAction",
+         "IonColor": "plain:danger",
+         "message": "script:page.translate.instant(''Renommage incomplet : certaines fiches liées gardent l’ancien nom.'')"
+        }'
+  ↓ReadLinked [ngx.components.UIDynamicAction-1798189538943]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "fsview": "plain:CrmHub.crm.crm_core.linked_records",
+       "include_docs": "plain:true",
+       "startkey": "script:[stack[''root''].out.id]",
+       "endkey": "script:[stack[''root''].out.id, {}]",
+       "limit": "script:10000"
+      }'
+    comment: Every record that refers to the renamed one, trash included.
+    ↓ForEachLinked [ngx.components.UIDynamicIterate-1798189539711]: 
+      beanData: '{"ionBean":"IterateAction","items":"script:parent.out?.rows || []"}'
+      comment: One record at a time.
+      ↓OnLinked [ngx.components.UIActionLoopEvent-1798189586140]: 
+        varIndexName: position
+        varItemName: linked
+        ↓CopyName [ngx.components.UIDynamicAction-1798189586860]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncPostAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "_id": "script:linked.id",
+             "_use_policy": "plain:merge"
+            }'
+          comment: 'Merge: only the fields that hold the name of the renamed record change; an undefined value is not written.'
+          ↓companyName [ngx.components.UIControlVariable-1798189587628]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:linked.doc.companyId === stack[''root''].out.id ? stack[''root''].out.name : undefined'
+          ↓fromName [ngx.components.UIControlVariable-1798189587630]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:linked.doc.fromId === stack[''root''].out.id ? stack[''root''].out.name : undefined'
+          ↓toName [ngx.components.UIControlVariable-1798189587632]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:linked.doc.toId === stack[''root''].out.id ? stack[''root''].out.name : undefined'
+          ↓associations [ngx.components.UIControlVariable-1798189587634]: 
+            varValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:linked.doc.associations?.map((a: any) => a.toId === stack[''root''].out.id ? {...a, toName: stack[''root''].out.name} : a)'

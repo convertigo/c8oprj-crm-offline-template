@@ -320,7 +320,7 @@ title: Pipeline commercial
            "ionBean": "Input",
            "ControlName": "plain:pipelineSearch",
            "DoubleBinding": "script:local.textFilter",
-           "Label": "plain:Rechercher",
+           "Label": "script:''Rechercher'' | translate",
            "LabelPlacement": "plain:stacked"
           }'
         tagName: ion-input
@@ -587,7 +587,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"PipelineDealRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
           ↓total [ngx.components.UIUseVariable-1798125012419]: 
             varValue: 
               - xmlizable: 

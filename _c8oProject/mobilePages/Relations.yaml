@@ -100,7 +100,7 @@ title: Relations
            "ionBean": "Input",
            "ControlName": "plain:relationsSearch",
            "DoubleBinding": "script:local.textFilter",
-           "Label": "plain:Rechercher",
+           "Label": "script:''Rechercher'' | translate",
            "LabelPlacement": "plain:stacked"
           }'
         tagName: ion-input
@@ -217,7 +217,7 @@ title: Relations
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows?.length","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"RelationRows"}],"path":"?.rows","prefix":"router.sharedObject?.rowCount?.(","suffix":", this.local?.pager?.pageSize || 20) || 0","custom":"","useCustom":false}}
       ↓total [ngx.components.UIUseVariable-1798125027059]: 
         varValue: 
           - xmlizable: 
@@ -279,7 +279,7 @@ title: Relations
           .app-grid { width: 100%; }
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
-          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-page-heading { flex: 0 0 auto; } .app-filters .app-filter { flex: 0 0 auto; } .app-filters ion-button { margin: 4px 0 0; } }'
 ↓OnEnter [ngx.components.UIPageEvent-1797962691481]: 
   comment: Live FullSync read of the page.
   ↓LoadRows [ngx.components.UIDynamicAction-1797962692215]: 

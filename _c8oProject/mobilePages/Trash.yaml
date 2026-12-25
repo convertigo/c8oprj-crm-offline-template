@@ -235,7 +235,7 @@ title: Corbeille
           .app-grid { width: 100%; }
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
-          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-page-heading { flex: 0 0 auto; } .app-filters ion-button { margin: 4px 0 0; } }'
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-page-heading { flex: 0 0 auto; } .app-filters .app-filter { flex: 0 0 auto; } .app-filters ion-button { margin: 4px 0 0; } }'
 ↓OnEnter [ngx.components.UIPageEvent-1798186360451]: 
   comment: Live FullSync read of the page.
   ↓LoadRows [ngx.components.UIDynamicAction-1798186360452]: 

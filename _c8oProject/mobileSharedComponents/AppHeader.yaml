@@ -291,9 +291,13 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                       views.push(''contacts_by_owner'');
                       views.push(''activities_by_owner'');
                       views.push(''contacts_by_company'');
+                      views.push(''contacts_by_email'');
+                      views.push(''linked_records'');
                       views.push(''deals_all_count_by_stage'');
                       views.push(''deals_all_sum_by_stage'');
                       var red = [];
+                      red.push(false);
+                      red.push(false);
                       red.push(false);
                       red.push(false);
                       red.push(false);
