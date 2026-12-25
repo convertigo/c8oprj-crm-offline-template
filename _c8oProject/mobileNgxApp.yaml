@@ -3772,9 +3772,31 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 const day = new Date(String(iso).substring(0, 10) + ''T12:00:00'');
                 return day.toLocaleDateString(lang || ''fr'', { day: ''2-digit'', month: ''short'' });
               };
+              const followed = new WeakMap();
+              so.syncPercent = function (progress) {
+                const user = page.c8o.session.user.name;
+                if (!so.syncCount || so.syncCount.user !== user) so.syncCount = { user: user, total: 0, left: -1 };
+                const count = so.syncCount;
+                const raw = progress && progress.raw;
+                if (raw && !followed.has(raw)) {
+                  followed.set(raw, count);
+                  raw.on(''change'', function (info) {
+                    if (info.direction !== ''pull'' || typeof info.change.pending !== ''number'') return;
+                    count.left = info.change.pending;
+                    count.total = count.left ? Math.max(count.total, count.left + info.change.docs_read) : 0;
+                    page.tick();
+                  });
+                }
+                if (raw && followed.get(raw) === count && progress.continuous && progress.finished && !raw.canceled) {
+                  count.left = 0;
+                  count.total = 0;
+                }
+                if (count.left < 0) return -1;
+                return count.left ? Math.min(99, Math.floor(100 * (count.total - count.left) / count.total)) : 100;
+              };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. No data is stored here.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 

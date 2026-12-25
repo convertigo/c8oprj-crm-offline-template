@@ -342,7 +342,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
               - MobileSmartSourceType: script:translate.instant('Optimiser')
   ↓SyncProgress [ngx.components.UIDynamicElement-1797796917957]: 
     beanData: '{"ionBean":"DivTag"}'
-    comment: FullSync synchronization progress indicator.
+    comment: 'FullSync synchronization progress indicator: share of documents already copied (syncPercent, defined in OnAppInit).'
     tagName: div
     ↓Class [ngx.components.UIAttribute-1797796917959]: 
       attrName: class
@@ -355,7 +355,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
         '{
          "ionBean": "ProgressBar",
          "IonColor": "plain:primary",
-         "Value": "script:(router.sharedObject?.FullSyncSyncAction?.progress?.finished ? 1 : (router.sharedObject?.FullSyncSyncAction?.progress?.total ? router.sharedObject.FullSyncSyncAction.progress.current \/ router.sharedObject.FullSyncSyncAction.progress.total : 0))"
+         "Value": "script:((router.sharedObject?.syncPercent?.(router.sharedObject?.FullSyncSyncAction?.progress) ?? -1) > 0 ? router.sharedObject.syncPercent(router.sharedObject?.FullSyncSyncAction?.progress) \/ 100 : 0)"
         }'
       tagName: ion-progress-bar
     ↓SyncLabel [ngx.components.UIDynamicElement-1797796917963]: 
@@ -371,7 +371,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
         textValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: 'script:(router.sharedObject?.FullSyncSyncAction?.progress?.finished ? translate.instant(''Sync'') + '' 100%'' : translate.instant(''Sync''))'
+            - MobileSmartSourceType: 'script:translate.instant(''Sync'') + ((router.sharedObject?.syncPercent?.(router.sharedObject?.FullSyncSyncAction?.progress) ?? -1) >= 0 ? '' '' + router.sharedObject.syncPercent(router.sharedObject?.FullSyncSyncAction?.progress) + ''%'' : '''')'
   ↓IndexProgress [ngx.components.UIDynamicElement-1797956869257]: 
     beanData: '{"ionBean":"DivTag"}'
     comment: Progression du prechauffage des index (bouton Optimiser la recherche).
