@@ -1,6 +1,10 @@
 comment: 'CRM FullSync database: JSON documents, relations by reference, local map/reduce views.'
 databaseName: crm
 secureDatabase: true
+↓GetDocument [transactions.couchdb.GetDocumentTransaction]: 
+  comment: Read one document of the CRM FullSync database; used by crm_status to find the marker crm:setup.
+  ↓_use_docid [variables.RequestableVariable-1798139495356]: 
+    description: Id of the document.
 ↓PostBulkDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
   comment: Upsert a JSON array of CRM documents into the crm FullSync database.
   fullSyncAclPolicy: noOp

@@ -1,0 +1,597 @@
+comment: 'First launch only, in two steps: sign in, then create the demo data for this account (setup_crm), which becomes the admin. Also explains the offline mode and the sign-in. The guard opens it while crm_status answers false, and never after.'
+icon: rocket
+inAutoMenu: false
+segment: welcome
+title: Bienvenue
+↓Content [ngx.components.UIDynamicElement-1798139812307]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798139814021]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page app-page-bare
+  ↓PageHeader [ngx.components.UIDynamicElement-1798139814023]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798139814025]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798139814027]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798139814029]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798139814031]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798139815745]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798139815747]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Welcome_Title')
+      ↓Subtitle [ngx.components.UIDynamicElement-1798139815749]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798139815751]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-subtitle
+        ↓Text [ngx.components.UIText-1798139815753]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Welcome_Subtitle')
+  ↓IfToSetUp [ngx.components.UIControlDirective-1798173690559]: 
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!local?.done
+    ↓IfSignedOut [ngx.components.UIControlDirective-1798173692273]: 
+      directiveName: If
+      directiveSource: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: script:!router.sharedObject?.authenticated
+      ↓SignInCard [ngx.components.UIDynamicElement-1798173692275]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798173692277]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form welcome-card
+        ↓SignInTitle [ngx.components.UIDynamicTag-1798173692279]: 
+          beanData: '{"ionBean":"Heading"}'
+          tagName: h3
+          ↓Class [ngx.components.UIAttribute-1798173693993]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:help-title
+          ↓Text [ngx.components.UIText-1798173693995]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_SignIn_Title')
+        ↓SignInIntro [ngx.components.UIDynamicElement-1798173693997]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798173693999]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:welcome-intro
+          ↓Text [ngx.components.UIText-1798173694001]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_SignIn_Intro')
+        ↓IfError [ngx.components.UIControlDirective-1798173694003]: 
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:!!local?.error
+          ↓ErrorMsg [ngx.components.UIDynamicElement-1798173694005]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798173694007]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-form-error
+            ↓Role [ngx.components.UIAttribute-1798173694009]: 
+              attrName: role
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:alert
+            ↓Text [ngx.components.UIText-1798173694011]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Welcome_Error_' + local?.error)
+        ↓SignInActions [ngx.components.UIDynamicElement-1798173694013]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798173694015]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-actions
+          ↓BtnSignIn [ngx.components.UIDynamicElement-1798173694017]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "IonColor": "plain:primary",
+               "IonFill": "plain:solid"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798173694019]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Welcome_SignIn_Button')
+            ↓OnClick [ngx.components.UIControlEvent-1798173694021]: 
+              ↓GoSignIn [ngx.components.UIDynamicAction-1798173694761]: 
+                beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.SignIn"}'
+    ↓IfSignedIn [ngx.components.UIControlDirective-1798173694763]: 
+      directiveName: If
+      directiveSource: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: script:!!router.sharedObject?.authenticated
+      ↓SetupCard [ngx.components.UIDynamicElement-1798173694765]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798173694767]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form welcome-card
+        ↓SetupTitle [ngx.components.UIDynamicTag-1798173694769]: 
+          beanData: '{"ionBean":"Heading"}'
+          tagName: h3
+          ↓Class [ngx.components.UIAttribute-1798173694771]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:help-title
+          ↓Text [ngx.components.UIText-1798173694773]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_Setup_Title')
+        ↓SetupIntro [ngx.components.UIDynamicElement-1798173694775]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798173694777]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:welcome-intro
+          ↓Text [ngx.components.UIText-1798173694779]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_Setup_Intro')
+        ↓Account [ngx.components.UIDynamicElement-1798173694781]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798173694783]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:welcome-intro
+          ↓Text [ngx.components.UIText-1798173694785]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_Account_Label')
+          ↓Email [ngx.components.UIDynamicElement-1798173694787]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798173694789]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:welcome-email
+            ↓Text [ngx.components.UIText-1798173694791]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:' ' + (router.sharedObject?.user ?? '')
+        ↓IfError [ngx.components.UIControlDirective-1798173694793]: 
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:!!local?.error
+          ↓ErrorMsg [ngx.components.UIDynamicElement-1798173694795]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798173694797]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-form-error
+            ↓Role [ngx.components.UIAttribute-1798173694799]: 
+              attrName: role
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:alert
+            ↓Text [ngx.components.UIText-1798173694801]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Welcome_Error_' + local?.error)
+        ↓IfRunning [ngx.components.UIControlDirective-1798173694803]: 
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:!!local?.busy
+          ↓Running [ngx.components.UIDynamicElement-1798173694805]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798173694807]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:welcome-running
+            ↓Role [ngx.components.UIAttribute-1798173694809]: 
+              attrName: role
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:status
+            ↓Spinner [ngx.components.UIDynamicElement-1798173694811]: 
+              beanData: '{"ionBean":"Spinner"}'
+              tagName: ion-spinner
+            ↓Label [ngx.components.UIDynamicElement-1798173694813]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Text [ngx.components.UIText-1798173694815]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Welcome_Setup_Running')
+        ↓SetupActions [ngx.components.UIDynamicElement-1798173694817]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798173694819]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-actions
+          ↓BtnOtherAccount [ngx.components.UIDynamicElement-1798173694821]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "Disabled": "script:!!local?.busy",
+               "IonColor": "plain:primary",
+               "IonFill": "plain:clear"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798173694823]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Welcome_Other_Account')
+            ↓OnClick [ngx.components.UIControlEvent-1798173694825]: 
+              ↓Logout [ngx.components.UIDynamicAction-1798173694827]: 
+                beanData: |
+                  '{
+                   "ionBean": "CallSequenceAction",
+                   "requestable": "plain:lib_UserManager.SignOut",
+                   "noAutoLogin": "plain:true"
+                  }'
+                ↓ForgetOfflineUser [ngx.components.UICustomAction-1798173695583]: 
+                  actionValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                        →: |
+                          localStorage.removeItem('crm-last-user');
+                          resolve();
+                  comment: After a sign-out, the app no longer starts offline with this user.
+                ↓ClearAuthenticated [ngx.components.UIDynamicAction-1798173695585]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "plain:authenticated",
+                     "Value": "script:false"
+                    }'
+                  ↓ClearUser [ngx.components.UIDynamicAction-1798173695587]: 
+                    beanData: |
+                      '{
+                       "ionBean": "SetGlobalAction",
+                       "Property": "plain:user",
+                       "Value": "script:null"
+                      }'
+                    ↓ClearAuthorization [ngx.components.UIDynamicAction-1798173695589]: 
+                      beanData: |
+                        '{
+                         "ionBean": "SetGlobalAction",
+                         "Property": "plain:authorization",
+                         "Value": "script:null"
+                        }'
+                      ↓GoSignIn [ngx.components.UIDynamicAction-1798173695591]: 
+                        beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.SignIn"}'
+          ↓BtnSetup [ngx.components.UIDynamicElement-1798173695593]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "Disabled": "script:!!local?.busy",
+               "IonColor": "plain:primary",
+               "IonFill": "plain:solid"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798173695595]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Welcome_Setup_Button')
+            ↓OnClick [ngx.components.UIControlEvent-1798173695597]: 
+              ↓SetBusy [ngx.components.UICustomAction-1798173695599]: 
+                actionValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                      →: |
+                        const L = page.local = page.local || {};
+                        if (L.busy) { resolve(false); return; }
+                        L.busy = true;
+                        L.error = '';
+                        page.tick();
+                        resolve(true);
+                comment: Answers false when an import is already running, so that a double click sends one call.
+                ↓IfFree [ngx.components.UIDynamicIf-1798173696355]: 
+                  beanData: '{"ionBean":"IfElseAction","condition":"script:out === true"}'
+                  ↓CallSetup [ngx.components.UIDynamicAction-1798173697127]: 
+                    beanData: |
+                      '{
+                       "ionBean": "CallSequenceAction",
+                       "requestable": "plain:CrmHub.setup_crm",
+                       "cacheTtl": "plain:0",
+                       "noLoading": "plain:true"
+                      }'
+                    comment: 'No parameter: the server reads the signed-in account itself, checks that the database is still empty, then imports the demo data for this account.'
+                    ↓OnNetworkFailure [ngx.components.UIActionFailureEvent-1798173697129]: 
+                      comment: The server cannot be reached.
+                      ↓ShowNetworkError [ngx.components.UICustomAction-1798173697837]: 
+                        actionValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                              →: |
+                                const L = page.local = page.local || {};
+                                L.busy = false;
+                                L.error = 'network';
+                                page.tick();
+                                resolve();
+                        comment: Show the network error in the card.
+                    ↓ReadAnswer [ngx.components.UICustomAction-1798173697839]: 
+                      actionValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                            →: |
+                              'const L = page.local = page.local || {};
+                              const so: any = page.router.sharedObject = page.router.sharedObject || {};
+                              const signedOut = /authentication required/i.test(String(props.out?.error?.message || ''''));
+                              const result = signedOut ? ''not_signed_in'' : (props.out?.result || (props.out?.error ? ''init_failed'' : ''network''));
+                              if (result === ''done'' || result === ''already_initialized'') {
+                                const imported = result === ''done'' ? JSON.parse(props.out.imported || ''{}'') : {};
+                                L.counts = Object.keys(imported).map((type) => ({ type, count: imported[type] }));
+                                L.done = result;
+                                so.crmInitialized = true;
+                              } else {
+                                L.error = result;
+                                if (result === ''not_signed_in'') { so.authenticated = false; }
+                              }
+                              L.busy = false;
+                              page.tick();
+                              resolve();'
+                      comment: Show the result, and tell the guard that the database is now initialized.
+  ↓IfDone [ngx.components.UIControlDirective-1798173699553]: 
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!!local?.done
+    ↓DoneCard [ngx.components.UIDynamicElement-1798173701267]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798173701269]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-form welcome-card app-accent-success
+      ↓Role [ngx.components.UIAttribute-1798173701271]: 
+        attrName: role
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:status
+      ↓Head [ngx.components.UIDynamicElement-1798173701273]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798173701275]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:help-head
+        ↓Icon [ngx.components.UIDynamicElement-1798173701277]: 
+          beanData: '{"ionBean":"Icon","IconName":"plain:checkmark-circle-outline"}'
+          tagName: ion-icon
+          ↓Hidden [ngx.components.UIAttribute-1798173701279]: 
+            attrName: aria-hidden
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:true
+        ↓Title [ngx.components.UIDynamicTag-1798173701281]: 
+          beanData: '{"ionBean":"Heading"}'
+          tagName: h3
+          ↓Class [ngx.components.UIAttribute-1798173702995]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:help-title
+          ↓Text [ngx.components.UIText-1798173702997]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:translate.instant(local?.done === ''done'' ? ''Welcome_Done_Title'' : ''Welcome_Already_Title'')'
+      ↓IfCreated [ngx.components.UIControlDirective-1798173702999]: 
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:local?.done === 'done'
+        ↓DoneIntro [ngx.components.UIDynamicElement-1798173703001]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798173703003]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:welcome-intro
+          ↓Text [ngx.components.UIText-1798173703005]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_Done_Intro')
+          ↓Email [ngx.components.UIDynamicElement-1798173703007]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798173703009]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:welcome-email
+            ↓Text [ngx.components.UIText-1798173703011]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:' ' + (router.sharedObject?.user ?? '')
+        ↓Counts [ngx.components.UIElement-1798173703013]: 
+          tagName: ul
+          ↓Class [ngx.components.UIAttribute-1798173704727]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:welcome-counts
+          ↓CountLoop [ngx.components.UIControlDirective-1798173704729]: 
+            directiveItemName: item
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:local?.counts
+            ↓Count [ngx.components.UIElement-1798173704731]: 
+              tagName: li
+              ↓Value [ngx.components.UIDynamicElement-1798173704733]: 
+                beanData: '{"ionBean":"SpanTag"}'
+                tagName: span
+                ↓Class [ngx.components.UIAttribute-1798173704735]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:welcome-count
+                ↓Text [ngx.components.UIText-1798173704737]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:item?.count
+              ↓Type [ngx.components.UIText-1798173704739]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Welcome_Count_' + item?.type)
+      ↓IfAlready [ngx.components.UIControlDirective-1798173704741]: 
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:local?.done !== 'done'
+        ↓AlreadyIntro [ngx.components.UIDynamicElement-1798173704743]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798173704745]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:welcome-intro
+          ↓Text [ngx.components.UIText-1798173704747]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_Already_Intro')
+      ↓DoneActions [ngx.components.UIDynamicElement-1798173704749]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798173704751]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form-actions
+        ↓BtnOpen [ngx.components.UIDynamicElement-1798173704753]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798173704755]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Welcome_Open_Button')
+          ↓OnClick [ngx.components.UIControlEvent-1798173704757]: 
+            ↓GoOverview [ngx.components.UIDynamicAction-1798173705497]: 
+              beanData: '{"ionBean":"RootPageAction","page":"plain:CrmHub.Application.NgxApp.Overview"}'
+  ↓UseHowItWorks [ngx.components.UIUseShared-1798139824765]: 
+    sharedcomponent: CrmHub.Application.NgxApp.HowItWorksCards

@@ -1,0 +1,297 @@
+comment: 'The four explanation cards, shared by the Welcome page and by the page How it works. Texts: keys Help_* of the i18n dictionaries.'
+↓Cards [ngx.components.UIDynamicElement-1798139805115]: 
+  beanData: '{"ionBean":"DivTag"}'
+  tagName: div
+  ↓Class [ngx.components.UIAttribute-1798139806853]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-sections help-cards
+  ↓Offline [ngx.components.UIDynamicElement-1798139806855]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798139806857]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-card help-card app-accent-tertiary
+    ↓Head [ngx.components.UIDynamicElement-1798139806859]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798139806861]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-head
+      ↓Icon [ngx.components.UIDynamicElement-1798139806863]: 
+        beanData: '{"ionBean":"Icon","IconName":"plain:cloud-offline-outline"}'
+        tagName: ion-icon
+        ↓Hidden [ngx.components.UIAttribute-1798139806865]: 
+          attrName: aria-hidden
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:true
+      ↓Title [ngx.components.UIDynamicTag-1798139806867]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h3
+        ↓Class [ngx.components.UIAttribute-1798139808605]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:help-title
+        ↓Text [ngx.components.UIText-1798139808607]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Offline_Title')
+    ↓Points [ngx.components.UIElement-1798139808609]: 
+      tagName: ul
+      ↓Class [ngx.components.UIAttribute-1798139810347]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-points
+      ↓Point1 [ngx.components.UIElement-1798139810349]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810351]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Offline_1')
+      ↓Point2 [ngx.components.UIElement-1798139810353]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810355]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Offline_2')
+      ↓Point3 [ngx.components.UIElement-1798139810357]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810359]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Offline_3')
+  ↓SignIn [ngx.components.UIDynamicElement-1798139810361]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798139810363]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-card help-card app-accent-primary
+    ↓Head [ngx.components.UIDynamicElement-1798139810365]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798139810367]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-head
+      ↓Icon [ngx.components.UIDynamicElement-1798139810369]: 
+        beanData: '{"ionBean":"Icon","IconName":"plain:log-in-outline"}'
+        tagName: ion-icon
+        ↓Hidden [ngx.components.UIAttribute-1798139810371]: 
+          attrName: aria-hidden
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:true
+      ↓Title [ngx.components.UIDynamicTag-1798139810373]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h3
+        ↓Class [ngx.components.UIAttribute-1798139810375]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:help-title
+        ↓Text [ngx.components.UIText-1798139810377]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_SignIn_Title')
+    ↓Points [ngx.components.UIElement-1798139810379]: 
+      tagName: ol
+      ↓Class [ngx.components.UIAttribute-1798139810381]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-points
+      ↓Point1 [ngx.components.UIElement-1798139810383]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810385]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_SignIn_1')
+      ↓Point2 [ngx.components.UIElement-1798139810387]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810389]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_SignIn_2')
+      ↓Point3 [ngx.components.UIElement-1798139810391]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810393]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_SignIn_3')
+      ↓Point4 [ngx.components.UIElement-1798139810395]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810397]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_SignIn_4')
+  ↓Reopen [ngx.components.UIDynamicElement-1798139810399]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798139810401]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-card help-card app-accent-secondary
+    ↓Head [ngx.components.UIDynamicElement-1798139810403]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798139810405]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-head
+      ↓Icon [ngx.components.UIDynamicElement-1798139810407]: 
+        beanData: '{"ionBean":"Icon","IconName":"plain:phone-portrait-outline"}'
+        tagName: ion-icon
+        ↓Hidden [ngx.components.UIAttribute-1798139810409]: 
+          attrName: aria-hidden
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:true
+      ↓Title [ngx.components.UIDynamicTag-1798139810411]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h3
+        ↓Class [ngx.components.UIAttribute-1798139810413]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:help-title
+        ↓Text [ngx.components.UIText-1798139810415]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Reopen_Title')
+    ↓Points [ngx.components.UIElement-1798139810417]: 
+      tagName: ul
+      ↓Class [ngx.components.UIAttribute-1798139810419]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-points
+      ↓Point1 [ngx.components.UIElement-1798139810421]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810423]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Reopen_1')
+      ↓Point2 [ngx.components.UIElement-1798139810425]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810427]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Reopen_2')
+      ↓Point3 [ngx.components.UIElement-1798139810429]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810431]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Reopen_3')
+  ↓Try [ngx.components.UIDynamicElement-1798139810433]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798139810435]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-card help-card app-accent-success
+    ↓Head [ngx.components.UIDynamicElement-1798139810437]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798139810439]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-head
+      ↓Icon [ngx.components.UIDynamicElement-1798139810441]: 
+        beanData: '{"ionBean":"Icon","IconName":"plain:flask-outline"}'
+        tagName: ion-icon
+        ↓Hidden [ngx.components.UIAttribute-1798139810443]: 
+          attrName: aria-hidden
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:true
+      ↓Title [ngx.components.UIDynamicTag-1798139810445]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h3
+        ↓Class [ngx.components.UIAttribute-1798139810447]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:help-title
+        ↓Text [ngx.components.UIText-1798139810449]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Try_Title')
+    ↓Points [ngx.components.UIElement-1798139810451]: 
+      tagName: ol
+      ↓Class [ngx.components.UIAttribute-1798139810453]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:help-points
+      ↓Point1 [ngx.components.UIElement-1798139810455]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810457]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Try_1')
+      ↓Point2 [ngx.components.UIElement-1798139810459]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810461]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Try_2')
+      ↓Point3 [ngx.components.UIElement-1798139810463]: 
+        tagName: li
+        ↓Text [ngx.components.UIText-1798139810465]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Help_Try_3')

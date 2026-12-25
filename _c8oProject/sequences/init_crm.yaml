@@ -1,6 +1,29 @@
 accessibility: Private
 comment: 'Initialize the CRM FullSync database: shared documents, then the import_* sequences that read the demo data of dataset/*.csv.'
 responseTimeout: 600
+↓OwnerMissing [steps.IfStep-1798139544974]: 
+  comment: 'Without the e-mail of the owner nobody could read the documents: stop before anything is changed.'
+  condition: '!owner || String(owner).trim() == '''''
+  ↓OwnerError [steps.XMLErrorStep-1798139544977]: 
+    code: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+        - SmartType: 
+          - ↑mode: PLAIN
+          - →→: 2
+    details: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+        - SmartType: 
+          - ↑mode: PLAIN
+          - →→: 'Give the variable owner: the e-mail used to sign in to the app.'
+    message: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+        - SmartType: 
+          - ↑mode: PLAIN
+          - →→: The owner is required
+  ↓StopWithoutOwner [steps.ReturnStep-1798139544980]: 
 ↓ResetIfRequested [steps.IfStep-1797796641585]: 
   comment: Optional full reset of the CRM database before seeding.
   condition: String(reset) == 'true'
@@ -9,7 +32,7 @@ responseTimeout: 600
 ↓BuildSharedDocs [steps.SimpleStep-1797790379429]: 
   comment: 'Build the shared documents: three pipelines and the user document of the connected account. The other documents come from dataset/*.csv.'
   expression: |
-    'var account = owner ? String(owner) : ''olivierp@convertigo.com'';
+    'var account = String(owner).trim();
     function shared(id, type, name) {
       return {
         _id: id,
@@ -288,6 +311,25 @@ responseTimeout: 600
         - SmartType: 
           - ↑mode: PLAIN
           - →→: The demo data are incomplete
+↓MarkInitialized [steps.IfStep-1798139545043]: 
+  comment: 'Every import succeeded: write the marker read by crm_status. It is sent to the owner only.'
+  condition: failed.length == 0
+  ↓MarkerJson [steps.ElementStep-1798139545045]: 
+    expression: 'JSON.stringify([{ _id: ''crm:setup'', type: ''setup'', ownerId: account, ''~c8oAcl'': account, documents: documents, initializedAt: new Date().toISOString(), schemaVersion: 1 }])'
+    nodeName: marker
+    output: false
+  ↓WriteMarker [steps.TransactionStep-1798139545047]: 
+    sourceTransaction: CrmHub.crm.PostBulkDocuments
+    ↓_use_json_base [variables.StepVariable-1798139545049]: 
+      description: JSON array holding the marker.
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798139545045
+            - java.lang.String: 
+              - ↑value: ./text()
 ↓Summary [steps.ElementStep-1797790451800]: 
   comment: JSON summary returned by the init sequence.
   expression: 'JSON.stringify({ success: failed.length == 0, reset: String(reset) == ''true'', documents: documents, imported: imported, database: ''crm'', designDocument: ''crm_core'' })'

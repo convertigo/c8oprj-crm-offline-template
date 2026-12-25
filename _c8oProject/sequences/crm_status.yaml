@@ -1,0 +1,45 @@
+accessibility: Hidden
+comment: 'Tell the app whether the CRM database is initialized: true, false, or unknown when it cannot be read. Called before any sign-in, so it answers nothing else.'
+↓MarkerKey [steps.ElementStep-1798139615332]: 
+  comment: Id of the marker document written by init_crm.
+  expression: '''crm:setup'''
+  nodeName: markerKey
+  output: false
+↓ReadMarker [steps.TransactionStep-1798139544899]: 
+  comment: The marker is written by init_crm once every import succeeded.
+  sourceTransaction: CrmHub.crm.GetDocument
+  ↓_use_docid [variables.StepVariable-1798139544905]: 
+    description: Id of the marker.
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798139615332
+          - java.lang.String: 
+            - ↑value: ./text()
+↓markerId [steps.SimpleSourceStep-1798139544915]: 
+  comment: Id of the marker; null when it does not exist.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798139544899
+        - java.lang.String: 
+          - ↑value: ./document/couchdb_output/_id/text()
+  variableName: markerId
+↓readError [steps.SimpleSourceStep-1798139544921]: 
+  comment: Error of the database; not_found when the marker does not exist.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798139544899
+        - java.lang.String: 
+          - ↑value: ./document/couchdb_output/error/text()
+  variableName: readError
+↓Initialized [steps.ElementStep-1798139544923]: 
+  expression: 'markerId ? ''true'' : (String(readError) == ''not_found'' ? ''false'' : ''unknown'')'
+  nodeName: initialized

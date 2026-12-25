@@ -13,9 +13,10 @@
   contextTimeout: 59
   corsOrigin: =Origin
   httpSessionTimeout: 60
-  version: 8.4.14
+  version: 8.4.15
   ↓crm [connectors.FullSyncConnector]: 🗏 connectors/crm.yaml
   ↓void [connectors.SqlConnector]: 🗏 connectors/void.yaml
+  ↓crm_status [sequences.GenericSequence]: 🗏 sequences/crm_status.yaml
   ↓import_activities [sequences.GenericSequence]: 🗏 sequences/import_activities.yaml
   ↓import_associations [sequences.GenericSequence]: 🗏 sequences/import_associations.yaml
   ↓import_companies [sequences.GenericSequence]: 🗏 sequences/import_companies.yaml
@@ -24,6 +25,7 @@
   ↓import_products [sequences.GenericSequence]: 🗏 sequences/import_products.yaml
   ↓import_tickets [sequences.GenericSequence]: 🗏 sequences/import_tickets.yaml
   ↓init_crm [sequences.GenericSequence]: 🗏 sequences/init_crm.yaml
+  ↓setup_crm [sequences.GenericSequence]: 🗏 sequences/setup_crm.yaml
   ↓lib_ExtendedComponents_ui_ngx [references.ProjectSchemaReference]: 
     projectName: lib_ExtendedComponents_ui_ngx=https://github.com/convertigo/c8oprj-lib-extended-components-ui-ngx/archive/8.4.0.0.zip
   ↓lib_FullSyncGrp [references.ProjectSchemaReference]: 

@@ -218,6 +218,15 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                "requestable": "plain:lib_UserManager.SignOut",
                "noAutoLogin": "plain:true"
               }'
+            ↓ForgetOfflineUser [ngx.components.UICustomAction-1798139432026]: 
+              actionValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+                  - com.twinsoft.convertigo.beans.common.FormatedContent: 
+                    →: |
+                      localStorage.removeItem('crm-last-user');
+                      resolve();
+              comment: After a sign-out, the app no longer starts offline with this user.
             ↓ClearAuthenticated [ngx.components.UIDynamicAction-1797797366982]: 
               beanData: |
                 '{

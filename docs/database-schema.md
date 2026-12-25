@@ -1,7 +1,7 @@
 # CrmHub — `crm` database schema and FullSync views
 
 FullSync database `crm` (connector `CrmHub.cn:crm`), replicated locally (PouchDB) on the device.
-Design document: `crm_core` (32 views, see below).
+Design document: `crm_core` (34 views, see below).
 Demo data is produced by the sequence `CrmHub.init_crm` (8 254 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
 
 > **Sources.** Document fields come from the columns of `dataset/*.csv` and from the `import_*` sequences
@@ -15,8 +15,8 @@ Demo data is produced by the sequence `CrmHub.init_crm` (8 254 documents), which
 | Field | Type | Description |
 |---|---|---|
 | `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
-| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `association`. |
-| `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, default `olivierp@convertigo.com`). |
+| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `association`, `setup`. |
+| `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, required; on the first launch, the account signed in on the Welcome page). |
 | `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Set on every type except `user` and `pipeline` (pipelines are shared). |
 | `teamIds` | string[] | Teams (`team:sales-fr`, `team:sales-ch`); present on company, contact, deal, activity and pipeline. |
 | `createdAt`, `updatedAt` | ISO 8601 | Creation and update dates. |
@@ -36,6 +36,19 @@ Demo data breakdown (8 254 documents):
 | `import_activities` | `activities.csv` | 3 000, including 480 tasks |
 | `import_tickets` | `tickets.csv` | 500 |
 
+`init_crm` then writes the marker `crm:setup` (see section 2), so the database holds 8 255 documents.
+
+### First launch
+1. The navigation guard calls `crm_status` once per app start. It answers `true`, `false` (no marker) or `unknown` (database not readable).
+2. Only `false` opens the Welcome page. It explains the offline mode and has two steps: sign in, then prepare the database.
+3. Step 1 opens the sign-in page. An account must exist or be created there (a confirmation e-mail is sent).
+4. Step 2 shows the signed-in account and calls `setup_crm`, without any parameter. The sequence reads the account in the server session and makes it the admin (owner of the demo data). It refuses a call without a signed-in user, a database already initialized and a second call at the same time, then calls `init_crm` without `reset`.
+5. "Open the CRM" starts the sync. A device that still holds the data of an older database empties its local copy and reloads once.
+
+`crm_status` runs before any sign-in and only answers whether the database is initialized. `setup_crm` requires a signed-in user: until the first launch is done, the first account that runs it becomes the admin.
+
+Each account has its own local database (`<e-mail>_crm_device`). Another account only receives the shared documents (`user`, pipelines), so its CRM opens empty.
+
 To change the demo data, edit the CSV files (UTF-8, comma, first line = field names) and run `init_crm` again.
 An empty cell leaves the field out. Dates are moved by the number of days elapsed since `CSV_REFERENCE_DATE` (`js/csv_import.js`).
 
@@ -44,6 +57,10 @@ An empty cell leaves the field out. Dates are moved by the number of days elapse
 ### `user` (1 document)
 `_id` = account e-mail, `email`, `name`, `ownerId`, `teamIds` (empty), `status` (`confirmed`).
 No `~c8oAcl` (shared profile).
+
+### `setup` (1 document, `crm:setup`)
+Marker written by `init_crm` once every import succeeded: `ownerId`, `~c8oAcl`, `documents` (number written), `initializedAt`, `schemaVersion`.
+Deleting it makes the app show the Welcome page again; the demo records are then overwritten.
 
 ### `pipeline` (3 documents)
 | Field | Description |
@@ -184,6 +201,7 @@ so their key date is their `createdAt`.
 
 ## 5. Points of attention
 - **Security**: document access relies on `~c8oAcl` (value = e-mail). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
+- **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. Renaming them at the source requires updating the copies.
 - **Pipeline value**: the `deals_all_*` views aggregate every stage, including `won` and `lost`; the "Pipeline" KPI therefore includes them.
 - **View without data**: `line_items_by_deal` reads documents of type `line_item`, which do not exist; quote lines are embedded in `deal.lines[]`. Either remove the view or write `line_item` documents.

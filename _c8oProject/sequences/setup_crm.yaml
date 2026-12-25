@@ -1,0 +1,80 @@
+accessibility: Hidden
+authenticatedContextRequired: true
+comment: 'First launch only: create the demo data for the signed-in account, which becomes the admin. The account is read in the server session, never sent by the app; a call without a signed-in user is refused by the server. Refuses a database already initialized and a second call at the same time, and never resets the database. Answers result: done, already_initialized, already_running, database_unavailable or init_failed.'
+responseTimeout: 600
+↓getAuthenticatedUser [steps.GetAuthenticatedUserStep-1798174140478]: 
+  comment: 'The signed-in account, read in the server session: it becomes the admin.'
+  nodeName: getAuthenticatedUser
+  output: false
+↓CheckAndLock [steps.SimpleStep-1798139545080]: 
+  comment: 'Let one call through: the lock is freed at the end, or ignored after 15 minutes.'
+  expression: |
+    var refusal = '';
+    var initialized = null;
+    var summaryText = null;
+    var lockKey = new java.lang.String('CrmHub.setup_crm.running');
+    var serverProperties = java.lang.System.getProperties();
+    var startedAt = java.lang.System.currentTimeMillis();
+    var stamp = new java.lang.String(String(startedAt));
+    var previous = serverProperties.putIfAbsent(lockKey, stamp);
+    var locked = previous == null || (startedAt - Number(previous) > 900000 && serverProperties.replace(lockKey, previous, stamp));
+    if (!locked) { refusal = 'already_running'; }
+    refusal;
+↓IfAccepted [steps.IfStep-1798139545084]: 
+  condition: refusal == ''
+  ↓ReadStatus [steps.SequenceStep-1798139545086]: 
+    sourceSequence: CrmHub.crm_status
+  ↓initialized [steps.SimpleSourceStep-1798139545088]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798139545086
+          - java.lang.String: 
+            - ↑value: ./document/initialized/text()
+    variableName: initialized
+  ↓CheckStatus [steps.SimpleStep-1798139545090]: 
+    comment: Only a database that is read and not initialized goes further.
+    expression: |
+      if (String(initialized) == 'true') { refusal = 'already_initialized'; }
+      else if (String(initialized) != 'false') { refusal = 'database_unavailable'; }
+      refusal;
+  ↓IfEmpty [steps.IfStep-1798139545092]: 
+    condition: refusal == ''
+    ↓InitCrm [steps.SequenceStep-1798139545094]: 
+      comment: 'No reset variable is passed: this sequence never empties a database.'
+      sourceSequence: CrmHub.init_crm
+      ↓owner [variables.StepVariable-1798139545096]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798174140478
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓summaryText [steps.SimpleSourceStep-1798139545098]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798139545094
+            - java.lang.String: 
+              - ↑value: ./document/summary/text()
+      variableName: summaryText
+↓Unlock [steps.SimpleStep-1798139545100]: 
+  comment: Free the lock and read the result of the import.
+  expression: |
+    'if (locked) { serverProperties.remove(lockKey); }
+    var summary = summaryText ? JSON.parse(String(summaryText)) : null;
+    if (refusal == '''' && !(summary && summary.success)) { refusal = ''init_failed''; }
+    refusal;'
+↓Result [steps.ElementStep-1798139545102]: 
+  expression: 'refusal == '''' ? ''done'' : refusal'
+  nodeName: result
+↓Imported [steps.ElementStep-1798139545104]: 
+  comment: Number of documents per type, as JSON, when the data were created.
+  expression: 'refusal == '''' ? JSON.stringify(summary.imported) : '''''
+  nodeName: imported
