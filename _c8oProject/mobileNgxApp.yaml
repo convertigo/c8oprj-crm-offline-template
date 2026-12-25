@@ -64,6 +64,8 @@ splitPaneLayout: '''lg'''
 tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Menu [ngx.components.UIDynamicMenu-1500890597895]: 🗏 mobileMenus/Menu.yaml
 ↓StartSync [ngx.components.UIActionStack-1797963748040]: 🗏 mobileSharedActions/StartSync.yaml
+↓DeleteRecord [ngx.components.UIActionStack-1798186452201]: 🗏 mobileSharedActions/DeleteRecord.yaml
+↓RestoreRecord [ngx.components.UIActionStack-1798186455389]: 🗏 mobileSharedActions/RestoreRecord.yaml
 ↓AppHeader [ngx.components.UISharedRegularComponent-1797798271834]: 🗏 mobileSharedComponents/AppHeader.yaml
 ↓GridPager [ngx.components.UISharedRegularComponent-1798124499070]: 🗏 mobileSharedComponents/GridPager.yaml
 ↓HowItWorksCards [ngx.components.UISharedRegularComponent-1798139803329]: 🗏 mobileSharedComponents/HowItWorksCards.yaml
@@ -78,6 +80,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓ActivityForm [ngx.components.PageComponent-1797928027529]: 🗏 mobilePages/ActivityForm.yaml
 ↓Welcome [ngx.components.PageComponent-1798139810633]: 🗏 mobilePages/Welcome.yaml
 ↓HowItWorks [ngx.components.PageComponent-1798139824933]: 🗏 mobilePages/HowItWorks.yaml
+↓TicketForm [ngx.components.PageComponent-1798186359681]: 🗏 mobilePages/TicketForm.yaml
+↓Trash [ngx.components.PageComponent-1798186360398]: 🗏 mobilePages/Trash.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
   styleContent: 
@@ -297,8 +301,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'

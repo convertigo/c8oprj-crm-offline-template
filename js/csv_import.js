@@ -45,8 +45,8 @@ function csvRows(lines, spec) {
   return rows;
 }
 
-// Adds the fields common to every CRM document. The account owns the documents: without
-// ownerId and ~c8oAcl the FullSync replication would not send them to the application.
+// Adds the fields common to every CRM document. The rights (~c8oAcl) are not written here:
+// the server sets them from the user signed in to the session (transaction PostBulkDocuments).
 function csvDocs(rows, type, account) {
   if (!account) { throw new Error('owner is required: it owns the imported documents'); }
   for (var i = 0; i < rows.length; i++) {
@@ -59,7 +59,6 @@ function csvDocs(rows, type, account) {
     }
     doc.type = type;
     doc.ownerId = String(account);
-    doc['~c8oAcl'] = String(account);
     doc.deleted = false;
     doc.schemaVersion = 1;
   }

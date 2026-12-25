@@ -88,5 +88,5 @@ responseTimeout: 300
             - ↑mode: PLAIN
             - →→: Import of activity documents failed
 ↓owner [variables.RequestableVariable-1798126551950]: 
-  description: Account that owns the imported documents (ownerId and ACL).
+  description: Account written in ownerId. The rights come from the user signed in to the session.
   required: true

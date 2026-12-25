@@ -17,10 +17,11 @@ Demo data is produced by the sequence `CrmHub.init_crm` (8 254 documents), which
 | `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
 | `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `association`, `setup`. |
 | `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, required; on the first launch, the account signed in on the Welcome page). |
-| `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Set on every type except `user` and `pipeline` (pipelines are shared). |
+| `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Reserved field, never written by the project: the server sets it from the user signed in to the session, when a document arrives by sync and when the transaction `PostBulkDocuments` writes it (`fullSyncAclPolicy` = `fromAuthenticatedUser`). Set on every type except `user` and `pipeline` (pipelines are shared). |
 | `teamIds` | string[] | Teams (`team:sales-fr`, `team:sales-ch`); present on company, contact, deal, activity and pipeline. |
 | `createdAt`, `updatedAt` | ISO 8601 | Creation and update dates. |
-| `deleted` | boolean | Soft delete. |
+| `deleted` | boolean | Soft delete: the document leaves every list and appears on the Trash page, where it can be restored. |
+| `deletedAt` | ISO 8601 | Date of the soft delete; empty string after a restore. |
 | `schemaVersion` | number | Always `1`. |
 
 Demo data breakdown (8 254 documents):
@@ -56,7 +57,7 @@ An empty cell leaves the field out. Dates are moved by the number of days elapse
 
 ### `user` (1 document)
 `_id` = account e-mail, `email`, `name`, `ownerId`, `teamIds` (empty), `status` (`confirmed`).
-No `~c8oAcl` (shared profile).
+No `~c8oAcl` (shared profile, written like the pipelines by `PostSharedDocuments`).
 
 ### `setup` (1 document, `crm:setup`)
 Marker written by `init_crm` once every import succeeded: `ownerId`, `~c8oAcl`, `documents` (number written), `initializedAt`, `schemaVersion`.
@@ -113,7 +114,7 @@ Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo
 `name`, `sku`, `category` (Abonnement, Connecteur, Service, Support, Option), `price`, `currency` (`EUR`), `unit`.
 
 ### `ticket` (500 documents) — support
-`subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`.
+`subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`, `description` (optional, typed in the ticket form). `status` and `closedAt` follow the stage chosen in the form.
 
 ### `association` (2 350 documents)
 Typed link between objects: `fromType` (`deal`), `fromId`, `fromName`, `toType` (`contact` or `company`), `toId`, `toName`, `label` (`deal_contact`, `deal_primary_company`), `isPrimary`.
@@ -134,7 +135,7 @@ pipeline 1 ── n deal / ticket   (pipelineId, stageId ∈ pipeline.stages[].i
 ## 4. Views of the `crm_core` design document
 
 Full name used by the application: `CrmHub.crm.crm_core.<view>`.
-All views skip `deleted` documents. "Value" = what the view emits as `value`.
+All views skip `deleted` documents, except `list_rows`, which lists them under the `trash` key. "Value" = what the view emits as `value`.
 A view without `reduce` is read with `reduce=false`.
 
 ### Companies
@@ -192,6 +193,12 @@ so their key date is their `createdAt`.
 | `tickets_all_count_by_stage` | `[pipelineId, stageId]` | `1` — reduce `_sum` | — |
 | `tickets_open_count_by_stage` | `[pipelineId, stageId]` | `1` — reduce `_sum` (excludes `closed` and `resolved`) | — |
 
+### Lists
+| View | Key | Value / reduce | Used by |
+|---|---|---|---|
+| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association` | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
+| `list_rows` | `['trash', deletedAt]` | `null`, read with `include_docs` — reduce `_count` | Trash page (deleted documents of every type) |
+
 ### Catalogue and relations
 | View | Key | Value | Used by |
 |---|---|---|---|
@@ -200,7 +207,7 @@ so their key date is their `createdAt`.
 | `line_items_by_deal` | `[dealId, position]` | `{ productId, productName, quantity, unitPrice, discount, amount, dealName }` | — (**view without data**, see below) |
 
 ## 5. Points of attention
-- **Security**: document access relies on `~c8oAcl` (value = e-mail). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
+- **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
 - **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. Renaming them at the source requires updating the copies.
 - **Pipeline value**: the `deals_all_*` views aggregate every stage, including `won` and `lost`; the "Pipeline" KPI therefore includes them.

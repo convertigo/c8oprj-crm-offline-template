@@ -1,0 +1,65 @@
+comment: 'Moves one record to the trash, after a confirmation. Works offline: the document is only marked deleted, the sync sends the change. Shared by every record form.'
+↓OnDeleteError [ngx.components.UIActionErrorEvent-1798186454507]: 
+  ↓TellDeleteFailed [ngx.components.UIDynamicAction-1798186455221]: 
+    beanData: |
+      '{
+       "ionBean": "ToastAction",
+       "IonColor": "plain:danger",
+       "message": "script:page.translate.instant(''Suppression impossible.'')"
+      }'
+↓recordId [ngx.components.UIStackVariable-1798186452963]: 
+  comment: _id of the document to delete.
+↓question [ngx.components.UIStackVariable-1798186452965]: 
+  comment: Question shown to the user, already translated.
+↓details [ngx.components.UIStackVariable-1798186452967]: 
+  comment: Optional second line of the question, already translated.
+↓backUrl [ngx.components.UIStackVariable-1798186452969]: 
+  comment: Page opened once the record is in the trash, such as /tickets.
+↓AskConfirmation [ngx.components.UIDynamicAction-1798186452971]: 
+  beanData: |
+    '{
+     "ionBean": "AlertAction",
+     "header": "script:params.question",
+     "message": "script:params.details || page.translate.instant(''Vous pourrez restaurer cet élément depuis la corbeille.'')",
+     "button1": "script:page.translate.instant(''Annuler'')",
+     "button2": "script:page.translate.instant(''Supprimer'')",
+     "value2": "script:{confirmed: true}",
+     "cancel1": "plain:cancel",
+     "css2": "plain:app-alert-danger"
+    }'
+  comment: 'Standard Alert: only the Delete button answers confirmed.'
+  ↓IfConfirmed [ngx.components.UIDynamicAction-1798186453733]: 
+    beanData: '{"ionBean":"IfAction","condition":"script:parent.out?.data?.confirmed === true"}'
+    ↓MarkDeleted [ngx.components.UIDynamicAction-1798186453735]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncPostAction",
+         "requestable": "plain:CrmHub.crm",
+         "noLoading": "plain:true",
+         "_id": "script:params.recordId",
+         "_use_policy": "plain:merge"
+        }'
+      ↓deleted [ngx.components.UIControlVariable-1798186453737]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:true
+      ↓deletedAt [ngx.components.UIControlVariable-1798186453739]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:new Date().toISOString()
+      ↓updatedAt [ngx.components.UIControlVariable-1798186453741]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:new Date().toISOString()
+      ↓GoBack [ngx.components.UIDynamicAction-1798186453743]: 
+        beanData: '{"ionBean":"NavigatePageAction","url":"script:params.backUrl"}'
+      ↓TellDeleted [ngx.components.UIDynamicAction-1798186453745]: 
+        beanData: |
+          '{
+           "ionBean": "ToastAction",
+           "IonColor": "plain:success",
+           "message": "script:page.translate.instant(''Élément placé dans la corbeille.'')"
+          }'

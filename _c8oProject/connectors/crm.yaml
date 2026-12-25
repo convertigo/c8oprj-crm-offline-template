@@ -6,10 +6,15 @@ secureDatabase: true
   ↓_use_docid [variables.RequestableVariable-1798139495356]: 
     description: Id of the document.
 ↓PostBulkDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
-  comment: Upsert a JSON array of CRM documents into the crm FullSync database.
-  fullSyncAclPolicy: noOp
+  comment: 'Upsert a JSON array of CRM documents. The server sets the rights (~c8oAcl) from the user signed in to the session: without a signed-in user the documents would be sent to everyone.'
   policy: override
   ↓_use_json_base [variables.RequestableVariable-1797790358231]: 
+    description: JSON array of documents to upsert.
+↓PostSharedDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
+  comment: 'Upsert a JSON array of documents that every user receives (pipelines, user profile): the server gives them no owner.'
+  fullSyncAclPolicy: anonymous
+  policy: override
+  ↓_use_json_base [variables.RequestableVariable-1798188005982]: 
     description: JSON array of documents to upsert.
 ↓ResetDatabase [transactions.couchdb.ResetDatabaseTransaction]: 
   comment: Reset the CRM FullSync database; called only by init_crm when reset=true.
@@ -267,7 +272,7 @@ secureDatabase: true
             "reduce": "_sum"
           },
           "list_rows": {
-            "map": "function (doc) { if (doc.deleted) return; var t = doc.type; if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'') { emit([''ticket'', doc.createdAt || ''''], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
+            "map": "function (doc) { var t = doc.type; if (doc.deleted) { if (t && doc.ownerId) emit([''trash'', doc.deletedAt || doc.updatedAt || ''''], null); return; } if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'') { emit([''ticket'', doc.createdAt || ''''], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
             "reduce": "_count"
           },
           "search_fields": {

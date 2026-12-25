@@ -91,23 +91,16 @@ title: Support
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: plain:Nouveau ticket
         ↓OnClick [ngx.components.UIControlEvent-1797930441070]: 
-          ↓NewTicket [ngx.components.UICustomAction-1797930441804]: 
-            actionValue: 
-              - xmlizable: 
-                - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-                - com.twinsoft.convertigo.beans.common.FormatedContent: 
-                  →: |
-                    'try {
-                      page.router.sharedObject = page.router.sharedObject || {};
-                      page.router.sharedObject.formType = ''ticket'';
-                      page.router.sharedObject.formRecord = null;
-                      page.local.formType = ''ticket'';
-                      page.tick();
-                      resolve();
-                    } catch (e) { reject(e); }'
-            ↓OpenForm [ngx.components.UIDynamicAction-1797930442554]: 
-              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/record-form"}'
-              comment: Open the ticket form.
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798186476059]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "plain:editTicketId",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓OpenForm [ngx.components.UIDynamicAction-1798186476827]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/ticket-form"}'
   ↓Filters [ngx.components.UIDynamicElement-1797873942992]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -235,6 +228,20 @@ title: Support
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: plain:false
+      ↓SelectTicketRow [ngx.components.UIControlEvent-1798186478589]: 
+        attrName: (RowClicked)
+        comment: Opens the clicked ticket in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UIDynamicAction-1798186479341]: 
+          beanData: |
+            '{
+             "ionBean": "SetGlobalAction",
+             "Property": "plain:editTicketId",
+             "Value": "script:event?.data?.id || ''''"
+            }'
+          comment: Ticket to edit.
+          ↓GoForm [ngx.components.UIDynamicAction-1798186480109]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/ticket-form"}'
     ↓Pager [ngx.components.UIUseShared-1798124996019]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager
@@ -315,7 +322,7 @@ title: Support
           .app-grid { width: 100%; }
           .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
           .app-empty-icon { font-size: 32px; }
-          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-filters ion-button { margin: 4px 0 0; } }'
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-page-heading { flex: 0 0 auto; } .app-filters ion-button { margin: 4px 0 0; } }'
 ↓OnEnter [ngx.components.UIPageEvent-1797962675857]: 
   comment: Live FullSync read of the page.
   ↓LoadRows [ngx.components.UIDynamicAction-1797962676591]: 
