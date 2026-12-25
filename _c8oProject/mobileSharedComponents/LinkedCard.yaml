@@ -1,0 +1,297 @@
+comment: 'Records of one type linked to the record of the page: number, list, link to each record, add button. Used by the record pages. Give it the rows of the view linked_records, read with the documents.'
+↓kind [ngx.components.UICompVariable-1798212955711]: 
+  comment: 'Type of the linked records: contact, deal, ticket, activity or company.'
+  value: '''contact'''
+↓heading [ngx.components.UICompVariable-1798212955713]: 
+  comment: Title of the card, a key of the i18n dictionaries.
+  value: '''Contacts'''
+↓rows [ngx.components.UICompVariable-1798212955715]: 
+  comment: Rows of the view linked_records.
+  value: '[]'
+↓recordId [ngx.components.UICompVariable-1798212955717]: 
+  comment: Id of the record of the page.
+↓context [ngx.components.UICompVariable-1798212955719]: 
+  comment: 'What the add button gives to the form: backUrl, companyId, contactId, dealId.'
+  value: null
+↓canAdd [ngx.components.UICompVariable-1798212955721]: 
+  comment: Shows the add button.
+  value: false
+↓Card [ngx.components.UIDynamicElement-1798212955723]: 
+  beanData: '{"ionBean":"DivTag"}'
+  tagName: div
+  ↓Class [ngx.components.UIAttribute-1798212957469]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-card
+  ↓Head [ngx.components.UIDynamicElement-1798212957471]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798212957473]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-linked-head
+    ↓Heading [ngx.components.UIDynamicElement-1798212957475]: 
+      beanData: '{"ionBean":"Heading3"}'
+      tagName: h3
+      ↓Class [ngx.components.UIAttribute-1798212957477]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-section
+      ↓Text [ngx.components.UIText-1798212957479]: 
+        textValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:translate.instant(this.heading) + ' (' + (router.sharedObject?.linkedOf?.(this.rows, this.recordId, this.kind)?.length || 0) + ')'
+    ↓IfCanAdd [ngx.components.UIControlDirective-1798212957481]: 
+      directiveName: If
+      directiveSource: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: script:this.canAdd
+      ↓BtnAdd [ngx.components.UIDynamicElement-1798212959227]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:primary",
+           "IonFill": "plain:outline"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798212959229]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:'Ajouter' | translate
+        ↓OnClick [ngx.components.UIControlEvent-1798212959231]: 
+          ↓ClearEditId [ngx.components.UIDynamicAction-1798212960007]: 
+            beanData: |
+              '{
+               "ionBean": "SetGlobalAction",
+               "Property": "script:({contact: ''editContactId'', deal: ''editDealId'', ticket: ''editTicketId'', activity: ''editActivityId''} as any)[page.kind]",
+               "Value": "script:''''"
+              }'
+            comment: Opens an empty form.
+            ↓SetContext [ngx.components.UIDynamicAction-1798212960799]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "script:''formContext''",
+                 "Value": "script:page.context"
+                }'
+              comment: The form is filled in with this record and comes back here.
+              ↓OpenForm [ngx.components.UIDynamicAction-1798213166990]: 
+                beanData: |
+                  '{
+                   "ionBean": "PublishEventAction",
+                   "topic": "plain:openPage",
+                   "data": "script:{url: ''\/'' + page.kind + ''-form''}"
+                  }'
+                comment: The application opens the page.
+  ↓IfEmpty [ngx.components.UIControlDirective-1798212960803]: 
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!router.sharedObject?.linkedOf?.(this.rows, this.recordId, this.kind)?.length
+    ↓Empty [ngx.components.UIDynamicElement-1798212960805]: 
+      beanData: '{"ionBean":"Paragraph"}'
+      tagName: p
+      ↓Class [ngx.components.UIAttribute-1798212960807]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-empty
+      ↓Text [ngx.components.UIText-1798212960809]: 
+        textValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'Aucun élément lié.' | translate
+  ↓IfRows [ngx.components.UIControlDirective-1798212960811]: 
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!!router.sharedObject?.linkedOf?.(this.rows, this.recordId, this.kind)?.length
+    ↓Rows [ngx.components.UIDynamicElement-1798212960813]: 
+      beanData: '{"ionBean":"List"}'
+      tagName: ion-list
+      ↓Class [ngx.components.UIAttribute-1798212960815]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-list
+      ↓RowLoop [ngx.components.UIControlDirective-1798212960817]: 
+        comment: One line per linked record.
+        directiveIndexName: position
+        directiveItemName: it
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:router.sharedObject?.linkedOf?.(this.rows, this.recordId, this.kind)
+        ↓IfShown [ngx.components.UIControlDirective-1798212960819]: 
+          comment: Ten rows, then all of them.
+          directiveName: If
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:position < 10 || this.local?.showAll
+          ↓Row [ngx.components.UIDynamicElement-1798212960821]: 
+            beanData: |
+              '{
+               "ionBean": "ListItem",
+               "Button": "plain:true",
+               "Detail": "plain:true"
+              }'
+            tagName: ion-item
+            ↓Line [ngx.components.UIDynamicElement-1798212960823]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1798212960825]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-linked-row
+              ↓Main [ngx.components.UIDynamicElement-1798212960827]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1798212960829]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-linked-main
+                ↓Name [ngx.components.UIDynamicElement-1798212960831]: 
+                  beanData: '{"ionBean":"SpanTag"}'
+                  tagName: span
+                  ↓Class [ngx.components.UIAttribute-1798212960833]: 
+                    attrName: class
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:app-linked-name
+                  ↓Text [ngx.components.UIText-1798212960835]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:it.name || '—'
+                ↓Sub [ngx.components.UIDynamicElement-1798212960837]: 
+                  beanData: '{"ionBean":"SpanTag"}'
+                  tagName: span
+                  ↓Class [ngx.components.UIAttribute-1798212960839]: 
+                    attrName: class
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:app-linked-sub
+                  ↓Text [ngx.components.UIText-1798212960841]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: 'script:it.label ? translate.instant(router.sharedObject?.codeText(it.label)) : this.kind === ''contact'' ? (it.doc?.jobTitle || it.doc?.email || ''—'') : this.kind === ''deal'' ? (it.doc?.amount || 0).toLocaleString(''fr-FR'') + '' €'' : this.kind === ''ticket'' ? translate.instant(''Priorité'') + '' · '' + translate.instant(router.sharedObject?.codeText(it.doc?.priority)) : this.kind === ''activity'' ? translate.instant(router.sharedObject?.codeText(it.doc?.activityType)) + '' · '' + translate.instant(router.sharedObject?.codeText(it.doc?.status)) : (it.doc?.city || ''—'')'
+              ↓IfStage [ngx.components.UIControlDirective-1798212960843]: 
+                directiveName: If
+                directiveSource: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:!!it.doc?.stageId
+                ↓Stage [ngx.components.UIDynamicElement-1798212960845]: 
+                  beanData: '{"ionBean":"Badge","IonColor":"script:router.sharedObject?.stageColor(it.doc?.stageId)"}'
+                  tagName: ion-badge
+                  ↓Class [ngx.components.UIAttribute-1798212960847]: 
+                    attrName: class
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:app-badge
+                  ↓Text [ngx.components.UIText-1798212960849]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:translate.instant(router.sharedObject?.codeText(it.doc?.stageId))
+              ↓IfDate [ngx.components.UIControlDirective-1798212960851]: 
+                directiveName: If
+                directiveSource: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:!!it.date && this.kind !== 'contact' && this.kind !== 'company'
+                ↓Date [ngx.components.UIDynamicElement-1798212960853]: 
+                  beanData: '{"ionBean":"SpanTag"}'
+                  tagName: span
+                  ↓Class [ngx.components.UIAttribute-1798212960855]: 
+                    attrName: class
+                    attrValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: plain:app-linked-end
+                  ↓Text [ngx.components.UIText-1798212960857]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:router.sharedObject?.fullDate(it.date, translate.currentLang)
+            ↓OnClick [ngx.components.UIControlEvent-1798212960859]: 
+              ↓SetContext [ngx.components.UIDynamicAction-1798212960861]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetGlobalAction",
+                   "Property": "script:''formContext''",
+                   "Value": "script:page.kind === ''activity'' ? page.context : null"
+                  }'
+                comment: 'Only the activity form uses it: address to come back to.'
+                ↓SetRecordId [ngx.components.UIDynamicAction-1798212960863]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "script:({company: ''viewCompanyId'', contact: ''viewContactId'', deal: ''viewDealId'', ticket: ''viewTicketId'', activity: ''editActivityId''} as any)[page.kind]",
+                     "Value": "script:scope.it.id"
+                    }'
+                  comment: Record to open.
+                  ↓OpenRecord [ngx.components.UIDynamicAction-1798213168230]: 
+                    beanData: |
+                      '{
+                       "ionBean": "PublishEventAction",
+                       "topic": "plain:openPage",
+                       "data": "script:{url: ({company: ''\/company'', contact: ''\/contact'', deal: ''\/deal'', ticket: ''\/ticket'', activity: ''\/activity-form''} as any)[page.kind]}"
+                      }'
+                    comment: The application opens the page.
+  ↓IfMore [ngx.components.UIControlDirective-1798212960867]: 
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!this.local?.showAll && (router.sharedObject?.linkedOf?.(this.rows, this.recordId, this.kind)?.length || 0) > 10
+    ↓BtnMore [ngx.components.UIDynamicElement-1798212960869]: 
+      beanData: |
+        '{
+         "ionBean": "Button",
+         "IonColor": "plain:primary",
+         "IonFill": "plain:clear"
+        }'
+      tagName: ion-button
+      ↓Class [ngx.components.UIAttribute-1798212960871]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-linked-more
+      ↓Text [ngx.components.UIText-1798212960873]: 
+        textValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'Tout afficher' | translate
+      ↓OnClick [ngx.components.UIControlEvent-1798212960875]: 
+        ↓ShowAll [ngx.components.UIDynamicAction-1798212960877]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:showAll",
+             "Value": "script:true"
+            }'
+          comment: Shows every row.

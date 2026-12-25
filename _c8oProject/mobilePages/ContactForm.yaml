@@ -306,7 +306,7 @@ title: Contact
                   - MobileSmartSourceType: plain:Annuler
             ↓OnClick [ngx.components.UIControlEvent-1798189461369]: 
               ↓Back [ngx.components.UIDynamicAction-1798189461370]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contacts"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.contact.backUrl"}'
           ↓BtnSave [ngx.components.UIDynamicElement-1798189461371]: 
             beanData: |
               '{
@@ -445,7 +445,7 @@ title: Contact
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                         - MobileSmartSourceType: script:1
                   ↓GoBack [ngx.components.UIDynamicAction-1798189578880]: 
-                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contacts"}'
+                    beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.contact.backUrl"}'
                   ↓TellSaved [ngx.components.UIDynamicAction-1798189578882]: 
                     beanData: |
                       '{
@@ -499,9 +499,9 @@ title: Contact
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:contact",
-       "Value": "script:{_id: page.router.sharedObject?.editContactId || ''contact:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editContactId, firstName: '''', lastName: '''', companyId: '''', companyName: '''', jobTitle: '''', email: '''', phone: ''''}"
+       "Value": "script:{_id: page.router.sharedObject?.editContactId || ''contact:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editContactId, firstName: '''', lastName: '''', companyId: page.router.sharedObject?.formContext?.companyId || '''', companyName: '''', jobTitle: '''', email: '''', phone: '''', backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/contacts''}"
       }'
-    comment: 'Default values. The _id is fixed here: saving twice writes the same document.'
+    comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798189575550]: 
       beanData: '{"ionBean":"IfAction","condition":"script:page.local.contact.editing"}'
       ↓ReadContact [ngx.components.UIDynamicAction-1798189575552]: 
@@ -519,6 +519,14 @@ title: Contact
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:contact",
-             "Value": "script:{...parent.out, editing: true, savedName: parent.out.fullName}"
+             "Value": "script:{...parent.out, editing: true, backUrl: page.local.contact.backUrl, savedName: parent.out.fullName}"
             }'
           comment: The form shows the fields of the document. savedName tells later if the name was changed.
+    ↓ForgetContext [ngx.components.UIDynamicAction-1798213140922]: 
+      beanData: |
+        '{
+         "ionBean": "SetGlobalAction",
+         "Property": "plain:formContext",
+         "Value": "script:null"
+        }'
+      comment: 'Used once: the lists open the form without it.'

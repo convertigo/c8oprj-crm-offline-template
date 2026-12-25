@@ -397,5 +397,16 @@
  "Nouvelle_opportunit_": "New opportunity",
  "Nouvelle_t_che": "New task",
  "Nouvelle_relation": "New relation",
- "Nouveau_produit": "New product"
+ "Nouveau_produit": "New product",
+ "Opportunités": "Opportunities",
+ "Ajouter": "Add",
+ "Modifier": "Edit",
+ "Tout afficher": "Show all",
+ "Aucun élément lié.": "No linked record.",
+ "Retour à la liste": "Back to the list",
+ "Cet élément est dans la corbeille.": "This record is in the trash.",
+ "Activités du contact": "Activities of the contact",
+ "Opportunités du contact": "Opportunities of the contact",
+ "Tickets": "Tickets",
+ "Fermé le": "Closed on"
 }

@@ -230,18 +230,18 @@ title: Entreprises
             - MobileSmartSourceType: plain:false
       ↓SelectRow [ngx.components.UIControlEvent-1798189459862]: 
         attrName: (RowClicked)
-        comment: Opens the clicked record in the form.
+        comment: Opens the page of the clicked record.
         eventName: RowClicked
-        ↓StoreEditId [ngx.components.UIDynamicAction-1798189459863]: 
+        ↓StoreRecordId [ngx.components.UIDynamicAction-1798189459863]: 
           beanData: |
             '{
              "ionBean": "SetGlobalAction",
-             "Property": "plain:editCompanyId",
+             "Property": "plain:viewCompanyId",
              "Value": "script:event?.data?.id || ''''"
             }'
-          comment: Record to edit.
-          ↓GoForm [ngx.components.UIDynamicAction-1798189459864]: 
-            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/company-form"}'
+          comment: Record to show.
+          ↓GoRecord [ngx.components.UIDynamicAction-1798189459864]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/company"}'
     ↓Pager [ngx.components.UIUseShared-1798189459865]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager

@@ -99,12 +99,12 @@ title: Tâches
                "Value": "script:''''"
               }'
             comment: Opens an empty form.
-            ↓SetOrigin [ngx.components.UIDynamicAction-1798211040599]: 
+            ↓SetContext [ngx.components.UIDynamicAction-1798211040599]: 
               beanData: |
                 '{
                  "ionBean": "SetGlobalAction",
-                 "Property": "plain:activityOrigin",
-                 "Value": "script:''\/tasks''"
+                 "Property": "plain:formContext",
+                 "Value": "script:{backUrl: ''\/tasks'', activityType: ''task''}"
                 }'
               comment: The activity form opens with the type Task and comes back here.
               ↓OpenForm [ngx.components.UIDynamicAction-1798211040601]: 
@@ -246,12 +246,12 @@ title: Tâches
              "Value": "script:event?.data?.id || ''''"
             }'
           comment: Record to edit.
-          ↓SetOrigin [ngx.components.UIDynamicAction-1798211041537]: 
+          ↓SetContext [ngx.components.UIDynamicAction-1798211041537]: 
             beanData: |
               '{
                "ionBean": "SetGlobalAction",
-               "Property": "plain:activityOrigin",
-               "Value": "script:''\/tasks''"
+               "Property": "plain:formContext",
+               "Value": "script:{backUrl: ''\/tasks'', activityType: ''task''}"
               }'
             comment: The activity form opens with the type Task and comes back here.
             ↓GoForm [ngx.components.UIDynamicAction-1798211041539]: 

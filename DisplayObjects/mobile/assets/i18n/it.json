@@ -397,5 +397,16 @@
  "Nouvelle_opportunit_": "Nuova opportunità",
  "Nouvelle_t_che": "Nuova attività da svolgere",
  "Nouvelle_relation": "Nuova relazione",
- "Nouveau_produit": "Nuovo prodotto"
+ "Nouveau_produit": "Nuovo prodotto",
+ "Opportunités": "Opportunità",
+ "Ajouter": "Aggiungi",
+ "Modifier": "Modifica",
+ "Tout afficher": "Mostra tutto",
+ "Aucun élément lié.": "Nessun elemento collegato.",
+ "Retour à la liste": "Torna all’elenco",
+ "Cet élément est dans la corbeille.": "Questo elemento è nel cestino.",
+ "Activités du contact": "Attività del contatto",
+ "Opportunités du contact": "Opportunità del contatto",
+ "Tickets": "Ticket",
+ "Fermé le": "Chiuso il"
 }

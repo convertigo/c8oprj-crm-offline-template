@@ -601,7 +601,7 @@ title: Opportunité
                   - MobileSmartSourceType: plain:Annuler
             ↓OnClick [ngx.components.UIControlEvent-1798210840294]: 
               ↓Back [ngx.components.UIDynamicAction-1798210840295]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/pipeline"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.deal.backUrl"}'
           ↓BtnSave [ngx.components.UIDynamicElement-1798210840296]: 
             beanData: |
               '{
@@ -786,7 +786,7 @@ title: Opportunité
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                       - MobileSmartSourceType: script:1
                 ↓GoBack [ngx.components.UIDynamicAction-1798211275721]: 
-                  beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/pipeline"}'
+                  beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.deal.backUrl"}'
                 ↓TellSaved [ngx.components.UIDynamicAction-1798211275723]: 
                   beanData: |
                     '{
@@ -867,9 +867,9 @@ title: Opportunité
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:deal",
-       "Value": "script:{_id: page.router.sharedObject?.editDealId || ''deal:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editDealId, name: '''', companyId: '''', contactIds: [], stageId: ''stage:new'', closeDate: new Date(Date.now() + 30 * 864e5).toLocaleDateString(''sv''), amount: null, lines: []}"
+       "Value": "script:{_id: page.router.sharedObject?.editDealId || ''deal:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editDealId, name: '''', companyId: page.router.sharedObject?.formContext?.companyId || '''', contactIds: page.router.sharedObject?.formContext?.contactId ? [page.router.sharedObject?.formContext.contactId] : [], stageId: ''stage:new'', closeDate: new Date(Date.now() + 30 * 864e5).toLocaleDateString(''sv''), amount: null, lines: [], backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/pipeline''}"
       }'
-    comment: 'Default values: first stage, closing in 30 days. The _id is fixed here: saving twice writes the same document.'
+    comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798211272371]: 
       beanData: '{"ionBean":"IfAction","condition":"script:page.local.deal.editing"}'
       ↓ReadDeal [ngx.components.UIDynamicAction-1798211272373]: 
@@ -887,7 +887,7 @@ title: Opportunité
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:deal",
-             "Value": "script:{...parent.out, editing: true, closeDate: (parent.out.closeDate || '''').substring(0, 10), contactIds: (parent.out.associations || []).some((a: any) => a.label === ''deal_contact'') ? parent.out.associations.filter((a: any) => a.label === ''deal_contact'').map((a: any) => a.toId) : (parent.out.contactIds || []), lines: (parent.out.lines || []).map((l: any, i: number) => ({...l, key: ''l'' + i, discountPercent: Math.round((l.discount || 0) * 10000) \/ 100}))}"
+             "Value": "script:{...parent.out, editing: true, backUrl: page.local.deal.backUrl, closeDate: (parent.out.closeDate || '''').substring(0, 10), contactIds: (parent.out.associations || []).some((a: any) => a.label === ''deal_contact'') ? parent.out.associations.filter((a: any) => a.label === ''deal_contact'').map((a: any) => a.toId) : (parent.out.contactIds || []), lines: (parent.out.lines || []).map((l: any, i: number) => ({...l, key: ''l'' + i, discountPercent: Math.round((l.discount || 0) * 10000) \/ 100}))}"
             }'
           comment: The form shows the fields of the document. The discount is stored as a fraction and typed in percent.
           ↓LoadContacts [ngx.components.UIDynamicAction-1798211272377]: 
@@ -902,3 +902,27 @@ title: Opportunité
                "endkey": "script:[page.local?.deal?.companyId || '''', {}]"
               }'
             comment: Contacts of the company, live.
+    ↓ForgetContext [ngx.components.UIDynamicAction-1798213143228]: 
+      beanData: |
+        '{
+         "ionBean": "SetGlobalAction",
+         "Property": "plain:formContext",
+         "Value": "script:null"
+        }'
+      comment: 'Used once: the lists open the form without it.'
+    ↓IfCompanyGiven [ngx.components.UIDynamicAction-1798213143996]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:!page.local.deal.editing && !!page.local.deal.companyId"}'
+      comment: New record opened from a record page.
+      ↓LoadContacts [ngx.components.UIDynamicAction-1798213143998]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:DealFormContacts",
+           "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+           "__live": "plain:DealFormContacts",
+           "include_docs": "plain:true",
+           "startkey": "script:[page.local?.deal?.companyId || '''']",
+           "endkey": "script:[page.local?.deal?.companyId || '''', {}]"
+          }'
+        comment: Contacts of the company, live.

@@ -402,7 +402,7 @@ title: Ticket
                   - MobileSmartSourceType: plain:Annuler
             ↓OnClick [ngx.components.UIControlEvent-1798186359762]: 
               ↓Back [ngx.components.UIDynamicAction-1798186359763]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/tickets"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.ticket.backUrl"}'
           ↓BtnSave [ngx.components.UIDynamicElement-1798186359764]: 
             beanData: |
               '{
@@ -520,7 +520,7 @@ title: Ticket
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: script:1
               ↓GoBack [ngx.components.UIDynamicAction-1798188348203]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/tickets"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.ticket.backUrl"}'
               ↓TellSaved [ngx.components.UIDynamicAction-1798188348205]: 
                 beanData: |
                   '{
@@ -574,9 +574,9 @@ title: Ticket
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:ticket",
-       "Value": "script:{_id: page.router.sharedObject?.editTicketId || ''ticket:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editTicketId, subject: '''', companyId: '''', contactId: '''', stageId: ''stage:t_new'', priority: ''normal'', dueAt: '''', description: ''''}"
+       "Value": "script:{_id: page.router.sharedObject?.editTicketId || ''ticket:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editTicketId, subject: '''', companyId: page.router.sharedObject?.formContext?.companyId || '''', contactId: page.router.sharedObject?.formContext?.contactId || '''', stageId: ''stage:t_new'', priority: ''normal'', dueAt: '''', description: '''', backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/tickets''}"
       }'
-    comment: 'Default values. The _id is fixed here: saving twice writes the same document.'
+    comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798188240714]: 
       beanData: '{"ionBean":"IfAction","condition":"script:page.local.ticket.editing"}'
       ↓ReadTicket [ngx.components.UIDynamicAction-1798188240716]: 
@@ -594,7 +594,7 @@ title: Ticket
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:ticket",
-             "Value": "script:{...parent.out, editing: true, dueAt: (parent.out.dueAt || '''').substring(0, 10)}"
+             "Value": "script:{...parent.out, editing: true, backUrl: page.local.ticket.backUrl, dueAt: (parent.out.dueAt || '''').substring(0, 10)}"
             }'
           comment: The form shows the fields of the document.
           ↓LoadContacts [ngx.components.UIDynamicAction-1798188240720]: 
@@ -610,3 +610,27 @@ title: Ticket
                "endkey": "script:[page.local?.ticket?.companyId || '''', {}]"
               }'
             comment: Contacts of the company, live.
+    ↓ForgetContext [ngx.components.UIDynamicAction-1798213141690]: 
+      beanData: |
+        '{
+         "ionBean": "SetGlobalAction",
+         "Property": "plain:formContext",
+         "Value": "script:null"
+        }'
+      comment: 'Used once: the lists open the form without it.'
+    ↓IfCompanyGiven [ngx.components.UIDynamicAction-1798213142458]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:!page.local.ticket.editing && !!page.local.ticket.companyId"}'
+      comment: New record opened from a record page.
+      ↓LoadContacts [ngx.components.UIDynamicAction-1798213142460]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:TicketFormContacts",
+           "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+           "__live": "plain:TicketFormContacts",
+           "include_docs": "plain:true",
+           "startkey": "script:[page.local?.ticket?.companyId || '''']",
+           "endkey": "script:[page.local?.ticket?.companyId || '''', {}]"
+          }'
+        comment: Contacts of the company, live.

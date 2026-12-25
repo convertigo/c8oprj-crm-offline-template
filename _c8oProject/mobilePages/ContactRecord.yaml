@@ -1,0 +1,535 @@
+comment: One contact and its linked records, read live from the local database. Opened with sharedObject.viewContactId.
+icon: person
+inAutoMenu: false
+segment: contact
+title: Contact
+↓UseAppHeader [ngx.components.UIUseShared-1798213045602]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798213045603]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Contact
+↓Content [ngx.components.UIDynamicElement-1798213045604]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798213045605]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798213045606]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798213045607]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798213045608]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798213045609]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798213045610]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798213045611]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798213045612]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.fullName","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+      ↓Subtitle [ngx.components.UIDynamicElement-1798213045613]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798213045614]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-subtitle
+        ↓Text [ngx.components.UIText-1798213045615]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Contact')
+    ↓Actions [ngx.components.UIDynamicElement-1798213056876]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798213056878]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnList [ngx.components.UIDynamicElement-1798213056880]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:medium",
+           "IonFill": "plain:outline"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798213056882]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:'Retour à la liste' | translate
+        ↓OnClick [ngx.components.UIControlEvent-1798213056884]: 
+          ↓GoList [ngx.components.UIDynamicAction-1798213057636]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contacts"}'
+      ↓IfEditable [ngx.components.UIControlDirective-1798213057638]: 
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?._id","prefix":"","suffix":" === router.sharedObject?.viewContactId && !listen(['fs://crm.get#ContactRecordDoc'])?.deleted","custom":"","useCustom":false}}
+        ↓BtnEdit [ngx.components.UIDynamicElement-1798213059360]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798213059362]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Modifier' | translate
+          ↓OnClick [ngx.components.UIControlEvent-1798213059364]: 
+            ↓StoreEditId [ngx.components.UIDynamicAction-1798213059366]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:editContactId",
+                 "Value": "script:page.router.sharedObject?.viewContactId"
+                }'
+              comment: Record to edit.
+              ↓SetContext [ngx.components.UIDynamicAction-1798213060134]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetGlobalAction",
+                   "Property": "plain:formContext",
+                   "Value": "script:{backUrl: ''\/contact''}"
+                  }'
+                comment: The form comes back to this page.
+                ↓GoForm [ngx.components.UIDynamicAction-1798213060136]: 
+                  beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contact-form"}'
+  ↓IfLoaded [ngx.components.UIControlDirective-1798213061858]: 
+    comment: The record is read and it is the one asked for.
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?._id","prefix":"","suffix":" === router.sharedObject?.viewContactId","custom":"","useCustom":false}}
+    ↓IfDeleted [ngx.components.UIControlDirective-1798213063580]: 
+      directiveName: If
+      directiveSource: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+      ↓InTrash [ngx.components.UIDynamicElement-1798213063582]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798213063584]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-error
+        ↓Text [ngx.components.UIText-1798213063586]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:'Cet élément est dans la corbeille.' | translate
+    ↓Info [ngx.components.UIDynamicElement-1798213063588]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798213063590]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-card
+      ↓Fields [ngx.components.UIDynamicElement-1798213063592]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798213063594]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-record-fields
+        ↓JobTitle [ngx.components.UIDynamicElement-1798213063596]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798213063598]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798213063600]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213063602]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798213063604]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Fonction' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798213063606]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213063608]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798213063610]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.jobTitle","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+        ↓Company [ngx.components.UIDynamicElement-1798213063612]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798213063614]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798213063616]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213063618]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798213063620]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Entreprise' | translate
+          ↓IfLink [ngx.components.UIControlDirective-1798213063622]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.companyId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnLink [ngx.components.UIDynamicElement-1798213063624]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:clear"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798213063626]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.companyName","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+              ↓OnClick [ngx.components.UIControlEvent-1798213063628]: 
+                ↓SetRecordId [ngx.components.UIDynamicAction-1798213064380]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "plain:viewCompanyId",
+                     "Value": "script:page.listen([''fs:\/\/crm.get#ContactRecordDoc''])?.companyId"
+                    }'
+                  comment: Record to open.
+                  ↓GoRecord [ngx.components.UIDynamicAction-1798213065148]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/company"}'
+          ↓IfNone [ngx.components.UIControlDirective-1798213065150]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.companyId","prefix":"!","suffix":"","custom":"","useCustom":false}}
+            ↓Value [ngx.components.UIDynamicElement-1798213065152]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798213065154]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-record-value
+              ↓Text [ngx.components.UIText-1798213065156]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:—
+        ↓Email [ngx.components.UIDynamicElement-1798213065158]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798213065160]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798213065162]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213065164]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798213065166]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Email' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798213065168]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213065170]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798213065172]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.email","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+        ↓Phone [ngx.components.UIDynamicElement-1798213065174]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798213065176]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798213065178]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213065180]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798213065182]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Téléphone' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798213065184]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213065186]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798213065188]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.phone","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+        ↓Created [ngx.components.UIDynamicElement-1798213065190]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798213065192]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798213065194]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213065196]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798213065198]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Créé le' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798213065200]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798213065202]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798213065204]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.createdAt","prefix":"router.sharedObject?.fullDate(","suffix":", translate.currentLang)","custom":"","useCustom":false}}
+    ↓Linked [ngx.components.UIDynamicElement-1798213065206]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798213065208]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-sections
+      ↓Deals [ngx.components.UIUseShared-1798213065210]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798213066980]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:deal
+        ↓heading [ngx.components.UIUseVariable-1798213066982]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Opportunités
+        ↓rows [ngx.components.UIUseVariable-1798213066984]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"ContactRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798213066986]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewContactId
+        ↓context [ngx.components.UIUseVariable-1798213066988]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/contact'', contactId: router.sharedObject?.viewContactId, companyId: listen([''fs://crm.get#ContactRecordDoc''])?.companyId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798213066990]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+      ↓Tickets [ngx.components.UIUseShared-1798213066992]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798213066994]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:ticket
+        ↓heading [ngx.components.UIUseVariable-1798213066996]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Tickets
+        ↓rows [ngx.components.UIUseVariable-1798213066998]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"ContactRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798213067000]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewContactId
+        ↓context [ngx.components.UIUseVariable-1798213067002]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/contact'', contactId: router.sharedObject?.viewContactId, companyId: listen([''fs://crm.get#ContactRecordDoc''])?.companyId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798213067004]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+      ↓Activities [ngx.components.UIUseShared-1798213067006]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798213067008]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:activity
+        ↓heading [ngx.components.UIUseVariable-1798213067010]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Activités
+        ↓rows [ngx.components.UIUseVariable-1798213067012]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"ContactRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798213067014]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewContactId
+        ↓context [ngx.components.UIUseVariable-1798213067016]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/contact'', contactId: router.sharedObject?.viewContactId, companyId: listen([''fs://crm.get#ContactRecordDoc''])?.companyId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798213067018]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+↓OnEnter [ngx.components.UIPageEvent-1798213068700]: 
+  comment: Reads the record and what is linked to it.
+  ↓IfNoRecord [ngx.components.UIDynamicAction-1798213069452]: 
+    beanData: '{"ionBean":"IfAction","condition":"script:!page.router.sharedObject?.viewContactId"}'
+    comment: 'Page reloaded: no record chosen.'
+    ↓GoList [ngx.components.UIDynamicAction-1798213070220]: 
+      beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contacts"}'
+  ↓IfRecord [ngx.components.UIDynamicAction-1798213070222]: 
+    beanData: '{"ionBean":"IfAction","condition":"script:!!page.router.sharedObject?.viewContactId"}'
+    ↓ReadRecord [ngx.components.UIDynamicAction-1798213070224]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncGetAction",
+         "requestable": "plain:CrmHub.crm",
+         "noLoading": "plain:true",
+         "marker": "plain:ContactRecordDoc",
+         "_id": "script:page.router.sharedObject?.viewContactId",
+         "__live": "plain:ContactRecordDoc"
+        }'
+      comment: The record, live.
+    ↓ReadLinked [ngx.components.UIDynamicAction-1798213070226]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncViewAction",
+         "noLoading": "plain:true",
+         "marker": "plain:ContactRecordLinked",
+         "fsview": "plain:CrmHub.crm.crm_core.linked_records",
+         "__live": "plain:ContactRecordLinked",
+         "include_docs": "plain:true",
+         "startkey": "script:[page.router.sharedObject?.viewContactId, 0]",
+         "endkey": "script:[page.router.sharedObject?.viewContactId, 0, {}]",
+         "limit": "script:5000"
+        }'
+      comment: Linked records, trash excluded, live.

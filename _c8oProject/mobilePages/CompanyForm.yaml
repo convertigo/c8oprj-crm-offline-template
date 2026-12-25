@@ -260,7 +260,7 @@ title: Entreprise
                   - MobileSmartSourceType: plain:Annuler
             ↓OnClick [ngx.components.UIControlEvent-1798189460851]: 
               ↓Back [ngx.components.UIDynamicAction-1798189460852]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/companies"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.company.backUrl"}'
           ↓BtnSave [ngx.components.UIDynamicElement-1798189460853]: 
             beanData: |
               '{
@@ -362,7 +362,7 @@ title: Entreprise
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: script:1
               ↓GoBack [ngx.components.UIDynamicAction-1798189556806]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/companies"}'
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.company.backUrl"}'
               ↓TellSaved [ngx.components.UIDynamicAction-1798189556808]: 
                 beanData: |
                   '{
@@ -405,9 +405,9 @@ title: Entreprise
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:company",
-       "Value": "script:{_id: page.router.sharedObject?.editCompanyId || ''company:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editCompanyId, name: '''', domain: '''', industry: '''', city: '''', country: ''''}"
+       "Value": "script:{_id: page.router.sharedObject?.editCompanyId || ''company:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editCompanyId, name: '''', domain: '''', industry: '''', city: '''', country: '''', backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/companies''}"
       }'
-    comment: 'Default values. The _id is fixed here: saving twice writes the same document.'
+    comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798189553490]: 
       beanData: '{"ionBean":"IfAction","condition":"script:page.local.company.editing"}'
       ↓ReadCompany [ngx.components.UIDynamicAction-1798189553492]: 
@@ -425,6 +425,14 @@ title: Entreprise
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:company",
-             "Value": "script:{...parent.out, editing: true, savedName: parent.out.name}"
+             "Value": "script:{...parent.out, editing: true, backUrl: page.local.company.backUrl, savedName: parent.out.name}"
             }'
           comment: The form shows the fields of the document. savedName tells later if the name was changed.
+    ↓ForgetContext [ngx.components.UIDynamicAction-1798213140154]: 
+      beanData: |
+        '{
+         "ionBean": "SetGlobalAction",
+         "Property": "plain:formContext",
+         "Value": "script:null"
+        }'
+      comment: 'Used once: the lists open the form without it.'

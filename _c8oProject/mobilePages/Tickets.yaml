@@ -230,18 +230,18 @@ title: Support
             - MobileSmartSourceType: plain:false
       ↓SelectTicketRow [ngx.components.UIControlEvent-1798186478589]: 
         attrName: (RowClicked)
-        comment: Opens the clicked ticket in the form.
+        comment: Opens the page of the clicked record.
         eventName: RowClicked
-        ↓StoreEditId [ngx.components.UIDynamicAction-1798186479341]: 
+        ↓StoreRecordId [ngx.components.UIDynamicAction-1798186479341]: 
           beanData: |
             '{
              "ionBean": "SetGlobalAction",
-             "Property": "plain:editTicketId",
+             "Property": "plain:viewTicketId",
              "Value": "script:event?.data?.id || ''''"
             }'
-          comment: Ticket to edit.
-          ↓GoForm [ngx.components.UIDynamicAction-1798186480109]: 
-            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/ticket-form"}'
+          comment: Record to show.
+          ↓GoRecord [ngx.components.UIDynamicAction-1798186480109]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/ticket"}'
     ↓Pager [ngx.components.UIUseShared-1798124996019]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager

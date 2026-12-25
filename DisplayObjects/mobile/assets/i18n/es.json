@@ -397,5 +397,16 @@
  "Nouvelle_opportunit_": "Nueva oportunidad",
  "Nouvelle_t_che": "Nueva tarea",
  "Nouvelle_relation": "Nueva relación",
- "Nouveau_produit": "Nuevo producto"
+ "Nouveau_produit": "Nuevo producto",
+ "Opportunités": "Oportunidades",
+ "Ajouter": "Añadir",
+ "Modifier": "Modificar",
+ "Tout afficher": "Mostrar todo",
+ "Aucun élément lié.": "Ningún elemento vinculado.",
+ "Retour à la liste": "Volver a la lista",
+ "Cet élément est dans la corbeille.": "Este elemento está en la papelera.",
+ "Activités du contact": "Actividades del contacto",
+ "Opportunités du contact": "Oportunidades del contacto",
+ "Tickets": "Tickets",
+ "Fermé le": "Cerrado el"
 }

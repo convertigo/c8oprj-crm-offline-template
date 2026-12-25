@@ -230,18 +230,18 @@ title: Contacts
             - MobileSmartSourceType: plain:false
       ↓SelectRow [ngx.components.UIControlEvent-1798189460391]: 
         attrName: (RowClicked)
-        comment: Opens the clicked record in the form.
+        comment: Opens the page of the clicked record.
         eventName: RowClicked
-        ↓StoreEditId [ngx.components.UIDynamicAction-1798189460392]: 
+        ↓StoreRecordId [ngx.components.UIDynamicAction-1798189460392]: 
           beanData: |
             '{
              "ionBean": "SetGlobalAction",
-             "Property": "plain:editContactId",
+             "Property": "plain:viewContactId",
              "Value": "script:event?.data?.id || ''''"
             }'
-          comment: Record to edit.
-          ↓GoForm [ngx.components.UIDynamicAction-1798189460393]: 
-            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contact-form"}'
+          comment: Record to show.
+          ↓GoRecord [ngx.components.UIDynamicAction-1798189460393]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contact"}'
     ↓Pager [ngx.components.UIUseShared-1798189460394]: 
       comment: Page buttons and page size of the grid.
       sharedcomponent: CrmHub.Application.NgxApp.GridPager

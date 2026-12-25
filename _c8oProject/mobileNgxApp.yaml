@@ -69,6 +69,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓AppHeader [ngx.components.UISharedRegularComponent-1797798271834]: 🗏 mobileSharedComponents/AppHeader.yaml
 ↓GridPager [ngx.components.UISharedRegularComponent-1798124499070]: 🗏 mobileSharedComponents/GridPager.yaml
 ↓HowItWorksCards [ngx.components.UISharedRegularComponent-1798139803329]: 🗏 mobileSharedComponents/HowItWorksCards.yaml
+↓LinkedCard [ngx.components.UISharedRegularComponent-1798212953917]: 🗏 mobileSharedComponents/LinkedCard.yaml
 ↓SignIn [ngx.components.PageComponent-1797793054838]: 🗏 mobilePages/SignIn.yaml
 ↓Overview [ngx.components.PageComponent-1797838262178]: 🗏 mobilePages/Overview.yaml
 ↓Companies [ngx.components.PageComponent-1798189459820]: 🗏 mobilePages/Companies.yaml
@@ -89,6 +90,10 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓DealForm [ngx.components.PageComponent-1798210840220]: 🗏 mobilePages/DealForm.yaml
 ↓ProductForm [ngx.components.PageComponent-1798210839071]: 🗏 mobilePages/ProductForm.yaml
 ↓Trash [ngx.components.PageComponent-1798186360398]: 🗏 mobilePages/Trash.yaml
+↓CompanyRecord [ngx.components.PageComponent-1798212960888]: 🗏 mobilePages/CompanyRecord.yaml
+↓ContactRecord [ngx.components.PageComponent-1798213045601]: 🗏 mobilePages/ContactRecord.yaml
+↓DealRecord [ngx.components.PageComponent-1798213046431]: 🗏 mobilePages/DealRecord.yaml
+↓TicketRecord [ngx.components.PageComponent-1798213047377]: 🗏 mobilePages/TicketRecord.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
   styleContent: 
@@ -308,8 +313,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Companies'',''Contacts'',''Pipeline'',''Activities'',''Tickets'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'
@@ -3820,6 +3825,42 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 known.forEach(function (d) { if (!d.deleted && !kept[d._id]) list.push({ id: d._id, formerLabel: d.label === ''deal_primary_company'' ? ''deal_company'' : d.label }); });
                 return list;
               };
+              const linked = new WeakMap();
+              so.linkedOf = function (rows, id, kind) {
+                if (!id || !rows || !rows.length || rows[0].key[0] !== id) return none;
+                if (!linked.has(rows)) linked.set(rows, {});
+                const lists = linked.get(rows);
+                if (lists[kind]) return lists[kind];
+                const items: any = {};
+                rows.forEach(function (r) {
+                  const d = r.doc;
+                  if (!d) return;
+                  if (d.type === kind) items[d._id] = { id: d._id, doc: d, name: d.fullName || d.name || d.subject || '''', date: (d.activityType === ''task'' ? d.dueAt : d.occurredAt) || d.closeDate || d.dueAt || d.createdAt || '''' };
+                  if (d.type !== ''association'') return;
+                  const side = d.fromId === id ? { id: d.toId, type: d.toType, name: d.toName } : { id: d.fromId, type: d.fromType, name: d.fromName };
+                  if (side.type === kind && !items[side.id]) items[side.id] = { id: side.id, name: side.name || '''', label: d.label, date: '''' };
+                });
+                const byName = kind === ''contact'' || kind === ''company'';
+                lists[kind] = Object.values(items).sort(function (a: any, b: any) { return byName ? a.name.localeCompare(b.name) : b.date.localeCompare(a.date); });
+                return lists[kind];
+              };
+              const codes = {
+                ''stage:new'': ''Nouveau'', ''stage:qualified'': ''Qualifié'', ''stage:proposal'': ''Proposition'', ''stage:negotiation'': ''Négociation'', ''stage:won'': ''Gagné'', ''stage:lost'': ''Perdu'',
+                ''stage:t_new'': ''Nouveau'', ''stage:t_pending'': ''En cours'', ''stage:t_resolved'': ''Résolu'', ''stage:t_closed'': ''Fermé'',
+                low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'',
+                call: ''Appel'', email: ''E-mail'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'', open: ''À faire'', done: ''Terminée'',
+                deal_contact: ''Contact associé'', deal_company: ''Entreprise associée'', deal_primary_company: ''Entreprise principale''
+              };
+              so.codeText = function (code) { return codes[code] || code || ''—''; };
+              so.stageColor = function (stage) {
+                if (stage === ''stage:won'' || stage === ''stage:t_resolved'') return ''success'';
+                if (stage === ''stage:lost'') return ''danger'';
+                return stage === ''stage:t_closed'' ? ''medium'' : ''primary'';
+              };
+              so.fullDate = function (iso, lang) {
+                if (!iso) return ''—'';
+                return new Date(String(iso).substring(0, 10) + ''T12:00:00'').toLocaleDateString(lang || ''fr'', { day: ''2-digit'', month: ''short'', year: ''numeric'' });
+              };
               const followed = new WeakMap();
               so.syncPercent = function (progress) {
                 const user = page.c8o.session.user.name;
@@ -3844,7 +3885,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 
@@ -4616,6 +4657,32 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
           .app-page-form .app-form, .app-page-form .app-title, .app-page-form .app-page-header, .app-page-form .app-error { max-width: 760px; margin-inline: auto; }
           .app-page-form .app-form, .app-page-form .app-title, .app-page-form .app-page-header, .app-page-form .app-error { max-width: 760px; margin-inline: auto; }
           '
+↓RecordStyle [ngx.components.UIStyle-1798212953749]: 
+  comment: 'Record pages: fields and linked records.'
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-record-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; }
+          .app-record-field { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+          .app-record-label { font-size: 13px; color: var(--app-muted, #516473); }
+          .app-record-value { font-weight: 600; overflow-wrap: anywhere; }
+          .app-record-field ion-badge.app-badge { margin-inline: 0; }
+          .app-record-field ion-button { margin: 0; height: auto; min-height: 24px; --padding-start: 0; --padding-end: 0; --padding-top: 0; --padding-bottom: 0; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: normal; text-align: start; }
+          .app-record-field ion-button::part(native) { padding: 0; }
+          .app-record-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+          .app-linked-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+          .app-linked-head .app-section { margin: 0; }
+          .app-linked-head ion-button { margin: 0; }
+          .app-linked-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; }
+          ion-item .app-linked-row { padding-inline-start: 8px; }
+          .app-linked-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+          .app-linked-name { font-weight: 600; overflow-wrap: anywhere; }
+          .app-linked-sub { font-size: 13px; color: var(--app-muted, #516473); overflow-wrap: anywhere; }
+          .app-linked-end { flex: 0 0 auto; font-size: 13px; color: var(--app-muted, #516473); white-space: nowrap; font-variant-numeric: tabular-nums; }
+          .app-linked-row ion-badge.app-badge { flex: 0 0 auto; margin-inline: 0; }
+          .app-linked-more { display: block; margin: 16px 0 0; }'
 ↓DemoCrmMenuContrastStyle [ngx.components.UIStyle-1797838248479]: 
   comment: WCAG AA legibility for CRM menu labels and icons over generated AppTheme.
   styleContent: 
@@ -4762,6 +4829,11 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: 'script:linked.doc.associations?.map((a: any) => a.toId === stack[''root''].out.id ? {...a, toName: stack[''root''].out.name} : a)'
+↓OnOpenPage [ngx.components.UIEventSubscriber-1798213164998]: 
+  comment: 'Published by LinkedCard with {url}: the action Navigate Page has no router inside a shared component.'
+  topic: openPage
+  ↓GoPage [ngx.components.UIDynamicAction-1798213165750]: 
+    beanData: '{"ionBean":"NavigatePageAction","url":"script:stack[''root''].out?.url"}'
 ↓OnRelationChanged [ngx.components.UIEventSubscriber-1798211280589]: 
   comment: Published after a relation is saved, deleted or restored, with its id. Copies the relations of the deal in the deal itself.
   topic: relationChanged

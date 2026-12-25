@@ -111,7 +111,7 @@ The opportunity form (`/deal-form`) writes these fields:
 | `priority` | `low`, `normal`, `high`, `urgent` |
 | `dueAt` | Due date (YYYY-MM-DD) |
 | `occurredAt` | Date/time of the activity (not set on tasks) |
-| `contactId`, `dealId`, `companyId`, `companyName` | Links |
+| `contactId`, `dealId`, `companyId`, `companyName` | Links. `dealId` is set when the activity is added from an opportunity record |
 | `assignedTo` | Assignee (tasks) |
 
 Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo`; the other types have `occurredAt`, a priority, and a `dueAt` equal to the activity date.
@@ -211,7 +211,7 @@ so their key date is their `createdAt`.
 | `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
 | `list_rows` | `['trash', deletedAt]` | `null`, read with `include_docs` — reduce `_count` | Trash page (deleted documents of every type) |
 | `search_fields` | `[type, text]` — each field in lower case, from every one of its words to its end (single words for `notes`) | `null`, read with `include_docs` | Every paged table during a search (`startkey` = text, `endkey` = text + `\ufff0`) |
-| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company, contact, product and opportunity forms: number of linked records before a deletion (`group_level=3`); copy of a new name |
+| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company, contact, product and opportunity forms: number of linked records before a deletion (`group_level=3`); copy of a new name. Company, contact, opportunity and ticket record pages: the linked records themselves (keys `[id, 0]` to `[id, 0, {}]`, `include_docs`) |
 
 ### Catalogue and relations
 | View | Key | Value | Used by |

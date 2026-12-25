@@ -606,18 +606,18 @@ title: Pipeline commercial
                 - MobileSmartSourceType: plain:false
           ↓SelectRow [ngx.components.UIControlEvent-1798210844247]: 
             attrName: (RowClicked)
-            comment: Opens the clicked record in the form.
+            comment: Opens the page of the clicked record.
             eventName: RowClicked
-            ↓StoreEditId [ngx.components.UIDynamicAction-1798210844248]: 
+            ↓StoreRecordId [ngx.components.UIDynamicAction-1798210844248]: 
               beanData: |
                 '{
                  "ionBean": "SetGlobalAction",
-                 "Property": "plain:editDealId",
+                 "Property": "plain:viewDealId",
                  "Value": "script:event?.data?.id || ''''"
                 }'
-              comment: Record to edit.
-              ↓GoForm [ngx.components.UIDynamicAction-1798210844249]: 
-                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/deal-form"}'
+              comment: Record to show.
+              ↓GoRecord [ngx.components.UIDynamicAction-1798210844249]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/deal"}'
         ↓Pager [ngx.components.UIUseShared-1798125010659]: 
           comment: Page buttons and page size of the grid.
           sharedcomponent: CrmHub.Application.NgxApp.GridPager

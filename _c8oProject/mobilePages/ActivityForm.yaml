@@ -575,7 +575,7 @@ title: Activité
                 varValue: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: 'script:this.local.activity.savedCompanyId && this.local.activity.savedCompanyId !== this.local.activity.companyId ? '''' : undefined'
+                    - MobileSmartSourceType: 'script:this.local.activity.savedCompanyId && this.local.activity.savedCompanyId !== this.local.activity.companyId ? '''' : (this.local.activity.dealId || undefined)'
               ↓teamIds [ngx.components.UIControlVariable-1798188349765]: 
                 varValue: 
                   - xmlizable: 
@@ -650,9 +650,9 @@ title: Activité
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:activity",
-       "Value": "script:{_id: page.router.sharedObject?.editActivityId || ''activity:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editActivityId, backUrl: page.router.sharedObject?.activityOrigin || ''\/activities'', activityType: page.router.sharedObject?.activityOrigin === ''\/tasks'' ? ''task'' : ''call'', subject: '''', companyId: '''', contactId: '''', dueAt: new Date().toLocaleDateString(''sv''), priority: ''normal'', status: page.router.sharedObject?.activityOrigin === ''\/tasks'' ? ''open'' : ''done'', notes: ''''}"
+       "Value": "script:{_id: page.router.sharedObject?.editActivityId || ''activity:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editActivityId, activityType: page.router.sharedObject?.formContext?.activityType || ''call'', subject: '''', companyId: page.router.sharedObject?.formContext?.companyId || '''', savedCompanyId: page.router.sharedObject?.formContext?.companyId || '''', contactId: page.router.sharedObject?.formContext?.contactId || '''', dealId: page.router.sharedObject?.formContext?.dealId || '''', dueAt: new Date().toLocaleDateString(''sv''), priority: ''normal'', status: page.router.sharedObject?.formContext?.activityType === ''task'' ? ''open'' : ''done'', notes: '''', backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/activities''}"
       }'
-    comment: 'Default values. The _id is fixed here: saving twice writes the same document.'
+    comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798188252170]: 
       beanData: '{"ionBean":"IfAction","condition":"script:page.local.activity.editing"}'
       ↓ReadActivity [ngx.components.UIDynamicAction-1798188252172]: 
@@ -686,11 +686,27 @@ title: Activité
                "endkey": "script:[page.local?.activity?.companyId || '''', {}]"
               }'
             comment: Contacts of the company, live.
-    ↓ForgetOrigin [ngx.components.UIDynamicAction-1798211047953]: 
+    ↓ForgetContext [ngx.components.UIDynamicAction-1798211047953]: 
       beanData: |
         '{
          "ionBean": "SetGlobalAction",
-         "Property": "plain:activityOrigin",
-         "Value": "script:''''"
+         "Property": "plain:formContext",
+         "Value": "script:null"
         }'
-      comment: 'Used once: the Activities page opens the form without it.'
+      comment: 'Used once: the lists open the form without it.'
+    ↓IfCompanyGiven [ngx.components.UIDynamicAction-1798213144766]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:!page.local.activity.editing && !!page.local.activity.companyId"}'
+      comment: New record opened from a record page.
+      ↓LoadContacts [ngx.components.UIDynamicAction-1798213144768]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:FormContacts",
+           "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+           "__live": "plain:FormContacts",
+           "include_docs": "plain:true",
+           "startkey": "script:[page.local?.activity?.companyId || '''']",
+           "endkey": "script:[page.local?.activity?.companyId || '''', {}]"
+          }'
+        comment: Contacts of the company, live.
