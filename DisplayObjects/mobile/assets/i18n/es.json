@@ -305,5 +305,16 @@
  "Welcome_Account_Label": "Administrador:",
  "Welcome_Other_Account": "Usar otra cuenta",
  "Welcome_Open_Button": "Abrir el CRM",
- "Welcome_Error_not_signed_in": "Su sesión ha caducado. Vuelva a iniciar sesión e inténtelo de nuevo."
+ "Welcome_Error_not_signed_in": "Su sesión ha caducado. Vuelva a iniciar sesión e inténtelo de nuevo.",
+ "Help_Offline_FullSync": "Esta base local se apoya en FullSync, la tecnología de Convertigo que mantiene una base en el dispositivo y la sincroniza con la del servidor.",
+ "Help_Sync_Title": "La sincronización diferencial",
+ "Help_Sync_1": "La primera vez que inicia sesión, el dispositivo copia todos los documentos que usted puede leer. Es el paso más largo.",
+ "Help_Sync_2": "Después, solo circulan los documentos creados, modificados o eliminados desde el último intercambio, en ambos sentidos. Es rápido y ligero para la red.",
+ "Help_Sync_3": "FullSync recuerda dónde se detuvo: tras un corte, continúa desde ahí en lugar de empezar de nuevo.",
+ "Help_Optimize_Title": "El botón Optimizar",
+ "Help_Optimize_1": "Para mostrar rápido las listas, los totales y los resultados de búsqueda, la base local utiliza índices, como el de un libro.",
+ "Help_Optimize_2": "Cuando llegan documentos, un índice solo se actualiza en su siguiente lectura. Tras un gran volumen, la primera visualización puede ser lenta.",
+ "Help_Optimize_3": "El botón Optimizar, en la parte superior de la pantalla, actualiza por adelantado los índices principales. Úselo tras la primera sincronización o una importación grande.",
+ "Help_Optimize_4": "No modifica ningún dato y también funciona sin red.",
+ "Optimiser": "Optimizar"
 }

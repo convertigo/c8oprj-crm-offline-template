@@ -305,5 +305,16 @@
  "Welcome_Account_Label": "Amministratore:",
  "Welcome_Other_Account": "Usa un altro account",
  "Welcome_Open_Button": "Apri il CRM",
- "Welcome_Error_not_signed_in": "La sessione è scaduta. Accedi di nuovo, poi riprova."
+ "Welcome_Error_not_signed_in": "La sessione è scaduta. Accedi di nuovo, poi riprova.",
+ "Help_Offline_FullSync": "Questo database locale si basa su FullSync, la tecnologia di Convertigo che mantiene un database sul dispositivo e lo sincronizza con quello del server.",
+ "Help_Sync_Title": "La sincronizzazione differenziale",
+ "Help_Sync_1": "Al primo accesso, il dispositivo copia tutti i documenti che puoi leggere. È il passaggio più lungo.",
+ "Help_Sync_2": "In seguito circolano solo i documenti creati, modificati o eliminati dall’ultimo scambio, nei due sensi. È rapido e leggero per la rete.",
+ "Help_Sync_3": "FullSync ricorda dove si è fermato: dopo un’interruzione riprende da lì invece di ricominciare da capo.",
+ "Help_Optimize_Title": "Il pulsante Ottimizza",
+ "Help_Optimize_1": "Per mostrare rapidamente elenchi, totali e risultati di ricerca, il database locale usa degli indici, come quello di un libro.",
+ "Help_Optimize_2": "Quando arrivano documenti, un indice viene aggiornato solo alla lettura successiva. Dopo un grande volume, la prima visualizzazione può quindi essere lenta.",
+ "Help_Optimize_3": "Il pulsante Ottimizza, nella parte alta dello schermo, aggiorna in anticipo gli indici principali. Usalo dopo la prima sincronizzazione o un’importazione importante.",
+ "Help_Optimize_4": "Non modifica alcun dato e funziona anche senza rete.",
+ "Optimiser": "Ottimizza"
 }

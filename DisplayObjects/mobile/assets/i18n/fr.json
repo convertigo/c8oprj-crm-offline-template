@@ -305,5 +305,16 @@
  "Welcome_Account_Label": "Administrateur :",
  "Welcome_Other_Account": "Utiliser un autre compte",
  "Welcome_Open_Button": "Ouvrir le CRM",
- "Welcome_Error_not_signed_in": "Votre session a expiré. Reconnectez-vous, puis recommencez."
+ "Welcome_Error_not_signed_in": "Votre session a expiré. Reconnectez-vous, puis recommencez.",
+ "Help_Offline_FullSync": "Cette base locale repose sur FullSync, la technologie de Convertigo qui garde une base sur l’appareil et la synchronise avec celle du serveur.",
+ "Help_Sync_Title": "La synchronisation différentielle",
+ "Help_Sync_1": "À la première connexion, l’appareil copie tous les documents auxquels vous avez droit. C’est l’étape la plus longue.",
+ "Help_Sync_2": "Ensuite, seuls les documents créés, modifiés ou supprimés depuis le dernier échange circulent, dans les deux sens. C’est rapide et léger pour le réseau.",
+ "Help_Sync_3": "FullSync retient où il s’est arrêté : après une coupure, il reprend à cet endroit au lieu de tout recommencer.",
+ "Help_Optimize_Title": "Le bouton Optimiser",
+ "Help_Optimize_1": "Pour afficher vite les listes, les totaux et les résultats de recherche, la base locale utilise des index, comme celui d’un livre.",
+ "Help_Optimize_2": "Quand des documents arrivent, un index n’est mis à jour qu’à sa prochaine lecture. Après un gros volume, le premier affichage peut donc être lent.",
+ "Help_Optimize_3": "Le bouton Optimiser, en haut de l’écran, met à jour les principaux index d’avance. Utilisez-le après la première synchronisation ou un import important.",
+ "Help_Optimize_4": "Il ne modifie aucune donnée et fonctionne aussi sans réseau.",
+ "Optimiser": "Optimiser"
 }

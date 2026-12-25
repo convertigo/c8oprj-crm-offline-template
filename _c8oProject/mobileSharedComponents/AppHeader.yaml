@@ -339,7 +339,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: plain:Optimiser
+              - MobileSmartSourceType: script:translate.instant('Optimiser')
   ↓SyncProgress [ngx.components.UIDynamicElement-1797796917957]: 
     beanData: '{"ionBean":"DivTag"}'
     comment: FullSync synchronization progress indicator.

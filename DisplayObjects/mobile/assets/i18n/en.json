@@ -305,5 +305,16 @@
  "Welcome_Account_Label": "Administrator:",
  "Welcome_Other_Account": "Use another account",
  "Welcome_Open_Button": "Open the CRM",
- "Welcome_Error_not_signed_in": "Your session has expired. Sign in again, then retry."
+ "Welcome_Error_not_signed_in": "Your session has expired. Sign in again, then retry.",
+ "Help_Offline_FullSync": "This local database is built on FullSync, the Convertigo technology that keeps a database on the device and syncs it with the one on the server.",
+ "Help_Sync_Title": "Differential sync",
+ "Help_Sync_1": "The first time you sign in, the device copies all the documents you are allowed to read. This is the longest step.",
+ "Help_Sync_2": "After that, only the documents created, changed or deleted since the last exchange travel, both ways. It is fast and light on the network.",
+ "Help_Sync_3": "FullSync remembers where it stopped: after an interruption, it resumes from there instead of starting over.",
+ "Help_Optimize_Title": "The Optimize button",
+ "Help_Optimize_1": "To show lists, totals and search results quickly, the local database uses indexes, like the one in a book.",
+ "Help_Optimize_2": "When documents arrive, an index is only updated the next time it is read. After a large volume, the first display can therefore be slow.",
+ "Help_Optimize_3": "The Optimize button, at the top of the screen, updates the main indexes in advance. Use it after the first sync or a large import.",
+ "Help_Optimize_4": "It changes no data and also works without a network.",
+ "Optimiser": "Optimize"
 }
