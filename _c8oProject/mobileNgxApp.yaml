@@ -74,7 +74,9 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Overview [ngx.components.PageComponent-1797838262178]: 🗏 mobilePages/Overview.yaml
 ↓Companies [ngx.components.PageComponent-1798189459820]: 🗏 mobilePages/Companies.yaml
 ↓Contacts [ngx.components.PageComponent-1798189460349]: 🗏 mobilePages/Contacts.yaml
+↓Leads [ngx.components.PageComponent-1798219826372]: 🗏 mobilePages/Leads.yaml
 ↓Pipeline [ngx.components.PageComponent-1797838329241]: 🗏 mobilePages/Pipeline.yaml
+↓Quotes [ngx.components.PageComponent-1798219827093]: 🗏 mobilePages/Quotes.yaml
 ↓Activities [ngx.components.PageComponent-1797838342971]: 🗏 mobilePages/Activities.yaml
 ↓Tickets [ngx.components.PageComponent-1797873942974]: 🗏 mobilePages/Tickets.yaml
 ↓Catalogue [ngx.components.PageComponent-1797873963726]: 🗏 mobilePages/Catalogue.yaml
@@ -94,6 +96,11 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓ContactRecord [ngx.components.PageComponent-1798213045601]: 🗏 mobilePages/ContactRecord.yaml
 ↓DealRecord [ngx.components.PageComponent-1798213046431]: 🗏 mobilePages/DealRecord.yaml
 ↓TicketRecord [ngx.components.PageComponent-1798213047377]: 🗏 mobilePages/TicketRecord.yaml
+↓LeadForm [ngx.components.PageComponent-1798219827777]: 🗏 mobilePages/LeadForm.yaml
+↓LeadConvert [ngx.components.PageComponent-1798219828408]: 🗏 mobilePages/LeadConvert.yaml
+↓QuoteForm [ngx.components.PageComponent-1798219828936]: 🗏 mobilePages/QuoteForm.yaml
+↓LeadRecord [ngx.components.PageComponent-1798219829673]: 🗏 mobilePages/LeadRecord.yaml
+↓QuoteRecord [ngx.components.PageComponent-1798219829868]: 🗏 mobilePages/QuoteRecord.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
   styleContent: 
@@ -313,8 +320,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'
@@ -3792,6 +3799,22 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 const cents = (lines || []).reduce(function (sum, l) { return sum + Math.round((Number(l.quantity) || 0) * (Number(l.unitPrice) || 0) * (100 - (Number(l.discountPercent) || 0))); }, 0);
                 return cents / 100;
               };
+              so.editLines = function (lines) {
+                return (lines || []).map(function (l, i) { return Object.assign({}, l, { key: ''l'' + i, discountPercent: Math.round((l.discount || 0) * 10000) / 100 }); });
+              };
+              so.quoteTotals = function (quote) {
+                const round = function (n) { return Math.round(n * 100) / 100; };
+                const subtotal = so.linesTotal(quote && quote.lines);
+                const discount = round(subtotal * (Number(quote && quote.discountPercent) || 0) / 100);
+                const net = round(subtotal - discount + (Number(quote && quote.fees) || 0));
+                const taxAmount = round(net * (Number(quote && quote.taxPercent) || 0) / 100);
+                return { subtotal: subtotal, discount: discount, net: net, taxAmount: taxAmount, total: round(net + taxAmount) };
+              };
+              so.quoteNumber = function (quote, provisional) {
+                if (!quote || !quote._id) return ''—'';
+                return quote.number || ''P-'' + quote._id.slice(-4).toUpperCase() + (provisional ? '' ('' + provisional + '')'' : '''');
+              };
+              so.money = function (value) { return (Number(value) || 0).toLocaleString(''fr-FR'', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '' €''; };
               so.priceLines = function (lines) {
                 return (lines || []).map(function (l, i) {
                   return { position: i + 1, productId: l.productId, productName: l.productName, sku: l.sku, quantity: Number(l.quantity), unitPrice: Number(l.unitPrice), discount: Math.round((Number(l.discountPercent) || 0) * 100) / 10000, amount: so.linesTotal([l]) };
@@ -3835,7 +3858,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 rows.forEach(function (r) {
                   const d = r.doc;
                   if (!d) return;
-                  if (d.type === kind) items[d._id] = { id: d._id, doc: d, name: d.fullName || d.name || d.subject || '''', date: (d.activityType === ''task'' ? d.dueAt : d.occurredAt) || d.closeDate || d.dueAt || d.createdAt || '''' };
+                  if (d.type === kind) items[d._id] = { id: d._id, doc: d, name: d.fullName || d.name || d.subject || '''', date: (d.activityType === ''task'' ? d.dueAt : d.occurredAt) || d.issuedAt || d.closeDate || d.dueAt || d.createdAt || '''' };
                   if (d.type !== ''association'') return;
                   const side = d.fromId === id ? { id: d.toId, type: d.toType, name: d.toName } : { id: d.fromId, type: d.fromType, name: d.fromName };
                   if (side.type === kind && !items[side.id]) items[side.id] = { id: side.id, name: side.name || '''', label: d.label, date: '''' };
@@ -3849,13 +3872,16 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 ''stage:t_new'': ''Nouveau'', ''stage:t_pending'': ''En cours'', ''stage:t_resolved'': ''Résolu'', ''stage:t_closed'': ''Fermé'',
                 low: ''Basse'', normal: ''Normale'', high: ''Haute'', urgent: ''Urgente'',
                 call: ''Appel'', email: ''E-mail'', meeting: ''Réunion'', task: ''Tâche'', note: ''Note'', open: ''À faire'', done: ''Terminée'',
-                deal_contact: ''Contact associé'', deal_company: ''Entreprise associée'', deal_primary_company: ''Entreprise principale''
+                deal_contact: ''Contact associé'', deal_company: ''Entreprise associée'', deal_primary_company: ''Entreprise principale'',
+                new: ''Nouveau'', contacted: ''Contacté'', qualified: ''Qualifié'', unqualified: ''Non qualifié'', converted: ''Converti'',
+                draft: ''Brouillon'', sent: ''Envoyé'', accepted: ''Accepté'', declined: ''Refusé'',
+                web: ''Site web'', event: ''Salon'', referral: ''Recommandation'', other: ''Autre''
               };
               so.codeText = function (code) { return codes[code] || code || ''—''; };
               so.stageColor = function (stage) {
-                if (stage === ''stage:won'' || stage === ''stage:t_resolved'') return ''success'';
-                if (stage === ''stage:lost'') return ''danger'';
-                return stage === ''stage:t_closed'' ? ''medium'' : ''primary'';
+                if ([''stage:won'', ''stage:t_resolved'', ''accepted'', ''converted''].includes(stage)) return ''success'';
+                if ([''stage:lost'', ''declined''].includes(stage)) return ''danger'';
+                return [''stage:t_closed'', ''draft'', ''unqualified''].includes(stage) ? ''medium'' : ''primary'';
               };
               so.fullDate = function (iso, lang) {
                 if (!iso) return ''—'';
@@ -3885,7 +3911,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages. quoteTotals computes the amounts of a quote like the sequence import_quotes, quoteNumber gives its number, or a provisional one until the server has given it.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 
@@ -4682,7 +4708,14 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
           .app-linked-sub { font-size: 13px; color: var(--app-muted, #516473); overflow-wrap: anywhere; }
           .app-linked-end { flex: 0 0 auto; font-size: 13px; color: var(--app-muted, #516473); white-space: nowrap; font-variant-numeric: tabular-nums; }
           .app-linked-row ion-badge.app-badge { flex: 0 0 auto; margin-inline: 0; }
-          .app-linked-more { display: block; margin: 16px 0 0; }'
+          .app-linked-more { display: block; margin: 16px 0 0; }
+          .app-record-note { margin: 0 0 16px; font-size: 13px; color: var(--app-muted, #516473); }
+          .app-totals { margin: 16px 0 0 auto; width: min(100%, 360px); display: flex; flex-direction: column; gap: 4px; }
+          .app-total { display: flex; justify-content: space-between; gap: 16px; }
+          .app-total-label { color: var(--app-muted, #516473); }
+          .app-total-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+          .app-total-main { padding-top: 8px; border-top: 1px solid var(--app-border, #dfe5eb); font-size: 16px; font-weight: 700; }
+          .app-total-main .app-total-label { color: inherit; }'
 ↓DemoCrmMenuContrastStyle [ngx.components.UIStyle-1797838248479]: 
   comment: WCAG AA legibility for CRM menu labels and icons over generated AppTheme.
   styleContent: 

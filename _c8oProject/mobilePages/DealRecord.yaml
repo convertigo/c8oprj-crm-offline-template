@@ -513,6 +513,38 @@ title: Opportunité
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: script:(line.amount || 0).toLocaleString('fr-FR') + ' €'
+      ↓Quotes [ngx.components.UIUseShared-1798219914872]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798219916642]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:quote
+        ↓heading [ngx.components.UIUseVariable-1798219916644]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Devis
+        ↓rows [ngx.components.UIUseVariable-1798219916646]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"DealRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798219916648]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewDealId
+        ↓context [ngx.components.UIUseVariable-1798219916650]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/deal'', dealId: router.sharedObject?.viewDealId, companyId: listen([''fs://crm.get#DealRecordDoc''])?.companyId, contactId: listen([''fs://crm.get#DealRecordDoc''])?.contactIds?.[0]}'
+        ↓canAdd [ngx.components.UIUseVariable-1798219916652]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"DealRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
       ↓Contacts [ngx.components.UIUseShared-1798213080384]: 
         sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
         ↓kind [ngx.components.UIUseVariable-1798213082154]: 

@@ -1,0 +1,119 @@
+accessibility: Private
+comment: Import dataset/quotes.csv, with the lines of their deals (deal_lines.csv), into the crm FullSync database.
+responseTimeout: 300
+↓LoadHelpers [steps.SimpleStep-1798219681689]: 
+  comment: 'Shared CSV functions: csvRows, csvDocs, csvGroupBy.'
+  expression: include("js/csv_import.js")
+↓ReadCsv [steps.ReadCSVStep-1798219681690]: 
+  comment: Read dataset/quotes.csv; the first line gives the names of the columns.
+  dataFile: '".//dataset/quotes.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓lines [steps.SourceStep-1798219681691]: 
+  comment: Lines of quotes.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798219681690
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: lines
+↓ReadDealLines [steps.ReadCSVStep-1798219682002]: 
+  comment: 'Read dataset/deal_lines.csv: a quote takes the lines of its deal.'
+  dataFile: '".//dataset/deal_lines.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓dealLines [steps.SourceStep-1798219682053]: 
+  comment: Lines of deal_lines.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798219682002
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: dealLines
+↓BuildDocs [steps.SimpleStep-1798219681692]: 
+  comment: 'Build the quote documents, with the same totals as the form of the app (quoteTotals). The ids and the numbers of the CSV are kept: a new import updates the same documents.'
+  expression: |
+    'function cents(value) { return Math.round(value * 100) / 100; }
+    var docs = csvDocs(csvRows(lines, {
+      numbers: [''discountPercent'', ''fees'', ''taxPercent''],
+      dates: [''issuedAt'', ''expiresAt'', ''createdAt'', ''updatedAt'']
+    }), ''quote'', owner);
+    var linesByDeal = csvGroupBy(csvRows(dealLines, {
+      numbers: [''position'', ''quantity'', ''unitPrice'', ''discount'', ''amount'']
+    }), ''dealId'');
+    for (var i = 0; i < docs.length; i++) {
+      var quote = docs[i];
+      quote.contactId = quote.contactId || '''';
+      quote.currency = ''EUR'';
+      quote.lines = linesByDeal[quote.dealId] || [];
+      quote.subtotal = cents(quote.lines.reduce(function (sum, line) { return sum + line.amount; }, 0));
+      var net = cents(quote.subtotal * (1 - quote.discountPercent / 100) + quote.fees);
+      quote.taxAmount = cents(net * quote.taxPercent / 100);
+      quote.total = cents(net + quote.taxAmount);
+    }
+    docs.length;'
+↓JsonPayload [steps.ElementStep-1798219681693]: 
+  comment: Documents as a JSON array, source of PostDocs.
+  expression: JSON.stringify(docs)
+  nodeName: payload
+  output: false
+↓PostDocs [steps.TransactionStep-1798219681694]: 
+  comment: Create or update the documents in the crm FullSync database.
+  sourceTransaction: CrmHub.crm.PostBulkDocuments
+  ↓_use_json_base [variables.StepVariable-1798219681695]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798219681693
+          - java.lang.String: 
+            - ↑value: ./text()
+↓rejected [steps.SourceStep-1798219681696]: 
+  comment: Errors answered by the database, for the call or for one document.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798219681694
+        - java.lang.String: 
+          - ↑value: ./document//error
+  variableName: rejected
+↓CheckPost [steps.IfThenElseStep-1798219681697]: 
+  comment: Every line of the file must be written.
+  condition: docs.length > 0 && rejected.getLength() == 0
+  ↓Then [steps.ThenStep-1798219681698]: 
+    ↓Imported [steps.ElementStep-1798219681699]: 
+      comment: Number of documents written.
+      expression: docs.length
+      nodeName: imported
+  ↓Else [steps.ElseStep-1798219681700]: 
+    ↓ImportError [steps.XMLErrorStep-1798219681701]: 
+      code: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: 1
+      details: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: JS
+            - →→: rejected.getLength() + ' error(s) for ' + docs.length + ' document(s)'
+      message: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: Import of quote documents failed
+↓owner [variables.RequestableVariable-1798219681702]: 
+  description: Account written in ownerId. The rights come from the user signed in to the session.
+  required: true

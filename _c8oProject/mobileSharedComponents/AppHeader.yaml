@@ -288,6 +288,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                       views.push(''list_rows'');
                       views.push(''search_fields'');
                       views.push(''companies_by_owner'');
+                      views.push(''companies_by_name'');
                       views.push(''contacts_by_owner'');
                       views.push(''activities_by_owner'');
                       views.push(''contacts_by_company'');
@@ -295,17 +296,6 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                       views.push(''linked_records'');
                       views.push(''deals_all_count_by_stage'');
                       views.push(''deals_all_sum_by_stage'');
-                      var red = [];
-                      red.push(false);
-                      red.push(false);
-                      red.push(false);
-                      red.push(false);
-                      red.push(false);
-                      red.push(false);
-                      red.push(false);
-                      red.push(false);
-                      red.push(true);
-                      red.push(true);
                       so.indexing = true;
                       so.indexProgress = 0;
                       so.indexLabel = ''Indexation 0/'' + views.length;
@@ -325,7 +315,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                         cur.indexProgress = i / views.length;
                         cur.indexLabel = ''Indexation '' + (i + 1) + ''/'' + views.length;
                         page.tick();
-                        var opts = { ddoc: ''crm_core'', view: views[i], limit: 1, reduce: red[i], skip: 0 };
+                        var opts = { ddoc: ''crm_core'', view: views[i], limit: 1, reduce: views[i].indexOf(''deals_all_'') === 0, skip: 0 };
                         var next = function () { later(function () { step(i + 1); }); };
                         try {
                           page.call(''fs://crm.view'', opts, null, 500, true).then(next, next);

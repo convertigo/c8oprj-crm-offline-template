@@ -1,6 +1,6 @@
 comment: 'Records of one type linked to the record of the page: number, list, link to each record, add button. Used by the record pages. Give it the rows of the view linked_records, read with the documents.'
 ↓kind [ngx.components.UICompVariable-1798212955711]: 
-  comment: 'Type of the linked records: contact, deal, ticket, activity or company.'
+  comment: 'Type of the linked records: company, contact, deal, quote, ticket or activity.'
   value: '''contact'''
 ↓heading [ngx.components.UICompVariable-1798212955713]: 
   comment: Title of the card, a key of the i18n dictionaries.
@@ -72,7 +72,7 @@ comment: 'Records of one type linked to the record of the page: number, list, li
             beanData: |
               '{
                "ionBean": "SetGlobalAction",
-               "Property": "script:({contact: ''editContactId'', deal: ''editDealId'', ticket: ''editTicketId'', activity: ''editActivityId''} as any)[page.kind]",
+               "Property": "script:({contact: ''editContactId'', deal: ''editDealId'', quote: ''editQuoteId'', ticket: ''editTicketId'', activity: ''editActivityId''} as any)[page.kind]",
                "Value": "script:''''"
               }'
             comment: Opens an empty form.
@@ -195,15 +195,15 @@ comment: 'Records of one type linked to the record of the page: number, list, li
                     textValue: 
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: 'script:it.label ? translate.instant(router.sharedObject?.codeText(it.label)) : this.kind === ''contact'' ? (it.doc?.jobTitle || it.doc?.email || ''—'') : this.kind === ''deal'' ? (it.doc?.amount || 0).toLocaleString(''fr-FR'') + '' €'' : this.kind === ''ticket'' ? translate.instant(''Priorité'') + '' · '' + translate.instant(router.sharedObject?.codeText(it.doc?.priority)) : this.kind === ''activity'' ? translate.instant(router.sharedObject?.codeText(it.doc?.activityType)) + '' · '' + translate.instant(router.sharedObject?.codeText(it.doc?.status)) : (it.doc?.city || ''—'')'
+                        - MobileSmartSourceType: 'script:it.label ? translate.instant(router.sharedObject?.codeText(it.label)) : this.kind === ''contact'' ? (it.doc?.jobTitle || it.doc?.email || ''—'') : this.kind === ''deal'' ? (it.doc?.amount || 0).toLocaleString(''fr-FR'') + '' €'' : this.kind === ''quote'' ? router.sharedObject?.quoteNumber(it.doc, translate.instant(''provisoire'')) + '' · '' + router.sharedObject?.money(it.doc?.total) : this.kind === ''ticket'' ? translate.instant(''Priorité'') + '' · '' + translate.instant(router.sharedObject?.codeText(it.doc?.priority)) : this.kind === ''activity'' ? translate.instant(router.sharedObject?.codeText(it.doc?.activityType)) + '' · '' + translate.instant(router.sharedObject?.codeText(it.doc?.status)) : (it.doc?.city || ''—'')'
               ↓IfStage [ngx.components.UIControlDirective-1798212960843]: 
                 directiveName: If
                 directiveSource: 
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:!!it.doc?.stageId
+                    - MobileSmartSourceType: 'script:!!(it.doc?.stageId || (this.kind === ''quote'' ? it.doc?.status : ''''))'
                 ↓Stage [ngx.components.UIDynamicElement-1798212960845]: 
-                  beanData: '{"ionBean":"Badge","IonColor":"script:router.sharedObject?.stageColor(it.doc?.stageId)"}'
+                  beanData: '{"ionBean":"Badge","IonColor":"script:router.sharedObject?.stageColor((it.doc?.stageId || (this.kind === ''quote'' ? it.doc?.status : '''')))"}'
                   tagName: ion-badge
                   ↓Class [ngx.components.UIAttribute-1798212960847]: 
                     attrName: class
@@ -215,7 +215,7 @@ comment: 'Records of one type linked to the record of the page: number, list, li
                     textValue: 
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: script:translate.instant(router.sharedObject?.codeText(it.doc?.stageId))
+                        - MobileSmartSourceType: 'script:translate.instant(router.sharedObject?.codeText((it.doc?.stageId || (this.kind === ''quote'' ? it.doc?.status : ''''))))'
               ↓IfDate [ngx.components.UIControlDirective-1798212960851]: 
                 directiveName: If
                 directiveSource: 
@@ -249,7 +249,7 @@ comment: 'Records of one type linked to the record of the page: number, list, li
                   beanData: |
                     '{
                      "ionBean": "SetGlobalAction",
-                     "Property": "script:({company: ''viewCompanyId'', contact: ''viewContactId'', deal: ''viewDealId'', ticket: ''viewTicketId'', activity: ''editActivityId''} as any)[page.kind]",
+                     "Property": "script:({company: ''viewCompanyId'', contact: ''viewContactId'', deal: ''viewDealId'', quote: ''viewQuoteId'', ticket: ''viewTicketId'', activity: ''editActivityId''} as any)[page.kind]",
                      "Value": "script:scope.it.id"
                     }'
                   comment: Record to open.
@@ -258,7 +258,7 @@ comment: 'Records of one type linked to the record of the page: number, list, li
                       '{
                        "ionBean": "PublishEventAction",
                        "topic": "plain:openPage",
-                       "data": "script:{url: ({company: ''\/company'', contact: ''\/contact'', deal: ''\/deal'', ticket: ''\/ticket'', activity: ''\/activity-form''} as any)[page.kind]}"
+                       "data": "script:{url: ({company: ''\/company'', contact: ''\/contact'', deal: ''\/deal'', quote: ''\/quote'', ticket: ''\/ticket'', activity: ''\/activity-form''} as any)[page.kind]}"
                       }'
                     comment: The application opens the page.
   ↓IfMore [ngx.components.UIControlDirective-1798212960867]: 

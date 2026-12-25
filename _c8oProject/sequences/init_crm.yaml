@@ -278,6 +278,52 @@ responseTimeout: 600
         - java.lang.String: 
           - ↑value: ./document/imported/text()
   variableName: ticketsCount
+↓ImportLeads [steps.SequenceStep-1798219682423]: 
+  comment: Import the leads of the CSV files.
+  sourceSequence: CrmHub.import_leads
+  ↓owner [variables.StepVariable-1798219682425]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓leadsCount [steps.SimpleSourceStep-1798219682550]: 
+  comment: Number of leads written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798219682423
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: leadsCount
+↓ImportQuotes [steps.SequenceStep-1798219682582]: 
+  comment: Import the quotes of the CSV files.
+  sourceSequence: CrmHub.import_quotes
+  ↓owner [variables.StepVariable-1798219682584]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓quotesCount [steps.SimpleSourceStep-1798219682620]: 
+  comment: Number of quotes written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798219682582
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: quotesCount
 ↓CountDocs [steps.SimpleStep-1798126552186]: 
   comment: Total written, and names of the imports that failed.
   expression: |
@@ -288,7 +334,9 @@ responseTimeout: 600
       deals: Number(dealsCount || 0),
       associations: Number(associationsCount || 0),
       activities: Number(activitiesCount || 0),
-      tickets: Number(ticketsCount || 0)
+      tickets: Number(ticketsCount || 0),
+      leads: Number(leadsCount || 0),
+      quotes: Number(quotesCount || 0)
     };
     var failed = sharedErrors.getLength() > 0 ? [''shared documents''] : [];
     var documents = docs.length;
