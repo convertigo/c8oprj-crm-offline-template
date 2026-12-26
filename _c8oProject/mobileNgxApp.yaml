@@ -77,6 +77,9 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓Leads [ngx.components.PageComponent-1798219826372]: 🗏 mobilePages/Leads.yaml
 ↓Pipeline [ngx.components.PageComponent-1797838329241]: 🗏 mobilePages/Pipeline.yaml
 ↓Quotes [ngx.components.PageComponent-1798219827093]: 🗏 mobilePages/Quotes.yaml
+↓Orders [ngx.components.PageComponent-1798263587162]: 🗏 mobilePages/Orders.yaml
+↓Subscriptions [ngx.components.PageComponent-1798263588532]: 🗏 mobilePages/Subscriptions.yaml
+↓Invoices [ngx.components.PageComponent-1798263588099]: 🗏 mobilePages/Invoices.yaml
 ↓Activities [ngx.components.PageComponent-1797838342971]: 🗏 mobilePages/Activities.yaml
 ↓Tickets [ngx.components.PageComponent-1797873942974]: 🗏 mobilePages/Tickets.yaml
 ↓Catalogue [ngx.components.PageComponent-1797873963726]: 🗏 mobilePages/Catalogue.yaml
@@ -101,6 +104,12 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓QuoteForm [ngx.components.PageComponent-1798219828936]: 🗏 mobilePages/QuoteForm.yaml
 ↓LeadRecord [ngx.components.PageComponent-1798219829673]: 🗏 mobilePages/LeadRecord.yaml
 ↓QuoteRecord [ngx.components.PageComponent-1798219829868]: 🗏 mobilePages/QuoteRecord.yaml
+↓OrderForm [ngx.components.PageComponent-1798263588965]: 🗏 mobilePages/OrderForm.yaml
+↓InvoiceForm [ngx.components.PageComponent-1798263589702]: 🗏 mobilePages/InvoiceForm.yaml
+↓SubscriptionForm [ngx.components.PageComponent-1798263590439]: 🗏 mobilePages/SubscriptionForm.yaml
+↓OrderRecord [ngx.components.PageComponent-1798263591176]: 🗏 mobilePages/OrderRecord.yaml
+↓InvoiceRecord [ngx.components.PageComponent-1798263591348]: 🗏 mobilePages/InvoiceRecord.yaml
+↓SubscriptionRecord [ngx.components.PageComponent-1798263591520]: 🗏 mobilePages/SubscriptionRecord.yaml
 ↓Style [ngx.components.UIStyle-1491635462437]: 
   comment: You can add some global application styles here
   styleContent: 
@@ -320,8 +329,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Orders'',''OrderRecord'',''OrderForm'',''Invoices'',''InvoiceRecord'',''InvoiceForm'',''Subscriptions'',''SubscriptionRecord'',''SubscriptionForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Orders'',''OrderRecord'',''OrderForm'',''Invoices'',''InvoiceRecord'',''InvoiceForm'',''Subscriptions'',''SubscriptionRecord'',''SubscriptionForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'
@@ -3814,6 +3823,19 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 if (!quote || !quote._id) return ''—'';
                 return quote.number || ''P-'' + quote._id.slice(-4).toUpperCase() + (provisional ? '' ('' + provisional + '')'' : '''');
               };
+              so.today = function () { return new Date().toLocaleDateString(''sv''); };
+              so.docStatus = function (doc) { return doc && doc.type === ''invoice'' && doc.status === ''issued'' && doc.dueAt < so.today() ? ''overdue'' : (doc && doc.status) || ''''; };
+              so.nextDue = function (date, period, start) {
+                const from = String(date).split(''-'').map(Number);
+                const month = from[1] - 1 + (period === ''yearly'' ? 12 : 1);
+                const lastDay = new Date(from[0], month + 1, 0).getDate();
+                return new Date(from[0], month, Math.min(Number(String(start || date).slice(8, 10)), lastDay)).toLocaleDateString(''sv'');
+              };
+              so.canCreate = function (rows, doc, id, kind) {
+                if (!rows || !doc || doc._id !== id || doc.deleted || (rows.length && rows[0].key[0] !== id)) return false;
+                if (doc.type === ''quote'' ? doc.status !== ''accepted'' : doc.status === ''cancelled'') return false;
+                return !rows.some(function (r) { return r.doc && r.doc.type === kind && r.doc.status !== ''cancelled''; });
+              };
               so.money = function (value) { return (Number(value) || 0).toLocaleString(''fr-FR'', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '' €''; };
               so.priceLines = function (lines) {
                 return (lines || []).map(function (l, i) {
@@ -3858,7 +3880,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 rows.forEach(function (r) {
                   const d = r.doc;
                   if (!d) return;
-                  if (d.type === kind) items[d._id] = { id: d._id, doc: d, name: d.fullName || d.name || d.subject || '''', date: (d.activityType === ''task'' ? d.dueAt : d.occurredAt) || d.issuedAt || d.closeDate || d.dueAt || d.createdAt || '''' };
+                  if (d.type === kind) items[d._id] = { id: d._id, doc: d, name: d.fullName || d.name || d.subject || '''', date: (d.activityType === ''task'' ? d.dueAt : d.occurredAt) || d.issuedAt || d.nextInvoiceAt || d.closeDate || d.dueAt || d.createdAt || '''' };
                   if (d.type !== ''association'') return;
                   const side = d.fromId === id ? { id: d.toId, type: d.toType, name: d.toName } : { id: d.fromId, type: d.fromType, name: d.fromName };
                   if (side.type === kind && !items[side.id]) items[side.id] = { id: side.id, name: side.name || '''', label: d.label, date: '''' };
@@ -3875,13 +3897,16 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 deal_contact: ''Contact associé'', deal_company: ''Entreprise associée'', deal_primary_company: ''Entreprise principale'',
                 new: ''Nouveau'', contacted: ''Contacté'', qualified: ''Qualifié'', unqualified: ''Non qualifié'', converted: ''Converti'',
                 draft: ''Brouillon'', sent: ''Envoyé'', accepted: ''Accepté'', declined: ''Refusé'',
-                web: ''Site web'', event: ''Salon'', referral: ''Recommandation'', other: ''Autre''
+                web: ''Site web'', event: ''Salon'', referral: ''Recommandation'', other: ''Autre'',
+                confirmed: ''Confirmée'', processing: ''En préparation'', delivered: ''Livrée'', cancelled: ''Annulée'',
+                issued: ''Émise'', paid: ''Payée'', overdue: ''En retard'',
+                active: ''Actif'', paused: ''Suspendu'', ended: ''Résilié'', monthly: ''Mensuel'', yearly: ''Annuel''
               };
               so.codeText = function (code) { return codes[code] || code || ''—''; };
               so.stageColor = function (stage) {
-                if ([''stage:won'', ''stage:t_resolved'', ''accepted'', ''converted''].includes(stage)) return ''success'';
-                if ([''stage:lost'', ''declined''].includes(stage)) return ''danger'';
-                return [''stage:t_closed'', ''draft'', ''unqualified''].includes(stage) ? ''medium'' : ''primary'';
+                if ([''stage:won'', ''stage:t_resolved'', ''accepted'', ''converted'', ''delivered'', ''paid'', ''active''].includes(stage)) return ''success'';
+                if ([''stage:lost'', ''declined'', ''overdue''].includes(stage)) return ''danger'';
+                return [''stage:t_closed'', ''draft'', ''unqualified'', ''cancelled'', ''paused'', ''ended''].includes(stage) ? ''medium'' : ''primary'';
               };
               so.fullDate = function (iso, lang) {
                 if (!iso) return ''—'';
@@ -3911,7 +3936,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages. quoteTotals computes the amounts of a quote like the sequence import_quotes, quoteNumber gives its number, or a provisional one until the server has given it.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages. quoteTotals computes the amounts of a quote like the sequence import_quotes, quoteNumber gives its number, or a provisional one until the server has given it. docStatus: an issued invoice past its due date is overdue. canCreate: true when the document has no order or invoice yet. nextDue: date of the next invoice of a subscription.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 
@@ -4862,6 +4887,46 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                 - MobileSmartSourceType: 'script:linked.doc.associations?.map((a: any) => a.toId === stack[''root''].out.id ? {...a, toName: stack[''root''].out.name} : a)'
+↓OnSubscriptionInvoiced [ngx.components.UIEventSubscriber-1798264021443]: 
+  comment: Published by the invoice form with {id}. Moves the date of the next invoice of the subscription.
+  topic: subscriptionInvoiced
+  ↓OnNextDateError [ngx.components.UIActionErrorEvent-1798264022195]: 
+    ↓TellNextDateFailed [ngx.components.UIDynamicAction-1798264022915]: 
+      beanData: |
+        '{
+         "ionBean": "ToastAction",
+         "IonColor": "plain:danger",
+         "message": "script:page.translate.instant(''La date de la prochaine facture n’est pas à jour.'')"
+        }'
+  ↓ReadSubscription [ngx.components.UIDynamicAction-1798264022917]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "_id": "script:stack[''root''].out.id"
+      }'
+    comment: The current date and the period.
+    ↓MoveNextDate [ngx.components.UIDynamicAction-1798264023685]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncPostAction",
+         "requestable": "plain:CrmHub.crm",
+         "noLoading": "plain:true",
+         "_id": "script:stack[''root''].out.id",
+         "_use_policy": "plain:merge"
+        }'
+      comment: One month or one year later, on the day of the start date.
+      ↓nextInvoiceAt [ngx.components.UIControlVariable-1798264023687]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:page.router.sharedObject.nextDue(parent.out.nextInvoiceAt, parent.out.period, parent.out.startedAt)
+      ↓updatedAt [ngx.components.UIControlVariable-1798264023689]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:new Date().toISOString()
 ↓OnOpenPage [ngx.components.UIEventSubscriber-1798213164998]: 
   comment: 'Published by LinkedCard with {url}: the action Navigate Page has no router inside a shared component.'
   topic: openPage

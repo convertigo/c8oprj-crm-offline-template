@@ -5,20 +5,19 @@ secureDatabase: true
   comment: Read one document of the CRM FullSync database; used by crm_status to find the marker crm:setup.
   ↓_use_docid [variables.RequestableVariable-1798139495356]: 
     description: Id of the document.
-↓GetLastQuoteNumber [transactions.couchdb.GetViewTransaction]: 
-  comment: 'The highest number given to a quote, trash included: a number is never used twice.'
+↓GetDocumentsToNumber [transactions.couchdb.GetViewTransaction]: 
+  comment: Quotes, orders, invoices and subscriptions that have no number yet, among the given ids. A draft invoice waits until it is issued.
   p_ddoc: crm_server
-  p_view: quote_numbers
-  q_descending: true
-  q_limit: 1
+  p_view: documents_to_number
   q_reduce: false
-↓GetQuotesToNumber [transactions.couchdb.GetViewTransaction]: 
-  comment: Quotes that have no number yet, among the given ids.
+  ↓_use_keys [variables.RequestableVariable-1798263476474]: 
+    description: JSON array of document ids.
+↓GetLastNumbers [transactions.couchdb.GetViewTransaction]: 
+  comment: 'The highest number given to each type of document (max of _stats), trash included: a number is never used twice.'
   p_ddoc: crm_server
-  p_view: quotes_to_number
-  q_reduce: false
-  ↓_use_keys [variables.RequestableVariable-1798219747402]: 
-    description: JSON array of quote ids.
+  p_view: document_numbers
+  q_group: true
+  q_reduce: true
 ↓MergeBulkDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
   comment: 'Add fields to existing documents: the fields that are not sent keep their value. The server sets the rights from the user signed in to the session.'
   policy: merge
@@ -291,20 +290,20 @@ secureDatabase: true
             "reduce": "_sum"
           },
           "list_rows": {
-            "map": "function (doc) { var t = doc.type; if (doc.deleted) { if (t && doc.ownerId) emit([''trash'', doc.deletedAt || doc.updatedAt || ''''], null); return; } if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'' || t === ''lead'') { emit([t, doc.createdAt || ''''], null); } else if (t === ''quote'') { emit([''quote'', doc.issuedAt || ''''], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''company'') { if (doc.name) emit([''company'', String(doc.name).toLowerCase()], null); } else if (t === ''contact'') { emit([''contact'', String((doc.lastName || '''') + '' '' + (doc.firstName || '''')).trim().toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
+            "map": "function (doc) { var t = doc.type; if (doc.deleted) { if (t && doc.ownerId) emit([''trash'', doc.deletedAt || doc.updatedAt || ''''], null); return; } if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'' || t === ''lead'') { emit([t, doc.createdAt || ''''], null); } else if (t === ''quote'' || t === ''order'' || t === ''invoice'') { emit([t, doc.issuedAt || ''''], null); } else if (t === ''subscription'') { emit([t, (doc.status === ''active'' ? '''' : ''~'') + (doc.nextInvoiceAt || '''')], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''company'') { if (doc.name) emit([''company'', String(doc.name).toLowerCase()], null); } else if (t === ''contact'') { emit([''contact'', String((doc.lastName || '''') + '' '' + (doc.firstName || '''')).trim().toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
             "reduce": "_count"
           },
           "search_fields": {
-            "map": "function (doc) { if (!doc._id || doc.deleted) return; var t = doc.type; var all = { ticket: [''subject'', ''companyName'', ''status'', ''priority'', ''stageId'', ''dueAt'', ''ownerId''], activity: [''subject'', ''companyName'', ''activityType'', ''notes'', ''ownerId'', ''dueAt'', ''status'', ''priority''], company: [''name'', ''domain'', ''industry'', ''city'', ''country'', ''ownerId''], contact: [''firstName'', ''lastName'', ''fullName'', ''email'', ''phone'', ''companyName'', ''jobTitle''], deal: [''name'', ''companyName'', ''stageId'', ''status'', ''ownerId''], product: [''name'', ''sku'', ''category'', ''unit''], association: [''fromName'', ''toName'', ''label'', ''fromType'', ''toType''], lead: [''firstName'', ''lastName'', ''fullName'', ''email'', ''phone'', ''companyName'', ''jobTitle'', ''status'', ''source''], quote: [''number'', ''name'', ''companyName'', ''status''] }; var fields = all[t]; if (!fields) return; var words = []; var i; for (i = 0; i < fields.length; i++) { if (!doc[fields[i]]) continue; var v = String(doc[fields[i]]).trim().toLowerCase(); var parts = v.split('' ''); for (var j = 0; j < parts.length; j++) words.push(fields[i] === ''notes'' ? parts[j] : parts.slice(j).join('' '')); } if ((t === ''contact'' || t === ''lead'') && doc.firstName && doc.lastName) words.push((doc.lastName + '' '' + doc.firstName).toLowerCase()); words.sort(); for (i = 0; i < words.length; i++) { var w = words[i]; if (!w || w.charAt(0) === ''-'') continue; if (i + 1 < words.length && words[i + 1].indexOf(w) === 0) continue; emit([t, w], null); if (t === ''activity'' && doc.activityType === ''task'') emit([''task'', w], null); } }"
+            "map": "function (doc) { if (!doc._id || doc.deleted) return; var t = doc.type; var all = { ticket: [''subject'', ''companyName'', ''status'', ''priority'', ''stageId'', ''dueAt'', ''ownerId''], activity: [''subject'', ''companyName'', ''activityType'', ''notes'', ''ownerId'', ''dueAt'', ''status'', ''priority''], company: [''name'', ''domain'', ''industry'', ''city'', ''country'', ''ownerId''], contact: [''firstName'', ''lastName'', ''fullName'', ''email'', ''phone'', ''companyName'', ''jobTitle''], deal: [''name'', ''companyName'', ''stageId'', ''status'', ''ownerId''], product: [''name'', ''sku'', ''category'', ''unit''], association: [''fromName'', ''toName'', ''label'', ''fromType'', ''toType''], lead: [''firstName'', ''lastName'', ''fullName'', ''email'', ''phone'', ''companyName'', ''jobTitle'', ''status'', ''source''], quote: [''number'', ''name'', ''companyName'', ''status''], order: [''number'', ''name'', ''companyName'', ''status''], invoice: [''number'', ''name'', ''companyName'', ''status''], subscription: [''number'', ''name'', ''companyName'', ''status'', ''period''] }; var fields = all[t]; if (!fields) return; var words = []; var i; for (i = 0; i < fields.length; i++) { if (!doc[fields[i]]) continue; var v = String(doc[fields[i]]).trim().toLowerCase(); var parts = v.split('' ''); for (var j = 0; j < parts.length; j++) words.push(fields[i] === ''notes'' ? parts[j] : parts.slice(j).join('' '')); } if ((t === ''contact'' || t === ''lead'') && doc.firstName && doc.lastName) words.push((doc.lastName + '' '' + doc.firstName).toLowerCase()); words.sort(); for (i = 0; i < words.length; i++) { var w = words[i]; if (!w || w.charAt(0) === ''-'') continue; if (i + 1 < words.length && words[i + 1].indexOf(w) === 0) continue; emit([t, w], null); if (t === ''activity'' && doc.activityType === ''task'') emit([''task'', w], null); } }"
           },
           "linked_records": {
-            "map": "function (doc) { if (!doc.type || doc.type === ''user'' || doc.type === ''pipeline'') return; var ids = [doc.companyId, doc.contactId, doc.dealId, doc.fromId, doc.toId].concat(doc.contactIds || []); var i; for (i = 0; i < (doc.lines || []).length; i++) ids.push(doc.lines[i].productId); for (i = 0; i < ids.length; i++) { if (ids[i] && ids.indexOf(ids[i]) === i) emit([ids[i], doc.deleted ? 1 : 0, doc.type], null); } }",
+            "map": "function (doc) { if (!doc.type || doc.type === ''user'' || doc.type === ''pipeline'') return; var ids = [doc.companyId, doc.contactId, doc.dealId, doc.quoteId, doc.orderId, doc.subscriptionId, doc.fromId, doc.toId].concat(doc.contactIds || []); var i; for (i = 0; i < (doc.lines || []).length; i++) ids.push(doc.lines[i].productId); for (i = 0; i < ids.length; i++) { if (ids[i] && ids.indexOf(ids[i]) === i) emit([ids[i], doc.deleted ? 1 : 0, doc.type], null); } }",
             "reduce": "_count"
           }
         }
       }'
 ↓crm_server [couchdb.DesignDocument]: 
-  comment: Views read by the server only, to number the quotes. The devices never query them, so they never index them.
+  comment: Views read by the server only, to number the quotes, orders, invoices and subscriptions. The devices never query them, so they never index them.
   docdata: 
     →: |
       '{
@@ -312,16 +311,17 @@ secureDatabase: true
         "filters": {},
         "updates": {},
         "views": {
-          "quotes_to_number": {
-            "map": "function (doc) { if (doc.type === ''quote'' && !doc.deleted && !doc.number) emit(doc._id, null); }"
+          "documents_to_number": {
+            "map": "function (doc) { if ([''quote'', ''order'', ''invoice'', ''subscription''].indexOf(doc.type) < 0 || doc.deleted || doc.number) return; if (doc.type === ''invoice'' && doc.status === ''draft'') return; emit(doc._id, doc.type); }"
           },
-          "quote_numbers": {
-            "map": "function (doc) { var n = doc.type === ''quote'' && doc.number ? parseInt(String(doc.number).replace(\/[^0-9]\/g, ''''), 10) : 0; if (n) emit(n, null); }"
+          "document_numbers": {
+            "map": "function (doc) { var n = [''quote'', ''order'', ''invoice'', ''subscription''].indexOf(doc.type) >= 0 && doc.number ? parseInt(String(doc.number).replace(\/[^0-9]\/g, ''''), 10) : 0; if (n) emit(doc.type, n); }",
+            "reduce": "_stats"
           }
         }
       }'
-↓OnQuotesReceived [couchdb.FullSyncListener]: 
+↓OnDocumentsReceived [couchdb.FullSyncListener]: 
   chunk: 100
-  comment: After a device sent quotes, runs number_quotes with those that have no number.
-  targetSequence: CrmHub.number_quotes
-  targetView: CrmHub.crm.crm_server.quotes_to_number
+  comment: After a device sent quotes, orders, invoices or subscriptions, runs number_documents with those that have no number.
+  targetSequence: CrmHub.number_documents
+  targetView: CrmHub.crm.crm_server.documents_to_number

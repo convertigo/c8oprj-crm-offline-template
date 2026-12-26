@@ -75,3 +75,17 @@ function csvGroupBy(rows, key) {
   }
   return groups;
 }
+
+// Gives its lines and its amounts to a quote, an order, an invoice or a subscription,
+// with the same rounding as the forms of the app (quoteTotals).
+function csvPrice(doc, lines) {
+  function cents(value) { return Math.round(value * 100) / 100; }
+  doc.contactId = doc.contactId || '';
+  doc.dealId = doc.dealId || '';
+  doc.currency = 'EUR';
+  doc.lines = lines || [];
+  doc.subtotal = cents(doc.lines.reduce(function (sum, line) { return sum + line.amount; }, 0));
+  var net = cents(doc.subtotal * (1 - doc.discountPercent / 100) + doc.fees);
+  doc.taxAmount = cents(net * doc.taxPercent / 100);
+  doc.total = cents(net + doc.taxAmount);
+}

@@ -2,7 +2,7 @@
 
 FullSync database `crm` (connector `CrmHub.cn:crm`), replicated locally (PouchDB) on the device.
 Design documents: `crm_core` (35 views, read by the application) and `crm_server` (2 views, read by the server only).
-Demo data is produced by the sequence `CrmHub.init_crm` (8 704 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
+Demo data is produced by the sequence `CrmHub.init_crm` (9 500 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
 
 > **Sources.** Document fields come from the columns of `dataset/*.csv` and from the `import_*` sequences
 > (shared functions in `js/csv_import.js`). The pipelines and the user come from the step `BuildSharedDocs` of `init_crm`.
@@ -15,7 +15,7 @@ Demo data is produced by the sequence `CrmHub.init_crm` (8 704 documents), which
 | Field | Type | Description |
 |---|---|---|
 | `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
-| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `lead`, `quote`, `association`, `setup`. |
+| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `lead`, `quote`, `order`, `subscription`, `invoice`, `association`, `setup`. |
 | `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, required; on the first launch, the account signed in on the Welcome page). |
 | `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Reserved field, never written by the project: the server sets it from the user signed in to the session, when a document arrives by sync and when the transaction `PostBulkDocuments` writes it (`fullSyncAclPolicy` = `fromAuthenticatedUser`). Set on every type except `user` and `pipeline` (pipelines are shared). |
 | `teamIds` | string[] | Teams (`team:sales-fr`, `team:sales-ch`); present on company, contact, deal, activity and pipeline. |
@@ -24,7 +24,7 @@ Demo data is produced by the sequence `CrmHub.init_crm` (8 704 documents), which
 | `deletedAt` | ISO 8601 | Date of the soft delete; empty string after a restore. |
 | `schemaVersion` | number | Always `1`. |
 
-Demo data breakdown (8 704 documents):
+Demo data breakdown (9 500 documents):
 
 | Sequence | Files of `dataset/` | Documents |
 |---|---|---|
@@ -38,8 +38,11 @@ Demo data breakdown (8 704 documents):
 | `import_tickets` | `tickets.csv` | 500 |
 | `import_leads` | `leads.csv` | 200, including 20 converted |
 | `import_quotes` | `quotes.csv`, `deal_lines.csv` (lines of the deal of each quote) | 250 |
+| `import_orders` | `orders.csv`, `quotes.csv`, `deal_lines.csv` (lines of the quote of each order) | 60, from accepted quotes; 10 accepted quotes have no order |
+| `import_subscriptions` | `subscriptions.csv`, `subscription_lines.csv` | 80 |
+| `import_invoices` | `invoices.csv`, and the files of the order or the subscription of each invoice | 656, including 3 drafts |
 
-`init_crm` then writes the marker `crm:setup` (see section 2), so the database holds 8 705 documents.
+`init_crm` then writes the marker `crm:setup` (see section 2), so the database holds 9 501 documents.
 
 ### First launch
 1. The navigation guard calls `crm_status` once per app start. It answers `true`, `false` (no marker) or `unknown` (database not readable).
@@ -134,11 +137,33 @@ The conversion (page `LeadConvert`) writes, on the device: a `contact`, or the e
 
 - `subtotal` = sum of the lines. Net = `subtotal` − discount + `fees`. `taxAmount` = net × `taxPercent`. `total` = net + `taxAmount`. Amounts are rounded to the cent.
 - A quote opened from a deal copies its company, its first contact and its lines. Later changes of the deal do not change the quote.
-- `number` (`D-00251`) is **never written by the application**. Two offline devices would choose the same one, so the device shows a provisional number (`P-` + the end of the `_id`) until the server gives the definitive one:
-  1. a synchronization sends the quote;
-  2. the FullSync listener `OnQuotesReceived` (view `quotes_to_number`) calls the private sequence `number_quotes`, in the session of the user;
-  3. the sequence takes a lock, reads the highest number, and adds only the field `number` (`MergeBulkDocuments`);
-  4. the device receives the number with the same synchronization.
+- When the quote is accepted, its page proposes to create the order. One order per quote: a cancelled order can be replaced.
+
+### `order` (60 documents)
+Same amounts and lines as `quote`, with `quoteId`, `issuedAt`, `deliveryAt` and `status` (`confirmed`, `processing`, `delivered`, `cancelled`).
+
+### `subscription` (80 documents)
+Same amounts and lines as `quote`, with `status` (`active`, `paused`, `ended`), `period` (`monthly`, `yearly`), `startedAt` and `nextInvoiceAt`.
+
+An invoice created from a subscription moves `nextInvoiceAt` one month or one year later, on the day of `startedAt` or on the last day of a shorter month (event `subscriptionInvoiced` → `NgxApp.OnSubscriptionInvoiced`). Nothing is invoiced automatically: the user creates each invoice from the subscription page.
+
+### `invoice` (656 documents)
+Same amounts and lines as `quote`, with `orderId` or `subscriptionId`, `issuedAt`, `dueAt`, `paidAt` and `status` (`draft`, `issued`, `paid`, `cancelled`).
+
+- Only a draft can be edited or deleted. Once issued, an invoice can only be paid or cancelled, from its page. A payment recorded by mistake can be cancelled.
+- **Overdue** is computed on the device (`issued` and `dueAt` in the past), never stored: a stored value would be wrong the next day.
+- These rules are applied by the pages. The server does not check them.
+
+A document copies the company, the contact, the lines and the amounts of the one it comes from. Later changes of the original do not change it.
+
+### Numbers of quotes, orders, invoices and subscriptions
+`number` (`D-00251`, `C-00061`, `F-00654`, `A-00081`) is **never written by the application**. Two offline devices would choose the same one, so the device shows a provisional number (`P-` + the end of the `_id`) until the server gives the definitive one:
+1. a synchronization sends the document;
+2. the FullSync listener `OnDocumentsReceived` (view `documents_to_number`) calls the private sequence `number_documents`, in the session of the user;
+3. the sequence takes a lock, reads the highest number of each type, and adds only the field `number` (`MergeBulkDocuments`);
+4. the device receives the number with the same synchronization.
+
+A draft invoice gets no number: the number comes after the invoice is issued, so a deleted draft leaves no gap.
 
 ### `association` (2 350 documents)
 Typed link between objects: `fromType` (`deal`), `fromId`, `fromName`, `toType` (`contact` or `company`), `toId`, `toName`, `label` (`deal_contact`, `deal_primary_company`, `deal_company`), `isPrimary`. `deal_company` is an additional company, never the primary one.
@@ -161,6 +186,10 @@ deal    1 ── n activity         (activity.dealId)
 deal    n ── n product          (deal.lines[].productId)
 deal    1 ── n quote            (quote.dealId; also quote.companyId, quote.contactId)
 quote   n ── n product          (quote.lines[].productId)
+quote   1 ── n order            (order.quoteId; one that is not cancelled)
+order   1 ── n invoice          (invoice.orderId; one that is not cancelled)
+subscription 1 ── n invoice     (invoice.subscriptionId)
+order, invoice, subscription    also companyId, contactId, dealId, lines[].productId
 lead    1 ── 1 contact          (lead.contactId, after the conversion; also companyId, dealId)
 pipeline 1 ── n deal / ticket   (pipelineId, stageId ∈ pipeline.stages[].id)
 ```
@@ -229,10 +258,10 @@ so their key date is their `createdAt`.
 ### Lists
 | View | Key | Value / reduce | Used by |
 |---|---|---|---|
-| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts), `lead` (by `createdAt`), `quote` (by `issuedAt`) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
+| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts), `lead` (by `createdAt`), `quote`, `order`, `invoice` (by `issuedAt`), `subscription` (active ones first, by `nextInvoiceAt`; the others start with `~`) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
 | `list_rows` | `['trash', deletedAt]` | `null`, read with `include_docs` — reduce `_count` | Trash page (deleted documents of every type) |
 | `search_fields` | `[type, text]` — each field in lower case, from every one of its words to its end (single words for `notes`) | `null`, read with `include_docs` | Every paged table during a search (`startkey` = text, `endkey` = text + `\ufff0`) |
-| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company, contact, product and opportunity forms: number of linked records before a deletion (`group_level=3`); copy of a new name. Company, contact, opportunity and ticket record pages: the linked records themselves (keys `[id, 0]` to `[id, 0, {}]`, `include_docs`) |
+| `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company, contact, product and opportunity forms: number of linked records before a deletion (`group_level=3`); copy of a new name. Company, contact, opportunity, ticket, quote, order and subscription record pages: the linked records themselves (keys `[id, 0]` to `[id, 0, {}]`, `include_docs`) |
 
 ### Catalogue and relations
 | View | Key | Value | Used by |
@@ -246,11 +275,11 @@ Read by the server only: a device never queries these views, so it never builds 
 
 | View | Key | Value | Used by |
 |---|---|---|---|
-| `quotes_to_number` | quote `_id` (quotes without `number`, not deleted) | `null` | Listener `OnQuotesReceived`, transaction `GetQuotesToNumber` |
-| `quote_numbers` | numeric part of `number` (quotes in the trash included) | `null` | Transaction `GetLastQuoteNumber` (descending, limit 1) |
+| `documents_to_number` | document `_id` (quotes, orders, subscriptions and invoices without `number`, not deleted; draft invoices left out) | type | Listener `OnDocumentsReceived`, transaction `GetDocumentsToNumber` |
+| `document_numbers` | type | numeric part of `number` (trash included) — reduce `_stats` | Transaction `GetLastNumbers` (`group=true`: the highest number of each type) |
 
 ## 5. Points of attention
-- **Quote numbers**: a number is written on the server about a second after the quote arrives. A quote edited on the device in this short time has two versions, and FullSync keeps one of them. A quote removed from the database (not only moved to the trash) frees its number if it was the last one. The lock of `number_quotes` is held in the memory of one Convertigo server: with several servers on the same database, use a shared lock.
+- **Numbers**: a number is written on the server about a second after the document arrives. A document edited on the device in this short time has two versions, and FullSync keeps one of them. A document removed from the database (not only moved to the trash) frees its number if it was the last one. The lock of `number_documents` is held in the memory of one Convertigo server: with several servers on the same database, use a shared lock.
 - **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
 - **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. The company and contact forms publish the event `recordRenamed` when a name changes; `NgxApp.OnRecordRenamed` reads `linked_records` and copies the new name. Names written in free text (activity subjects, deal names) are history and stay as they were.

@@ -1,0 +1,1386 @@
+comment: 'Create, edit or delete one subscription. Opened from an opportunity, it takes its company, contact and lines. The number is never written here: the server gives it (sequence number_documents).'
+icon: create
+inAutoMenu: false
+segment: subscription-form
+title: Abonnement
+↓UseAppHeader [ngx.components.UIUseShared-1798263590440]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798263590441]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: 'script:(local?.subscription?.editing ? translate.instant(''Modifier l’abonnement'') : translate.instant(''Nouvel abonnement''))'
+↓Content [ngx.components.UIDynamicElement-1798263590442]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798263590443]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798263590444]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798263590445]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798263590446]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798263590447]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798263590448]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798263590449]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798263590450]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:(local?.subscription?.editing ? translate.instant(''Modifier l’abonnement'') : translate.instant(''Nouvel abonnement''))'
+  ↓IfLoaded [ngx.components.UIControlDirective-1798263590451]: 
+    comment: The form edits local.subscription, set when the page opens.
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!!local?.subscription
+    ↓SubscriptionForm [ngx.components.UIForm-1798263590452]: 
+      identifier: subscriptionForm
+      ↓FormGrid [ngx.components.UIDynamicElement-1798263590453]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓FiName [ngx.components.UIDynamicElement-1798263590454]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263590455]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field app-form-wide
+          ↓InName [ngx.components.UIDynamicElement-1798263590456]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:name",
+               "DoubleBinding": "script:local?.subscription?.name",
+               "Label": "script:(''Nom'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked"
+              }'
+            tagName: ion-input
+        ↓FiCompany [ngx.components.UIDynamicElement-1798263816975]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263816977]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelCompany [ngx.components.UIDynamicElement-1798263816979]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:companyId",
+               "DoubleBinding": "script:local?.subscription?.companyId",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:(''Entreprise'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓OnCompanyChange [ngx.components.UIControlEvent-1798263816981]: 
+              attrName: (ionChange)
+              eventName: ionChange
+              ↓ForgetLinks [ngx.components.UIDynamicAction-1798263817733]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:subscription",
+                   "Value": "script:{...page.local.subscription, companyId: event.detail.value, contactId: '''', dealId: '''', quoteId: '''', orderId: '''', subscriptionId: ''''}"
+                  }'
+                comment: The contact, the opportunity and the original document belong to the former company.
+                ↓LoadContacts [ngx.components.UIDynamicAction-1798263818501]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:SubscriptionFormContacts",
+                     "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                     "__live": "plain:SubscriptionFormContacts",
+                     "startkey": "script:[page.local?.subscription?.companyId || '''']",
+                     "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+                    }'
+                  comment: Contacts of the company, live.
+                ↓LoadDeals [ngx.components.UIDynamicAction-1798263818503]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "marker": "plain:SubscriptionFormDeals",
+                     "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+                     "__live": "plain:SubscriptionFormDeals",
+                     "startkey": "script:[page.local?.subscription?.companyId || '''']",
+                     "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+                    }'
+                  comment: Opportunities of the company, live.
+            ↓CompanyLoop [ngx.components.UIControlDirective-1798263818505]: 
+              directiveItemName: co
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"companies_by_owner","verb":"view","marker":"SubscriptionFormCompanies"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+              ↓CompanyOption [ngx.components.UIDynamicElement-1798263820227]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:co.id"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798263820229]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:co?.value?.name || ''
+        ↓FiDeal [ngx.components.UIDynamicElement-1798263821951]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263821953]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelDeal [ngx.components.UIDynamicElement-1798263821955]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:dealId",
+               "Disabled": "script:!local?.subscription?.companyId",
+               "DoubleBinding": "script:local?.subscription?.dealId",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:''Opportunité'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓OnDealChange [ngx.components.UIControlEvent-1798263821957]: 
+              attrName: (ionChange)
+              eventName: ionChange
+              ↓KeepDeal [ngx.components.UIDynamicAction-1798263822709]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:subscription",
+                   "Value": "script:{...page.local.subscription, dealId: event.detail.value}"
+                  }'
+                comment: The chosen opportunity.
+                ↓IfDealChosen [ngx.components.UIDynamicAction-1798263823477]: 
+                  beanData: '{"ionBean":"IfAction","condition":"script:!!page.local.subscription.dealId"}'
+                  ↓ReadChosenDeal [ngx.components.UIDynamicAction-1798263823479]: 
+                    beanData: |
+                      '{
+                       "ionBean": "FullSyncGetAction",
+                       "requestable": "plain:CrmHub.crm",
+                       "noLoading": "plain:true",
+                       "marker": "plain:SubscriptionFormDeal",
+                       "_id": "script:page.local.subscription.dealId"
+                      }'
+                    comment: The opportunity of the subscription.
+                    ↓CopyDeal [ngx.components.UIDynamicAction-1798263823481]: 
+                      beanData: |
+                        '{
+                         "ionBean": "SetLocalAction",
+                         "Property": "plain:subscription",
+                         "Value": "script:{...page.local.subscription, name: page.local.subscription.name?.trim() || ''Abonnement - '' + parent.out.name, companyId: parent.out.companyId || page.local.subscription.companyId, contactId: page.local.subscription.contactId || parent.out.contactIds?.[0] || '''', lines: page.local.subscription.lines?.length ? page.local.subscription.lines : page.router.sharedObject.editLines(parent.out.lines)}"
+                        }'
+                      comment: The subscription starts with the lines of the opportunity. Later changes of the opportunity do not change the subscription.
+                      ↓LoadContacts [ngx.components.UIDynamicAction-1798263823483]: 
+                        beanData: |
+                          '{
+                           "ionBean": "FullSyncViewAction",
+                           "noLoading": "plain:true",
+                           "marker": "plain:SubscriptionFormContacts",
+                           "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+                           "__live": "plain:SubscriptionFormContacts",
+                           "startkey": "script:[page.local?.subscription?.companyId || '''']",
+                           "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+                          }'
+                        comment: Contacts of the company, live.
+                      ↓LoadDeals [ngx.components.UIDynamicAction-1798263823485]: 
+                        beanData: |
+                          '{
+                           "ionBean": "FullSyncViewAction",
+                           "noLoading": "plain:true",
+                           "marker": "plain:SubscriptionFormDeals",
+                           "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+                           "__live": "plain:SubscriptionFormDeals",
+                           "startkey": "script:[page.local?.subscription?.companyId || '''']",
+                           "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+                          }'
+                        comment: Opportunities of the company, live.
+            ↓NoDeal [ngx.components.UIDynamicElement-1798263823487]: 
+              beanData: '{"ionBean":"SelectOption","Value":"plain:"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1798263823489]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Aucune')
+            ↓DealLoop [ngx.components.UIControlDirective-1798263823491]: 
+              directiveItemName: de
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_by_company","verb":"view","marker":"SubscriptionFormDeals"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+              ↓DealOption [ngx.components.UIDynamicElement-1798263825213]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:de.id"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798263825215]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:de?.value?.name || ''
+        ↓FiContact [ngx.components.UIDynamicElement-1798263826937]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263826939]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelContact [ngx.components.UIDynamicElement-1798263826941]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:contactId",
+               "Disabled": "script:!local?.subscription?.companyId",
+               "DoubleBinding": "script:local?.subscription?.contactId",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:''Contact'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓NoContact [ngx.components.UIDynamicElement-1798263826943]: 
+              beanData: '{"ionBean":"SelectOption","Value":"plain:"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1798263826945]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Aucun')
+            ↓ContactLoop [ngx.components.UIControlDirective-1798263826947]: 
+              directiveItemName: ct
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"contacts_by_company","verb":"view","marker":"SubscriptionFormContacts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+              ↓ContactOption [ngx.components.UIDynamicElement-1798263828669]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:ct.id"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798263828671]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:ct?.value?.name || ''
+        ↓FiStatus [ngx.components.UIDynamicElement-1798263830393]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263830395]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelStatus [ngx.components.UIDynamicElement-1798263830397]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:status",
+               "DoubleBinding": "script:local?.subscription?.status",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:(''Statut'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓OptionLoop [ngx.components.UIControlDirective-1798263830399]: 
+              directiveItemName: code
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:['active', 'paused', 'ended']
+              ↓CodeOption [ngx.components.UIDynamicElement-1798263832121]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:code"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798263832123]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:translate.instant(router.sharedObject?.codeText(code))
+        ↓FiPeriod [ngx.components.UIDynamicElement-1798263833845]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263833847]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelPeriod [ngx.components.UIDynamicElement-1798263833849]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:period",
+               "DoubleBinding": "script:local?.subscription?.period",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:(''Facturation'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Sélectionner'' | translate"
+              }'
+            tagName: ion-select
+            ↓OptionLoop [ngx.components.UIControlDirective-1798263833851]: 
+              directiveItemName: code
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:['monthly', 'yearly']
+              ↓CodeOption [ngx.components.UIDynamicElement-1798263835573]: 
+                beanData: '{"ionBean":"SelectOption","Value":"script:code"}'
+                tagName: ion-select-option
+                ↓Text [ngx.components.UIText-1798263835575]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:translate.instant(router.sharedObject?.codeText(code))
+        ↓FiStartedAt [ngx.components.UIDynamicElement-1798263837297]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263837299]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓InStartedAt [ngx.components.UIDynamicElement-1798263837301]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:startedAt",
+               "DoubleBinding": "script:local?.subscription?.startedAt",
+               "Label": "script:(''Date de début'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Type": "plain:date"
+              }'
+            tagName: ion-input
+        ↓FiNextInvoiceAt [ngx.components.UIDynamicElement-1798263839023]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263839025]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓InNextInvoiceAt [ngx.components.UIDynamicElement-1798263839027]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:nextInvoiceAt",
+               "DoubleBinding": "script:local?.subscription?.nextInvoiceAt",
+               "Label": "script:(''Prochaine facture'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Type": "plain:date"
+              }'
+            tagName: ion-input
+        ↓LinesBox [ngx.components.UIDynamicElement-1798263590486]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263590487]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-lines app-form-wide
+          ↓LinesTitle [ngx.components.UIDynamicElement-1798263590488]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263590489]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-lines-title
+            ↓Text [ngx.components.UIText-1798263590490]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:translate.instant('Produits et services')
+          ↓LineLoop [ngx.components.UIControlDirective-1798263590491]: 
+            comment: Control names starting with __ are not written in the document.
+            directiveItemName: line
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:local?.subscription?.lines || []
+            ↓LineRow [ngx.components.UIDynamicElement-1798263590492]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1798263590493]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-line
+              ↓FiProduct [ngx.components.UIDynamicElement-1798263590494]: 
+                beanData: '{"ionBean":"FormItem"}'
+                tagName: ion-item
+                ↓Class [ngx.components.UIAttribute-1798263590495]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-form-field app-line-product
+                ↓SelProduct [ngx.components.UIDynamicElement-1798263590496]: 
+                  beanData: |
+                    '{
+                     "ionBean": "Select",
+                     "ControlName": "script:''__product'' + line.key",
+                     "DoubleBinding": "script:line.productId",
+                     "CancelText": "script:''Annuler'' | translate",
+                     "OkText": "script:''OK'' | translate",
+                     "Label": "script:(''Produit'' | translate) + '' *''",
+                     "LabelPlacement": "plain:stacked",
+                     "Placeholder": "script:''Sélectionner'' | translate",
+                     "SelectedText": "script:line.productName || ''''"
+                    }'
+                  tagName: ion-select
+                  ↓OnProductChange [ngx.components.UIControlEvent-1798263590497]: 
+                    attrName: (ionChange)
+                    eventName: ionChange
+                    ↓UseProduct [ngx.components.UIDynamicAction-1798263590498]: 
+                      beanData: |
+                        '{
+                         "ionBean": "SetLocalAction",
+                         "Property": "plain:subscription",
+                         "Value": "script:{...page.local.subscription, lines: page.local.subscription.lines.map((l: any) => l !== scope.line ? l : ((p: any) => ({...l, key: l.key + ''p'', productId: event.detail.value, productName: p?.name || '''', sku: p?.sku || '''', unitPrice: p?.price ?? 0}))(page.listen([''fs:\/\/crm.view#SubscriptionFormProducts''])?.rows?.find((r: any) => r.id === event.detail.value)?.doc))}"
+                        }'
+                      comment: Takes the name, the reference and the price of the product. The new key makes new controls for this line.
+                  ↓ProductLoop [ngx.components.UIControlDirective-1798263590499]: 
+                    directiveItemName: pr
+                    directiveSource: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"SubscriptionFormProducts"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+                    ↓ProductOption [ngx.components.UIDynamicElement-1798263590500]: 
+                      beanData: '{"ionBean":"SelectOption","Value":"script:pr.id"}'
+                      tagName: ion-select-option
+                      ↓Text [ngx.components.UIText-1798263590501]: 
+                        textValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:pr?.doc?.name || ''
+              ↓FiQuantity [ngx.components.UIDynamicElement-1798263590502]: 
+                beanData: '{"ionBean":"FormItem"}'
+                tagName: ion-item
+                ↓Class [ngx.components.UIAttribute-1798263590503]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-form-field
+                ↓InQuantity [ngx.components.UIDynamicElement-1798263590504]: 
+                  beanData: |
+                    '{
+                     "ionBean": "Input",
+                     "ControlName": "script:''__quantity'' + line.key",
+                     "DoubleBinding": "script:line.quantity",
+                     "Label": "script:(''Quantité'' | translate) + '' *''",
+                     "LabelPlacement": "plain:stacked",
+                     "Type": "plain:number"
+                    }'
+                  tagName: ion-input
+              ↓FiUnitPrice [ngx.components.UIDynamicElement-1798263590505]: 
+                beanData: '{"ionBean":"FormItem"}'
+                tagName: ion-item
+                ↓Class [ngx.components.UIAttribute-1798263590506]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-form-field
+                ↓InUnitPrice [ngx.components.UIDynamicElement-1798263590507]: 
+                  beanData: |
+                    '{
+                     "ionBean": "Input",
+                     "ControlName": "script:''__price'' + line.key",
+                     "DoubleBinding": "script:line.unitPrice",
+                     "Label": "script:(''Prix unitaire'' | translate) + '' *''",
+                     "LabelPlacement": "plain:stacked",
+                     "Type": "plain:number"
+                    }'
+                  tagName: ion-input
+              ↓FiDiscount [ngx.components.UIDynamicElement-1798263590508]: 
+                beanData: '{"ionBean":"FormItem"}'
+                tagName: ion-item
+                ↓Class [ngx.components.UIAttribute-1798263590509]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-form-field
+                ↓InDiscount [ngx.components.UIDynamicElement-1798263590510]: 
+                  beanData: |
+                    '{
+                     "ionBean": "Input",
+                     "ControlName": "script:''__discount'' + line.key",
+                     "DoubleBinding": "script:line.discountPercent",
+                     "Label": "script:''Remise %'' | translate",
+                     "LabelPlacement": "plain:stacked",
+                     "Type": "plain:number"
+                    }'
+                  tagName: ion-input
+              ↓LineAmount [ngx.components.UIDynamicElement-1798263590511]: 
+                beanData: '{"ionBean":"DivTag"}'
+                tagName: div
+                ↓Class [ngx.components.UIAttribute-1798263590512]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-line-amount
+                ↓Text [ngx.components.UIText-1798263590513]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:router.sharedObject?.money?.(router.sharedObject?.linesTotal?.([line]) || 0)
+              ↓BtnRemoveLine [ngx.components.UIDynamicElement-1798263590514]: 
+                beanData: |
+                  '{
+                   "ionBean": "Button",
+                   "IonColor": "plain:danger",
+                   "IonFill": "plain:clear"
+                  }'
+                tagName: ion-button
+                ↓Text [ngx.components.UIText-1798263590515]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:translate.instant('Retirer')
+                ↓OnClick [ngx.components.UIControlEvent-1798263590516]: 
+                  ↓RemoveLine [ngx.components.UIDynamicAction-1798263590517]: 
+                    beanData: |
+                      '{
+                       "ionBean": "SetLocalAction",
+                       "Property": "plain:subscription",
+                       "Value": "script:{...page.local.subscription, lines: page.local.subscription.lines.filter((l: any) => l !== scope.line)}"
+                      }'
+                    comment: The total follows.
+          ↓LinesFooter [ngx.components.UIDynamicElement-1798263590518]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263590519]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-lines-footer
+            ↓BtnAddLine [ngx.components.UIDynamicElement-1798263590520]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:outline"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798263590521]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Ajouter une ligne')
+              ↓OnClick [ngx.components.UIControlEvent-1798263590522]: 
+                ↓AddLine [ngx.components.UIDynamicAction-1798263590523]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:subscription",
+                     "Value": "script:{...page.local.subscription, lines: [...(page.local.subscription.lines || []), {key: Math.random().toString(36).slice(2, 8), productId: '''', productName: '''', sku: '''', quantity: 1, unitPrice: 0, discountPercent: 0}]}"
+                    }'
+                  comment: One empty line.
+        ↓FiDiscount [ngx.components.UIDynamicElement-1798263840805]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263840807]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓InDiscountPercent [ngx.components.UIDynamicElement-1798263840809]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:discountPercent",
+               "DoubleBinding": "script:local?.subscription?.discountPercent",
+               "Label": "script:''Remise globale %'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Type": "plain:number"
+              }'
+            tagName: ion-input
+        ↓FiFees [ngx.components.UIDynamicElement-1798263842531]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263842533]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓InFees [ngx.components.UIDynamicElement-1798263842535]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:fees",
+               "DoubleBinding": "script:local?.subscription?.fees",
+               "Label": "script:''Frais'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Type": "plain:number"
+              }'
+            tagName: ion-input
+        ↓FiTax [ngx.components.UIDynamicElement-1798263844257]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263844259]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓InTaxPercent [ngx.components.UIDynamicElement-1798263844261]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:taxPercent",
+               "DoubleBinding": "script:local?.subscription?.taxPercent",
+               "Label": "script:''TVA %'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Type": "plain:number"
+              }'
+            tagName: ion-input
+        ↓Totals [ngx.components.UIDynamicElement-1798263845983]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263845985]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-totals app-form-wide
+          ↓Subtotal [ngx.components.UIDynamicElement-1798263845987]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263845989]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263845991]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263845993]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263845995]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Sous-total' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263845997]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263845999]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263846001]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.money?.(router.sharedObject?.quoteTotals?.(local?.subscription)?.subtotal)
+          ↓Discount [ngx.components.UIDynamicElement-1798263846003]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263846005]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263846007]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846009]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263846011]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Remise' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263846013]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846015]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263846017]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'− ' + router.sharedObject?.money?.(router.sharedObject?.quoteTotals?.(local?.subscription)?.discount)
+          ↓Fees [ngx.components.UIDynamicElement-1798263858337]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263858339]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263858341]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263858343]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263858345]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Frais' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263858347]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263858349]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263858351]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.money?.(local?.subscription?.fees || 0)
+          ↓Net [ngx.components.UIDynamicElement-1798263846019]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263846021]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263846023]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846025]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263846027]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Total HT' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263846029]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846031]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263846033]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.money?.(router.sharedObject?.quoteTotals?.(local?.subscription)?.net)
+          ↓Tax [ngx.components.UIDynamicElement-1798263846035]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263846037]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263846039]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846041]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263846043]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'TVA' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263846045]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846047]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263846049]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.money?.(router.sharedObject?.quoteTotals?.(local?.subscription)?.taxAmount)
+          ↓Total [ngx.components.UIDynamicElement-1798263846051]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263846053]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total app-total-main
+            ↓Label [ngx.components.UIDynamicElement-1798263846055]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846057]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263846059]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Total TTC' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263846061]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263846063]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263846065]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.money?.(router.sharedObject?.quoteTotals?.(local?.subscription)?.total)
+        ↓FiTerms [ngx.components.UIDynamicElement-1798263847787]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798263847789]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field app-form-wide
+          ↓InTerms [ngx.components.UIDynamicElement-1798263847791]: 
+            beanData: |
+              '{
+               "ionBean": "TextArea",
+               "ControlName": "plain:terms",
+               "DoubleBinding": "script:local?.subscription?.terms",
+               "Label": "script:''Conditions'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Rows": "plain:4"
+              }'
+            tagName: ion-textarea
+        ↓Class [ngx.components.UIAttribute-1798263590528]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form
+        ↓ErrorMsg [ngx.components.UIDynamicElement-1798263590529]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263590530]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-error
+          ↓Text [ngx.components.UIText-1798263590531]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:local?.subscription?.error ?? ''
+        ↓FormActions [ngx.components.UIDynamicElement-1798263590532]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263590533]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-actions
+          ↓IfEditing [ngx.components.UIControlDirective-1798263590534]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:!!local?.subscription?.editing
+            ↓BtnDelete [ngx.components.UIDynamicElement-1798263590535]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:danger",
+                 "IonFill": "plain:outline"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798263590536]: 
+                i18n: true
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:Supprimer
+              ↓OnClick [ngx.components.UIControlEvent-1798263590537]: 
+                ↓CountLinked [ngx.components.UIDynamicAction-1798263848599]: 
+                  beanData: |
+                    '{
+                     "ionBean": "FullSyncViewAction",
+                     "noLoading": "plain:true",
+                     "fsview": "plain:CrmHub.crm.crm_core.linked_records",
+                     "reduce": "plain:true",
+                     "startkey": "script:[page.local.subscription._id, 0]",
+                     "endkey": "script:[page.local.subscription._id, 0, {}]",
+                     "group_level": "plain:3"
+                    }'
+                  comment: Number of linked records, by type.
+                  ↓DeleteSubscription [ngx.components.UIDynamicInvoke-1798263849367]: 
+                    beanData: '{"ionBean":"InvokeAction"}'
+                    comment: Asks, then moves the record to the trash. The linked records are kept.
+                    stack: CrmHub.Application.NgxApp.DeleteRecord
+                    ↓recordId [ngx.components.UIControlVariable-1798263850135]: 
+                      varValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: script:this.local.subscription._id
+                    ↓question [ngx.components.UIControlVariable-1798263850137]: 
+                      varValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: script:this.translate.instant('Supprimer cet abonnement ?')
+                    ↓details [ngx.components.UIControlVariable-1798263850139]: 
+                      varValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: 'script:((links: string) => links ? this.translate.instant(''Les éléments liés sont conservés.'') + '' ('' + links + '') '' + this.translate.instant(''Vous pourrez restaurer cet élément depuis la corbeille.'') : '''')(parent.out?.rows?.filter((r: any) => ({contact: ''contacts'', deal: ''transactions'', activity: ''activités'', ticket: ''tickets'', association: ''relations'', quote: ''devis'', lead: ''prospects'', order: ''commandes'', invoice: ''factures'', subscription: ''abonnements''} as any)[r.key[2]]).map((r: any) => this.translate.instant(({contact: ''contacts'', deal: ''transactions'', activity: ''activités'', ticket: ''tickets'', association: ''relations'', quote: ''devis'', lead: ''prospects'', order: ''commandes'', invoice: ''factures'', subscription: ''abonnements''} as any)[r.key[2]]) + '' : '' + r.value).join('', ''))'
+                    ↓backUrl [ngx.components.UIControlVariable-1798263850141]: 
+                      varValue: 
+                        - xmlizable: 
+                          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                          - MobileSmartSourceType: plain:/subscriptions
+          ↓BtnCancel [ngx.components.UIDynamicElement-1798263590544]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "IonColor": "plain:medium",
+               "IonFill": "plain:outline"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798263590545]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Annuler
+            ↓OnClick [ngx.components.UIControlEvent-1798263590546]: 
+              ↓Back [ngx.components.UIDynamicAction-1798263590547]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.subscription.backUrl"}'
+          ↓BtnSave [ngx.components.UIDynamicElement-1798263590548]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "ButtonFormType": "plain:submit",
+               "IonColor": "plain:primary",
+               "IonFill": "plain:solid"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798263590549]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Enregistrer
+      ↓OnSubmit [ngx.components.UIControlEvent-1798263853577]: 
+        attrName: (ngSubmit)
+        comment: Saves the form with Post Data, without code.
+        eventName: onSubmit
+        ↓OnSaveError [ngx.components.UIActionErrorEvent-1798263855893]: 
+          ↓TellSaveFailed [ngx.components.UIDynamicAction-1798263856613]: 
+            beanData: |
+              '{
+               "ionBean": "ToastAction",
+               "IonColor": "plain:danger",
+               "message": "script:page.translate.instant(''Enregistrement impossible.'')"
+              }'
+          ↓AllowRetry [ngx.components.UIDynamicAction-1798263856615]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:subscription",
+               "Value": "script:{...page.local.subscription, saving: false}"
+              }'
+            comment: The form stays open.
+        ↓IfMissing [ngx.components.UIDynamicAction-1798263854329]: 
+          beanData: '{"ionBean":"IfAction","condition":"script:!page.local.subscription.name?.trim() || !page.local.subscription.companyId || !page.local.subscription.lines?.length || (!page.local.subscription.startedAt || !page.local.subscription.nextInvoiceAt) || page.local.subscription.lines?.some((l: any) => !l.productId || !(Number(l.quantity) > 0) || !(Number(l.unitPrice ?? -1) >= 0) || !(Number(l.discountPercent) >= 0 && Number(l.discountPercent) <= 100)) || !(Number(page.local.subscription.discountPercent ?? 0) >= 0 && Number(page.local.subscription.discountPercent ?? 0) <= 100) || !(Number(page.local.subscription.fees ?? 0) >= 0) || !(Number(page.local.subscription.taxPercent ?? 0) >= 0 && Number(page.local.subscription.taxPercent ?? 0) <= 100)"}'
+          ↓TellMissing [ngx.components.UIDynamicAction-1798263855097]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:subscription",
+               "Value": "script:{...page.local.subscription, error: page.translate.instant((!page.local.subscription.name?.trim() || !page.local.subscription.companyId || !page.local.subscription.lines?.length) ? ''Nom, entreprise et au moins une ligne sont obligatoires.'' : (!page.local.subscription.startedAt || !page.local.subscription.nextInvoiceAt) ? ''Les dates sont obligatoires.'' : (page.local.subscription.lines?.some((l: any) => !l.productId || !(Number(l.quantity) > 0) || !(Number(l.unitPrice ?? -1) >= 0) || !(Number(l.discountPercent) >= 0 && Number(l.discountPercent) <= 100))) ? ''Chaque ligne doit avoir un produit, une quantité et une remise entre 0 et 100 %.'' : ''La remise et la TVA vont de 0 à 100 %, les frais ne peuvent pas être négatifs.'')}"
+              }'
+            comment: Message shown above the buttons.
+        ↓IfComplete [ngx.components.UIDynamicAction-1798263855099]: 
+          beanData: '{"ionBean":"IfAction","condition":"script:!page.local.subscription.saving && !(!page.local.subscription.name?.trim() || !page.local.subscription.companyId || !page.local.subscription.lines?.length || (!page.local.subscription.startedAt || !page.local.subscription.nextInvoiceAt) || page.local.subscription.lines?.some((l: any) => !l.productId || !(Number(l.quantity) > 0) || !(Number(l.unitPrice ?? -1) >= 0) || !(Number(l.discountPercent) >= 0 && Number(l.discountPercent) <= 100)) || !(Number(page.local.subscription.discountPercent ?? 0) >= 0 && Number(page.local.subscription.discountPercent ?? 0) <= 100) || !(Number(page.local.subscription.fees ?? 0) >= 0) || !(Number(page.local.subscription.taxPercent ?? 0) >= 0 && Number(page.local.subscription.taxPercent ?? 0) <= 100))"}'
+          ↓MarkSaving [ngx.components.UIDynamicAction-1798263855101]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:subscription",
+               "Value": "script:{...page.local.subscription, saving: true, error: '''', companyName: page.listen([''fs:\/\/crm.view#SubscriptionFormCompanies''])?.rows?.find((r: any) => r.id === page.local.subscription.companyId)?.value?.name || page.local.subscription.companyName || '''', totals: page.router.sharedObject.quoteTotals(page.local.subscription), pricedLines: page.router.sharedObject.priceLines(page.local.subscription.lines)}"
+              }'
+            comment: A second click is ignored.
+            ↓SaveRecord [ngx.components.UIDynamicAction-1798263855103]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncPostAction",
+                 "requestable": "plain:CrmHub.crm",
+                 "noLoading": "plain:true",
+                 "_id": "script:page.local.subscription._id",
+                 "_use_policy": "plain:merge"
+                }'
+              comment: 'Local write, sent by the sync. Post Data writes every field of the form by its control name; the variables add the computed fields. The number is left to the server. _use_merge_lines = override: the array is replaced, not merged with the former one.'
+              ↓name [ngx.components.UIControlVariable-1798263855105]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.name.trim()
+              ↓companyName [ngx.components.UIControlVariable-1798263855107]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.companyName
+              ↓lines [ngx.components.UIControlVariable-1798263855109]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.pricedLines
+              ↓_use_merge_lines [ngx.components.UIControlVariable-1798263855111]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:override
+              ↓discountPercent [ngx.components.UIControlVariable-1798263855113]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:Number(this.local.subscription.discountPercent) || 0
+              ↓fees [ngx.components.UIControlVariable-1798263855115]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:Number(this.local.subscription.fees) || 0
+              ↓taxPercent [ngx.components.UIControlVariable-1798263855117]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:Number(this.local.subscription.taxPercent) || 0
+              ↓subtotal [ngx.components.UIControlVariable-1798263855119]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.totals.subtotal
+              ↓taxAmount [ngx.components.UIControlVariable-1798263855121]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.totals.taxAmount
+              ↓total [ngx.components.UIControlVariable-1798263855123]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.totals.total
+              ↓currency [ngx.components.UIControlVariable-1798263855125]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.currency || 'EUR'
+              ↓type [ngx.components.UIControlVariable-1798263855127]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:subscription
+              ↓ownerId [ngx.components.UIControlVariable-1798263855129]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.ownerId || this.router.sharedObject?.user
+              ↓createdAt [ngx.components.UIControlVariable-1798263855131]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.subscription.createdAt || new Date().toISOString()
+              ↓updatedAt [ngx.components.UIControlVariable-1798263855133]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:new Date().toISOString()
+              ↓deleted [ngx.components.UIControlVariable-1798263855135]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:false
+              ↓schemaVersion [ngx.components.UIControlVariable-1798263855137]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:1
+              ↓GoBack [ngx.components.UIDynamicAction-1798263855139]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"script:page.local.subscription.backUrl"}'
+              ↓TellSaved [ngx.components.UIDynamicAction-1798263855141]: 
+                beanData: |
+                  '{
+                   "ionBean": "ToastAction",
+                   "IonColor": "plain:success",
+                   "message": "script:page.translate.instant(''Abonnement enregistré.'')"
+                  }'
+↓SubscriptionFormStyle [ngx.components.UIStyle-1798263590585]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 960px; padding: 16px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-form-field { min-width: 0; }
+          .app-form-wide { grid-column: 1 / -1; }
+          .app-form-error { grid-column: 1 / -1; color: var(--ion-color-danger, #d63f3f); font-weight: 600; }
+          .app-form-error:empty { display: none; }
+          .app-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+          .app-lines { min-width: 0; padding-top: 12px; border-top: 1px solid var(--app-border, #dfe5eb); }
+          .app-lines-title { margin-bottom: 4px; font-size: 16px; font-weight: 600; }
+          .app-line { display: grid; grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 1.2fr)) minmax(88px, auto) auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+          .app-line-amount { text-align: right; font-weight: 600; white-space: nowrap; }
+          .app-lines-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+          .app-lines-total { font-size: 16px; font-weight: 700; }
+          .app-totals { justify-self: end; width: min(100%, 360px); display: flex; flex-direction: column; gap: 4px; }
+          .app-total { display: flex; justify-content: space-between; gap: 16px; }
+          .app-total-label { color: var(--app-muted, #516473); }
+          .app-total-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+          .app-total-main { padding-top: 8px; border-top: 1px solid var(--app-border, #dfe5eb); font-size: 16px; font-weight: 700; }
+          .app-total-main .app-total-label { color: inherit; }
+          @media (max-width: 767px) { .app-form { grid-template-columns: minmax(0, 1fr); } .app-form-wide { grid-column: auto; } .app-line { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 8px; border-bottom: 1px solid var(--app-border, #dfe5eb); } .app-line-product { grid-column: 1 / -1; } .app-line-amount { grid-column: 1 / 3; text-align: left; } .app-totals { justify-self: stretch; width: 100%; } }
+          '
+↓OnEnter [ngx.components.UIPageEvent-1798263590586]: 
+  comment: Prepares the form and loads its lists.
+  ↓LoadCompanies [ngx.components.UIDynamicAction-1798263590587]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:SubscriptionFormCompanies",
+       "fsview": "plain:CrmHub.crm.crm_core.companies_by_owner",
+       "__live": "plain:SubscriptionFormCompanies"
+      }'
+    comment: Companies of the select, live.
+  ↓LoadProducts [ngx.components.UIDynamicAction-1798263590588]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:SubscriptionFormProducts",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:SubscriptionFormProducts",
+       "include_docs": "plain:true",
+       "startkey": "script:[''product'']",
+       "endkey": "script:[''product'', {}]"
+      }'
+    comment: Products of the lines, by name, live.
+  ↓NewRecord [ngx.components.UIDynamicAction-1798263851005]: 
+    beanData: |
+      '{
+       "ionBean": "SetLocalAction",
+       "Property": "plain:subscription",
+       "Value": "script:{_id: page.router.sharedObject?.editSubscriptionId || ''subscription:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editSubscriptionId, name: '''', companyId: page.router.sharedObject?.formContext?.companyId || '''', dealId: page.router.sharedObject?.formContext?.dealId || '''', contactId: page.router.sharedObject?.formContext?.contactId || '''', status: ''active'', period: ''monthly'', startedAt: new Date().toLocaleDateString(''sv''), nextInvoiceAt: new Date().toLocaleDateString(''sv''), sourceId: page.router.sharedObject?.formContext?.sourceId || '''', quoteId: '''', orderId: '''', subscriptionId: '''', discountPercent: 0, fees: 0, taxPercent: 20, terms: '''', lines: [], backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/subscriptions''}"
+      }'
+    comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
+    ↓IfEditing [ngx.components.UIDynamicAction-1798263851773]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:page.local.subscription.editing"}'
+      ↓ReadSubscription [ngx.components.UIDynamicAction-1798263851775]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncGetAction",
+           "requestable": "plain:CrmHub.crm",
+           "noLoading": "plain:true",
+           "marker": "plain:SubscriptionFormDoc",
+           "_id": "script:page.local.subscription._id"
+          }'
+        comment: The record to edit.
+        ↓FillForm [ngx.components.UIDynamicAction-1798263851777]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:subscription",
+             "Value": "script:{...parent.out, editing: true, backUrl: page.local.subscription.backUrl, lines: page.router.sharedObject.editLines(parent.out.lines)}"
+            }'
+          comment: The form shows the fields of the document. The discount of a line is stored as a fraction and typed in percent.
+          ↓LoadContacts [ngx.components.UIDynamicAction-1798263851779]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:SubscriptionFormContacts",
+               "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+               "__live": "plain:SubscriptionFormContacts",
+               "startkey": "script:[page.local?.subscription?.companyId || '''']",
+               "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+              }'
+            comment: Contacts of the company, live.
+          ↓LoadDeals [ngx.components.UIDynamicAction-1798263851781]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:SubscriptionFormDeals",
+               "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+               "__live": "plain:SubscriptionFormDeals",
+               "startkey": "script:[page.local?.subscription?.companyId || '''']",
+               "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+              }'
+            comment: Opportunities of the company, live.
+    ↓IfDealGiven [ngx.components.UIDynamicAction-1798263851783]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:!page.local.subscription.editing && !!page.local.subscription.dealId"}'
+      comment: New subscription opened from an opportunity.
+      ↓ReadDeal [ngx.components.UIDynamicAction-1798263851785]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncGetAction",
+           "requestable": "plain:CrmHub.crm",
+           "noLoading": "plain:true",
+           "marker": "plain:SubscriptionFormDeal",
+           "_id": "script:page.local.subscription.dealId"
+          }'
+        comment: The opportunity of the subscription.
+        ↓CopyDeal [ngx.components.UIDynamicAction-1798263851787]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:subscription",
+             "Value": "script:{...page.local.subscription, name: page.local.subscription.name?.trim() || ''Abonnement - '' + parent.out.name, companyId: parent.out.companyId || page.local.subscription.companyId, contactId: page.local.subscription.contactId || parent.out.contactIds?.[0] || '''', lines: page.local.subscription.lines?.length ? page.local.subscription.lines : page.router.sharedObject.editLines(parent.out.lines)}"
+            }'
+          comment: The subscription starts with the lines of the opportunity. Later changes of the opportunity do not change the subscription.
+          ↓LoadContacts [ngx.components.UIDynamicAction-1798263851789]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:SubscriptionFormContacts",
+               "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+               "__live": "plain:SubscriptionFormContacts",
+               "startkey": "script:[page.local?.subscription?.companyId || '''']",
+               "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+              }'
+            comment: Contacts of the company, live.
+          ↓LoadDeals [ngx.components.UIDynamicAction-1798263851791]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:SubscriptionFormDeals",
+               "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+               "__live": "plain:SubscriptionFormDeals",
+               "startkey": "script:[page.local?.subscription?.companyId || '''']",
+               "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+              }'
+            comment: Opportunities of the company, live.
+    ↓IfCompanyGiven [ngx.components.UIDynamicAction-1798263851793]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:!page.local.subscription.editing && !page.local.subscription.dealId && !!page.local.subscription.companyId"}'
+      comment: New subscription opened from a company or a contact.
+      ↓LoadContacts [ngx.components.UIDynamicAction-1798263851795]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:SubscriptionFormContacts",
+           "fsview": "plain:CrmHub.crm.crm_core.contacts_by_company",
+           "__live": "plain:SubscriptionFormContacts",
+           "startkey": "script:[page.local?.subscription?.companyId || '''']",
+           "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+          }'
+        comment: Contacts of the company, live.
+      ↓LoadDeals [ngx.components.UIDynamicAction-1798263851797]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:SubscriptionFormDeals",
+           "fsview": "plain:CrmHub.crm.crm_core.deals_by_company",
+           "__live": "plain:SubscriptionFormDeals",
+           "startkey": "script:[page.local?.subscription?.companyId || '''']",
+           "endkey": "script:[page.local?.subscription?.companyId || '''', {}]"
+          }'
+        comment: Opportunities of the company, live.
+    ↓ForgetContext [ngx.components.UIDynamicAction-1798263851799]: 
+      beanData: |
+        '{
+         "ionBean": "SetGlobalAction",
+         "Property": "plain:formContext",
+         "Value": "script:null"
+        }'
+      comment: 'Used once: the lists open the form without it.'

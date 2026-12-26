@@ -467,6 +467,102 @@ title: Contact
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+      ↓Orders [ngx.components.UIUseShared-1798264035917]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798264037687]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:order
+        ↓heading [ngx.components.UIUseVariable-1798264037689]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Commandes
+        ↓rows [ngx.components.UIUseVariable-1798264037691]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"ContactRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798264037693]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewContactId
+        ↓context [ngx.components.UIUseVariable-1798264037695]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/contact'', contactId: router.sharedObject?.viewContactId, companyId: listen([''fs://crm.get#ContactRecordDoc''])?.companyId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798264037697]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+      ↓Subscriptions [ngx.components.UIUseShared-1798264039419]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798264041189]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:subscription
+        ↓heading [ngx.components.UIUseVariable-1798264041191]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Abonnements
+        ↓rows [ngx.components.UIUseVariable-1798264041193]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"ContactRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798264041195]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewContactId
+        ↓context [ngx.components.UIUseVariable-1798264041197]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/contact'', contactId: router.sharedObject?.viewContactId, companyId: listen([''fs://crm.get#ContactRecordDoc''])?.companyId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798264041199]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+      ↓Invoices [ngx.components.UIUseShared-1798264042921]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798264044691]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:invoice
+        ↓heading [ngx.components.UIUseVariable-1798264044693]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Factures
+        ↓rows [ngx.components.UIUseVariable-1798264044695]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"ContactRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798264044697]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewContactId
+        ↓context [ngx.components.UIUseVariable-1798264044699]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/contact'', contactId: router.sharedObject?.viewContactId, companyId: listen([''fs://crm.get#ContactRecordDoc''])?.companyId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798264044701]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
       ↓Tickets [ngx.components.UIUseShared-1798213066992]: 
         sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
         ↓kind [ngx.components.UIUseVariable-1798213066994]: 

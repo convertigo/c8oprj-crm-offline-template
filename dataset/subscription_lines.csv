@@ -1,0 +1,107 @@
+subscriptionId,position,productId,productName,sku,quantity,unitPrice,discount,amount
+subscription:001,1,product:076,Pack Qualité,PCK-QUA,2,710,0,1420.0
+subscription:002,1,product:049,Licence E-commerce,LIC-ECO,2,90,0,180.0
+subscription:003,1,product:039,Licence Production,LIC-PRD,10,50,0,500.0
+subscription:004,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300.0
+subscription:004,2,product:099,Licence Statistiques,LIC-STA,20,20,0,400.0
+subscription:005,1,product:086,Pack Achats,PCK-ACH,2,1940,0,3880.0
+subscription:005,2,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,2,450,0,900.0
+subscription:006,1,product:069,Licence Qualité,LIC-QUA,1,80,0.1,72.0
+subscription:006,2,product:096,Pack Service client,PCK-SAV,2,1250,0.1,2250.0
+subscription:007,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,2,49,0.1,88.2
+subscription:008,1,product:009,Licence Comptabilité,LIC-CPT,1,20,0.1,18.0
+subscription:008,2,product:029,Licence Ressources humaines,LIC-RH,10,50,0.1,450.0
+subscription:009,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150.0
+subscription:009,2,product:019,Licence Logistique,LIC-LOG,20,70,0,1400.0
+subscription:010,1,product:096,Pack Service client,PCK-SAV,1,1250,0,1250.0
+subscription:011,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,1,450,0,450.0
+subscription:011,2,product:076,Pack Qualité,PCK-QUA,1,710,0,710.0
+subscription:012,1,product:076,Pack Qualité,PCK-QUA,2,710,0.1,1278.0
+subscription:012,2,product:039,Licence Production,LIC-PRD,3,50,0,150.0
+subscription:013,1,product:086,Pack Achats,PCK-ACH,2,1940,0,3880.0
+subscription:013,2,product:076,Pack Qualité,PCK-QUA,1,710,0,710.0
+subscription:014,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150.0
+subscription:015,1,product:059,Licence Facturation,LIC-FAC,10,30,0,300.0
+subscription:016,1,product:079,Licence Achats,LIC-ACH,20,80,0,1600.0
+subscription:017,1,product:029,Licence Ressources humaines,LIC-RH,20,50,0,1000.0
+subscription:018,1,product:076,Pack Qualité,PCK-QUA,2,710,0.1,1278.0
+subscription:019,1,product:049,Licence E-commerce,LIC-ECO,10,90,0.1,810.0
+subscription:020,1,product:056,Pack E-commerce,PCK-ECO,2,1150,0,2300.0
+subscription:021,1,product:066,Pack Facturation,PCK-FAC,1,590,0,590.0
+subscription:022,1,product:036,Pack Ressources humaines,PCK-RH,2,600,0.1,1080.0
+subscription:023,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0,600.0
+subscription:024,1,product:016,Pack Comptabilité,PCK-CPT,2,930,0.1,1674.0
+subscription:025,1,product:009,Licence Comptabilité,LIC-CPT,2,20,0.1,36.0
+subscription:026,1,product:079,Licence Achats,LIC-ACH,20,80,0,1600.0
+subscription:027,1,product:086,Pack Achats,PCK-ACH,1,1940,0,1940.0
+subscription:028,1,product:076,Pack Qualité,PCK-QUA,2,710,0,1420.0
+subscription:029,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,20,49,0,980.0
+subscription:030,1,product:089,Licence Service client,LIC-SAV,5,50,0,250.0
+subscription:030,2,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150.0
+subscription:031,1,product:086,Pack Achats,PCK-ACH,1,1940,0.1,1746.0
+subscription:032,1,product:019,Licence Logistique,LIC-LOG,5,70,0,350.0
+subscription:033,1,product:046,Pack Production,PCK-PRD,1,1380,0.1,1242.0
+subscription:034,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,1,450,0,450.0
+subscription:034,2,product:079,Licence Achats,LIC-ACH,20,80,0,1600.0
+subscription:035,1,product:016,Pack Comptabilité,PCK-CPT,1,930,0,930.0
+subscription:035,2,product:046,Pack Production,PCK-PRD,1,1380,0.1,1242.0
+subscription:036,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150.0
+subscription:036,2,product:066,Pack Facturation,PCK-FAC,1,590,0.1,531.0
+subscription:037,1,product:076,Pack Qualité,PCK-QUA,2,710,0.1,1278.0
+subscription:038,1,product:036,Pack Ressources humaines,PCK-RH,1,600,0.1,540.0
+subscription:039,1,product:039,Licence Production,LIC-PRD,2,50,0.1,90.0
+subscription:040,1,product:046,Pack Production,PCK-PRD,1,1380,0.1,1242.0
+subscription:040,2,product:056,Pack E-commerce,PCK-ECO,1,1150,0.1,1035.0
+subscription:041,1,product:026,Pack Logistique,PCK-LOG,2,440,0,880.0
+subscription:042,1,product:009,Licence Comptabilité,LIC-CPT,2,20,0,40.0
+subscription:043,1,product:099,Licence Statistiques,LIC-STA,2,20,0.1,36.0
+subscription:044,1,product:049,Licence E-commerce,LIC-ECO,3,90,0,270.0
+subscription:044,2,product:079,Licence Achats,LIC-ACH,10,80,0,800.0
+subscription:045,1,product:049,Licence E-commerce,LIC-ECO,2,90,0.1,162.0
+subscription:045,2,product:016,Pack Comptabilité,PCK-CPT,1,930,0,930.0
+subscription:046,1,product:026,Pack Logistique,PCK-LOG,2,440,0,880.0
+subscription:047,1,product:099,Licence Statistiques,LIC-STA,5,20,0,100.0
+subscription:048,1,product:096,Pack Service client,PCK-SAV,1,1250,0,1250.0
+subscription:048,2,product:099,Licence Statistiques,LIC-STA,3,20,0,60.0
+subscription:049,1,product:039,Licence Production,LIC-PRD,3,50,0.1,135.0
+subscription:049,2,product:069,Licence Qualité,LIC-QUA,1,80,0.1,72.0
+subscription:050,1,product:089,Licence Service client,LIC-SAV,3,50,0,150.0
+subscription:051,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0.1,1035.0
+subscription:052,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440.0
+subscription:052,2,product:036,Pack Ressources humaines,PCK-RH,2,600,0.1,1080.0
+subscription:053,1,product:049,Licence E-commerce,LIC-ECO,10,90,0.1,810.0
+subscription:053,2,product:066,Pack Facturation,PCK-FAC,1,590,0,590.0
+subscription:054,1,product:009,Licence Comptabilité,LIC-CPT,10,20,0.1,180.0
+subscription:055,1,product:099,Licence Statistiques,LIC-STA,1,20,0,20.0
+subscription:055,2,product:039,Licence Production,LIC-PRD,3,50,0.1,135.0
+subscription:056,1,product:039,Licence Production,LIC-PRD,2,50,0,100.0
+subscription:057,1,product:019,Licence Logistique,LIC-LOG,1,70,0,70.0
+subscription:058,1,product:089,Licence Service client,LIC-SAV,1,50,0.1,45.0
+subscription:059,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440.0
+subscription:059,2,product:016,Pack Comptabilité,PCK-CPT,1,930,0.1,837.0
+subscription:060,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,5,49,0,245.0
+subscription:061,1,product:076,Pack Qualité,PCK-QUA,2,710,0.1,1278.0
+subscription:061,2,product:059,Licence Facturation,LIC-FAC,1,30,0,30.0
+subscription:062,1,product:069,Licence Qualité,LIC-QUA,2,80,0.1,144.0
+subscription:063,1,product:009,Licence Comptabilité,LIC-CPT,10,20,0.1,180.0
+subscription:064,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,1,450,0.1,405.0
+subscription:065,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440.0
+subscription:065,2,product:069,Licence Qualité,LIC-QUA,2,80,0,160.0
+subscription:066,1,product:001,CRM Cloud - licence mensuelle,CRM-LIC-M,2,49,0.1,88.2
+subscription:067,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150.0
+subscription:068,1,product:099,Licence Statistiques,LIC-STA,3,20,0.1,54.0
+subscription:069,1,product:026,Pack Logistique,PCK-LOG,1,440,0,440.0
+subscription:069,2,product:039,Licence Production,LIC-PRD,1,50,0,50.0
+subscription:070,1,product:026,Pack Logistique,PCK-LOG,2,440,0.1,792.0
+subscription:071,1,product:056,Pack E-commerce,PCK-ECO,1,1150,0,1150.0
+subscription:072,1,product:019,Licence Logistique,LIC-LOG,1,70,0,70.0
+subscription:073,1,product:026,Pack Logistique,PCK-LOG,2,440,0,880.0
+subscription:074,1,product:089,Licence Service client,LIC-SAV,3,50,0,150.0
+subscription:075,1,product:002,CRM Cloud - pack 10 licences,CRM-PACK10,1,450,0,450.0
+subscription:076,1,product:086,Pack Achats,PCK-ACH,1,1940,0.1,1746.0
+subscription:076,2,product:039,Licence Production,LIC-PRD,2,50,0,100.0
+subscription:077,1,product:066,Pack Facturation,PCK-FAC,2,590,0.1,1062.0
+subscription:078,1,product:019,Licence Logistique,LIC-LOG,5,70,0,350.0
+subscription:078,2,product:036,Pack Ressources humaines,PCK-RH,2,600,0,1200.0
+subscription:079,1,product:099,Licence Statistiques,LIC-STA,5,20,0.1,90.0
+subscription:080,1,product:089,Licence Service client,LIC-SAV,10,50,0.1,450.0

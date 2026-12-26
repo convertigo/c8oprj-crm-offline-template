@@ -324,6 +324,75 @@ responseTimeout: 600
         - java.lang.String: 
           - ↑value: ./document/imported/text()
   variableName: quotesCount
+↓ImportOrders [steps.SequenceStep-1798263522186]: 
+  comment: Import the orders of the CSV files.
+  sourceSequence: CrmHub.import_orders
+  ↓owner [variables.StepVariable-1798263522199]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓ordersCount [steps.SimpleSourceStep-1798263522352]: 
+  comment: Number of orders written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263522186
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: ordersCount
+↓ImportSubscriptions [steps.SequenceStep-1798263522417]: 
+  comment: Import the subscriptions of the CSV files.
+  sourceSequence: CrmHub.import_subscriptions
+  ↓owner [variables.StepVariable-1798263522421]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓subscriptionsCount [steps.SimpleSourceStep-1798263522487]: 
+  comment: Number of subscriptions written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263522417
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: subscriptionsCount
+↓ImportInvoices [steps.SequenceStep-1798263522574]: 
+  comment: Import the invoices of the CSV files.
+  sourceSequence: CrmHub.import_invoices
+  ↓owner [variables.StepVariable-1798263522577]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798126552006
+          - java.lang.String: 
+            - ↑value: ./text()
+↓invoicesCount [steps.SimpleSourceStep-1798263522627]: 
+  comment: Number of invoices written; null when the import failed.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263522574
+        - java.lang.String: 
+          - ↑value: ./document/imported/text()
+  variableName: invoicesCount
 ↓CountDocs [steps.SimpleStep-1798126552186]: 
   comment: Total written, and names of the imports that failed.
   expression: |
@@ -336,7 +405,10 @@ responseTimeout: 600
       activities: Number(activitiesCount || 0),
       tickets: Number(ticketsCount || 0),
       leads: Number(leadsCount || 0),
-      quotes: Number(quotesCount || 0)
+      quotes: Number(quotesCount || 0),
+      orders: Number(ordersCount || 0),
+      subscriptions: Number(subscriptionsCount || 0),
+      invoices: Number(invoicesCount || 0)
     };
     var failed = sharedErrors.getLength() > 0 ? [''shared documents''] : [];
     var documents = docs.length;

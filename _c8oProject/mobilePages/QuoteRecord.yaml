@@ -101,7 +101,7 @@ title: Devis
             '{
              "ionBean": "Button",
              "IonColor": "plain:primary",
-             "IonFill": "plain:solid"
+             "IonFill": "plain:outline"
             }'
           tagName: ion-button
           ↓Text [ngx.components.UIText-1798220119771]: 
@@ -128,6 +128,93 @@ title: Devis
                 comment: The form comes back to this page.
                 ↓GoForm [ngx.components.UIDynamicAction-1798220120545]: 
                   beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/quote-form"}'
+      ↓IfAccept [ngx.components.UIControlDirective-1798264005409]: 
+        comment: The customer agreed.
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"QuoteRecordDoc"}],"path":"?._id","prefix":"","suffix":" === router.sharedObject?.viewQuoteId && !listen(['fs://crm.get#QuoteRecordDoc'])?.deleted && listen(['fs://crm.get#QuoteRecordDoc'])?.status === 'sent'","custom":"","useCustom":false}}
+        ↓BtnAccept [ngx.components.UIDynamicElement-1798264007131]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798264007133]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Marquer accepté' | translate
+          ↓OnClick [ngx.components.UIControlEvent-1798264007135]: 
+            ↓MarkAccepted [ngx.components.UIDynamicAction-1798264007887]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncPostAction",
+                 "requestable": "plain:CrmHub.crm",
+                 "noLoading": "plain:true",
+                 "_id": "script:page.router.sharedObject?.viewQuoteId",
+                 "_use_policy": "plain:merge"
+                }'
+              comment: Local write, sent by the sync.
+              ↓status [ngx.components.UIControlVariable-1798264008655]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:accepted
+              ↓updatedAt [ngx.components.UIControlVariable-1798264008657]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:new Date().toISOString()
+              ↓TellDone [ngx.components.UIDynamicAction-1798264008659]: 
+                beanData: |
+                  '{
+                   "ionBean": "ToastAction",
+                   "IonColor": "plain:success",
+                   "message": "script:page.translate.instant(''Devis accepté.'')"
+                  }'
+      ↓IfOrder [ngx.components.UIControlDirective-1798264010381]: 
+        comment: One order per accepted quote; a cancelled one can be replaced.
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"QuoteRecordLinked"}],"path":"?.rows","prefix":"router.sharedObject?.canCreate?.(","suffix":", listen(['fs://crm.get#QuoteRecordDoc']), router.sharedObject?.viewQuoteId, 'order')","custom":"","useCustom":false}}
+        ↓BtnOrder [ngx.components.UIDynamicElement-1798264012103]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798264012105]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Créer la commande' | translate
+          ↓OnClick [ngx.components.UIControlEvent-1798264012107]: 
+            ↓ClearEditId [ngx.components.UIDynamicAction-1798264012859]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:editOrderId",
+                 "Value": "script:''''"
+                }'
+              comment: New record.
+              ↓SetContext [ngx.components.UIDynamicAction-1798264013627]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetGlobalAction",
+                   "Property": "plain:formContext",
+                   "Value": "script:{backUrl: ''\/quote'', sourceId: page.router.sharedObject?.viewQuoteId}"
+                  }'
+                comment: The form copies this document and comes back here.
+                ↓OpenForm [ngx.components.UIDynamicAction-1798264013629]: 
+                  beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/order-form"}'
   ↓IfLoaded [ngx.components.UIControlDirective-1798220122267]: 
     comment: The record is read and it is the one asked for.
     directiveName: If
@@ -854,6 +941,38 @@ title: Devis
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"QuoteRecordDoc"}],"path":"?.total","prefix":"router.sharedObject?.money(","suffix":")","custom":"","useCustom":false}}
+      ↓Orders [ngx.components.UIUseShared-1798264016119]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798264017889]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:order
+        ↓heading [ngx.components.UIUseVariable-1798264017891]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Commandes
+        ↓rows [ngx.components.UIUseVariable-1798264017893]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"QuoteRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798264017895]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewQuoteId
+        ↓context [ngx.components.UIUseVariable-1798264017897]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:null
+        ↓canAdd [ngx.components.UIUseVariable-1798264017899]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:false
       ↓TermsCard [ngx.components.UIDynamicElement-1798220125809]: 
         beanData: '{"ionBean":"DivTag"}'
         tagName: div
@@ -937,3 +1056,17 @@ title: Devis
              "__live": "plain:QuoteRecordDeal"
             }'
           comment: Name of the linked record, live.
+      ↓ReadLinked [ngx.components.UIDynamicAction-1798264014397]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:QuoteRecordLinked",
+           "fsview": "plain:CrmHub.crm.crm_core.linked_records",
+           "__live": "plain:QuoteRecordLinked",
+           "include_docs": "plain:true",
+           "startkey": "script:[stack[''ReadRecord''].out._id, 0]",
+           "endkey": "script:[stack[''ReadRecord''].out._id, 0, {}]",
+           "limit": "script:5000"
+          }'
+        comment: Orders of the quote, live.

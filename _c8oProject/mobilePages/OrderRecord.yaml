@@ -1,0 +1,1110 @@
+comment: One order and its invoices, read live from the local database. Opened with sharedObject.viewOrderId.
+icon: cart
+inAutoMenu: false
+segment: order
+title: Commande
+↓UseAppHeader [ngx.components.UIUseShared-1798263591177]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798263591178]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Commande
+↓Content [ngx.components.UIDynamicElement-1798263591179]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798263591180]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798263591181]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798263591182]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798263591183]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798263591184]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798263591185]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798263591186]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798263591187]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.name","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+      ↓Subtitle [ngx.components.UIDynamicElement-1798263591188]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798263591189]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-subtitle
+        ↓Text [ngx.components.UIText-1798263591190]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Commande')
+    ↓Actions [ngx.components.UIDynamicElement-1798263869265]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798263869267]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-header-actions
+      ↓BtnList [ngx.components.UIDynamicElement-1798263869269]: 
+        beanData: |
+          '{
+           "ionBean": "Button",
+           "IonColor": "plain:medium",
+           "IonFill": "plain:outline"
+          }'
+        tagName: ion-button
+        ↓Text [ngx.components.UIText-1798263869271]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:'Retour à la liste' | translate
+        ↓OnClick [ngx.components.UIControlEvent-1798263869273]: 
+          ↓GoList [ngx.components.UIDynamicAction-1798263870025]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/orders"}'
+      ↓IfEditable [ngx.components.UIControlDirective-1798263870027]: 
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?._id","prefix":"","suffix":" === router.sharedObject?.viewOrderId && !listen(['fs://crm.get#OrderRecordDoc'])?.deleted","custom":"","useCustom":false}}
+        ↓BtnEdit [ngx.components.UIDynamicElement-1798263871749]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:outline"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798263871751]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Modifier' | translate
+          ↓OnClick [ngx.components.UIControlEvent-1798263871753]: 
+            ↓StoreEditId [ngx.components.UIDynamicAction-1798263871755]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:editOrderId",
+                 "Value": "script:page.router.sharedObject?.viewOrderId"
+                }'
+              comment: Record to edit.
+              ↓SetContext [ngx.components.UIDynamicAction-1798263872523]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetGlobalAction",
+                   "Property": "plain:formContext",
+                   "Value": "script:{backUrl: ''\/order''}"
+                  }'
+                comment: The form comes back to this page.
+                ↓GoForm [ngx.components.UIDynamicAction-1798263872525]: 
+                  beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/order-form"}'
+      ↓IfInvoice [ngx.components.UIControlDirective-1798263884557]: 
+        comment: One invoice per order; a cancelled one can be replaced.
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"OrderRecordLinked"}],"path":"?.rows","prefix":"router.sharedObject?.canCreate?.(","suffix":", listen(['fs://crm.get#OrderRecordDoc']), router.sharedObject?.viewOrderId, 'invoice')","custom":"","useCustom":false}}
+        ↓BtnInvoice [ngx.components.UIDynamicElement-1798263886279]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798263886281]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Créer la facture' | translate
+          ↓OnClick [ngx.components.UIControlEvent-1798263886283]: 
+            ↓ClearEditId [ngx.components.UIDynamicAction-1798263887035]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:editInvoiceId",
+                 "Value": "script:''''"
+                }'
+              comment: New record.
+              ↓SetContext [ngx.components.UIDynamicAction-1798263887803]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetGlobalAction",
+                   "Property": "plain:formContext",
+                   "Value": "script:{backUrl: ''\/order'', sourceId: page.router.sharedObject?.viewOrderId}"
+                  }'
+                comment: The form copies this document and comes back here.
+                ↓OpenForm [ngx.components.UIDynamicAction-1798263887805]: 
+                  beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/invoice-form"}'
+  ↓IfLoaded [ngx.components.UIControlDirective-1798263874247]: 
+    comment: The record is read and it is the one asked for.
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?._id","prefix":"","suffix":" === router.sharedObject?.viewOrderId","custom":"","useCustom":false}}
+    ↓IfDeleted [ngx.components.UIControlDirective-1798263875969]: 
+      directiveName: If
+      directiveSource: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.deleted","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+      ↓InTrash [ngx.components.UIDynamicElement-1798263875971]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798263875973]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-error
+        ↓Text [ngx.components.UIText-1798263875975]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:'Cet élément est dans la corbeille.' | translate
+    ↓Info [ngx.components.UIDynamicElement-1798263875977]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798263875979]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-card
+      ↓Fields [ngx.components.UIDynamicElement-1798263875981]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798263875983]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-record-fields
+        ↓Number [ngx.components.UIDynamicElement-1798263875985]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263875987]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263875989]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263875991]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263875993]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Numéro' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798263875995]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263875997]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798263875999]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"","prefix":"router.sharedObject?.quoteNumber(","suffix":", translate.instant('provisoire'))","custom":"","useCustom":false}}
+        ↓Status [ngx.components.UIDynamicElement-1798263876001]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263876003]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263876005]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263876007]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263876009]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Statut' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798263876011]: 
+            beanData: '{"ionBean":"Badge","IonColor":"source:{\"filter\":\"Database\",\"project\":\"CrmHub\",\"input\":\"\",\"model\":{\"data\":[{\"includeDocs\":false,\"connector\":\"CrmHub.crm\",\"document\":\"CrmHub.crm.crm_core\",\"queryview\":\"\",\"verb\":\"get\",\"marker\":\"OrderRecordDoc\"}],\"path\":\"\",\"prefix\":\"router.sharedObject?.stageColor(router.sharedObject?.docStatus(\",\"suffix\":\"))\",\"custom\":\"\",\"useCustom\":false}}"}'
+            tagName: ion-badge
+            ↓Class [ngx.components.UIAttribute-1798263876013]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-badge
+            ↓Text [ngx.components.UIText-1798263876015]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"","prefix":"translate.instant(router.sharedObject?.codeText(router.sharedObject?.docStatus(","suffix":")))","custom":"","useCustom":false}}
+        ↓Company [ngx.components.UIDynamicElement-1798263876017]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263876019]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263876021]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263876023]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263876025]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Entreprise' | translate
+          ↓IfLink [ngx.components.UIControlDirective-1798263876027]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.companyId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnLink [ngx.components.UIDynamicElement-1798263876029]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:clear"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798263876031]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.companyName","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+              ↓OnClick [ngx.components.UIControlEvent-1798263876033]: 
+                ↓SetRecordId [ngx.components.UIDynamicAction-1798263876785]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "plain:viewCompanyId",
+                     "Value": "script:page.listen([''fs:\/\/crm.get#OrderRecordDoc''])?.companyId"
+                    }'
+                  comment: Record to open.
+                  ↓GoRecord [ngx.components.UIDynamicAction-1798263877553]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/company"}'
+          ↓IfNone [ngx.components.UIControlDirective-1798263877555]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.companyId","prefix":"!","suffix":"","custom":"","useCustom":false}}
+            ↓Value [ngx.components.UIDynamicElement-1798263877557]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877559]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-record-value
+              ↓Text [ngx.components.UIText-1798263877561]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:—
+        ↓Contact [ngx.components.UIDynamicElement-1798263877563]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263877565]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263877567]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877569]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263877571]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Contact' | translate
+          ↓IfLink [ngx.components.UIControlDirective-1798263877573]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.contactId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnLink [ngx.components.UIDynamicElement-1798263877575]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:clear"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798263877577]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordContact"}],"path":"?.fullName","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+              ↓OnClick [ngx.components.UIControlEvent-1798263877579]: 
+                ↓SetRecordId [ngx.components.UIDynamicAction-1798263877581]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "plain:viewContactId",
+                     "Value": "script:page.listen([''fs:\/\/crm.get#OrderRecordDoc''])?.contactId"
+                    }'
+                  comment: Record to open.
+                  ↓GoRecord [ngx.components.UIDynamicAction-1798263877583]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/contact"}'
+          ↓IfNone [ngx.components.UIControlDirective-1798263877585]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.contactId","prefix":"!","suffix":"","custom":"","useCustom":false}}
+            ↓Value [ngx.components.UIDynamicElement-1798263877587]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877589]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-record-value
+              ↓Text [ngx.components.UIText-1798263877591]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:—
+        ↓Deal [ngx.components.UIDynamicElement-1798263877593]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263877595]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263877597]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877599]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263877601]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Opportunité' | translate
+          ↓IfLink [ngx.components.UIControlDirective-1798263877603]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.dealId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnLink [ngx.components.UIDynamicElement-1798263877605]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:clear"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798263877607]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDeal"}],"path":"?.name","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+              ↓OnClick [ngx.components.UIControlEvent-1798263877609]: 
+                ↓SetRecordId [ngx.components.UIDynamicAction-1798263877611]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "plain:viewDealId",
+                     "Value": "script:page.listen([''fs:\/\/crm.get#OrderRecordDoc''])?.dealId"
+                    }'
+                  comment: Record to open.
+                  ↓GoRecord [ngx.components.UIDynamicAction-1798263877613]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/deal"}'
+          ↓IfNone [ngx.components.UIControlDirective-1798263877615]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.dealId","prefix":"!","suffix":"","custom":"","useCustom":false}}
+            ↓Value [ngx.components.UIDynamicElement-1798263877617]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877619]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-record-value
+              ↓Text [ngx.components.UIText-1798263877621]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:—
+        ↓Quote [ngx.components.UIDynamicElement-1798263877623]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263877625]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263877627]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877629]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263877631]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Devis d’origine' | translate
+          ↓IfLink [ngx.components.UIControlDirective-1798263877633]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.quoteId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnLink [ngx.components.UIDynamicElement-1798263877635]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:clear"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798263877637]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordQuote"}],"path":"","prefix":"router.sharedObject?.quoteNumber(","suffix":")","custom":"","useCustom":false}}
+              ↓OnClick [ngx.components.UIControlEvent-1798263877639]: 
+                ↓SetRecordId [ngx.components.UIDynamicAction-1798263877641]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetGlobalAction",
+                     "Property": "plain:viewQuoteId",
+                     "Value": "script:page.listen([''fs:\/\/crm.get#OrderRecordDoc''])?.quoteId"
+                    }'
+                  comment: Record to open.
+                  ↓GoRecord [ngx.components.UIDynamicAction-1798263877643]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/quote"}'
+          ↓IfNone [ngx.components.UIControlDirective-1798263877645]: 
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.quoteId","prefix":"!","suffix":"","custom":"","useCustom":false}}
+            ↓Value [ngx.components.UIDynamicElement-1798263877647]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877649]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-record-value
+              ↓Text [ngx.components.UIText-1798263877651]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:—
+        ↓Date1 [ngx.components.UIDynamicElement-1798263877653]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263877655]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263877657]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877659]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263877661]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Date de la commande' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798263877663]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877665]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798263877667]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.issuedAt","prefix":"router.sharedObject?.fullDate(","suffix":", translate.currentLang)","custom":"","useCustom":false}}
+        ↓Date2 [ngx.components.UIDynamicElement-1798263877669]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263877671]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798263877673]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877675]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798263877677]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Livraison prévue' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798263877679]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798263877681]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓Text [ngx.components.UIText-1798263877683]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.deliveryAt","prefix":"router.sharedObject?.fullDate(","suffix":", translate.currentLang)","custom":"","useCustom":false}}
+    ↓IfNoNumber [ngx.components.UIControlDirective-1798263877685]: 
+      comment: 'Two devices offline cannot agree on the next number: only the server gives it.'
+      directiveName: If
+      directiveSource: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.number","prefix":"!","suffix":"","custom":"","useCustom":false}}
+      ↓NumberNote [ngx.components.UIDynamicElement-1798263877687]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798263877689]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-record-note
+        ↓Text [ngx.components.UIText-1798263877691]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.status","prefix":"translate.instant(","suffix":" === ''draft'' ? ''Le num\u00e9ro d\u00e9finitif est donn\u00e9 apr\u00e8s l\u2019\u00e9mission de la facture.'' : ''Num\u00e9ro provisoire : le serveur donne le num\u00e9ro d\u00e9finitif \u00e0 la prochaine synchronisation.'')","custom":"","useCustom":false}}'
+    ↓Linked [ngx.components.UIDynamicElement-1798263877693]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798263877695]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-sections
+      ↓LinesCard [ngx.components.UIDynamicElement-1798263877697]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798263877699]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-card app-card-wide
+        ↓Heading [ngx.components.UIDynamicElement-1798263877701]: 
+          beanData: '{"ionBean":"Heading3"}'
+          tagName: h3
+          ↓Class [ngx.components.UIAttribute-1798263877703]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-section
+          ↓Text [ngx.components.UIText-1798263877705]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Produits et services' | translate
+        ↓LineLoop [ngx.components.UIControlDirective-1798263877707]: 
+          comment: Lines stored in the order.
+          directiveItemName: line
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.lines","prefix":"","suffix":"","custom":"","useCustom":false}}
+          ↓Line [ngx.components.UIDynamicElement-1798263877709]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263877711]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-linked-row
+            ↓Main [ngx.components.UIDynamicElement-1798263877713]: 
+              beanData: '{"ionBean":"DivTag"}'
+              tagName: div
+              ↓Class [ngx.components.UIAttribute-1798263877715]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-linked-main
+              ↓Name [ngx.components.UIDynamicElement-1798263877717]: 
+                beanData: '{"ionBean":"SpanTag"}'
+                tagName: span
+                ↓Class [ngx.components.UIAttribute-1798263877719]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-linked-name
+                ↓Text [ngx.components.UIText-1798263877721]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: script:line.productName || '—'
+              ↓Sub [ngx.components.UIDynamicElement-1798263877723]: 
+                beanData: '{"ionBean":"SpanTag"}'
+                tagName: span
+                ↓Class [ngx.components.UIAttribute-1798263877725]: 
+                  attrName: class
+                  attrValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: plain:app-linked-sub
+                ↓Text [ngx.components.UIText-1798263877727]: 
+                  textValue: 
+                    - xmlizable: 
+                      - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                      - MobileSmartSourceType: 'script:(line.quantity || 0) + '' × '' + router.sharedObject?.money(line.unitPrice) + (line.discount ? '' · −'' + (line.discount * 100).toLocaleString(''fr-FR'') + '' %'' : '''')'
+            ↓Amount [ngx.components.UIDynamicElement-1798263877729]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877731]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-linked-end
+              ↓Text [ngx.components.UIText-1798263877733]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:router.sharedObject?.money(line.amount)
+        ↓Totals [ngx.components.UIDynamicElement-1798263877735]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798263877737]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-totals
+          ↓Subtotal [ngx.components.UIDynamicElement-1798263877739]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263877741]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263877743]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877745]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263877747]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Sous-total' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263877749]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877751]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263877753]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.subtotal","prefix":"router.sharedObject?.money(","suffix":")","custom":"","useCustom":false}}
+          ↓Discount [ngx.components.UIDynamicElement-1798263877755]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263877757]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263877759]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877761]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263877763]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Remise' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263877765]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877767]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263877769]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.subtotal","prefix":"'\u2212 ' + router.sharedObject?.money(","suffix":" * (listen(['fs://crm.get#OrderRecordDoc'])?.discountPercent || 0) / 100)","custom":"","useCustom":false}}
+          ↓Fees [ngx.components.UIDynamicElement-1798263877771]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263877773]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263877775]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877777]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263877779]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Frais' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263877781]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877783]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263877785]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.fees","prefix":"router.sharedObject?.money(","suffix":")","custom":"","useCustom":false}}
+          ↓Tax [ngx.components.UIDynamicElement-1798263877787]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263877789]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total
+            ↓Label [ngx.components.UIDynamicElement-1798263877791]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877793]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263877795]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'TVA' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263877797]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877799]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263877801]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.taxAmount","prefix":"router.sharedObject?.money(","suffix":")","custom":"","useCustom":false}}
+          ↓Total [ngx.components.UIDynamicElement-1798263877803]: 
+            beanData: '{"ionBean":"DivTag"}'
+            tagName: div
+            ↓Class [ngx.components.UIAttribute-1798263877805]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-total app-total-main
+            ↓Label [ngx.components.UIDynamicElement-1798263877807]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877809]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-label
+              ↓Text [ngx.components.UIText-1798263877811]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Total TTC' | translate
+            ↓Value [ngx.components.UIDynamicElement-1798263877813]: 
+              beanData: '{"ionBean":"SpanTag"}'
+              tagName: span
+              ↓Class [ngx.components.UIAttribute-1798263877815]: 
+                attrName: class
+                attrValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: plain:app-total-value
+              ↓Text [ngx.components.UIText-1798263877817]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.total","prefix":"router.sharedObject?.money(","suffix":")","custom":"","useCustom":false}}
+      ↓Invoices [ngx.components.UIUseShared-1798263877819]: 
+        sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
+        ↓kind [ngx.components.UIUseVariable-1798263879589]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:invoice
+        ↓heading [ngx.components.UIUseVariable-1798263879591]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:Factures
+        ↓rows [ngx.components.UIUseVariable-1798263879593]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":true,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"linked_records","verb":"view","marker":"OrderRecordLinked"}],"path":"?.rows","prefix":"","suffix":"","custom":"","useCustom":false}}
+        ↓recordId [ngx.components.UIUseVariable-1798263879595]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:router.sharedObject?.viewOrderId
+        ↓context [ngx.components.UIUseVariable-1798263879597]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:{backUrl: ''/order'', sourceId: router.sharedObject?.viewOrderId}'
+        ↓canAdd [ngx.components.UIUseVariable-1798263879599]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:false
+      ↓TermsCard [ngx.components.UIDynamicElement-1798263879601]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓Class [ngx.components.UIAttribute-1798263879603]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-card app-card-wide
+        ↓Heading [ngx.components.UIDynamicElement-1798263879605]: 
+          beanData: '{"ionBean":"Heading3"}'
+          tagName: h3
+          ↓Class [ngx.components.UIAttribute-1798263879607]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-section
+          ↓Text [ngx.components.UIText-1798263879609]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:'Conditions' | translate
+        ↓Terms [ngx.components.UIDynamicElement-1798263879611]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798263879613]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-text
+          ↓Text [ngx.components.UIText-1798263879615]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"OrderRecordDoc"}],"path":"?.terms","prefix":"","suffix":" || '\u2014'","custom":"","useCustom":false}}
+↓OnEnter [ngx.components.UIPageEvent-1798263881297]: 
+  comment: Reads the record and what is linked to it.
+  ↓IfNoRecord [ngx.components.UIDynamicAction-1798263882049]: 
+    beanData: '{"ionBean":"IfAction","condition":"script:!page.router.sharedObject?.viewOrderId"}'
+    comment: 'Page reloaded: no record chosen.'
+    ↓GoList [ngx.components.UIDynamicAction-1798263882817]: 
+      beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/orders"}'
+  ↓IfRecord [ngx.components.UIDynamicAction-1798263882819]: 
+    beanData: '{"ionBean":"IfAction","condition":"script:!!page.router.sharedObject?.viewOrderId"}'
+    ↓ReadRecord [ngx.components.UIDynamicAction-1798263882821]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncGetAction",
+         "requestable": "plain:CrmHub.crm",
+         "noLoading": "plain:true",
+         "marker": "plain:OrderRecordDoc",
+         "_id": "script:page.router.sharedObject?.viewOrderId",
+         "__live": "plain:OrderRecordDoc"
+        }'
+      comment: The record, live.
+      ↓IfContact [ngx.components.UIDynamicAction-1798263882823]: 
+        beanData: '{"ionBean":"IfAction","condition":"script:!!parent.out?.contactId"}'
+        ↓ReadContact [ngx.components.UIDynamicAction-1798263882825]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncGetAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "marker": "plain:OrderRecordContact",
+             "_id": "script:stack[''ReadRecord''].out.contactId",
+             "__live": "plain:OrderRecordContact"
+            }'
+          comment: The linked record, live.
+      ↓IfDeal [ngx.components.UIDynamicAction-1798263882827]: 
+        beanData: '{"ionBean":"IfAction","condition":"script:!!parent.out?.dealId"}'
+        ↓ReadDeal [ngx.components.UIDynamicAction-1798263882829]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncGetAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "marker": "plain:OrderRecordDeal",
+             "_id": "script:stack[''ReadRecord''].out.dealId",
+             "__live": "plain:OrderRecordDeal"
+            }'
+          comment: The linked record, live.
+      ↓IfQuote [ngx.components.UIDynamicAction-1798263882831]: 
+        beanData: '{"ionBean":"IfAction","condition":"script:!!parent.out?.quoteId"}'
+        ↓ReadQuote [ngx.components.UIDynamicAction-1798263882833]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncGetAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "marker": "plain:OrderRecordQuote",
+             "_id": "script:stack[''ReadRecord''].out.quoteId",
+             "__live": "plain:OrderRecordQuote"
+            }'
+          comment: The linked record, live.
+      ↓ReadLinked [ngx.components.UIDynamicAction-1798263882835]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncViewAction",
+           "noLoading": "plain:true",
+           "marker": "plain:OrderRecordLinked",
+           "fsview": "plain:CrmHub.crm.crm_core.linked_records",
+           "__live": "plain:OrderRecordLinked",
+           "include_docs": "plain:true",
+           "startkey": "script:[stack[''ReadRecord''].out._id, 0]",
+           "endkey": "script:[stack[''ReadRecord''].out._id, 0, {}]",
+           "limit": "script:5000"
+          }'
+        comment: Linked records, trash excluded, live.

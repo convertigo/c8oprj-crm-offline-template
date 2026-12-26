@@ -1,0 +1,126 @@
+accessibility: Private
+comment: Import dataset/invoices.csv, with the lines of their order (deal_lines.csv) or their subscription (subscription_lines.csv), into the crm FullSync database.
+responseTimeout: 300
+↓LoadHelpers [steps.SimpleStep-1798263521258]: 
+  comment: 'Shared CSV functions: csvRows, csvDocs, csvGroupBy.'
+  expression: include("js/csv_import.js")
+↓ReadCsv [steps.ReadCSVStep-1798263521259]: 
+  comment: Read dataset/invoices.csv; the first line gives the names of the columns.
+  dataFile: '".//dataset/invoices.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓lines [steps.SourceStep-1798263521260]: 
+  comment: Lines of invoices.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263521259
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: lines
+↓ReadDealLines [steps.ReadCSVStep-1798263521601]: 
+  comment: 'Read dataset/deal_lines.csv: the product lines.'
+  dataFile: '".//dataset/deal_lines.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓dealLines [steps.SourceStep-1798263521636]: 
+  comment: Lines of deal_lines.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263521601
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: dealLines
+↓ReadSubscriptionLines [steps.ReadCSVStep-1798263521678]: 
+  comment: 'Read dataset/subscription_lines.csv: the product lines.'
+  dataFile: '".//dataset/subscription_lines.csv"'
+  replaceStepElement: false
+  titleLine: true
+↓subscriptionLines [steps.SourceStep-1798263521714]: 
+  comment: Lines of subscription_lines.csv.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263521678
+        - java.lang.String: 
+          - ↑value: .//line
+  variableName: subscriptionLines
+↓BuildDocs [steps.SimpleStep-1798263521261]: 
+  comment: 'Build the invoice documents, with the same totals as the form of the app (csvPrice). The ids and the numbers of the CSV are kept: a new import updates the same documents.'
+  expression: |
+    'var docs = csvDocs(csvRows(lines, {
+      numbers: [''discountPercent'', ''fees'', ''taxPercent''],
+      dates: [''issuedAt'', ''dueAt'', ''paidAt'', ''createdAt'', ''updatedAt'']
+    }), ''invoice'', owner);
+    var byDeal = csvGroupBy(csvRows(dealLines, { numbers: [''position'', ''quantity'', ''unitPrice'', ''discount'', ''amount''] }), ''dealId'');
+    var bySubscription = csvGroupBy(csvRows(subscriptionLines, { numbers: [''position'', ''quantity'', ''unitPrice'', ''discount'', ''amount''] }), ''subscriptionId'');
+    for (var i = 0; i < docs.length; i++) {
+      csvPrice(docs[i], byDeal[docs[i].dealId] || bySubscription[docs[i].subscriptionId]);
+    }
+    docs.length;'
+↓JsonPayload [steps.ElementStep-1798263521262]: 
+  comment: Documents as a JSON array, source of PostDocs.
+  expression: JSON.stringify(docs)
+  nodeName: payload
+  output: false
+↓PostDocs [steps.TransactionStep-1798263521263]: 
+  comment: Create or update the documents in the crm FullSync database.
+  sourceTransaction: CrmHub.crm.PostBulkDocuments
+  ↓_use_json_base [variables.StepVariable-1798263521264]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798263521262
+          - java.lang.String: 
+            - ↑value: ./text()
+↓rejected [steps.SourceStep-1798263521265]: 
+  comment: Errors answered by the database, for the call or for one document.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798263521263
+        - java.lang.String: 
+          - ↑value: ./document//error
+  variableName: rejected
+↓CheckPost [steps.IfThenElseStep-1798263521266]: 
+  comment: Every line of the file must be written.
+  condition: docs.length > 0 && rejected.getLength() == 0
+  ↓Then [steps.ThenStep-1798263521267]: 
+    ↓Imported [steps.ElementStep-1798263521268]: 
+      comment: Number of documents written.
+      expression: docs.length
+      nodeName: imported
+  ↓Else [steps.ElseStep-1798263521269]: 
+    ↓ImportError [steps.XMLErrorStep-1798263521270]: 
+      code: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: 1
+      details: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: JS
+            - →→: rejected.getLength() + ' error(s) for ' + docs.length + ' document(s)'
+      message: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.steps.SmartType
+          - SmartType: 
+            - ↑mode: PLAIN
+            - →→: Import of invoice documents failed
+↓owner [variables.RequestableVariable-1798263521271]: 
+  description: Account written in ownerId. The rights come from the user signed in to the session.
+  required: true

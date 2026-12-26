@@ -37,25 +37,15 @@ responseTimeout: 300
           - ↑value: .//line
   variableName: dealLines
 ↓BuildDocs [steps.SimpleStep-1798219681692]: 
-  comment: 'Build the quote documents, with the same totals as the form of the app (quoteTotals). The ids and the numbers of the CSV are kept: a new import updates the same documents.'
+  comment: 'Build the quote documents, with the same totals as the form of the app (csvPrice). The ids and the numbers of the CSV are kept: a new import updates the same documents.'
   expression: |
-    'function cents(value) { return Math.round(value * 100) / 100; }
-    var docs = csvDocs(csvRows(lines, {
+    'var docs = csvDocs(csvRows(lines, {
       numbers: [''discountPercent'', ''fees'', ''taxPercent''],
       dates: [''issuedAt'', ''expiresAt'', ''createdAt'', ''updatedAt'']
     }), ''quote'', owner);
-    var linesByDeal = csvGroupBy(csvRows(dealLines, {
-      numbers: [''position'', ''quantity'', ''unitPrice'', ''discount'', ''amount'']
-    }), ''dealId'');
+    var byDeal = csvGroupBy(csvRows(dealLines, { numbers: [''position'', ''quantity'', ''unitPrice'', ''discount'', ''amount''] }), ''dealId'');
     for (var i = 0; i < docs.length; i++) {
-      var quote = docs[i];
-      quote.contactId = quote.contactId || '''';
-      quote.currency = ''EUR'';
-      quote.lines = linesByDeal[quote.dealId] || [];
-      quote.subtotal = cents(quote.lines.reduce(function (sum, line) { return sum + line.amount; }, 0));
-      var net = cents(quote.subtotal * (1 - quote.discountPercent / 100) + quote.fees);
-      quote.taxAmount = cents(net * quote.taxPercent / 100);
-      quote.total = cents(net + quote.taxAmount);
+      csvPrice(docs[i], byDeal[docs[i].dealId]);
     }
     docs.length;'
 ↓JsonPayload [steps.ElementStep-1798219681693]: 

@@ -1,4 +1,4 @@
-comment: 'Quotes, the newest first. P- is a provisional number: the server gives the definitive one (sequence number_quotes). A click on a row opens the quote.'
+comment: 'Quotes, the newest first. P- is a provisional number: the server gives the definitive one (sequence number_documents). A click on a row opens the quote.'
 icon: document-text
 preloadPriority: high
 scriptContent: 
@@ -187,7 +187,7 @@ title: Devis
         varValue: 
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-            - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Numéro''),valueGetter:''data.value.number || (\''P-\'' + data.id.slice(-4).toUpperCase())'',minWidth:105},{headerName:translate.instant(''Nom''),field:''value.name'',minWidth:220},{headerName:translate.instant(''Entreprise''),field:''value.companyName'',minWidth:170},{headerName:translate.instant(''Statut''),valueGetter:''colDef.refData[data.value.status] || data.value.status || \''\'''',refData:{''draft'':translate.instant(''Brouillon''),''sent'':translate.instant(''Envoyé''),''accepted'':translate.instant(''Accepté''),''declined'':translate.instant(''Refusé'')},valueFormatter:''value'',minWidth:105},{headerName:translate.instant(''Date''),field:''value.issuedAt'',sort:''desc'',minWidth:110},{headerName:translate.instant(''Total TTC''),valueGetter:''data.value.total || 0'',valueFormatter:''value.toLocaleString(\''fr-FR\'', {minimumFractionDigits: 2}) + \'' €\'''',cellStyle:{textAlign:''right''},minWidth:125}]'
+            - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Numéro''),valueGetter:''data.value.number || (\''P-\'' + data.id.slice(-4).toUpperCase())'',minWidth:105},{headerName:translate.instant(''Nom''),field:''value.name'',minWidth:200,maxWidth:260},{headerName:translate.instant(''Entreprise''),field:''value.companyName'',minWidth:170},{headerName:translate.instant(''Total TTC''),valueGetter:''data.value.total || 0'',valueFormatter:''value.toLocaleString(\''fr-FR\'', {minimumFractionDigits: 2}) + \'' €\'''',cellStyle:{textAlign:''right''},minWidth:125},{headerName:translate.instant(''Statut''),valueGetter:''colDef.refData[data.value.status] || data.value.status || \''\'''',refData:{''draft'':translate.instant(''Brouillon''),''sent'':translate.instant(''Envoyé''),''accepted'':translate.instant(''Accepté''),''declined'':translate.instant(''Refusé'')},valueFormatter:''value'',minWidth:105},{headerName:translate.instant(''Date''),field:''value.issuedAt'',sort:''desc'',minWidth:110}]'
       ↓rowData [ngx.components.UIUseVariable-1798219827127]: 
         varValue: 
           - xmlizable: 
