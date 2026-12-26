@@ -1,0 +1,312 @@
+comment: 'Teams of the CRM. A team is a document (type team) read by every member, and a FullSync group on the server: the document shows, the group gives the rights. Only the administrator changes them (TeamForm).'
+icon: people-circle
+preloadPriority: high
+scriptContent: 
+  - xmlizable: 
+    - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+    - com.twinsoft.convertigo.beans.common.FormatedContent: 
+      →: |
+        /*Begin_c8o_PageImport*/
+        /*End_c8o_PageImport*/
+        /*Begin_c8o_PageDeclaration*/
+        	/*End_c8o_PageDeclaration*/
+        /*Begin_c8o_PageConstructor*/
+        		/*End_c8o_PageConstructor*/
+        /*Begin_c8o_PageFunction*/
+        	/*End_c8o_PageFunction*/
+        
+segment: teams
+title: Équipes
+↓UseAppHeader [ngx.components.UIUseShared-1798267286697]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798267286698]: 
+    comment: Title for the shared header.
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Équipes
+↓Content [ngx.components.UIDynamicElement-1798267286699]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798267286700]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798267286701]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798267286702]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798267286703]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798267286704]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798267286705]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798267286706]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798267286707]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Équipes')
+      ↓Subtitle [ngx.components.UIDynamicElement-1798267401229]: 
+        beanData: '{"ionBean":"Paragraph"}'
+        tagName: p
+        ↓Class [ngx.components.UIAttribute-1798267401231]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-subtitle
+        ↓Text [ngx.components.UIText-1798267401233]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Teams_Intro')
+    ↓HeaderActions [ngx.components.UIDynamicElement-1798267286708]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798267286709]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-header-actions
+      ↓IfAdmin [ngx.components.UIControlDirective-1798267396261]: 
+        comment: 'The marker crm:setup is private: only the account that initialized the CRM has it in its local database. It only hides the button: the server checks the administrator itself.'
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"TeamsSetup"}],"path":"?.ownerId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+        ↓BtnNew [ngx.components.UIDynamicElement-1798267397983]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:solid"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798267397985]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Nouvelle équipe')
+          ↓OnClick [ngx.components.UIControlEvent-1798267397987]: 
+            ↓ClearEditId [ngx.components.UIDynamicAction-1798267398739]: 
+              beanData: |
+                '{
+                 "ionBean": "SetGlobalAction",
+                 "Property": "plain:editTeamId",
+                 "Value": "script:''''"
+                }'
+              ↓OpenForm [ngx.components.UIDynamicAction-1798267399507]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/team-form"}'
+  ↓RecGridBox [ngx.components.UIDynamicElement-1798267286725]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798267286726]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-grid
+    ↓ActivitiesGrid [ngx.components.UIUseShared-1798267286727]: 
+      identifier: activitiesGrid
+      sharedcomponent: lib_ExtendedComponents_ui_ngx.MobileApplication.Application.agGrid
+      ↓columnDefs [ngx.components.UIUseVariable-1798267286728]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:[{headerName:translate.instant('Équipe'),field:'value.name',sort:'asc',minWidth:220,flex:1},{headerName:translate.instant('Membres'),field:'value.members',minWidth:320,flex:2,valueFormatter:'(value || []).join(\', \')'}]
+      ↓rowData [ngx.components.UIUseVariable-1798267286729]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TeamRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20) || []","custom":"","useCustom":false}}
+      ↓defaultColDef [ngx.components.UIUseVariable-1798267286730]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:{sortable:true,filter:true,resizable:true,editable:false,flex:1,minWidth:120}
+      ↓rowModelType [ngx.components.UIUseVariable-1798267286731]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'clientSide'
+      ↓pagination [ngx.components.UIUseVariable-1798267286732]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:false
+      ↓height [ngx.components.UIUseVariable-1798267286733]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'420px'
+      ↓localeText [ngx.components.UIUseVariable-1798267286734]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'fr'
+      ↓paginationPageSizeSelector [ngx.components.UIUseVariable-1798267286735]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:false
+      ↓overlayNoRowsTemplate [ngx.components.UIUseVariable-1798267286736]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:'<span>' + translate.instant('Aucune donnée') + '</span>'
+      ↓SelectRow [ngx.components.UIControlEvent-1798267286737]: 
+        attrName: (RowClicked)
+        comment: Opens the clicked record in the form.
+        eventName: RowClicked
+        ↓StoreEditId [ngx.components.UIDynamicAction-1798267286738]: 
+          beanData: |
+            '{
+             "ionBean": "SetGlobalAction",
+             "Property": "plain:editTeamId",
+             "Value": "script:event?.data?.id || ''''"
+            }'
+          comment: Team to show or to edit.
+          ↓GoForm [ngx.components.UIDynamicAction-1798267286739]: 
+            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/team-form"}'
+    ↓Pager [ngx.components.UIUseShared-1798267286740]: 
+      comment: Page buttons and page size of the grid.
+      sharedcomponent: CrmHub.Application.NgxApp.GridPager
+      ↓pageIndex [ngx.components.UIUseVariable-1798267286741]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageIndex || 0
+      ↓pageSize [ngx.components.UIUseVariable-1798267286742]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:this.local?.pager?.pageSize || 20
+      ↓rowCount [ngx.components.UIUseVariable-1798267286743]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TeamRows"}],"path":"?.rows","prefix":"router.sharedObject?.pageRows?.(","suffix":", this.local?.pager?.pageSize || 20)?.length || 0","custom":"","useCustom":false}}
+      ↓total [ngx.components.UIUseVariable-1798267286744]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TeamTotal"}],"path":"?.rows?.[0]?.value","prefix":"","suffix":" || 0","custom":"","useCustom":false}}
+      ↓filtered [ngx.components.UIUseVariable-1798267286745]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: script:false
+      ↓more [ngx.components.UIUseVariable-1798267286746]: 
+        varValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"TeamRows"}],"path":"?.rows?.length","prefix":"(","suffix":" || 0) > (this.local?.pager?.pageSize || 20)","custom":"","useCustom":false}}
+      ↓OnPageChange [ngx.components.UIControlEvent-1798267286747]: 
+        attrName: (PageChange)
+        comment: Reads the page asked by the pager.
+        eventName: PageChange
+        ↓SetPage [ngx.components.UIDynamicAction-1798267286748]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:event"
+            }'
+          ↓ReadPage [ngx.components.UIDynamicAction-1798267286749]: 
+            beanData: |
+              '{
+               "ionBean": "FullSyncViewAction",
+               "noLoading": "plain:true",
+               "marker": "plain:TeamRows",
+               "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+               "__live": "plain:TeamRows",
+               "include_docs": "plain:true",
+               "startkey": "script:[''team'']",
+               "endkey": "script:[''team'', {}]",
+               "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+               "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)"
+              }'
+            comment: Live read of one page of the list, and one more row to know if a next page exists.
+↓ActivitiesStyle [ngx.components.UIStyle-1798267286751]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-header-actions { display: flex; gap: 8px; align-items: center; }
+          .app-filters { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; padding: 12px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-filters > form { display: contents; }
+          .app-filter { flex: 1 1 240px; }
+          .app-filters .app-filter { flex: 1 1 0; min-width: 160px; max-width: none; }
+          .app-filters ion-button { flex: 0 0 auto; margin: 0 0 4px; }
+          .app-grid { width: 100%; }
+          .app-empty-state { padding: 32px; text-align: center; color: var(--ion-color-medium, #516f90); }
+          .app-empty-icon { font-size: 32px; }
+          @media (max-width: 767px) { .app-page-header, .app-filters { flex-direction: column; align-items: stretch; } .app-page-heading { flex: 0 0 auto; } .app-filters .app-filter { flex: 0 0 auto; } .app-filters ion-button { margin: 4px 0 0; } }'
+↓OnEnter [ngx.components.UIPageEvent-1798267286752]: 
+  comment: Live FullSync read of the grid.
+  ↓LoadRows [ngx.components.UIDynamicAction-1798267286753]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:TeamRows",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:TeamRows",
+       "include_docs": "plain:true",
+       "startkey": "script:[''team'']",
+       "endkey": "script:[''team'', {}]",
+       "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+       "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)"
+      }'
+    comment: Live read of one page of the list, and one more row to know if a next page exists.
+  ↓LoadTotal [ngx.components.UIDynamicAction-1798267286755]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:TeamTotal",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:TeamTotal",
+       "reduce": "plain:true",
+       "startkey": "script:[''team'']",
+       "endkey": "script:[''team'', {}]"
+      }'
+    comment: Live count of the list, shown by the pager.
+  ↓ReadSetup [ngx.components.UIDynamicAction-1798267402489]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:TeamsSetup",
+       "_id": "plain:crm:setup",
+       "__live": "plain:TeamsSetup"
+      }'
+    comment: 'Marker of the administrator. Absent for the other accounts: they only read the teams.'

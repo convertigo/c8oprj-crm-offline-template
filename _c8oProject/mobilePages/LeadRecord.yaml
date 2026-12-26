@@ -418,6 +418,62 @@ title: Prospect
                 - xmlizable: 
                   - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                   - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"LeadRecordDoc"}],"path":"?.source","prefix":"translate.instant(router.sharedObject?.codeText(","suffix":"))","custom":"","useCustom":false}}
+        ↓Team [ngx.components.UIDynamicElement-1798268087370]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798268087372]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-record-field
+          ↓Label [ngx.components.UIDynamicElement-1798268087374]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798268087376]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-label
+            ↓Text [ngx.components.UIText-1798268087378]: 
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: script:'Partagé avec' | translate
+          ↓Value [ngx.components.UIDynamicElement-1798268087380]: 
+            beanData: '{"ionBean":"SpanTag"}'
+            tagName: span
+            ↓Class [ngx.components.UIAttribute-1798268087382]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-record-value
+            ↓IfShared [ngx.components.UIControlDirective-1798268087384]: 
+              comment: Shared with a team.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"LeadRecordDoc"}],"path":"?.teamId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+              ↓Text [ngx.components.UIText-1798268089106]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"LeadRecordTeam"}],"path":"?.name","prefix":"","suffix":" || '—'","custom":"","useCustom":false}}
+            ↓IfPrivate [ngx.components.UIControlDirective-1798268089108]: 
+              comment: Only its owner sees it.
+              directiveName: If
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"LeadRecordDoc"}],"path":"?.teamId","prefix":"!","suffix":"","custom":"","useCustom":false}}
+              ↓Text [ngx.components.UIText-1798268089110]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Privé' | translate
         ↓Created [ngx.components.UIDynamicElement-1798220015059]: 
           beanData: '{"ionBean":"DivTag"}'
           tagName: div
@@ -855,3 +911,17 @@ title: Prospect
              "__live": "plain:LeadRecordDeal"
             }'
           comment: Name of the linked record, live.
+      ↓IfTeam [ngx.components.UIDynamicAction-1798268085646]: 
+        beanData: '{"ionBean":"IfAction","condition":"script:!!parent.out?.teamId"}'
+        comment: Nothing to read for a private record.
+        ↓ReadTeam [ngx.components.UIDynamicAction-1798268085648]: 
+          beanData: |
+            '{
+             "ionBean": "FullSyncGetAction",
+             "requestable": "plain:CrmHub.crm",
+             "noLoading": "plain:true",
+             "marker": "plain:LeadRecordTeam",
+             "_id": "script:stack[''ReadRecord''].out.teamId",
+             "__live": "plain:LeadRecordTeam"
+            }'
+          comment: Name of the team the record is shared with.

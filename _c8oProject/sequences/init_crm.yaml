@@ -1,5 +1,5 @@
 accessibility: Private
-comment: 'Initialize the CRM FullSync database: the owner joins the group crm, then the pipelines, then the import_* sequences that read the demo data of dataset/*.csv.'
+comment: 'Initialize the CRM FullSync database: the owner joins the group crm and the groups of the two demo teams, then the pipelines and the teams, then the import_* sequences that read the demo data of dataset/*.csv.'
 responseTimeout: 600
 ↓OwnerMissing [steps.IfStep-1798139544974]: 
   comment: 'Without the e-mail of the owner nobody could read the documents: stop before anything is changed.'
@@ -25,22 +25,29 @@ responseTimeout: 600
           - →→: The owner is required
   ↓StopWithoutOwner [steps.ReturnStep-1798139544980]: 
 ↓ReadOwner [steps.SimpleStep-1798265353507]: 
-  comment: 'Group of the members of the CRM: they receive the pipelines and the catalogue.'
+  comment: 'crm: group of all the members of the CRM, for the pipelines, the catalogue and the teams. Each team has its own group too, for the records it shares.'
   expression: |
-    var crmGroup = 'crm';
+    'include("js/teams.js");
+    var crmGroup = ''crm'';
     var ownerName = String(owner).trim();
-↓OwnerName [steps.ElementStep-1798265353574]: 
-  expression: ownerName
-  nodeName: ownerName
+    var demoTeams = [
+      { id: ''team:sales-fr'', name: ''Ventes France'' },
+      { id: ''team:sales-ch'', name: ''Ventes Suisse'' }
+    ];
+    var ownerGroups = [crmGroup];
+    for (var g = 0; g < demoTeams.length; g++) { ownerGroups.push(teamGroup(demoTeams[g].id)); }'
+↓OwnerUsers [steps.ElementStep-1798265353574]: 
+  expression: JSON.stringify([ownerName])
+  nodeName: users
   output: false
-↓GroupName [steps.ElementStep-1798265353636]: 
-  expression: crmGroup
-  nodeName: groupName
+↓OwnerGroups [steps.ElementStep-1798265353636]: 
+  expression: JSON.stringify(ownerGroups)
+  nodeName: groups
   output: false
-↓AddOwnerToGroup [steps.SequenceStep-1798265353706]: 
+↓AddOwnerToGroups [steps.SequenceStep-1798265353706]: 
   comment: 'Before SignOwnerIn: the server reads the groups of a user when it signs in.'
-  sourceSequence: lib_FullSyncGrp.SetUserInGroup
-  ↓user [variables.StepVariable-1798265353709]: 
+  sourceSequence: lib_FullSyncGrp.SetUserInGroupBulkV2
+  ↓users [variables.StepVariable-1798266924953]: 
     sourceDefinition: 
       - xmlizable: 
         - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
@@ -49,7 +56,7 @@ responseTimeout: 600
             - ↑value: 1798265353574
           - java.lang.String: 
             - ↑value: ./text()
-  ↓group [variables.StepVariable-1798265353713]: 
+  ↓groups [variables.StepVariable-1798266924957]: 
     sourceDefinition: 
       - xmlizable: 
         - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
@@ -59,7 +66,7 @@ responseTimeout: 600
           - java.lang.String: 
             - ↑value: ./text()
 ↓groupErrors [steps.SourceStep-1798265353790]: 
-  comment: Errors answered by the groups library.
+  comment: 'Errors answered by the groups library. conflict: the owner is already in the group.'
   sourceDefinition: 
     - xmlizable: 
       - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
@@ -67,7 +74,7 @@ responseTimeout: 600
         - java.lang.String: 
           - ↑value: 1798265353706
         - java.lang.String: 
-          - ↑value: ./document//error
+          - ↑value: ./document//error[. != 'conflict']
   variableName: groupErrors
 ↓SignOwnerIn [steps.SetAuthenticatedUserStep-1798188044444]: 
   comment: The server gives the documents to the user signed in to the session. From setup_crm it is already the owner; a run from the Studio has no signed-in user.
@@ -82,8 +89,8 @@ responseTimeout: 600
   condition: String(reset) == 'true'
   ↓ResetDatabase [steps.TransactionStep-1797796641591]: 
     sourceTransaction: CrmHub.crm.ResetDatabase
-↓BuildPipelines [steps.SimpleStep-1797790379429]: 
-  comment: Build the three pipelines, given to the group crm, and the user document of the owner, private. The other documents come from dataset/*.csv.
+↓BuildPipelinesAndTeams [steps.SimpleStep-1797790379429]: 
+  comment: Build the three pipelines and the two teams, given to the group crm, and the user document of the owner, private. The other documents come from dataset/*.csv.
   expression: |
     'var account = String(owner).trim();
     function baseDoc(id, type, name) {
@@ -99,7 +106,6 @@ responseTimeout: 600
       };
     }
     var sales = baseDoc(''pipeline:sales'', ''pipeline'', ''Sales Pipeline'');
-    sales.teamIds = [''team:sales-fr'', ''team:sales-ch''];
     sales.stages = [
       { id: ''stage:new'', name: ''New'', order: 1, probability: 10 },
       { id: ''stage:qualified'', name: ''Qualified'', order: 2, probability: 25 },
@@ -109,7 +115,6 @@ responseTimeout: 600
       { id: ''stage:lost'', name: ''Lost'', order: 6, probability: 0 }
     ];
     var renewal = baseDoc(''pipeline:renewal'', ''pipeline'', ''Renewal Pipeline'');
-    renewal.teamIds = [''team:sales-ch''];
     renewal.stages = [
       { id: ''stage:renewal_due'', name: ''Renewal due'', order: 1, probability: 40 },
       { id: ''stage:renewal_won'', name: ''Renewed'', order: 2, probability: 100 },
@@ -124,11 +129,18 @@ responseTimeout: 600
     ];
     var user = baseDoc(account, ''user'', account);
     user.email = account;
-    user.teamIds = [];
     user.status = ''confirmed'';
-    sales.c8oGrp = renewal.c8oGrp = service.c8oGrp = crmGroup;
-    var docs = [sales, renewal, service, user];
-    docs.length;'
+    var docs = [sales, renewal, service];
+    for (var i = 0; i < demoTeams.length; i++) {
+      var team = baseDoc(demoTeams[i].id, ''team'', demoTeams[i].name);
+      team.members = [account];
+      docs.push(team);
+    }
+    // The members of the CRM read the pipelines and the teams; the user document stays private.
+    for (var j = 0; j < docs.length; j++) { docs[j].c8oGrp = crmGroup; }
+    docs.push(user);
+    docs.length;
+    '
 ↓Account [steps.ElementStep-1798126552006]: 
   comment: Account that owns the imported documents, passed to every import.
   expression: account

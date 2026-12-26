@@ -1,501 +1,501 @@
-id,subject,pipelineId,stageId,status,priority,companyId,companyName,contactId,createdAt,dueAt,closedAt
-ticket:001,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,low,company:001,Alpine Digital,contact:021,2026-12-02,2026-12-19,
-ticket:002,Import CSV bloque,pipeline:service,stage:t_pending,open,normal,company:002,Helvetia Logistics,contact:045,2026-12-03,2026-12-20,
-ticket:003,Acces refuse au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:003,Montreux Hospitality,contact:021,2026-12-04,2026-12-21,
-ticket:004,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,urgent,company:004,Jura Precision,contact:045,2026-12-05,2026-12-22,
-ticket:005,Doublon entreprise,pipeline:service,stage:t_new,open,low,company:005,Leman Analytics,contact:021,2026-12-06,2026-12-23,
-ticket:006,Champ personnalise absent,pipeline:service,stage:t_pending,open,normal,company:006,Rhone Manufacturing,contact:045,2026-12-07,2026-12-24,
-ticket:007,Email de relance non envoye,pipeline:service,stage:t_resolved,resolved,high,company:007,Alpeo Services,contact:021,2026-12-08,2026-12-25,
-ticket:008,Export PDF vide,pipeline:service,stage:t_closed,closed,urgent,company:008,Cobalt Finance,contact:045,2026-12-09,2026-12-26,
-ticket:009,Connecteur ERP en echec,pipeline:service,stage:t_new,open,low,company:009,Verde Energie,contact:021,2026-12-10,2026-12-27,
-ticket:010,Licence expiree non detectee,pipeline:service,stage:t_pending,open,normal,company:010,Novara Health,contact:045,2026-12-11,2026-12-19,
-ticket:011,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,high,company:011,Satis Conseil,contact:021,2026-12-12,2026-12-20,
-ticket:012,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,urgent,company:012,Bellerive Media,contact:045,2026-12-13,2026-12-21,
-ticket:013,Licence expirée non détectée,pipeline:service,stage:t_resolved,resolved,urgent,company:016,Bellevue Immobilier,contact:971,2026-03-21,2026-03-25,2026-04-06
-ticket:014,Doublon entreprise,pipeline:service,stage:t_new,open,normal,company:107,Pilatus Mécanique,contact:690,2026-12-14,2026-12-28,
-ticket:015,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,normal,company:142,Pilatus Médias,contact:178,2026-01-03,2026-01-09,2026-01-03
-ticket:016,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:011,Satis Conseil,contact:508,2026-12-16,2026-12-19,2026-12-16
-ticket:017,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,normal,company:284,Roselend Médias,contact:845,2025-12-26,2026-01-07,2025-12-26
-ticket:018,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:052,Dranse Transports,contact:828,2026-07-18,2026-07-31,2026-07-21
-ticket:019,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:265,Salève Transports,contact:301,2025-11-07,2025-11-20,2025-11-11
-ticket:020,Licence expirée non détectée,pipeline:service,stage:t_new,open,low,company:128,Jorat Hôtels,contact:164,2026-12-03,2026-12-15,
-ticket:021,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:181,Mistral Immobilier,contact:217,2025-12-31,2026-01-13,2026-01-11
-ticket:022,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:054,Oxalis Immobilier,contact:1059,2026-02-12,2026-02-14,2026-02-13
-ticket:023,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:216,Lubéron Énergies,contact:363,2026-01-01,2026-01-07,2026-01-07
-ticket:024,Filtre pipeline inactif,pipeline:service,stage:t_new,open,normal,company:140,Dranse Énergies,contact:676,2026-12-08,2026-12-13,
-ticket:025,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:013,Orion Robotics,contact:745,2026-06-08,2026-06-10,2026-06-15
-ticket:026,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:037,Calanque Mécanique,contact:427,2026-06-28,2026-07-08,2026-07-09
-ticket:027,Demande de formation,pipeline:service,stage:t_pending,open,high,company:171,Estérel Transports,contact:207,2026-12-03,2026-12-16,
-ticket:028,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,low,company:046,Roselend Textile,contact:082,2026-10-07,2026-10-13,2026-10-21
-ticket:029,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,low,company:258,Pilatus Logiciels,contact:991,2026-12-15,2026-12-26,
-ticket:030,Notification non reçue,pipeline:service,stage:t_pending,open,low,company:109,Jorat Finance,contact:145,2026-12-24,2026-12-26,
-ticket:031,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:283,Roselend Logiciels,contact:638,2026-07-08,2026-07-13,2026-07-18
-ticket:032,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:022,Valmont Industries,contact:850,2026-10-11,2026-10-17,2026-10-24
-ticket:033,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:288,Belledonne Textile,contact:324,2026-05-23,2026-05-31,2026-06-04
-ticket:034,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:178,Calanque Hôtels,contact:214,2026-05-09,2026-05-20,2026-05-11
-ticket:035,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:008,Cobalt Finance,contact:639,2026-10-29,2026-11-11,2026-11-04
-ticket:036,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:142,Pilatus Médias,contact:178,2026-08-20,2026-08-30,2026-09-05
-ticket:037,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,urgent,company:225,Arvor Énergies,contact:1135,2026-10-03,2026-10-15,2026-10-15
-ticket:038,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:162,Arvor Finance,contact:660,2026-01-29,2026-01-31,2026-01-29
-ticket:039,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:049,Dranse Médias,contact:782,2025-12-16,2025-12-27,2025-12-24
-ticket:040,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:044,Garonne Santé,contact:080,2026-08-15,2026-08-29,2026-08-21
-ticket:041,Relance automatique en double,pipeline:service,stage:t_new,open,normal,company:194,Calanque Formation,contact:910,2026-12-21,2027-01-04,
-ticket:042,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:293,Dranse Finance,contact:329,2026-12-24,2026-12-28,
-ticket:043,Import CSV bloqué,pipeline:service,stage:t_closed,closed,high,company:041,Vercors Santé,contact:841,2026-08-05,2026-08-15,2026-08-06
-ticket:044,Doublon entreprise,pipeline:service,stage:t_new,open,normal,company:279,Cévenol Énergies,contact:378,2026-12-12,2026-12-26,
-ticket:045,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:140,Dranse Énergies,contact:676,2026-01-14,2026-01-18,2026-01-19
-ticket:046,Demande de formation,pipeline:service,stage:t_pending,open,low,company:245,Oxalis Transports,contact:429,2026-12-08,2026-12-17,
-ticket:047,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:076,Dranse Logiciels,contact:696,2026-12-17,2026-12-31,
-ticket:048,Relance automatique en double,pipeline:service,stage:t_new,open,high,company:075,Lubéron Santé,contact:611,2026-12-04,2026-12-06,
-ticket:049,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:246,Belledonne Données,contact:1037,2026-08-20,2026-08-22,2026-09-02
-ticket:050,Mot de passe oublié,pipeline:service,stage:t_pending,open,high,company:200,Salève Finance,contact:560,2026-12-08,2026-12-15,
-ticket:051,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,high,company:001,Alpine Digital,contact:902,2026-08-30,2026-09-01,2026-08-31
-ticket:052,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:004,Jura Precision,contact:1180,2026-03-27,2026-03-31,2026-04-08
-ticket:053,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:075,Lubéron Santé,contact:649,2026-07-22,2026-08-02,2026-08-07
-ticket:054,Notification non reçue,pipeline:service,stage:t_new,open,normal,company:169,Pilatus Transports,contact:426,2026-12-09,2026-12-19,
-ticket:055,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:021,Mercure Assurances,contact:433,2026-01-19,2026-01-28,2026-02-02
-ticket:056,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,high,company:187,Garonne Finance,contact:1026,2026-10-21,2026-10-25,2026-10-29
-ticket:057,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:093,Morgane Données,contact:838,2026-11-27,2026-11-30,2026-12-11
-ticket:058,Notification non reçue,pipeline:service,stage:t_new,open,high,company:182,Arvor Textile,contact:218,2026-12-11,2026-12-24,
-ticket:059,Calendrier décalé d’une heure,pipeline:service,stage:t_pending,open,high,company:279,Cévenol Énergies,contact:315,2026-12-09,2026-12-15,
-ticket:060,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:239,Lubéron Immobilier,contact:275,2026-04-02,2026-04-12,2026-04-05
-ticket:061,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:134,Arvor Immobilier,contact:361,2026-12-13,2026-12-21,2026-12-24
-ticket:062,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:267,Estérel Services,contact:1003,2026-04-28,2026-05-06,2026-05-07
-ticket:063,Montant erroné sur un devis,pipeline:service,stage:t_new,open,low,company:252,Lavaux Textile,contact:400,2026-12-23,2026-12-29,
-ticket:064,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:299,Oxalis Distribution,contact:464,2026-04-23,2026-04-30,2026-05-08
-ticket:065,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:037,Calanque Mécanique,contact:1079,2026-09-07,2026-09-15,2026-09-23
-ticket:066,Relance automatique en double,pipeline:service,stage:t_new,open,high,company:108,Lavaux Services,contact:935,2026-12-03,2026-12-11,
-ticket:067,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:175,Roselend Données,contact:1056,2026-05-14,2026-05-27,2026-05-20
-ticket:068,Facture introuvable,pipeline:service,stage:t_pending,open,normal,company:006,Rhone Manufacturing,contact:054,2026-12-19,2026-12-27,
-ticket:069,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,normal,company:294,Brévent Transports,contact:330,2026-12-05,2026-12-17,
-ticket:070,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,low,company:011,Satis Conseil,contact:059,2026-09-21,2026-10-03,2026-09-26
-ticket:071,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:006,Rhone Manufacturing,contact:054,2025-12-03,2025-12-10,2025-12-03
-ticket:072,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,high,company:006,Rhone Manufacturing,contact:030,2025-12-31,2026-01-14,2026-01-09
-ticket:073,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:103,Gruyère Hôtels,contact:139,2026-10-29,2026-11-01,2026-11-05
-ticket:074,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:136,Roselend Services,contact:172,2025-12-01,2025-12-07,2025-12-11
-ticket:075,Relance automatique en double,pipeline:service,stage:t_pending,open,high,company:178,Calanque Hôtels,contact:1154,2026-12-24,2026-12-26,
-ticket:076,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,high,company:239,Lubéron Immobilier,contact:642,2026-09-02,2026-09-13,2026-09-13
-ticket:077,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:204,Oxalis Médias,contact:1149,2026-03-27,2026-04-05,2026-03-31
-ticket:078,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:054,Oxalis Immobilier,contact:090,2026-04-19,2026-05-01,2026-05-03
-ticket:079,Filtre pipeline inactif,pipeline:service,stage:t_new,open,high,company:025,Garonne Transports,contact:456,2026-12-09,2026-12-20,
-ticket:080,Pièce jointe illisible,pipeline:service,stage:t_new,open,normal,company:244,Cévenol Logiciels,contact:339,2026-12-18,2026-12-22,
-ticket:081,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:285,Dranse Hôtels,contact:879,2026-05-14,2026-05-26,2026-05-28
-ticket:082,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,urgent,company:045,Calanque Énergies,contact:627,2026-08-30,2026-09-08,2026-09-03
-ticket:083,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:089,Calanque Médias,contact:125,2026-02-09,2026-02-15,2026-02-14
-ticket:084,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:171,Estérel Transports,contact:986,2026-04-09,2026-04-22,2026-04-22
-ticket:085,Accès refusé au tableau de bord,pipeline:service,stage:t_new,open,high,company:180,Gruyère Distribution,contact:1191,2026-12-11,2026-12-24,
-ticket:086,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,high,company:156,Jorat Données,contact:1025,2026-11-07,2026-11-15,2026-11-21
-ticket:087,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:052,Dranse Transports,contact:449,2026-04-30,2026-05-02,2026-05-05
-ticket:088,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:204,Oxalis Médias,contact:1149,2026-11-16,2026-11-24,2026-11-26
-ticket:089,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,urgent,company:012,Bellerive Media,contact:458,2026-07-10,2026-07-12,2026-07-20
-ticket:090,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:069,Estérel Énergies,contact:1104,2026-03-20,2026-04-03,2026-03-31
-ticket:091,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:257,Estérel Immobilier,contact:293,2026-01-30,2026-02-01,2026-02-14
-ticket:092,Notification non reçue,pipeline:service,stage:t_pending,open,low,company:084,Mistral Hôtels,contact:965,2026-12-14,2026-12-24,
-ticket:093,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:003,Montreux Hospitality,contact:003,2026-07-31,2026-08-14,2026-08-11
-ticket:094,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,normal,company:151,Lubéron Médias,contact:418,2026-08-15,2026-08-28,2026-08-26
-ticket:095,Pièce jointe illisible,pipeline:service,stage:t_pending,open,low,company:110,Estérel Formation,contact:146,2026-12-04,2026-12-06,
-ticket:096,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:233,Garonne Hôtels,contact:269,2026-07-29,2026-08-05,2026-08-14
-ticket:097,Email de relance non envoyé,pipeline:service,stage:t_new,open,normal,company:021,Mercure Assurances,contact:433,2026-12-23,2027-01-03,
-ticket:098,Pièce jointe illisible,pipeline:service,stage:t_pending,open,high,company:254,Belledonne Finance,contact:405,2026-12-06,2026-12-09,
-ticket:099,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,normal,company:048,Morgane Logiciels,contact:349,2026-12-17,2026-12-19,
-ticket:100,Email de relance non envoyé,pipeline:service,stage:t_pending,open,low,company:176,Gruyère Immobilier,contact:212,2026-12-20,2026-12-31,
-ticket:101,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,urgent,company:201,Gruyère Services,contact:703,2026-11-06,2026-11-09,2026-11-19
-ticket:102,Accès refusé au tableau de bord,pipeline:service,stage:t_new,open,normal,company:005,Leman Analytics,contact:029,2026-12-22,2027-01-05,
-ticket:103,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:009,Verde Energie,contact:1084,2025-12-04,2025-12-12,2025-12-07
-ticket:104,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:180,Gruyère Distribution,contact:338,2026-01-09,2026-01-16,2026-01-25
-ticket:105,Email de relance non envoyé,pipeline:service,stage:t_new,open,high,company:151,Lubéron Médias,contact:777,2026-12-09,2026-12-11,
-ticket:106,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,low,company:173,Roselend Distribution,contact:505,2026-01-04,2026-01-06,2026-01-19
-ticket:107,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,high,company:003,Montreux Hospitality,contact:918,2026-12-24,2027-01-02,
-ticket:108,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:197,Brévent Données,contact:233,2025-11-06,2025-11-15,2025-11-17
-ticket:109,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:041,Vercors Santé,contact:337,2025-11-25,2025-12-07,2025-11-26
-ticket:110,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:174,Lubéron Hôtels,contact:825,2025-11-21,2025-11-27,2025-11-23
-ticket:111,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:216,Lubéron Énergies,contact:252,2026-12-24,2027-01-03,
-ticket:112,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:125,Mistral Conseil,contact:567,2026-08-17,2026-08-24,2026-08-28
-ticket:113,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:283,Roselend Logiciels,contact:319,2026-12-08,2026-12-21,2026-12-13
-ticket:114,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,normal,company:165,Morgane Hôtels,contact:201,2026-12-08,2026-12-20,
-ticket:115,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:258,Pilatus Logiciels,contact:991,2026-06-28,2026-07-05,2026-07-01
-ticket:116,Mot de passe oublié,pipeline:service,stage:t_pending,open,high,company:145,Cévenol Finance,contact:181,2026-12-20,2026-12-25,
-ticket:117,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:093,Morgane Données,contact:346,2026-07-11,2026-07-22,2026-07-27
-ticket:118,Facture introuvable,pipeline:service,stage:t_pending,open,low,company:276,Arvor Transports,contact:312,2026-12-04,2026-12-17,
-ticket:119,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,high,company:130,Mistral Énergies,contact:447,2026-11-26,2026-11-28,2026-11-28
-ticket:120,Demande de formation,pipeline:service,stage:t_closed,closed,high,company:063,Estérel Santé,contact:099,2025-12-07,2025-12-14,2025-12-23
-ticket:121,Export PDF vide,pipeline:service,stage:t_closed,closed,low,company:085,Mistral Logiciels,contact:622,2026-11-03,2026-11-15,2026-11-13
-ticket:122,Relance automatique en double,pipeline:service,stage:t_closed,closed,urgent,company:023,Aurore Tourisme,contact:415,2026-03-20,2026-03-22,2026-03-28
-ticket:123,Import CSV bloqué,pipeline:service,stage:t_pending,open,low,company:018,Aquila Transport,contact:614,2026-12-13,2026-12-18,
-ticket:124,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,normal,company:092,Morgane Énergies,contact:128,2026-12-12,2026-12-25,
-ticket:125,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:087,Brévent Distribution,contact:881,2026-10-21,2026-10-28,2026-10-22
-ticket:126,Facture introuvable,pipeline:service,stage:t_pending,open,high,company:073,Estérel Finance,contact:848,2026-12-21,2027-01-02,
-ticket:127,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:292,Calanque Données,contact:805,2026-11-10,2026-11-16,2026-11-23
-ticket:128,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,urgent,company:255,Lavaux Médias,contact:1028,2026-07-02,2026-07-14,2026-07-13
-ticket:129,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,low,company:209,Mistral Transports,contact:868,2026-11-06,2026-11-19,2026-11-12
-ticket:130,Doublon entreprise,pipeline:service,stage:t_pending,open,high,company:236,Lavaux Santé,contact:272,2026-12-03,2026-12-05,
-ticket:131,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:149,Roselend Conseil,contact:820,2025-12-28,2026-01-04,2026-01-07
-ticket:132,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:105,Dranse Santé,contact:981,2026-05-23,2026-05-28,2026-06-03
-ticket:133,Erreur de synchronisation mobile,pipeline:service,stage:t_pending,open,normal,company:001,Alpine Digital,contact:049,2026-12-12,2026-12-18,
-ticket:134,Pièce jointe illisible,pipeline:service,stage:t_pending,open,normal,company:160,Salève Santé,contact:834,2026-12-06,2026-12-12,
-ticket:135,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:009,Verde Energie,contact:663,2025-11-08,2025-11-17,2025-11-19
-ticket:136,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:053,Roselend Finance,contact:847,2026-04-06,2026-04-11,2026-04-16
-ticket:137,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:115,Jorat Santé,contact:707,2026-06-30,2026-07-05,2026-07-13
-ticket:138,Email de relance non envoyé,pipeline:service,stage:t_new,open,high,company:211,Salève Formation,contact:657,2026-12-09,2026-12-13,
-ticket:139,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,urgent,company:029,Calanque Logiciels,contact:517,2026-04-04,2026-04-15,2026-04-07
-ticket:140,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:021,Mercure Assurances,contact:814,2026-06-12,2026-06-18,2026-06-12
-ticket:141,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:049,Dranse Médias,contact:085,2026-12-17,2026-12-26,
-ticket:142,Notification non reçue,pipeline:service,stage:t_closed,closed,high,company:277,Belledonne Santé,contact:313,2026-09-16,2026-09-22,2026-10-01
-ticket:143,Import CSV bloqué,pipeline:service,stage:t_pending,open,normal,company:160,Salève Santé,contact:1017,2026-12-19,2026-12-22,
-ticket:144,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:239,Lubéron Immobilier,contact:368,2025-12-14,2025-12-21,2025-12-25
-ticket:145,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:286,Belledonne Services,contact:322,2026-05-17,2026-05-21,2026-05-24
-ticket:146,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:119,Oxalis Conseil,contact:940,2026-05-18,2026-05-25,2026-05-27
-ticket:147,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,high,company:028,Vercors Mécanique,contact:454,2026-06-22,2026-06-29,2026-07-05
-ticket:148,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,normal,company:063,Estérel Santé,contact:1119,2026-12-09,2026-12-19,2026-12-17
-ticket:149,Licence expirée non détectée,pipeline:service,stage:t_pending,open,normal,company:246,Belledonne Données,contact:1037,2026-12-10,2026-12-13,
-ticket:150,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:001,Alpine Digital,contact:725,2026-09-13,2026-09-21,2026-09-21
-ticket:151,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:266,Brévent Textile,contact:302,2026-12-22,2026-12-31,
-ticket:152,Import CSV bloqué,pipeline:service,stage:t_closed,closed,normal,company:158,Chartreuse Hôtels,contact:925,2026-10-30,2026-11-04,2026-11-06
-ticket:153,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,normal,company:105,Dranse Santé,contact:399,2026-12-06,2026-12-20,
-ticket:154,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,low,company:201,Gruyère Services,contact:703,2026-09-21,2026-09-28,2026-09-22
-ticket:155,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,normal,company:161,Lubéron Logiciels,contact:1127,2026-08-15,2026-08-22,2026-08-26
-ticket:156,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,high,company:264,Garonne Textile,contact:300,2025-11-05,2025-11-17,2025-11-05
-ticket:157,Notification non reçue,pipeline:service,stage:t_pending,open,normal,company:100,Lubéron Transports,contact:509,2026-12-10,2026-12-13,
-ticket:158,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,high,company:002,Helvetia Logistics,contact:1001,2026-02-25,2026-03-08,2026-03-13
-ticket:159,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:289,Vercors Transports,contact:325,2026-04-05,2026-04-13,2026-04-17
-ticket:160,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,high,company:097,Lavaux Formation,contact:688,2026-12-06,2026-12-20,
-ticket:161,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:062,Garonne Formation,contact:1030,2025-12-11,2025-12-24,2025-12-18
-ticket:162,Import CSV bloqué,pipeline:service,stage:t_new,open,normal,company:002,Helvetia Logistics,contact:050,2026-12-22,2026-12-29,
-ticket:163,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:261,Roselend Énergies,contact:393,2026-06-06,2026-06-16,2026-06-21
-ticket:164,Doublon entreprise,pipeline:service,stage:t_closed,closed,high,company:070,Calanque Textile,contact:930,2026-04-29,2026-05-11,2026-05-06
-ticket:165,Licence expirée non détectée,pipeline:service,stage:t_resolved,resolved,urgent,company:002,Helvetia Logistics,contact:1035,2026-07-08,2026-07-18,2026-07-17
-ticket:166,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,high,company:220,Garonne Médias,contact:550,2026-03-02,2026-03-05,2026-03-08
-ticket:167,Pièce jointe illisible,pipeline:service,stage:t_new,open,low,company:276,Arvor Transports,contact:312,2026-12-18,2026-12-22,
-ticket:168,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:068,Brévent Immobilier,contact:104,2026-08-19,2026-08-29,2026-08-19
-ticket:169,Relance automatique en double,pipeline:service,stage:t_closed,closed,low,company:060,Vercors Médias,contact:644,2026-11-07,2026-11-15,2026-11-16
-ticket:170,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,high,company:179,Lubéron Distribution,contact:215,2025-12-13,2025-12-15,2025-12-24
-ticket:171,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,high,company:023,Aurore Tourisme,contact:415,2026-07-05,2026-07-08,2026-07-10
-ticket:172,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,low,company:151,Lubéron Médias,contact:777,2026-04-05,2026-04-17,2026-04-19
-ticket:173,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,normal,company:265,Salève Transports,contact:301,2026-12-05,2026-12-09,
-ticket:174,Filtre pipeline inactif,pipeline:service,stage:t_pending,open,normal,company:271,Chartreuse Finance,contact:307,2026-12-14,2026-12-22,
-ticket:175,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:018,Aquila Transport,contact:1114,2026-04-22,2026-04-26,2026-04-26
-ticket:176,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:095,Dranse Textile,contact:960,2026-03-19,2026-04-01,2026-03-21
-ticket:177,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,low,company:222,Salève Distribution,contact:258,2026-09-22,2026-10-02,2026-09-25
-ticket:178,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:199,Pilatus Immobilier,contact:668,2025-11-18,2025-11-22,2025-11-18
-ticket:179,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,urgent,company:122,Jorat Médias,contact:158,2025-12-28,2025-12-31,2026-01-12
-ticket:180,Lenteur sur la recherche,pipeline:service,stage:t_new,open,normal,company:269,Pilatus Distribution,contact:906,2026-12-16,2026-12-18,
-ticket:181,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,high,company:005,Leman Analytics,contact:716,2026-10-29,2026-10-31,2026-11-07
-ticket:182,Email de relance non envoyé,pipeline:service,stage:t_pending,open,low,company:182,Arvor Textile,contact:218,2026-12-03,2026-12-06,
-ticket:183,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,low,company:101,Brévent Conseil,contact:889,2026-03-06,2026-03-11,2026-03-06
-ticket:184,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,low,company:286,Belledonne Services,contact:322,2026-02-12,2026-02-17,2026-02-17
-ticket:185,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:092,Morgane Énergies,contact:389,2026-07-03,2026-07-08,2026-07-13
-ticket:186,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:109,Jorat Finance,contact:823,2026-03-18,2026-03-27,2026-03-19
-ticket:187,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:065,Mistral Distribution,contact:1036,2026-10-01,2026-10-04,2026-10-07
-ticket:188,Notification non reçue,pipeline:service,stage:t_closed,closed,high,company:149,Roselend Conseil,contact:820,2026-01-04,2026-01-07,2026-01-13
-ticket:189,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:075,Lubéron Santé,contact:649,2026-08-16,2026-08-21,2026-08-27
-ticket:190,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,high,company:073,Estérel Finance,contact:383,2026-12-11,2026-12-18,
-ticket:191,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:189,Oxalis Finance,contact:225,2026-11-03,2026-11-05,2026-11-15
-ticket:192,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:136,Roselend Services,contact:172,2026-11-02,2026-11-09,2026-11-18
-ticket:193,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,normal,company:084,Mistral Hôtels,contact:978,2026-06-02,2026-06-11,2026-06-17
-ticket:194,Relance automatique en double,pipeline:service,stage:t_closed,closed,low,company:289,Vercors Transports,contact:325,2026-10-27,2026-10-29,2026-10-27
-ticket:195,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:144,Garonne Logiciels,contact:1176,2026-07-27,2026-08-05,2026-07-31
-ticket:196,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,high,company:007,Alpeo Services,contact:1163,2026-04-11,2026-04-19,2026-04-23
-ticket:197,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:038,Morgane Santé,contact:074,2026-08-27,2026-09-07,2026-09-05
-ticket:198,Email de relance non envoyé,pipeline:service,stage:t_pending,open,normal,company:299,Oxalis Distribution,contact:1022,2026-12-17,2026-12-25,
-ticket:199,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,high,company:155,Calanque Transports,contact:855,2026-05-28,2026-05-30,2026-06-08
-ticket:200,Import CSV bloqué,pipeline:service,stage:t_pending,open,high,company:015,Atlas Formation,contact:679,2026-12-06,2026-12-10,
-ticket:201,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,normal,company:017,Nordica Textile,contact:520,2026-09-25,2026-10-09,2026-10-10
-ticket:202,Champ personnalisé absent,pipeline:service,stage:t_new,open,normal,company:130,Mistral Énergies,contact:447,2026-12-18,2026-12-27,
-ticket:203,Calendrier décalé d’une heure,pipeline:service,stage:t_pending,open,normal,company:002,Helvetia Logistics,contact:050,2026-12-18,2026-12-30,
-ticket:204,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,urgent,company:211,Salève Formation,contact:247,2025-12-13,2025-12-23,2025-12-13
-ticket:205,Email de relance non envoyé,pipeline:service,stage:t_new,open,normal,company:064,Belledonne Formation,contact:689,2026-12-03,2026-12-17,
-ticket:206,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:002,Helvetia Logistics,contact:808,2025-12-11,2025-12-24,2025-12-22
-ticket:207,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:051,Chartreuse Logiciels,contact:561,2026-05-20,2026-06-01,2026-05-25
-ticket:208,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:064,Belledonne Formation,contact:689,2026-09-07,2026-09-12,2026-09-07
-ticket:209,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:042,Garonne Énergies,contact:957,2026-05-24,2026-05-31,2026-06-01
-ticket:210,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,low,company:274,Arvor Conseil,contact:1062,2026-04-14,2026-04-20,2026-04-27
-ticket:211,Mot de passe oublié,pipeline:service,stage:t_closed,closed,high,company:002,Helvetia Logistics,contact:1200,2026-03-26,2026-03-30,2026-03-31
-ticket:212,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:259,Estérel Mécanique,contact:1065,2026-12-14,2026-12-22,
-ticket:213,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:069,Estérel Énergies,contact:105,2026-06-01,2026-06-13,2026-06-09
-ticket:214,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:224,Brévent Finance,contact:260,2026-04-30,2026-05-13,2026-04-30
-ticket:215,Import CSV bloqué,pipeline:service,stage:t_closed,closed,normal,company:061,Oxalis Données,contact:1132,2025-11-14,2025-11-19,2025-11-16
-ticket:216,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:058,Belledonne Transports,contact:094,2026-09-21,2026-10-01,2026-09-22
-ticket:217,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:036,Morgane Immobilier,contact:491,2026-06-10,2026-06-21,2026-06-25
-ticket:218,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:203,Gruyère Énergies,contact:239,2025-12-04,2025-12-08,2025-12-07
-ticket:219,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:219,Cévenol Médias,contact:437,2026-09-17,2026-09-27,2026-09-21
-ticket:220,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:192,Vercors Services,contact:540,2026-07-01,2026-07-06,2026-07-11
-ticket:221,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:029,Calanque Logiciels,contact:1126,2026-02-03,2026-02-13,2026-02-13
-ticket:222,Pièce jointe illisible,pipeline:service,stage:t_new,open,normal,company:294,Brévent Transports,contact:330,2026-12-13,2026-12-18,
-ticket:223,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,low,company:001,Alpine Digital,contact:907,2026-12-05,2026-12-19,
-ticket:224,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,low,company:100,Lubéron Transports,contact:1141,2025-11-12,2025-11-25,2025-11-19
-ticket:225,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,low,company:258,Pilatus Logiciels,contact:1096,2026-12-19,2026-12-30,
-ticket:226,Pièce jointe illisible,pipeline:service,stage:t_new,open,low,company:176,Gruyère Immobilier,contact:212,2026-12-12,2026-12-24,
-ticket:227,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,low,company:042,Garonne Énergies,contact:581,2026-11-25,2026-11-28,2026-11-26
-ticket:228,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,urgent,company:001,Alpine Digital,contact:799,2026-12-04,2026-12-07,
-ticket:229,Doublon entreprise,pipeline:service,stage:t_closed,closed,high,company:154,Gruyère Médias,contact:702,2026-03-04,2026-03-16,2026-03-11
-ticket:230,Erreur de synchronisation mobile,pipeline:service,stage:t_pending,open,normal,company:147,Cévenol Textile,contact:183,2026-12-10,2026-12-23,
-ticket:231,Accès refusé au tableau de bord,pipeline:service,stage:t_pending,open,normal,company:135,Calanque Immobilier,contact:171,2026-12-09,2026-12-12,
-ticket:232,Import CSV bloqué,pipeline:service,stage:t_new,open,low,company:163,Garonne Conseil,contact:199,2026-12-21,2027-01-03,
-ticket:233,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:012,Bellerive Media,contact:1151,2025-11-19,2025-11-22,2025-11-25
-ticket:234,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:091,Arvor Hôtels,contact:127,2025-11-19,2025-11-24,2025-11-28
-ticket:235,Licence expirée non détectée,pipeline:service,stage:t_pending,open,low,company:145,Cévenol Finance,contact:181,2026-12-13,2026-12-23,
-ticket:236,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:134,Arvor Immobilier,contact:170,2026-10-12,2026-10-16,2026-10-18
-ticket:237,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,normal,company:064,Belledonne Formation,contact:689,2026-12-07,2026-12-20,
-ticket:238,Export PDF vide,pipeline:service,stage:t_new,open,high,company:289,Vercors Transports,contact:325,2026-12-23,2026-12-30,
-ticket:239,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:196,Morgane Formation,contact:232,2026-10-23,2026-10-30,2026-11-06
-ticket:240,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,high,company:013,Orion Robotics,contact:985,2026-03-31,2026-04-03,2026-04-15
-ticket:241,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,normal,company:005,Leman Analytics,contact:407,2025-11-10,2025-11-23,2025-11-11
-ticket:242,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:144,Garonne Logiciels,contact:180,2026-02-20,2026-02-27,2026-02-23
-ticket:243,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:022,Valmont Industries,contact:477,2026-03-14,2026-03-27,2026-03-16
-ticket:244,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,low,company:289,Vercors Transports,contact:325,2026-09-28,2026-10-03,2026-10-01
-ticket:245,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,low,company:003,Montreux Hospitality,contact:733,2025-11-16,2025-11-23,2025-11-26
-ticket:246,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,high,company:037,Calanque Mécanique,contact:484,2026-12-20,2026-12-28,
-ticket:247,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:032,Arvor Formation,contact:367,2026-11-04,2026-11-18,2026-11-06
-ticket:248,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,low,company:274,Arvor Conseil,contact:310,2026-12-23,2026-12-28,
-ticket:249,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,urgent,company:175,Roselend Données,contact:1056,2026-06-09,2026-06-16,2026-06-09
-ticket:250,Calendrier décalé d’une heure,pipeline:service,stage:t_pending,open,normal,company:142,Pilatus Médias,contact:178,2026-12-24,2026-12-26,
-ticket:251,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:293,Dranse Finance,contact:329,2025-11-30,2025-12-04,2025-12-01
-ticket:252,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:137,Lavaux Finance,contact:173,2026-01-02,2026-01-15,2026-01-08
-ticket:253,Mot de passe oublié,pipeline:service,stage:t_closed,closed,low,company:016,Bellevue Immobilier,contact:397,2025-11-27,2025-12-04,2025-12-01
-ticket:254,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:144,Garonne Logiciels,contact:605,2026-01-18,2026-01-30,2026-01-22
-ticket:255,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:261,Roselend Énergies,contact:297,2025-11-18,2025-11-25,2025-11-26
-ticket:256,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,normal,company:222,Salève Distribution,contact:1152,2026-08-08,2026-08-11,2026-08-10
-ticket:257,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:098,Morgane Conseil,contact:134,2026-10-06,2026-10-14,2026-10-21
-ticket:258,Licence expirée non détectée,pipeline:service,stage:t_pending,open,normal,company:237,Vercors Finance,contact:273,2026-12-09,2026-12-22,
-ticket:259,Email de relance non envoyé,pipeline:service,stage:t_pending,open,urgent,company:195,Pilatus Données,contact:1089,2026-12-06,2026-12-12,
-ticket:260,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,normal,company:225,Arvor Énergies,contact:1135,2026-08-09,2026-08-20,2026-08-21
-ticket:261,Export PDF vide,pipeline:service,stage:t_pending,open,urgent,company:287,Vercors Hôtels,contact:992,2026-12-03,2026-12-05,
-ticket:262,Droits insuffisants sur un contact,pipeline:service,stage:t_pending,open,low,company:038,Morgane Santé,contact:074,2026-12-17,2026-12-21,
-ticket:263,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:135,Calanque Immobilier,contact:467,2026-12-14,2026-12-17,2026-12-23
-ticket:264,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:063,Estérel Santé,contact:1119,2026-05-11,2026-05-18,2026-05-16
-ticket:265,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:085,Mistral Logiciels,contact:622,2025-11-26,2025-12-04,2025-12-09
-ticket:266,Licence expirée non détectée,pipeline:service,stage:t_pending,open,low,company:155,Calanque Transports,contact:855,2026-12-20,2026-12-27,
-ticket:267,Champ personnalisé absent,pipeline:service,stage:t_new,open,normal,company:026,Jorat Énergies,contact:482,2026-12-17,2026-12-26,
-ticket:268,Relance automatique en double,pipeline:service,stage:t_new,open,normal,company:252,Lavaux Textile,contact:1159,2026-12-09,2026-12-23,
-ticket:269,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:094,Lubéron Conseil,contact:130,2026-09-23,2026-09-27,2026-09-28
-ticket:270,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:151,Lubéron Médias,contact:777,2026-02-14,2026-02-28,2026-02-21
-ticket:271,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,urgent,company:094,Lubéron Conseil,contact:1015,2026-04-10,2026-04-13,2026-04-16
-ticket:272,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:062,Garonne Formation,contact:600,2026-03-14,2026-03-25,2026-03-15
-ticket:273,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,low,company:274,Arvor Conseil,contact:1062,2026-08-27,2026-09-08,2026-09-10
-ticket:274,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:173,Roselend Distribution,contact:1147,2026-02-03,2026-02-15,2026-02-11
-ticket:275,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:011,Satis Conseil,contact:1019,2026-12-08,2026-12-19,
-ticket:276,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:001,Alpine Digital,contact:1050,2026-07-15,2026-07-21,2026-07-30
-ticket:277,Notification non reçue,pipeline:service,stage:t_pending,open,urgent,company:073,Estérel Finance,contact:848,2026-12-20,2026-12-27,
-ticket:278,Email de relance non envoyé,pipeline:service,stage:t_new,open,high,company:187,Garonne Finance,contact:1026,2026-12-22,2026-12-27,
-ticket:279,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,urgent,company:183,Jorat Services,contact:831,2026-01-03,2026-01-11,2026-01-04
-ticket:280,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:118,Mistral Mécanique,contact:154,2026-01-13,2026-01-21,2026-01-18
-ticket:281,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,low,company:055,Pilatus Formation,contact:1195,2026-07-27,2026-08-03,2026-08-08
-ticket:282,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:272,Roselend Hôtels,contact:308,2026-04-13,2026-04-25,2026-04-15
-ticket:283,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,urgent,company:275,Estérel Hôtels,contact:790,2026-01-20,2026-01-30,2026-01-20
-ticket:284,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,high,company:191,Estérel Médias,contact:227,2026-06-03,2026-06-08,2026-06-03
-ticket:285,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:010,Novara Health,contact:878,2026-10-23,2026-11-05,2026-10-24
-ticket:286,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:226,Roselend Santé,contact:430,2026-07-21,2026-07-26,2026-07-28
-ticket:287,Notification non reçue,pipeline:service,stage:t_closed,closed,urgent,company:071,Mistral Santé,contact:107,2026-02-12,2026-02-24,2026-02-23
-ticket:288,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,low,company:084,Mistral Hôtels,contact:978,2026-12-13,2026-12-19,
-ticket:289,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:070,Calanque Textile,contact:930,2026-05-28,2026-05-30,2026-05-29
-ticket:290,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,normal,company:024,Zenith Pharma,contact:377,2026-08-29,2026-09-07,2026-08-31
-ticket:291,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,high,company:058,Belledonne Transports,contact:094,2026-12-06,2026-12-20,
-ticket:292,Demande de formation,pipeline:service,stage:t_pending,open,normal,company:194,Calanque Formation,contact:910,2026-12-09,2026-12-13,
-ticket:293,Pièce jointe illisible,pipeline:service,stage:t_new,open,high,company:128,Jorat Hôtels,contact:164,2026-12-05,2026-12-11,
-ticket:294,Facture introuvable,pipeline:service,stage:t_pending,open,normal,company:051,Chartreuse Logiciels,contact:561,2026-12-16,2026-12-22,
-ticket:295,Import CSV bloqué,pipeline:service,stage:t_new,open,normal,company:146,Roselend Transports,contact:182,2026-12-13,2026-12-27,
-ticket:296,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:140,Dranse Énergies,contact:676,2025-12-14,2025-12-21,2025-12-14
-ticket:297,Notification non reçue,pipeline:service,stage:t_resolved,resolved,normal,company:008,Cobalt Finance,contact:662,2026-04-17,2026-04-25,2026-04-29
-ticket:298,Export PDF vide,pipeline:service,stage:t_resolved,resolved,low,company:274,Arvor Conseil,contact:535,2026-09-03,2026-09-17,2026-09-06
-ticket:299,Export PDF vide,pipeline:service,stage:t_resolved,resolved,low,company:268,Oxalis Hôtels,contact:304,2026-07-20,2026-07-31,2026-08-02
-ticket:300,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:026,Jorat Énergies,contact:1155,2026-04-01,2026-04-15,2026-04-12
-ticket:301,Demande de formation,pipeline:service,stage:t_closed,closed,low,company:137,Lavaux Finance,contact:173,2026-12-03,2026-12-12,2026-12-03
-ticket:302,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,high,company:074,Brévent Services,contact:525,2026-05-10,2026-05-14,2026-05-25
-ticket:303,Export PDF vide,pipeline:service,stage:t_closed,closed,low,company:049,Dranse Médias,contact:727,2025-12-28,2026-01-04,2026-01-10
-ticket:304,Facture introuvable,pipeline:service,stage:t_resolved,resolved,high,company:016,Bellevue Immobilier,contact:040,2026-05-12,2026-05-20,2026-05-27
-ticket:305,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,normal,company:269,Pilatus Distribution,contact:906,2026-12-17,2026-12-21,
-ticket:306,Relance automatique en double,pipeline:service,stage:t_closed,closed,urgent,company:149,Roselend Conseil,contact:820,2026-07-15,2026-07-25,2026-07-17
-ticket:307,Notification non reçue,pipeline:service,stage:t_new,open,low,company:013,Orion Robotics,contact:013,2026-12-20,2026-12-29,
-ticket:308,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,low,company:079,Salève Mécanique,contact:1049,2026-12-15,2026-12-28,
-ticket:309,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:093,Morgane Données,contact:129,2026-08-03,2026-08-10,2026-08-06
-ticket:310,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:273,Vercors Immobilier,contact:309,2026-06-23,2026-07-05,2026-07-03
-ticket:311,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:052,Dranse Transports,contact:828,2026-06-03,2026-06-05,2026-06-16
-ticket:312,Facture introuvable,pipeline:service,stage:t_closed,closed,urgent,company:005,Leman Analytics,contact:873,2026-02-11,2026-02-15,2026-02-17
-ticket:313,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:274,Arvor Conseil,contact:1062,2026-10-29,2026-11-01,2026-11-10
-ticket:314,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:167,Roselend Mécanique,contact:529,2026-04-11,2026-04-19,2026-04-15
-ticket:315,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:300,Dranse Mécanique,contact:355,2026-03-04,2026-03-13,2026-03-05
-ticket:316,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:002,Helvetia Logistics,contact:421,2025-12-28,2026-01-11,2025-12-30
-ticket:317,Demande de formation,pipeline:service,stage:t_new,open,low,company:101,Brévent Conseil,contact:1174,2026-12-10,2026-12-13,
-ticket:318,Export PDF vide,pipeline:service,stage:t_new,open,low,company:001,Alpine Digital,contact:658,2026-12-15,2026-12-26,
-ticket:319,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:192,Vercors Services,contact:859,2026-04-10,2026-04-23,2026-04-16
-ticket:320,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,low,company:023,Aurore Tourisme,contact:023,2026-03-27,2026-04-02,2026-04-09
-ticket:321,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:176,Gruyère Immobilier,contact:212,2026-07-04,2026-07-06,2026-07-19
-ticket:322,Mot de passe oublié,pipeline:service,stage:t_pending,open,normal,company:109,Jorat Finance,contact:145,2026-12-06,2026-12-17,
-ticket:323,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:193,Chartreuse Médias,contact:229,2026-07-07,2026-07-15,2026-07-19
-ticket:324,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:167,Roselend Mécanique,contact:203,2026-04-05,2026-04-14,2026-04-12
-ticket:325,Notification non reçue,pipeline:service,stage:t_resolved,resolved,urgent,company:175,Roselend Données,contact:211,2026-08-19,2026-08-31,2026-09-02
-ticket:326,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,high,company:215,Pilatus Santé,contact:747,2026-01-28,2026-02-06,2026-02-11
-ticket:327,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,high,company:015,Atlas Formation,contact:922,2026-02-23,2026-03-02,2026-03-06
-ticket:328,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:294,Brévent Transports,contact:330,2026-04-09,2026-04-14,2026-04-22
-ticket:329,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,normal,company:148,Mistral Formation,contact:708,2025-12-01,2025-12-05,2025-12-11
-ticket:330,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,low,company:093,Morgane Données,contact:346,2026-05-19,2026-05-30,2026-06-01
-ticket:331,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:156,Jorat Données,contact:1025,2026-09-19,2026-10-02,2026-10-04
-ticket:332,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:289,Vercors Transports,contact:1131,2026-06-23,2026-06-25,2026-07-07
-ticket:333,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:073,Estérel Finance,contact:848,2026-05-22,2026-05-26,2026-06-02
-ticket:334,Facture introuvable,pipeline:service,stage:t_pending,open,urgent,company:090,Salève Médias,contact:384,2026-12-06,2026-12-08,
-ticket:335,Facture introuvable,pipeline:service,stage:t_pending,open,high,company:001,Alpine Digital,contact:902,2026-12-10,2026-12-24,
-ticket:336,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:203,Gruyère Énergies,contact:239,2026-05-29,2026-06-09,2026-06-05
-ticket:337,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,normal,company:071,Mistral Santé,contact:851,2026-12-07,2026-12-10,
-ticket:338,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,low,company:012,Bellerive Media,contact:413,2026-12-22,2026-12-25,
-ticket:339,Licence expirée non détectée,pipeline:service,stage:t_new,open,normal,company:093,Morgane Données,contact:838,2026-12-06,2026-12-12,
-ticket:340,Relance automatique en double,pipeline:service,stage:t_closed,closed,high,company:200,Salève Finance,contact:560,2026-03-12,2026-03-25,2026-03-24
-ticket:341,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,urgent,company:202,Lubéron Finance,contact:858,2025-11-13,2025-11-19,2025-11-25
-ticket:342,Import CSV bloqué,pipeline:service,stage:t_pending,open,normal,company:116,Vercors Logiciels,contact:892,2026-12-10,2026-12-14,
-ticket:343,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:202,Lubéron Finance,contact:238,2026-07-25,2026-07-29,2026-08-06
-ticket:344,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:228,Jorat Formation,contact:645,2026-03-25,2026-03-30,2026-04-06
-ticket:345,Facture introuvable,pipeline:service,stage:t_resolved,resolved,normal,company:047,Cévenol Transports,contact:974,2026-08-30,2026-09-08,2026-09-03
-ticket:346,Licence expirée non détectée,pipeline:service,stage:t_pending,open,low,company:208,Garonne Données,contact:836,2026-12-12,2026-12-14,
-ticket:347,Facture introuvable,pipeline:service,stage:t_resolved,resolved,low,company:181,Mistral Immobilier,contact:217,2026-07-05,2026-07-15,2026-07-07
-ticket:348,Email de relance non envoyé,pipeline:service,stage:t_new,open,low,company:111,Lavaux Données,contact:147,2026-12-23,2027-01-03,
-ticket:349,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:125,Mistral Conseil,contact:567,2026-02-11,2026-02-15,2026-02-15
-ticket:350,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:056,Lavaux Transports,contact:092,2026-07-05,2026-07-08,2026-07-19
-ticket:351,Export PDF vide,pipeline:service,stage:t_closed,closed,urgent,company:066,Arvor Mécanique,contact:914,2025-11-19,2025-12-03,2025-11-24
-ticket:352,Facture introuvable,pipeline:service,stage:t_new,open,high,company:057,Lavaux Conseil,contact:093,2026-12-06,2026-12-17,
-ticket:353,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:124,Chartreuse Conseil,contact:949,2026-09-04,2026-09-06,2026-09-13
-ticket:354,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,high,company:283,Roselend Logiciels,contact:319,2026-02-03,2026-02-07,2026-02-12
-ticket:355,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:038,Morgane Santé,contact:074,2026-10-31,2026-11-03,2026-11-04
-ticket:356,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:048,Morgane Logiciels,contact:349,2026-02-23,2026-03-01,2026-02-28
-ticket:357,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:004,Jura Precision,contact:830,2026-11-05,2026-11-08,2026-11-10
-ticket:358,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,low,company:249,Lavaux Immobilier,contact:1100,2026-03-10,2026-03-13,2026-03-18
-ticket:359,Relance automatique en double,pipeline:service,stage:t_closed,closed,high,company:046,Roselend Textile,contact:772,2026-08-17,2026-08-27,2026-08-26
-ticket:360,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:175,Roselend Données,contact:801,2026-06-07,2026-06-10,2026-06-17
-ticket:361,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,normal,company:236,Lavaux Santé,contact:272,2026-06-12,2026-06-26,2026-06-12
-ticket:362,Demande de formation,pipeline:service,stage:t_new,open,low,company:044,Garonne Santé,contact:1010,2026-12-18,2026-12-31,
-ticket:363,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:026,Jorat Énergies,contact:062,2026-03-08,2026-03-15,2026-03-08
-ticket:364,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:114,Belledonne Hôtels,contact:398,2026-05-06,2026-05-17,2026-05-12
-ticket:365,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,high,company:219,Cévenol Médias,contact:437,2026-10-19,2026-10-29,2026-10-19
-ticket:366,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:281,Gruyère Santé,contact:655,2026-08-20,2026-08-25,2026-09-01
-ticket:367,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:141,Jorat Immobilier,contact:177,2026-09-10,2026-09-24,2026-09-12
-ticket:368,Connecteur ERP en échec,pipeline:service,stage:t_new,open,normal,company:011,Satis Conseil,contact:011,2026-12-10,2026-12-23,
-ticket:369,Erreur de synchronisation mobile,pipeline:service,stage:t_pending,open,normal,company:188,Calanque Santé,contact:224,2026-12-16,2026-12-23,
-ticket:370,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:136,Roselend Services,contact:172,2026-07-02,2026-07-06,2026-07-14
-ticket:371,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:101,Brévent Conseil,contact:1174,2026-09-18,2026-09-29,2026-09-21
-ticket:372,Demande de formation,pipeline:service,stage:t_new,open,normal,company:216,Lubéron Énergies,contact:363,2026-12-23,2027-01-05,
-ticket:373,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:091,Arvor Hôtels,contact:591,2026-02-19,2026-02-28,2026-02-27
-ticket:374,Lenteur sur la recherche,pipeline:service,stage:t_new,open,normal,company:049,Dranse Médias,contact:085,2026-12-10,2026-12-17,
-ticket:375,Facture introuvable,pipeline:service,stage:t_new,open,high,company:089,Calanque Médias,contact:610,2026-12-10,2026-12-24,
-ticket:376,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,normal,company:026,Jorat Énergies,contact:797,2026-12-18,2026-12-29,
-ticket:377,Facture introuvable,pipeline:service,stage:t_resolved,resolved,high,company:001,Alpine Digital,contact:993,2026-03-01,2026-03-13,2026-03-16
-ticket:378,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,high,company:023,Aurore Tourisme,contact:047,2026-08-09,2026-08-23,2026-08-12
-ticket:379,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,normal,company:007,Alpeo Services,contact:031,2025-11-18,2025-11-28,2025-12-03
-ticket:380,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,low,company:202,Lubéron Finance,contact:238,2026-12-12,2026-12-23,
-ticket:381,Droits insuffisants sur un contact,pipeline:service,stage:t_pending,open,urgent,company:077,Vercors Formation,contact:706,2026-12-22,2027-01-04,
-ticket:382,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,high,company:113,Mistral Textile,contact:539,2026-02-17,2026-02-28,2026-02-27
-ticket:383,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,low,company:070,Calanque Textile,contact:930,2026-01-19,2026-01-28,2026-01-30
-ticket:384,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,normal,company:105,Dranse Santé,contact:1130,2025-12-01,2025-12-14,2025-12-13
-ticket:385,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,high,company:089,Calanque Médias,contact:610,2025-12-30,2026-01-04,2026-01-12
-ticket:386,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:014,Cerisier Retail,contact:038,2026-06-02,2026-06-04,2026-06-12
-ticket:387,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:289,Vercors Transports,contact:325,2026-02-06,2026-02-15,2026-02-08
-ticket:388,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:112,Lubéron Mécanique,contact:576,2026-01-06,2026-01-14,2026-01-14
-ticket:389,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,high,company:134,Arvor Immobilier,contact:752,2026-09-30,2026-10-07,2026-10-04
-ticket:390,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,low,company:015,Atlas Formation,contact:039,2026-10-14,2026-10-19,2026-10-27
-ticket:391,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,normal,company:103,Gruyère Hôtels,contact:139,2026-05-14,2026-05-27,2026-05-24
-ticket:392,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,low,company:242,Morgane Mécanique,contact:278,2026-11-24,2026-12-03,2026-12-08
-ticket:393,Relance automatique en double,pipeline:service,stage:t_pending,open,normal,company:255,Lavaux Médias,contact:1028,2026-12-10,2026-12-15,
-ticket:394,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,low,company:086,Cévenol Hôtels,contact:122,2026-12-14,2026-12-27,
-ticket:395,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:046,Roselend Textile,contact:772,2026-06-16,2026-06-29,2026-06-27
-ticket:396,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:015,Atlas Formation,contact:679,2026-11-21,2026-11-30,2026-11-23
-ticket:397,Mot de passe oublié,pipeline:service,stage:t_pending,open,urgent,company:005,Leman Analytics,contact:364,2026-12-09,2026-12-21,
-ticket:398,Licence expirée non détectée,pipeline:service,stage:t_new,open,urgent,company:193,Chartreuse Médias,contact:1196,2026-12-07,2026-12-18,
-ticket:399,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:032,Arvor Formation,contact:496,2026-05-09,2026-05-11,2026-05-19
-ticket:400,Facture introuvable,pipeline:service,stage:t_new,open,high,company:222,Salève Distribution,contact:1193,2026-12-09,2026-12-12,
-ticket:401,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:221,Brévent Logiciels,contact:595,2026-01-18,2026-01-26,2026-02-02
-ticket:402,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,low,company:246,Belledonne Données,contact:1037,2026-05-06,2026-05-13,2026-05-11
-ticket:403,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,low,company:167,Roselend Mécanique,contact:664,2026-07-15,2026-07-26,2026-07-29
-ticket:404,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,low,company:157,Gruyère Textile,contact:193,2026-09-23,2026-10-06,2026-09-29
-ticket:405,Import CSV bloqué,pipeline:service,stage:t_new,open,low,company:103,Gruyère Hôtels,contact:139,2026-12-03,2026-12-07,
-ticket:406,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,high,company:006,Rhone Manufacturing,contact:891,2026-01-02,2026-01-04,2026-01-16
-ticket:407,Relance automatique en double,pipeline:service,stage:t_closed,closed,low,company:102,Morgane Textile,contact:138,2026-08-25,2026-08-28,2026-09-04
-ticket:408,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:280,Chartreuse Formation,contact:402,2026-12-15,2026-12-26,2026-12-21
-ticket:409,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,high,company:270,Jorat Conseil,contact:306,2025-11-29,2025-12-12,2025-12-09
-ticket:410,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,normal,company:224,Brévent Finance,contact:260,2026-01-19,2026-01-27,2026-01-20
-ticket:411,Export PDF vide,pipeline:service,stage:t_closed,closed,urgent,company:251,Arvor Données,contact:1116,2026-05-03,2026-05-11,2026-05-12
-ticket:412,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:097,Lavaux Formation,contact:592,2025-12-14,2025-12-27,2025-12-27
-ticket:413,Pièce jointe illisible,pipeline:service,stage:t_new,open,low,company:003,Montreux Hospitality,contact:634,2026-12-24,2026-12-28,
-ticket:414,Notification non reçue,pipeline:service,stage:t_resolved,resolved,urgent,company:180,Gruyère Distribution,contact:338,2026-07-20,2026-07-25,2026-07-29
-ticket:415,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:079,Salève Mécanique,contact:530,2026-02-25,2026-03-02,2026-03-02
-ticket:416,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,normal,company:014,Cerisier Retail,contact:999,2026-07-12,2026-07-21,2026-07-18
-ticket:417,Mot de passe oublié,pipeline:service,stage:t_closed,closed,low,company:186,Gruyère Finance,contact:222,2026-10-12,2026-10-20,2026-10-15
-ticket:418,Facture introuvable,pipeline:service,stage:t_pending,open,low,company:154,Gruyère Médias,contact:702,2026-12-19,2026-12-22,
-ticket:419,Licence expirée non détectée,pipeline:service,stage:t_pending,open,high,company:024,Zenith Pharma,contact:442,2026-12-15,2026-12-17,
-ticket:420,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:002,Helvetia Logistics,contact:936,2026-10-09,2026-10-15,2026-10-10
-ticket:421,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:188,Calanque Santé,contact:224,2026-12-16,2026-12-19,
-ticket:422,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,normal,company:131,Oxalis Services,contact:779,2026-05-18,2026-05-29,2026-05-18
-ticket:423,Facture introuvable,pipeline:service,stage:t_pending,open,low,company:059,Lubéron Services,contact:705,2026-12-20,2026-12-29,
-ticket:424,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,normal,company:136,Roselend Services,contact:172,2026-09-30,2026-10-04,2026-10-13
-ticket:425,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,high,company:216,Lubéron Énergies,contact:363,2026-04-10,2026-04-22,2026-04-13
-ticket:426,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,low,company:281,Gruyère Santé,contact:1105,2026-02-18,2026-02-23,2026-03-03
-ticket:427,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,high,company:029,Calanque Logiciels,contact:1126,2025-11-26,2025-12-03,2025-12-09
-ticket:428,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:284,Roselend Médias,contact:320,2026-06-20,2026-06-23,2026-06-23
-ticket:429,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:132,Vercors Énergies,contact:809,2026-07-13,2026-07-16,2026-07-25
-ticket:430,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:007,Alpeo Services,contact:055,2026-12-01,2026-12-06,2026-12-09
-ticket:431,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,high,company:211,Salève Formation,contact:657,2026-12-03,2026-12-07,
-ticket:432,Pièce jointe illisible,pipeline:service,stage:t_pending,open,normal,company:163,Garonne Conseil,contact:199,2026-12-11,2026-12-25,
-ticket:433,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:031,Gruyère Données,contact:067,2026-04-10,2026-04-13,2026-04-19
-ticket:434,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,low,company:010,Novara Health,contact:931,2026-08-18,2026-08-21,2026-08-31
-ticket:435,Facture introuvable,pipeline:service,stage:t_closed,closed,low,company:098,Morgane Conseil,contact:134,2026-08-25,2026-08-27,2026-09-09
-ticket:436,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:092,Morgane Énergies,contact:128,2026-04-20,2026-05-04,2026-05-03
-ticket:437,Doublon entreprise,pipeline:service,stage:t_closed,closed,urgent,company:120,Mistral Services,contact:156,2026-02-27,2026-03-10,2026-03-13
-ticket:438,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,low,company:235,Lubéron Données,contact:271,2026-10-16,2026-10-19,2026-10-25
-ticket:439,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:067,Oxalis Formation,contact:103,2026-02-08,2026-02-17,2026-02-12
-ticket:440,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:095,Dranse Textile,contact:960,2026-04-06,2026-04-10,2026-04-08
-ticket:441,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,normal,company:212,Chartreuse Distribution,contact:248,2026-08-18,2026-08-20,2026-08-18
-ticket:442,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:030,Dranse Formation,contact:066,2026-01-10,2026-01-14,2026-01-17
-ticket:443,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,high,company:299,Oxalis Distribution,contact:1022,2026-09-02,2026-09-14,2026-09-05
-ticket:444,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:029,Calanque Logiciels,contact:065,2026-08-25,2026-09-02,2026-08-30
-ticket:445,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:263,Brévent Médias,contact:453,2026-04-20,2026-05-01,2026-04-28
-ticket:446,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,low,company:031,Gruyère Données,contact:698,2026-03-09,2026-03-15,2026-03-18
-ticket:447,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:266,Brévent Textile,contact:302,2026-11-06,2026-11-17,2026-11-08
-ticket:448,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,normal,company:020,Lumiere Studio,contact:044,2026-09-05,2026-09-17,2026-09-09
-ticket:449,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,normal,company:024,Zenith Pharma,contact:970,2025-12-26,2026-01-08,2025-12-31
-ticket:450,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,high,company:195,Pilatus Données,contact:468,2026-07-31,2026-08-09,2026-08-11
-ticket:451,Pièce jointe illisible,pipeline:service,stage:t_pending,open,high,company:128,Jorat Hôtels,contact:164,2026-12-13,2026-12-15,
-ticket:452,Facture introuvable,pipeline:service,stage:t_resolved,resolved,normal,company:111,Lavaux Données,contact:488,2026-05-29,2026-06-07,2026-05-30
-ticket:453,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:031,Gruyère Données,contact:537,2026-05-18,2026-06-01,2026-05-19
-ticket:454,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,low,company:075,Lubéron Santé,contact:111,2026-07-15,2026-07-19,2026-07-24
-ticket:455,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:233,Garonne Hôtels,contact:852,2026-08-25,2026-08-28,2026-09-01
-ticket:456,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,high,company:140,Dranse Énergies,contact:676,2025-11-13,2025-11-27,2025-11-27
-ticket:457,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:003,Montreux Hospitality,contact:501,2026-05-28,2026-06-05,2026-06-08
-ticket:458,Facture introuvable,pipeline:service,stage:t_resolved,resolved,low,company:080,Jorat Textile,contact:767,2026-10-21,2026-10-28,2026-10-24
-ticket:459,Filtre pipeline inactif,pipeline:service,stage:t_pending,open,urgent,company:019,Silvania Agro,contact:019,2026-12-21,2027-01-04,
-ticket:460,Demande de formation,pipeline:service,stage:t_resolved,resolved,low,company:233,Garonne Hôtels,contact:1188,2026-08-13,2026-08-15,2026-08-15
-ticket:461,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:047,Cévenol Transports,contact:880,2026-06-20,2026-06-30,2026-06-25
-ticket:462,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:028,Vercors Mécanique,contact:980,2026-02-12,2026-02-22,2026-02-26
-ticket:463,Mot de passe oublié,pipeline:service,stage:t_closed,closed,low,company:100,Lubéron Transports,contact:1141,2026-08-30,2026-09-08,2026-09-01
-ticket:464,Email de relance non envoyé,pipeline:service,stage:t_pending,open,high,company:038,Morgane Santé,contact:616,2026-12-21,2026-12-25,
-ticket:465,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:286,Belledonne Services,contact:322,2026-04-28,2026-05-07,2026-05-06
-ticket:466,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:164,Jorat Transports,contact:1177,2025-12-24,2026-01-07,2026-01-08
-ticket:467,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,urgent,company:005,Leman Analytics,contact:1164,2026-09-29,2026-10-08,2026-10-07
-ticket:468,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:013,Orion Robotics,contact:451,2026-02-07,2026-02-14,2026-02-15
-ticket:469,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,low,company:131,Oxalis Services,contact:401,2026-09-29,2026-10-11,2026-10-04
-ticket:470,Pièce jointe illisible,pipeline:service,stage:t_pending,open,low,company:202,Lubéron Finance,contact:238,2026-12-12,2026-12-25,
-ticket:471,Doublon entreprise,pipeline:service,stage:t_pending,open,high,company:119,Oxalis Conseil,contact:155,2026-12-06,2026-12-15,
-ticket:472,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:154,Gruyère Médias,contact:526,2026-10-07,2026-10-21,2026-10-23
-ticket:473,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:039,Belledonne Mécanique,contact:857,2026-07-08,2026-07-12,2026-07-18
-ticket:474,Demande de formation,pipeline:service,stage:t_closed,closed,low,company:040,Brévent Mécanique,contact:076,2026-11-06,2026-11-08,2026-11-13
-ticket:475,Notification non reçue,pipeline:service,stage:t_pending,open,urgent,company:055,Pilatus Formation,contact:1195,2026-12-07,2026-12-16,
-ticket:476,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,normal,company:283,Roselend Logiciels,contact:492,2026-05-23,2026-05-25,2026-06-01
-ticket:477,Notification non reçue,pipeline:service,stage:t_new,open,normal,company:105,Dranse Santé,contact:399,2026-12-14,2026-12-17,
-ticket:478,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:046,Roselend Textile,contact:082,2026-06-27,2026-07-01,2026-07-05
-ticket:479,Import CSV bloqué,pipeline:service,stage:t_closed,closed,normal,company:300,Dranse Mécanique,contact:865,2026-06-10,2026-06-12,2026-06-25
-ticket:480,Filtre pipeline inactif,pipeline:service,stage:t_new,open,urgent,company:031,Gruyère Données,contact:537,2026-12-06,2026-12-14,
-ticket:481,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:185,Brévent Énergies,contact:431,2025-11-13,2025-11-23,2025-11-24
-ticket:482,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:119,Oxalis Conseil,contact:155,2026-11-03,2026-11-07,2026-11-11
-ticket:483,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:028,Vercors Mécanique,contact:695,2026-10-18,2026-10-25,2026-11-03
-ticket:484,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:246,Belledonne Données,contact:1103,2026-11-05,2026-11-13,2026-11-21
-ticket:485,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:166,Dranse Services,contact:795,2026-07-16,2026-07-21,2026-07-24
-ticket:486,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:057,Lavaux Conseil,contact:1122,2026-10-01,2026-10-15,2026-10-09
-ticket:487,Email de relance non envoyé,pipeline:service,stage:t_pending,open,high,company:113,Mistral Textile,contact:973,2026-12-12,2026-12-23,
-ticket:488,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:188,Calanque Santé,contact:224,2026-02-21,2026-03-02,2026-03-09
-ticket:489,Facture introuvable,pipeline:service,stage:t_new,open,normal,company:126,Vercors Données,contact:580,2026-12-11,2026-12-23,
-ticket:490,Notification non reçue,pipeline:service,stage:t_new,open,normal,company:004,Jura Precision,contact:531,2026-12-10,2026-12-22,
-ticket:491,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:200,Salève Finance,contact:560,2026-12-14,2026-12-22,
-ticket:492,Import CSV bloqué,pipeline:service,stage:t_pending,open,low,company:146,Roselend Transports,contact:861,2026-12-12,2026-12-21,
-ticket:493,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,low,company:004,Jura Precision,contact:597,2026-03-20,2026-03-25,2026-04-01
-ticket:494,Licence expirée non détectée,pipeline:service,stage:t_pending,open,normal,company:247,Estérel Conseil,contact:283,2026-12-23,2027-01-01,
-ticket:495,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:093,Morgane Données,contact:838,2026-08-16,2026-08-21,2026-08-30
-ticket:496,Demande de formation,pipeline:service,stage:t_closed,closed,low,company:209,Mistral Transports,contact:245,2026-04-27,2026-05-03,2026-05-03
-ticket:497,Demande de formation,pipeline:service,stage:t_resolved,resolved,urgent,company:013,Orion Robotics,contact:574,2026-05-12,2026-05-24,2026-05-27
-ticket:498,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,urgent,company:051,Chartreuse Logiciels,contact:087,2026-01-30,2026-02-13,2026-02-01
-ticket:499,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:109,Jorat Finance,contact:145,2026-09-29,2026-10-08,2026-10-03
-ticket:500,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,normal,company:210,Belledonne Immobilier,contact:246,2026-12-21,2026-12-24,
+id,subject,pipelineId,stageId,status,priority,companyId,companyName,contactId,teamId,createdAt,dueAt,closedAt
+ticket:001,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,low,company:001,Alpine Digital,contact:021,team:sales-fr,2026-12-02,2026-12-19,
+ticket:002,Import CSV bloque,pipeline:service,stage:t_pending,open,normal,company:002,Helvetia Logistics,contact:045,team:sales-fr,2026-12-03,2026-12-20,
+ticket:003,Acces refuse au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:003,Montreux Hospitality,contact:021,team:sales-ch,2026-12-04,2026-12-21,
+ticket:004,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,urgent,company:004,Jura Precision,contact:045,team:sales-ch,2026-12-05,2026-12-22,
+ticket:005,Doublon entreprise,pipeline:service,stage:t_new,open,low,company:005,Leman Analytics,contact:021,team:sales-fr,2026-12-06,2026-12-23,
+ticket:006,Champ personnalise absent,pipeline:service,stage:t_pending,open,normal,company:006,Rhone Manufacturing,contact:045,team:sales-fr,2026-12-07,2026-12-24,
+ticket:007,Email de relance non envoye,pipeline:service,stage:t_resolved,resolved,high,company:007,Alpeo Services,contact:021,team:sales-ch,2026-12-08,2026-12-25,
+ticket:008,Export PDF vide,pipeline:service,stage:t_closed,closed,urgent,company:008,Cobalt Finance,contact:045,team:sales-ch,2026-12-09,2026-12-26,
+ticket:009,Connecteur ERP en echec,pipeline:service,stage:t_new,open,low,company:009,Verde Energie,contact:021,team:sales-fr,2026-12-10,2026-12-27,
+ticket:010,Licence expiree non detectee,pipeline:service,stage:t_pending,open,normal,company:010,Novara Health,contact:045,team:sales-fr,2026-12-11,2026-12-19,
+ticket:011,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,high,company:011,Satis Conseil,contact:021,team:sales-ch,2026-12-12,2026-12-20,
+ticket:012,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,urgent,company:012,Bellerive Media,contact:045,team:sales-ch,2026-12-13,2026-12-21,
+ticket:013,Licence expirée non détectée,pipeline:service,stage:t_resolved,resolved,urgent,company:016,Bellevue Immobilier,contact:971,team:sales-ch,2026-03-21,2026-03-25,2026-04-06
+ticket:014,Doublon entreprise,pipeline:service,stage:t_new,open,normal,company:107,Pilatus Mécanique,contact:690,team:sales-ch,2026-12-14,2026-12-28,
+ticket:015,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,normal,company:142,Pilatus Médias,contact:178,team:sales-fr,2026-01-03,2026-01-09,2026-01-03
+ticket:016,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:011,Satis Conseil,contact:508,team:sales-ch,2026-12-16,2026-12-19,2026-12-16
+ticket:017,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,normal,company:284,Roselend Médias,contact:845,team:sales-ch,2025-12-26,2026-01-07,2025-12-26
+ticket:018,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:052,Dranse Transports,contact:828,team:sales-ch,2026-07-18,2026-07-31,2026-07-21
+ticket:019,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:265,Salève Transports,contact:301,team:sales-ch,2025-11-07,2025-11-20,2025-11-11
+ticket:020,Licence expirée non détectée,pipeline:service,stage:t_new,open,low,company:128,Jorat Hôtels,contact:164,team:sales-fr,2026-12-03,2026-12-15,
+ticket:021,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:181,Mistral Immobilier,contact:217,team:sales-fr,2025-12-31,2026-01-13,2026-01-11
+ticket:022,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:054,Oxalis Immobilier,contact:1059,team:sales-fr,2026-02-12,2026-02-14,2026-02-13
+ticket:023,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:216,Lubéron Énergies,contact:363,team:sales-fr,2026-01-01,2026-01-07,2026-01-07
+ticket:024,Filtre pipeline inactif,pipeline:service,stage:t_new,open,normal,company:140,Dranse Énergies,contact:676,team:sales-fr,2026-12-08,2026-12-13,
+ticket:025,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:013,Orion Robotics,contact:745,team:sales-fr,2026-06-08,2026-06-10,2026-06-15
+ticket:026,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:037,Calanque Mécanique,contact:427,team:sales-fr,2026-06-28,2026-07-08,2026-07-09
+ticket:027,Demande de formation,pipeline:service,stage:t_pending,open,high,company:171,Estérel Transports,contact:207,team:sales-fr,2026-12-03,2026-12-16,
+ticket:028,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,low,company:046,Roselend Textile,contact:082,team:sales-fr,2026-10-07,2026-10-13,2026-10-21
+ticket:029,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,low,company:258,Pilatus Logiciels,contact:991,team:sales-fr,2026-12-15,2026-12-26,
+ticket:030,Notification non reçue,pipeline:service,stage:t_pending,open,low,company:109,Jorat Finance,contact:145,team:sales-ch,2026-12-24,2026-12-26,
+ticket:031,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:283,Roselend Logiciels,contact:638,team:sales-ch,2026-07-08,2026-07-13,2026-07-18
+ticket:032,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:022,Valmont Industries,contact:850,team:sales-fr,2026-10-11,2026-10-17,2026-10-24
+ticket:033,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:288,Belledonne Textile,contact:324,team:sales-fr,2026-05-23,2026-05-31,2026-06-04
+ticket:034,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:178,Calanque Hôtels,contact:214,team:sales-fr,2026-05-09,2026-05-20,2026-05-11
+ticket:035,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:008,Cobalt Finance,contact:639,team:sales-ch,2026-10-29,2026-11-11,2026-11-04
+ticket:036,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:142,Pilatus Médias,contact:178,team:sales-fr,2026-08-20,2026-08-30,2026-09-05
+ticket:037,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,urgent,company:225,Arvor Énergies,contact:1135,team:sales-ch,2026-10-03,2026-10-15,2026-10-15
+ticket:038,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:162,Arvor Finance,contact:660,team:sales-fr,2026-01-29,2026-01-31,2026-01-29
+ticket:039,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:049,Dranse Médias,contact:782,team:sales-fr,2025-12-16,2025-12-27,2025-12-24
+ticket:040,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:044,Garonne Santé,contact:080,team:sales-fr,2026-08-15,2026-08-29,2026-08-21
+ticket:041,Relance automatique en double,pipeline:service,stage:t_new,open,normal,company:194,Calanque Formation,contact:910,team:sales-ch,2026-12-21,2027-01-04,
+ticket:042,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:293,Dranse Finance,contact:329,team:sales-ch,2026-12-24,2026-12-28,
+ticket:043,Import CSV bloqué,pipeline:service,stage:t_closed,closed,high,company:041,Vercors Santé,contact:841,team:sales-fr,2026-08-05,2026-08-15,2026-08-06
+ticket:044,Doublon entreprise,pipeline:service,stage:t_new,open,normal,company:279,Cévenol Énergies,contact:378,team:sales-fr,2026-12-12,2026-12-26,
+ticket:045,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:140,Dranse Énergies,contact:676,team:sales-fr,2026-01-14,2026-01-18,2026-01-19
+ticket:046,Demande de formation,pipeline:service,stage:t_pending,open,low,company:245,Oxalis Transports,contact:429,team:sales-fr,2026-12-08,2026-12-17,
+ticket:047,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:076,Dranse Logiciels,contact:696,team:sales-fr,2026-12-17,2026-12-31,
+ticket:048,Relance automatique en double,pipeline:service,stage:t_new,open,high,company:075,Lubéron Santé,contact:611,team:sales-fr,2026-12-04,2026-12-06,
+ticket:049,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:246,Belledonne Données,contact:1037,team:sales-fr,2026-08-20,2026-08-22,2026-09-02
+ticket:050,Mot de passe oublié,pipeline:service,stage:t_pending,open,high,company:200,Salève Finance,contact:560,team:sales-ch,2026-12-08,2026-12-15,
+ticket:051,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,high,company:001,Alpine Digital,contact:902,team:sales-fr,2026-08-30,2026-09-01,2026-08-31
+ticket:052,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:004,Jura Precision,contact:1180,team:sales-ch,2026-03-27,2026-03-31,2026-04-08
+ticket:053,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:075,Lubéron Santé,contact:649,team:sales-fr,2026-07-22,2026-08-02,2026-08-07
+ticket:054,Notification non reçue,pipeline:service,stage:t_new,open,normal,company:169,Pilatus Transports,contact:426,team:sales-fr,2026-12-09,2026-12-19,
+ticket:055,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:021,Mercure Assurances,contact:433,team:sales-fr,2026-01-19,2026-01-28,2026-02-02
+ticket:056,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,high,company:187,Garonne Finance,contact:1026,team:sales-fr,2026-10-21,2026-10-25,2026-10-29
+ticket:057,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:093,Morgane Données,contact:838,team:sales-fr,2026-11-27,2026-11-30,2026-12-11
+ticket:058,Notification non reçue,pipeline:service,stage:t_new,open,high,company:182,Arvor Textile,contact:218,team:sales-fr,2026-12-11,2026-12-24,
+ticket:059,Calendrier décalé d’une heure,pipeline:service,stage:t_pending,open,high,company:279,Cévenol Énergies,contact:315,team:sales-fr,2026-12-09,2026-12-15,
+ticket:060,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:239,Lubéron Immobilier,contact:275,team:sales-ch,2026-04-02,2026-04-12,2026-04-05
+ticket:061,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:134,Arvor Immobilier,contact:361,team:sales-ch,2026-12-13,2026-12-21,2026-12-24
+ticket:062,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:267,Estérel Services,contact:1003,team:sales-ch,2026-04-28,2026-05-06,2026-05-07
+ticket:063,Montant erroné sur un devis,pipeline:service,stage:t_new,open,low,company:252,Lavaux Textile,contact:400,team:sales-fr,2026-12-23,2026-12-29,
+ticket:064,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:299,Oxalis Distribution,contact:464,team:sales-fr,2026-04-23,2026-04-30,2026-05-08
+ticket:065,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:037,Calanque Mécanique,contact:1079,team:sales-fr,2026-09-07,2026-09-15,2026-09-23
+ticket:066,Relance automatique en double,pipeline:service,stage:t_new,open,high,company:108,Lavaux Services,contact:935,team:sales-fr,2026-12-03,2026-12-11,
+ticket:067,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:175,Roselend Données,contact:1056,team:sales-ch,2026-05-14,2026-05-27,2026-05-20
+ticket:068,Facture introuvable,pipeline:service,stage:t_pending,open,normal,company:006,Rhone Manufacturing,contact:054,team:sales-fr,2026-12-19,2026-12-27,
+ticket:069,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,normal,company:294,Brévent Transports,contact:330,team:sales-fr,2026-12-05,2026-12-17,
+ticket:070,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,low,company:011,Satis Conseil,contact:059,team:sales-ch,2026-09-21,2026-10-03,2026-09-26
+ticket:071,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:006,Rhone Manufacturing,contact:054,team:sales-fr,2025-12-03,2025-12-10,2025-12-03
+ticket:072,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,high,company:006,Rhone Manufacturing,contact:030,team:sales-fr,2025-12-31,2026-01-14,2026-01-09
+ticket:073,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:103,Gruyère Hôtels,contact:139,team:sales-ch,2026-10-29,2026-11-01,2026-11-05
+ticket:074,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:136,Roselend Services,contact:172,team:sales-fr,2025-12-01,2025-12-07,2025-12-11
+ticket:075,Relance automatique en double,pipeline:service,stage:t_pending,open,high,company:178,Calanque Hôtels,contact:1154,team:sales-fr,2026-12-24,2026-12-26,
+ticket:076,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,high,company:239,Lubéron Immobilier,contact:642,team:sales-ch,2026-09-02,2026-09-13,2026-09-13
+ticket:077,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:204,Oxalis Médias,contact:1149,team:sales-fr,2026-03-27,2026-04-05,2026-03-31
+ticket:078,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:054,Oxalis Immobilier,contact:090,team:sales-fr,2026-04-19,2026-05-01,2026-05-03
+ticket:079,Filtre pipeline inactif,pipeline:service,stage:t_new,open,high,company:025,Garonne Transports,contact:456,team:sales-ch,2026-12-09,2026-12-20,
+ticket:080,Pièce jointe illisible,pipeline:service,stage:t_new,open,normal,company:244,Cévenol Logiciels,contact:339,team:sales-fr,2026-12-18,2026-12-22,
+ticket:081,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:285,Dranse Hôtels,contact:879,team:sales-fr,2026-05-14,2026-05-26,2026-05-28
+ticket:082,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,urgent,company:045,Calanque Énergies,contact:627,team:sales-fr,2026-08-30,2026-09-08,2026-09-03
+ticket:083,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:089,Calanque Médias,contact:125,team:sales-ch,2026-02-09,2026-02-15,2026-02-14
+ticket:084,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:171,Estérel Transports,contact:986,team:sales-fr,2026-04-09,2026-04-22,2026-04-22
+ticket:085,Accès refusé au tableau de bord,pipeline:service,stage:t_new,open,high,company:180,Gruyère Distribution,contact:1191,team:sales-ch,2026-12-11,2026-12-24,
+ticket:086,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,high,company:156,Jorat Données,contact:1025,team:sales-ch,2026-11-07,2026-11-15,2026-11-21
+ticket:087,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:052,Dranse Transports,contact:449,team:sales-ch,2026-04-30,2026-05-02,2026-05-05
+ticket:088,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:204,Oxalis Médias,contact:1149,team:sales-fr,2026-11-16,2026-11-24,2026-11-26
+ticket:089,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,urgent,company:012,Bellerive Media,contact:458,team:sales-ch,2026-07-10,2026-07-12,2026-07-20
+ticket:090,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:069,Estérel Énergies,contact:1104,team:sales-ch,2026-03-20,2026-04-03,2026-03-31
+ticket:091,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:257,Estérel Immobilier,contact:293,team:sales-fr,2026-01-30,2026-02-01,2026-02-14
+ticket:092,Notification non reçue,pipeline:service,stage:t_pending,open,low,company:084,Mistral Hôtels,contact:965,team:sales-fr,2026-12-14,2026-12-24,
+ticket:093,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:003,Montreux Hospitality,contact:003,team:sales-ch,2026-07-31,2026-08-14,2026-08-11
+ticket:094,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,normal,company:151,Lubéron Médias,contact:418,team:sales-fr,2026-08-15,2026-08-28,2026-08-26
+ticket:095,Pièce jointe illisible,pipeline:service,stage:t_pending,open,low,company:110,Estérel Formation,contact:146,team:sales-ch,2026-12-04,2026-12-06,
+ticket:096,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:233,Garonne Hôtels,contact:269,team:sales-ch,2026-07-29,2026-08-05,2026-08-14
+ticket:097,Email de relance non envoyé,pipeline:service,stage:t_new,open,normal,company:021,Mercure Assurances,contact:433,team:sales-fr,2026-12-23,2027-01-03,
+ticket:098,Pièce jointe illisible,pipeline:service,stage:t_pending,open,high,company:254,Belledonne Finance,contact:405,team:sales-fr,2026-12-06,2026-12-09,
+ticket:099,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,normal,company:048,Morgane Logiciels,contact:349,team:sales-fr,2026-12-17,2026-12-19,
+ticket:100,Email de relance non envoyé,pipeline:service,stage:t_pending,open,low,company:176,Gruyère Immobilier,contact:212,team:sales-fr,2026-12-20,2026-12-31,
+ticket:101,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,urgent,company:201,Gruyère Services,contact:703,team:sales-fr,2026-11-06,2026-11-09,2026-11-19
+ticket:102,Accès refusé au tableau de bord,pipeline:service,stage:t_new,open,normal,company:005,Leman Analytics,contact:029,team:sales-fr,2026-12-22,2027-01-05,
+ticket:103,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:009,Verde Energie,contact:1084,team:sales-fr,2025-12-04,2025-12-12,2025-12-07
+ticket:104,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:180,Gruyère Distribution,contact:338,team:sales-ch,2026-01-09,2026-01-16,2026-01-25
+ticket:105,Email de relance non envoyé,pipeline:service,stage:t_new,open,high,company:151,Lubéron Médias,contact:777,team:sales-fr,2026-12-09,2026-12-11,
+ticket:106,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,low,company:173,Roselend Distribution,contact:505,team:sales-fr,2026-01-04,2026-01-06,2026-01-19
+ticket:107,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,high,company:003,Montreux Hospitality,contact:918,team:sales-ch,2026-12-24,2027-01-02,
+ticket:108,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:197,Brévent Données,contact:233,team:sales-fr,2025-11-06,2025-11-15,2025-11-17
+ticket:109,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:041,Vercors Santé,contact:337,team:sales-fr,2025-11-25,2025-12-07,2025-11-26
+ticket:110,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:174,Lubéron Hôtels,contact:825,team:sales-fr,2025-11-21,2025-11-27,2025-11-23
+ticket:111,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:216,Lubéron Énergies,contact:252,team:sales-fr,2026-12-24,2027-01-03,
+ticket:112,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:125,Mistral Conseil,contact:567,team:sales-ch,2026-08-17,2026-08-24,2026-08-28
+ticket:113,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:283,Roselend Logiciels,contact:319,team:sales-ch,2026-12-08,2026-12-21,2026-12-13
+ticket:114,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,normal,company:165,Morgane Hôtels,contact:201,team:sales-fr,2026-12-08,2026-12-20,
+ticket:115,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:258,Pilatus Logiciels,contact:991,team:sales-fr,2026-06-28,2026-07-05,2026-07-01
+ticket:116,Mot de passe oublié,pipeline:service,stage:t_pending,open,high,company:145,Cévenol Finance,contact:181,team:sales-ch,2026-12-20,2026-12-25,
+ticket:117,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:093,Morgane Données,contact:346,team:sales-fr,2026-07-11,2026-07-22,2026-07-27
+ticket:118,Facture introuvable,pipeline:service,stage:t_pending,open,low,company:276,Arvor Transports,contact:312,team:sales-ch,2026-12-04,2026-12-17,
+ticket:119,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,high,company:130,Mistral Énergies,contact:447,team:sales-fr,2026-11-26,2026-11-28,2026-11-28
+ticket:120,Demande de formation,pipeline:service,stage:t_closed,closed,high,company:063,Estérel Santé,contact:099,team:sales-ch,2025-12-07,2025-12-14,2025-12-23
+ticket:121,Export PDF vide,pipeline:service,stage:t_closed,closed,low,company:085,Mistral Logiciels,contact:622,team:sales-ch,2026-11-03,2026-11-15,2026-11-13
+ticket:122,Relance automatique en double,pipeline:service,stage:t_closed,closed,urgent,company:023,Aurore Tourisme,contact:415,team:sales-ch,2026-03-20,2026-03-22,2026-03-28
+ticket:123,Import CSV bloqué,pipeline:service,stage:t_pending,open,low,company:018,Aquila Transport,contact:614,team:sales-fr,2026-12-13,2026-12-18,
+ticket:124,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,normal,company:092,Morgane Énergies,contact:128,team:sales-fr,2026-12-12,2026-12-25,
+ticket:125,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:087,Brévent Distribution,contact:881,team:sales-fr,2026-10-21,2026-10-28,2026-10-22
+ticket:126,Facture introuvable,pipeline:service,stage:t_pending,open,high,company:073,Estérel Finance,contact:848,team:sales-fr,2026-12-21,2027-01-02,
+ticket:127,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:292,Calanque Données,contact:805,team:sales-ch,2026-11-10,2026-11-16,2026-11-23
+ticket:128,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,urgent,company:255,Lavaux Médias,contact:1028,team:sales-fr,2026-07-02,2026-07-14,2026-07-13
+ticket:129,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,low,company:209,Mistral Transports,contact:868,team:sales-ch,2026-11-06,2026-11-19,2026-11-12
+ticket:130,Doublon entreprise,pipeline:service,stage:t_pending,open,high,company:236,Lavaux Santé,contact:272,team:sales-ch,2026-12-03,2026-12-05,
+ticket:131,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:149,Roselend Conseil,contact:820,team:sales-fr,2025-12-28,2026-01-04,2026-01-07
+ticket:132,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:105,Dranse Santé,contact:981,team:sales-fr,2026-05-23,2026-05-28,2026-06-03
+ticket:133,Erreur de synchronisation mobile,pipeline:service,stage:t_pending,open,normal,company:001,Alpine Digital,contact:049,team:sales-fr,2026-12-12,2026-12-18,
+ticket:134,Pièce jointe illisible,pipeline:service,stage:t_pending,open,normal,company:160,Salève Santé,contact:834,team:sales-ch,2026-12-06,2026-12-12,
+ticket:135,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:009,Verde Energie,contact:663,team:sales-fr,2025-11-08,2025-11-17,2025-11-19
+ticket:136,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:053,Roselend Finance,contact:847,team:sales-fr,2026-04-06,2026-04-11,2026-04-16
+ticket:137,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:115,Jorat Santé,contact:707,team:sales-fr,2026-06-30,2026-07-05,2026-07-13
+ticket:138,Email de relance non envoyé,pipeline:service,stage:t_new,open,high,company:211,Salève Formation,contact:657,team:sales-fr,2026-12-09,2026-12-13,
+ticket:139,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,urgent,company:029,Calanque Logiciels,contact:517,team:sales-fr,2026-04-04,2026-04-15,2026-04-07
+ticket:140,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:021,Mercure Assurances,contact:814,team:sales-fr,2026-06-12,2026-06-18,2026-06-12
+ticket:141,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:049,Dranse Médias,contact:085,team:sales-fr,2026-12-17,2026-12-26,
+ticket:142,Notification non reçue,pipeline:service,stage:t_closed,closed,high,company:277,Belledonne Santé,contact:313,team:sales-ch,2026-09-16,2026-09-22,2026-10-01
+ticket:143,Import CSV bloqué,pipeline:service,stage:t_pending,open,normal,company:160,Salève Santé,contact:1017,team:sales-ch,2026-12-19,2026-12-22,
+ticket:144,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:239,Lubéron Immobilier,contact:368,team:sales-ch,2025-12-14,2025-12-21,2025-12-25
+ticket:145,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:286,Belledonne Services,contact:322,team:sales-ch,2026-05-17,2026-05-21,2026-05-24
+ticket:146,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:119,Oxalis Conseil,contact:940,team:sales-fr,2026-05-18,2026-05-25,2026-05-27
+ticket:147,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,high,company:028,Vercors Mécanique,contact:454,team:sales-ch,2026-06-22,2026-06-29,2026-07-05
+ticket:148,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,normal,company:063,Estérel Santé,contact:1119,team:sales-ch,2026-12-09,2026-12-19,2026-12-17
+ticket:149,Licence expirée non détectée,pipeline:service,stage:t_pending,open,normal,company:246,Belledonne Données,contact:1037,team:sales-fr,2026-12-10,2026-12-13,
+ticket:150,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:001,Alpine Digital,contact:725,team:sales-fr,2026-09-13,2026-09-21,2026-09-21
+ticket:151,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:266,Brévent Textile,contact:302,team:sales-ch,2026-12-22,2026-12-31,
+ticket:152,Import CSV bloqué,pipeline:service,stage:t_closed,closed,normal,company:158,Chartreuse Hôtels,contact:925,team:sales-fr,2026-10-30,2026-11-04,2026-11-06
+ticket:153,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,normal,company:105,Dranse Santé,contact:399,team:sales-fr,2026-12-06,2026-12-20,
+ticket:154,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,low,company:201,Gruyère Services,contact:703,team:sales-fr,2026-09-21,2026-09-28,2026-09-22
+ticket:155,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,normal,company:161,Lubéron Logiciels,contact:1127,team:sales-ch,2026-08-15,2026-08-22,2026-08-26
+ticket:156,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,high,company:264,Garonne Textile,contact:300,team:sales-ch,2025-11-05,2025-11-17,2025-11-05
+ticket:157,Notification non reçue,pipeline:service,stage:t_pending,open,normal,company:100,Lubéron Transports,contact:509,team:sales-fr,2026-12-10,2026-12-13,
+ticket:158,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,high,company:002,Helvetia Logistics,contact:1001,team:sales-fr,2026-02-25,2026-03-08,2026-03-13
+ticket:159,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:289,Vercors Transports,contact:325,team:sales-fr,2026-04-05,2026-04-13,2026-04-17
+ticket:160,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,high,company:097,Lavaux Formation,contact:688,team:sales-fr,2026-12-06,2026-12-20,
+ticket:161,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:062,Garonne Formation,contact:1030,team:sales-ch,2025-12-11,2025-12-24,2025-12-18
+ticket:162,Import CSV bloqué,pipeline:service,stage:t_new,open,normal,company:002,Helvetia Logistics,contact:050,team:sales-fr,2026-12-22,2026-12-29,
+ticket:163,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:261,Roselend Énergies,contact:393,team:sales-fr,2026-06-06,2026-06-16,2026-06-21
+ticket:164,Doublon entreprise,pipeline:service,stage:t_closed,closed,high,company:070,Calanque Textile,contact:930,team:sales-fr,2026-04-29,2026-05-11,2026-05-06
+ticket:165,Licence expirée non détectée,pipeline:service,stage:t_resolved,resolved,urgent,company:002,Helvetia Logistics,contact:1035,team:sales-fr,2026-07-08,2026-07-18,2026-07-17
+ticket:166,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,high,company:220,Garonne Médias,contact:550,team:sales-fr,2026-03-02,2026-03-05,2026-03-08
+ticket:167,Pièce jointe illisible,pipeline:service,stage:t_new,open,low,company:276,Arvor Transports,contact:312,team:sales-ch,2026-12-18,2026-12-22,
+ticket:168,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:068,Brévent Immobilier,contact:104,team:sales-ch,2026-08-19,2026-08-29,2026-08-19
+ticket:169,Relance automatique en double,pipeline:service,stage:t_closed,closed,low,company:060,Vercors Médias,contact:644,team:sales-fr,2026-11-07,2026-11-15,2026-11-16
+ticket:170,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,high,company:179,Lubéron Distribution,contact:215,team:sales-ch,2025-12-13,2025-12-15,2025-12-24
+ticket:171,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,high,company:023,Aurore Tourisme,contact:415,team:sales-ch,2026-07-05,2026-07-08,2026-07-10
+ticket:172,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,low,company:151,Lubéron Médias,contact:777,team:sales-fr,2026-04-05,2026-04-17,2026-04-19
+ticket:173,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,normal,company:265,Salève Transports,contact:301,team:sales-ch,2026-12-05,2026-12-09,
+ticket:174,Filtre pipeline inactif,pipeline:service,stage:t_pending,open,normal,company:271,Chartreuse Finance,contact:307,team:sales-fr,2026-12-14,2026-12-22,
+ticket:175,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:018,Aquila Transport,contact:1114,team:sales-fr,2026-04-22,2026-04-26,2026-04-26
+ticket:176,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:095,Dranse Textile,contact:960,team:sales-fr,2026-03-19,2026-04-01,2026-03-21
+ticket:177,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,low,company:222,Salève Distribution,contact:258,team:sales-ch,2026-09-22,2026-10-02,2026-09-25
+ticket:178,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:199,Pilatus Immobilier,contact:668,team:sales-ch,2025-11-18,2025-11-22,2025-11-18
+ticket:179,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,urgent,company:122,Jorat Médias,contact:158,team:sales-ch,2025-12-28,2025-12-31,2026-01-12
+ticket:180,Lenteur sur la recherche,pipeline:service,stage:t_new,open,normal,company:269,Pilatus Distribution,contact:906,team:sales-fr,2026-12-16,2026-12-18,
+ticket:181,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,high,company:005,Leman Analytics,contact:716,team:sales-fr,2026-10-29,2026-10-31,2026-11-07
+ticket:182,Email de relance non envoyé,pipeline:service,stage:t_pending,open,low,company:182,Arvor Textile,contact:218,team:sales-fr,2026-12-03,2026-12-06,
+ticket:183,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,low,company:101,Brévent Conseil,contact:889,team:sales-fr,2026-03-06,2026-03-11,2026-03-06
+ticket:184,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,low,company:286,Belledonne Services,contact:322,team:sales-ch,2026-02-12,2026-02-17,2026-02-17
+ticket:185,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:092,Morgane Énergies,contact:389,team:sales-fr,2026-07-03,2026-07-08,2026-07-13
+ticket:186,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:109,Jorat Finance,contact:823,team:sales-ch,2026-03-18,2026-03-27,2026-03-19
+ticket:187,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:065,Mistral Distribution,contact:1036,team:sales-ch,2026-10-01,2026-10-04,2026-10-07
+ticket:188,Notification non reçue,pipeline:service,stage:t_closed,closed,high,company:149,Roselend Conseil,contact:820,team:sales-fr,2026-01-04,2026-01-07,2026-01-13
+ticket:189,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:075,Lubéron Santé,contact:649,team:sales-fr,2026-08-16,2026-08-21,2026-08-27
+ticket:190,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,high,company:073,Estérel Finance,contact:383,team:sales-fr,2026-12-11,2026-12-18,
+ticket:191,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:189,Oxalis Finance,contact:225,team:sales-fr,2026-11-03,2026-11-05,2026-11-15
+ticket:192,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,high,company:136,Roselend Services,contact:172,team:sales-fr,2026-11-02,2026-11-09,2026-11-18
+ticket:193,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,normal,company:084,Mistral Hôtels,contact:978,team:sales-fr,2026-06-02,2026-06-11,2026-06-17
+ticket:194,Relance automatique en double,pipeline:service,stage:t_closed,closed,low,company:289,Vercors Transports,contact:325,team:sales-fr,2026-10-27,2026-10-29,2026-10-27
+ticket:195,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:144,Garonne Logiciels,contact:1176,team:sales-ch,2026-07-27,2026-08-05,2026-07-31
+ticket:196,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,high,company:007,Alpeo Services,contact:1163,team:sales-ch,2026-04-11,2026-04-19,2026-04-23
+ticket:197,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:038,Morgane Santé,contact:074,team:sales-ch,2026-08-27,2026-09-07,2026-09-05
+ticket:198,Email de relance non envoyé,pipeline:service,stage:t_pending,open,normal,company:299,Oxalis Distribution,contact:1022,team:sales-fr,2026-12-17,2026-12-25,
+ticket:199,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,high,company:155,Calanque Transports,contact:855,team:sales-fr,2026-05-28,2026-05-30,2026-06-08
+ticket:200,Import CSV bloqué,pipeline:service,stage:t_pending,open,high,company:015,Atlas Formation,contact:679,team:sales-ch,2026-12-06,2026-12-10,
+ticket:201,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,normal,company:017,Nordica Textile,contact:520,team:sales-fr,2026-09-25,2026-10-09,2026-10-10
+ticket:202,Champ personnalisé absent,pipeline:service,stage:t_new,open,normal,company:130,Mistral Énergies,contact:447,team:sales-fr,2026-12-18,2026-12-27,
+ticket:203,Calendrier décalé d’une heure,pipeline:service,stage:t_pending,open,normal,company:002,Helvetia Logistics,contact:050,team:sales-fr,2026-12-18,2026-12-30,
+ticket:204,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,urgent,company:211,Salève Formation,contact:247,team:sales-fr,2025-12-13,2025-12-23,2025-12-13
+ticket:205,Email de relance non envoyé,pipeline:service,stage:t_new,open,normal,company:064,Belledonne Formation,contact:689,team:sales-fr,2026-12-03,2026-12-17,
+ticket:206,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:002,Helvetia Logistics,contact:808,team:sales-fr,2025-12-11,2025-12-24,2025-12-22
+ticket:207,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:051,Chartreuse Logiciels,contact:561,team:sales-ch,2026-05-20,2026-06-01,2026-05-25
+ticket:208,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:064,Belledonne Formation,contact:689,team:sales-fr,2026-09-07,2026-09-12,2026-09-07
+ticket:209,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:042,Garonne Énergies,contact:957,team:sales-fr,2026-05-24,2026-05-31,2026-06-01
+ticket:210,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,low,company:274,Arvor Conseil,contact:1062,team:sales-ch,2026-04-14,2026-04-20,2026-04-27
+ticket:211,Mot de passe oublié,pipeline:service,stage:t_closed,closed,high,company:002,Helvetia Logistics,contact:1200,team:sales-fr,2026-03-26,2026-03-30,2026-03-31
+ticket:212,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:259,Estérel Mécanique,contact:1065,team:sales-fr,2026-12-14,2026-12-22,
+ticket:213,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:069,Estérel Énergies,contact:105,team:sales-ch,2026-06-01,2026-06-13,2026-06-09
+ticket:214,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:224,Brévent Finance,contact:260,team:sales-ch,2026-04-30,2026-05-13,2026-04-30
+ticket:215,Import CSV bloqué,pipeline:service,stage:t_closed,closed,normal,company:061,Oxalis Données,contact:1132,team:sales-fr,2025-11-14,2025-11-19,2025-11-16
+ticket:216,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:058,Belledonne Transports,contact:094,team:sales-fr,2026-09-21,2026-10-01,2026-09-22
+ticket:217,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:036,Morgane Immobilier,contact:491,team:sales-ch,2026-06-10,2026-06-21,2026-06-25
+ticket:218,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:203,Gruyère Énergies,contact:239,team:sales-fr,2025-12-04,2025-12-08,2025-12-07
+ticket:219,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:219,Cévenol Médias,contact:437,team:sales-ch,2026-09-17,2026-09-27,2026-09-21
+ticket:220,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:192,Vercors Services,contact:540,team:sales-fr,2026-07-01,2026-07-06,2026-07-11
+ticket:221,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:029,Calanque Logiciels,contact:1126,team:sales-fr,2026-02-03,2026-02-13,2026-02-13
+ticket:222,Pièce jointe illisible,pipeline:service,stage:t_new,open,normal,company:294,Brévent Transports,contact:330,team:sales-fr,2026-12-13,2026-12-18,
+ticket:223,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,low,company:001,Alpine Digital,contact:907,team:sales-fr,2026-12-05,2026-12-19,
+ticket:224,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,low,company:100,Lubéron Transports,contact:1141,team:sales-fr,2025-11-12,2025-11-25,2025-11-19
+ticket:225,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,low,company:258,Pilatus Logiciels,contact:1096,team:sales-fr,2026-12-19,2026-12-30,
+ticket:226,Pièce jointe illisible,pipeline:service,stage:t_new,open,low,company:176,Gruyère Immobilier,contact:212,team:sales-fr,2026-12-12,2026-12-24,
+ticket:227,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,low,company:042,Garonne Énergies,contact:581,team:sales-fr,2026-11-25,2026-11-28,2026-11-26
+ticket:228,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,urgent,company:001,Alpine Digital,contact:799,team:sales-fr,2026-12-04,2026-12-07,
+ticket:229,Doublon entreprise,pipeline:service,stage:t_closed,closed,high,company:154,Gruyère Médias,contact:702,team:sales-ch,2026-03-04,2026-03-16,2026-03-11
+ticket:230,Erreur de synchronisation mobile,pipeline:service,stage:t_pending,open,normal,company:147,Cévenol Textile,contact:183,team:sales-fr,2026-12-10,2026-12-23,
+ticket:231,Accès refusé au tableau de bord,pipeline:service,stage:t_pending,open,normal,company:135,Calanque Immobilier,contact:171,team:sales-fr,2026-12-09,2026-12-12,
+ticket:232,Import CSV bloqué,pipeline:service,stage:t_new,open,low,company:163,Garonne Conseil,contact:199,team:sales-ch,2026-12-21,2027-01-03,
+ticket:233,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:012,Bellerive Media,contact:1151,team:sales-ch,2025-11-19,2025-11-22,2025-11-25
+ticket:234,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,normal,company:091,Arvor Hôtels,contact:127,team:sales-fr,2025-11-19,2025-11-24,2025-11-28
+ticket:235,Licence expirée non détectée,pipeline:service,stage:t_pending,open,low,company:145,Cévenol Finance,contact:181,team:sales-ch,2026-12-13,2026-12-23,
+ticket:236,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:134,Arvor Immobilier,contact:170,team:sales-ch,2026-10-12,2026-10-16,2026-10-18
+ticket:237,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,normal,company:064,Belledonne Formation,contact:689,team:sales-fr,2026-12-07,2026-12-20,
+ticket:238,Export PDF vide,pipeline:service,stage:t_new,open,high,company:289,Vercors Transports,contact:325,team:sales-fr,2026-12-23,2026-12-30,
+ticket:239,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:196,Morgane Formation,contact:232,team:sales-ch,2026-10-23,2026-10-30,2026-11-06
+ticket:240,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,high,company:013,Orion Robotics,contact:985,team:sales-fr,2026-03-31,2026-04-03,2026-04-15
+ticket:241,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,normal,company:005,Leman Analytics,contact:407,team:sales-fr,2025-11-10,2025-11-23,2025-11-11
+ticket:242,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:144,Garonne Logiciels,contact:180,team:sales-ch,2026-02-20,2026-02-27,2026-02-23
+ticket:243,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:022,Valmont Industries,contact:477,team:sales-fr,2026-03-14,2026-03-27,2026-03-16
+ticket:244,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,low,company:289,Vercors Transports,contact:325,team:sales-fr,2026-09-28,2026-10-03,2026-10-01
+ticket:245,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,low,company:003,Montreux Hospitality,contact:733,team:sales-ch,2025-11-16,2025-11-23,2025-11-26
+ticket:246,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,high,company:037,Calanque Mécanique,contact:484,team:sales-fr,2026-12-20,2026-12-28,
+ticket:247,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:032,Arvor Formation,contact:367,team:sales-fr,2026-11-04,2026-11-18,2026-11-06
+ticket:248,Calendrier décalé d’une heure,pipeline:service,stage:t_new,open,low,company:274,Arvor Conseil,contact:310,team:sales-ch,2026-12-23,2026-12-28,
+ticket:249,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,urgent,company:175,Roselend Données,contact:1056,team:sales-ch,2026-06-09,2026-06-16,2026-06-09
+ticket:250,Calendrier décalé d’une heure,pipeline:service,stage:t_pending,open,normal,company:142,Pilatus Médias,contact:178,team:sales-fr,2026-12-24,2026-12-26,
+ticket:251,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:293,Dranse Finance,contact:329,team:sales-ch,2025-11-30,2025-12-04,2025-12-01
+ticket:252,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,normal,company:137,Lavaux Finance,contact:173,team:sales-ch,2026-01-02,2026-01-15,2026-01-08
+ticket:253,Mot de passe oublié,pipeline:service,stage:t_closed,closed,low,company:016,Bellevue Immobilier,contact:397,team:sales-ch,2025-11-27,2025-12-04,2025-12-01
+ticket:254,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:144,Garonne Logiciels,contact:605,team:sales-ch,2026-01-18,2026-01-30,2026-01-22
+ticket:255,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:261,Roselend Énergies,contact:297,team:sales-fr,2025-11-18,2025-11-25,2025-11-26
+ticket:256,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,normal,company:222,Salève Distribution,contact:1152,team:sales-ch,2026-08-08,2026-08-11,2026-08-10
+ticket:257,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:098,Morgane Conseil,contact:134,team:sales-ch,2026-10-06,2026-10-14,2026-10-21
+ticket:258,Licence expirée non détectée,pipeline:service,stage:t_pending,open,normal,company:237,Vercors Finance,contact:273,team:sales-fr,2026-12-09,2026-12-22,
+ticket:259,Email de relance non envoyé,pipeline:service,stage:t_pending,open,urgent,company:195,Pilatus Données,contact:1089,team:sales-ch,2026-12-06,2026-12-12,
+ticket:260,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,normal,company:225,Arvor Énergies,contact:1135,team:sales-ch,2026-08-09,2026-08-20,2026-08-21
+ticket:261,Export PDF vide,pipeline:service,stage:t_pending,open,urgent,company:287,Vercors Hôtels,contact:992,team:sales-fr,2026-12-03,2026-12-05,
+ticket:262,Droits insuffisants sur un contact,pipeline:service,stage:t_pending,open,low,company:038,Morgane Santé,contact:074,team:sales-ch,2026-12-17,2026-12-21,
+ticket:263,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,low,company:135,Calanque Immobilier,contact:467,team:sales-fr,2026-12-14,2026-12-17,2026-12-23
+ticket:264,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:063,Estérel Santé,contact:1119,team:sales-ch,2026-05-11,2026-05-18,2026-05-16
+ticket:265,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:085,Mistral Logiciels,contact:622,team:sales-ch,2025-11-26,2025-12-04,2025-12-09
+ticket:266,Licence expirée non détectée,pipeline:service,stage:t_pending,open,low,company:155,Calanque Transports,contact:855,team:sales-fr,2026-12-20,2026-12-27,
+ticket:267,Champ personnalisé absent,pipeline:service,stage:t_new,open,normal,company:026,Jorat Énergies,contact:482,team:sales-fr,2026-12-17,2026-12-26,
+ticket:268,Relance automatique en double,pipeline:service,stage:t_new,open,normal,company:252,Lavaux Textile,contact:1159,team:sales-fr,2026-12-09,2026-12-23,
+ticket:269,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:094,Lubéron Conseil,contact:130,team:sales-fr,2026-09-23,2026-09-27,2026-09-28
+ticket:270,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:151,Lubéron Médias,contact:777,team:sales-fr,2026-02-14,2026-02-28,2026-02-21
+ticket:271,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,urgent,company:094,Lubéron Conseil,contact:1015,team:sales-fr,2026-04-10,2026-04-13,2026-04-16
+ticket:272,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:062,Garonne Formation,contact:600,team:sales-ch,2026-03-14,2026-03-25,2026-03-15
+ticket:273,Accès refusé au tableau de bord,pipeline:service,stage:t_resolved,resolved,low,company:274,Arvor Conseil,contact:1062,team:sales-ch,2026-08-27,2026-09-08,2026-09-10
+ticket:274,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:173,Roselend Distribution,contact:1147,team:sales-fr,2026-02-03,2026-02-15,2026-02-11
+ticket:275,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:011,Satis Conseil,contact:1019,team:sales-ch,2026-12-08,2026-12-19,
+ticket:276,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:001,Alpine Digital,contact:1050,team:sales-fr,2026-07-15,2026-07-21,2026-07-30
+ticket:277,Notification non reçue,pipeline:service,stage:t_pending,open,urgent,company:073,Estérel Finance,contact:848,team:sales-fr,2026-12-20,2026-12-27,
+ticket:278,Email de relance non envoyé,pipeline:service,stage:t_new,open,high,company:187,Garonne Finance,contact:1026,team:sales-fr,2026-12-22,2026-12-27,
+ticket:279,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,urgent,company:183,Jorat Services,contact:831,team:sales-ch,2026-01-03,2026-01-11,2026-01-04
+ticket:280,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:118,Mistral Mécanique,contact:154,team:sales-fr,2026-01-13,2026-01-21,2026-01-18
+ticket:281,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,low,company:055,Pilatus Formation,contact:1195,team:sales-fr,2026-07-27,2026-08-03,2026-08-08
+ticket:282,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:272,Roselend Hôtels,contact:308,team:sales-fr,2026-04-13,2026-04-25,2026-04-15
+ticket:283,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,urgent,company:275,Estérel Hôtels,contact:790,team:sales-ch,2026-01-20,2026-01-30,2026-01-20
+ticket:284,Doublon entreprise,pipeline:service,stage:t_resolved,resolved,high,company:191,Estérel Médias,contact:227,team:sales-fr,2026-06-03,2026-06-08,2026-06-03
+ticket:285,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:010,Novara Health,contact:878,team:sales-fr,2026-10-23,2026-11-05,2026-10-24
+ticket:286,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:226,Roselend Santé,contact:430,team:sales-fr,2026-07-21,2026-07-26,2026-07-28
+ticket:287,Notification non reçue,pipeline:service,stage:t_closed,closed,urgent,company:071,Mistral Santé,contact:107,team:sales-fr,2026-02-12,2026-02-24,2026-02-23
+ticket:288,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,low,company:084,Mistral Hôtels,contact:978,team:sales-fr,2026-12-13,2026-12-19,
+ticket:289,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:070,Calanque Textile,contact:930,team:sales-fr,2026-05-28,2026-05-30,2026-05-29
+ticket:290,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,normal,company:024,Zenith Pharma,contact:377,team:sales-ch,2026-08-29,2026-09-07,2026-08-31
+ticket:291,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,high,company:058,Belledonne Transports,contact:094,team:sales-fr,2026-12-06,2026-12-20,
+ticket:292,Demande de formation,pipeline:service,stage:t_pending,open,normal,company:194,Calanque Formation,contact:910,team:sales-ch,2026-12-09,2026-12-13,
+ticket:293,Pièce jointe illisible,pipeline:service,stage:t_new,open,high,company:128,Jorat Hôtels,contact:164,team:sales-fr,2026-12-05,2026-12-11,
+ticket:294,Facture introuvable,pipeline:service,stage:t_pending,open,normal,company:051,Chartreuse Logiciels,contact:561,team:sales-ch,2026-12-16,2026-12-22,
+ticket:295,Import CSV bloqué,pipeline:service,stage:t_new,open,normal,company:146,Roselend Transports,contact:182,team:sales-fr,2026-12-13,2026-12-27,
+ticket:296,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:140,Dranse Énergies,contact:676,team:sales-fr,2025-12-14,2025-12-21,2025-12-14
+ticket:297,Notification non reçue,pipeline:service,stage:t_resolved,resolved,normal,company:008,Cobalt Finance,contact:662,team:sales-ch,2026-04-17,2026-04-25,2026-04-29
+ticket:298,Export PDF vide,pipeline:service,stage:t_resolved,resolved,low,company:274,Arvor Conseil,contact:535,team:sales-ch,2026-09-03,2026-09-17,2026-09-06
+ticket:299,Export PDF vide,pipeline:service,stage:t_resolved,resolved,low,company:268,Oxalis Hôtels,contact:304,team:sales-fr,2026-07-20,2026-07-31,2026-08-02
+ticket:300,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:026,Jorat Énergies,contact:1155,team:sales-fr,2026-04-01,2026-04-15,2026-04-12
+ticket:301,Demande de formation,pipeline:service,stage:t_closed,closed,low,company:137,Lavaux Finance,contact:173,team:sales-ch,2026-12-03,2026-12-12,2026-12-03
+ticket:302,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,high,company:074,Brévent Services,contact:525,team:sales-fr,2026-05-10,2026-05-14,2026-05-25
+ticket:303,Export PDF vide,pipeline:service,stage:t_closed,closed,low,company:049,Dranse Médias,contact:727,team:sales-fr,2025-12-28,2026-01-04,2026-01-10
+ticket:304,Facture introuvable,pipeline:service,stage:t_resolved,resolved,high,company:016,Bellevue Immobilier,contact:040,team:sales-ch,2026-05-12,2026-05-20,2026-05-27
+ticket:305,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,normal,company:269,Pilatus Distribution,contact:906,team:sales-fr,2026-12-17,2026-12-21,
+ticket:306,Relance automatique en double,pipeline:service,stage:t_closed,closed,urgent,company:149,Roselend Conseil,contact:820,team:sales-fr,2026-07-15,2026-07-25,2026-07-17
+ticket:307,Notification non reçue,pipeline:service,stage:t_new,open,low,company:013,Orion Robotics,contact:013,team:sales-fr,2026-12-20,2026-12-29,
+ticket:308,Lenteur sur la recherche,pipeline:service,stage:t_pending,open,low,company:079,Salève Mécanique,contact:1049,team:sales-ch,2026-12-15,2026-12-28,
+ticket:309,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:093,Morgane Données,contact:129,team:sales-fr,2026-08-03,2026-08-10,2026-08-06
+ticket:310,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:273,Vercors Immobilier,contact:309,team:sales-ch,2026-06-23,2026-07-05,2026-07-03
+ticket:311,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:052,Dranse Transports,contact:828,team:sales-ch,2026-06-03,2026-06-05,2026-06-16
+ticket:312,Facture introuvable,pipeline:service,stage:t_closed,closed,urgent,company:005,Leman Analytics,contact:873,team:sales-fr,2026-02-11,2026-02-15,2026-02-17
+ticket:313,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:274,Arvor Conseil,contact:1062,team:sales-ch,2026-10-29,2026-11-01,2026-11-10
+ticket:314,Doublon entreprise,pipeline:service,stage:t_closed,closed,low,company:167,Roselend Mécanique,contact:529,team:sales-fr,2026-04-11,2026-04-19,2026-04-15
+ticket:315,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:300,Dranse Mécanique,contact:355,team:sales-fr,2026-03-04,2026-03-13,2026-03-05
+ticket:316,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:002,Helvetia Logistics,contact:421,team:sales-fr,2025-12-28,2026-01-11,2025-12-30
+ticket:317,Demande de formation,pipeline:service,stage:t_new,open,low,company:101,Brévent Conseil,contact:1174,team:sales-fr,2026-12-10,2026-12-13,
+ticket:318,Export PDF vide,pipeline:service,stage:t_new,open,low,company:001,Alpine Digital,contact:658,team:sales-fr,2026-12-15,2026-12-26,
+ticket:319,Export PDF vide,pipeline:service,stage:t_closed,closed,normal,company:192,Vercors Services,contact:859,team:sales-fr,2026-04-10,2026-04-23,2026-04-16
+ticket:320,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,low,company:023,Aurore Tourisme,contact:023,team:sales-ch,2026-03-27,2026-04-02,2026-04-09
+ticket:321,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:176,Gruyère Immobilier,contact:212,team:sales-fr,2026-07-04,2026-07-06,2026-07-19
+ticket:322,Mot de passe oublié,pipeline:service,stage:t_pending,open,normal,company:109,Jorat Finance,contact:145,team:sales-ch,2026-12-06,2026-12-17,
+ticket:323,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:193,Chartreuse Médias,contact:229,team:sales-ch,2026-07-07,2026-07-15,2026-07-19
+ticket:324,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:167,Roselend Mécanique,contact:203,team:sales-fr,2026-04-05,2026-04-14,2026-04-12
+ticket:325,Notification non reçue,pipeline:service,stage:t_resolved,resolved,urgent,company:175,Roselend Données,contact:211,team:sales-ch,2026-08-19,2026-08-31,2026-09-02
+ticket:326,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,high,company:215,Pilatus Santé,contact:747,team:sales-ch,2026-01-28,2026-02-06,2026-02-11
+ticket:327,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,high,company:015,Atlas Formation,contact:922,team:sales-ch,2026-02-23,2026-03-02,2026-03-06
+ticket:328,Import CSV bloqué,pipeline:service,stage:t_closed,closed,low,company:294,Brévent Transports,contact:330,team:sales-fr,2026-04-09,2026-04-14,2026-04-22
+ticket:329,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,normal,company:148,Mistral Formation,contact:708,team:sales-fr,2025-12-01,2025-12-05,2025-12-11
+ticket:330,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,low,company:093,Morgane Données,contact:346,team:sales-fr,2026-05-19,2026-05-30,2026-06-01
+ticket:331,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:156,Jorat Données,contact:1025,team:sales-ch,2026-09-19,2026-10-02,2026-10-04
+ticket:332,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:289,Vercors Transports,contact:1131,team:sales-fr,2026-06-23,2026-06-25,2026-07-07
+ticket:333,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:073,Estérel Finance,contact:848,team:sales-fr,2026-05-22,2026-05-26,2026-06-02
+ticket:334,Facture introuvable,pipeline:service,stage:t_pending,open,urgent,company:090,Salève Médias,contact:384,team:sales-fr,2026-12-06,2026-12-08,
+ticket:335,Facture introuvable,pipeline:service,stage:t_pending,open,high,company:001,Alpine Digital,contact:902,team:sales-fr,2026-12-10,2026-12-24,
+ticket:336,Doublon entreprise,pipeline:service,stage:t_closed,closed,normal,company:203,Gruyère Énergies,contact:239,team:sales-fr,2026-05-29,2026-06-09,2026-06-05
+ticket:337,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,normal,company:071,Mistral Santé,contact:851,team:sales-fr,2026-12-07,2026-12-10,
+ticket:338,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,low,company:012,Bellerive Media,contact:413,team:sales-ch,2026-12-22,2026-12-25,
+ticket:339,Licence expirée non détectée,pipeline:service,stage:t_new,open,normal,company:093,Morgane Données,contact:838,team:sales-fr,2026-12-06,2026-12-12,
+ticket:340,Relance automatique en double,pipeline:service,stage:t_closed,closed,high,company:200,Salève Finance,contact:560,team:sales-ch,2026-03-12,2026-03-25,2026-03-24
+ticket:341,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,urgent,company:202,Lubéron Finance,contact:858,team:sales-fr,2025-11-13,2025-11-19,2025-11-25
+ticket:342,Import CSV bloqué,pipeline:service,stage:t_pending,open,normal,company:116,Vercors Logiciels,contact:892,team:sales-fr,2026-12-10,2026-12-14,
+ticket:343,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:202,Lubéron Finance,contact:238,team:sales-fr,2026-07-25,2026-07-29,2026-08-06
+ticket:344,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,low,company:228,Jorat Formation,contact:645,team:sales-fr,2026-03-25,2026-03-30,2026-04-06
+ticket:345,Facture introuvable,pipeline:service,stage:t_resolved,resolved,normal,company:047,Cévenol Transports,contact:974,team:sales-ch,2026-08-30,2026-09-08,2026-09-03
+ticket:346,Licence expirée non détectée,pipeline:service,stage:t_pending,open,low,company:208,Garonne Données,contact:836,team:sales-ch,2026-12-12,2026-12-14,
+ticket:347,Facture introuvable,pipeline:service,stage:t_resolved,resolved,low,company:181,Mistral Immobilier,contact:217,team:sales-fr,2026-07-05,2026-07-15,2026-07-07
+ticket:348,Email de relance non envoyé,pipeline:service,stage:t_new,open,low,company:111,Lavaux Données,contact:147,team:sales-fr,2026-12-23,2027-01-03,
+ticket:349,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:125,Mistral Conseil,contact:567,team:sales-ch,2026-02-11,2026-02-15,2026-02-15
+ticket:350,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:056,Lavaux Transports,contact:092,team:sales-fr,2026-07-05,2026-07-08,2026-07-19
+ticket:351,Export PDF vide,pipeline:service,stage:t_closed,closed,urgent,company:066,Arvor Mécanique,contact:914,team:sales-ch,2025-11-19,2025-12-03,2025-11-24
+ticket:352,Facture introuvable,pipeline:service,stage:t_new,open,high,company:057,Lavaux Conseil,contact:093,team:sales-fr,2026-12-06,2026-12-17,
+ticket:353,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:124,Chartreuse Conseil,contact:949,team:sales-fr,2026-09-04,2026-09-06,2026-09-13
+ticket:354,Pièce jointe illisible,pipeline:service,stage:t_closed,closed,high,company:283,Roselend Logiciels,contact:319,team:sales-ch,2026-02-03,2026-02-07,2026-02-12
+ticket:355,Champ personnalisé absent,pipeline:service,stage:t_closed,closed,high,company:038,Morgane Santé,contact:074,team:sales-ch,2026-10-31,2026-11-03,2026-11-04
+ticket:356,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:048,Morgane Logiciels,contact:349,team:sales-fr,2026-02-23,2026-03-01,2026-02-28
+ticket:357,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:004,Jura Precision,contact:830,team:sales-ch,2026-11-05,2026-11-08,2026-11-10
+ticket:358,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,low,company:249,Lavaux Immobilier,contact:1100,team:sales-fr,2026-03-10,2026-03-13,2026-03-18
+ticket:359,Relance automatique en double,pipeline:service,stage:t_closed,closed,high,company:046,Roselend Textile,contact:772,team:sales-fr,2026-08-17,2026-08-27,2026-08-26
+ticket:360,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:175,Roselend Données,contact:801,team:sales-ch,2026-06-07,2026-06-10,2026-06-17
+ticket:361,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,normal,company:236,Lavaux Santé,contact:272,team:sales-ch,2026-06-12,2026-06-26,2026-06-12
+ticket:362,Demande de formation,pipeline:service,stage:t_new,open,low,company:044,Garonne Santé,contact:1010,team:sales-fr,2026-12-18,2026-12-31,
+ticket:363,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:026,Jorat Énergies,contact:062,team:sales-fr,2026-03-08,2026-03-15,2026-03-08
+ticket:364,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,high,company:114,Belledonne Hôtels,contact:398,team:sales-ch,2026-05-06,2026-05-17,2026-05-12
+ticket:365,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,high,company:219,Cévenol Médias,contact:437,team:sales-ch,2026-10-19,2026-10-29,2026-10-19
+ticket:366,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:281,Gruyère Santé,contact:655,team:sales-fr,2026-08-20,2026-08-25,2026-09-01
+ticket:367,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:141,Jorat Immobilier,contact:177,team:sales-fr,2026-09-10,2026-09-24,2026-09-12
+ticket:368,Connecteur ERP en échec,pipeline:service,stage:t_new,open,normal,company:011,Satis Conseil,contact:011,team:sales-ch,2026-12-10,2026-12-23,
+ticket:369,Erreur de synchronisation mobile,pipeline:service,stage:t_pending,open,normal,company:188,Calanque Santé,contact:224,team:sales-fr,2026-12-16,2026-12-23,
+ticket:370,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:136,Roselend Services,contact:172,team:sales-fr,2026-07-02,2026-07-06,2026-07-14
+ticket:371,Relance automatique en double,pipeline:service,stage:t_closed,closed,normal,company:101,Brévent Conseil,contact:1174,team:sales-fr,2026-09-18,2026-09-29,2026-09-21
+ticket:372,Demande de formation,pipeline:service,stage:t_new,open,normal,company:216,Lubéron Énergies,contact:363,team:sales-fr,2026-12-23,2027-01-05,
+ticket:373,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:091,Arvor Hôtels,contact:591,team:sales-fr,2026-02-19,2026-02-28,2026-02-27
+ticket:374,Lenteur sur la recherche,pipeline:service,stage:t_new,open,normal,company:049,Dranse Médias,contact:085,team:sales-fr,2026-12-10,2026-12-17,
+ticket:375,Facture introuvable,pipeline:service,stage:t_new,open,high,company:089,Calanque Médias,contact:610,team:sales-ch,2026-12-10,2026-12-24,
+ticket:376,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,normal,company:026,Jorat Énergies,contact:797,team:sales-fr,2026-12-18,2026-12-29,
+ticket:377,Facture introuvable,pipeline:service,stage:t_resolved,resolved,high,company:001,Alpine Digital,contact:993,team:sales-fr,2026-03-01,2026-03-13,2026-03-16
+ticket:378,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,high,company:023,Aurore Tourisme,contact:047,team:sales-ch,2026-08-09,2026-08-23,2026-08-12
+ticket:379,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,normal,company:007,Alpeo Services,contact:031,team:sales-ch,2025-11-18,2025-11-28,2025-12-03
+ticket:380,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,low,company:202,Lubéron Finance,contact:238,team:sales-fr,2026-12-12,2026-12-23,
+ticket:381,Droits insuffisants sur un contact,pipeline:service,stage:t_pending,open,urgent,company:077,Vercors Formation,contact:706,team:sales-fr,2026-12-22,2027-01-04,
+ticket:382,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,high,company:113,Mistral Textile,contact:539,team:sales-fr,2026-02-17,2026-02-28,2026-02-27
+ticket:383,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,low,company:070,Calanque Textile,contact:930,team:sales-fr,2026-01-19,2026-01-28,2026-01-30
+ticket:384,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,normal,company:105,Dranse Santé,contact:1130,team:sales-fr,2025-12-01,2025-12-14,2025-12-13
+ticket:385,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,high,company:089,Calanque Médias,contact:610,team:sales-ch,2025-12-30,2026-01-04,2026-01-12
+ticket:386,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:014,Cerisier Retail,contact:038,team:sales-fr,2026-06-02,2026-06-04,2026-06-12
+ticket:387,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,low,company:289,Vercors Transports,contact:325,team:sales-fr,2026-02-06,2026-02-15,2026-02-08
+ticket:388,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:112,Lubéron Mécanique,contact:576,team:sales-fr,2026-01-06,2026-01-14,2026-01-14
+ticket:389,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,high,company:134,Arvor Immobilier,contact:752,team:sales-ch,2026-09-30,2026-10-07,2026-10-04
+ticket:390,Erreur de synchronisation mobile,pipeline:service,stage:t_resolved,resolved,low,company:015,Atlas Formation,contact:039,team:sales-ch,2026-10-14,2026-10-19,2026-10-27
+ticket:391,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,normal,company:103,Gruyère Hôtels,contact:139,team:sales-ch,2026-05-14,2026-05-27,2026-05-24
+ticket:392,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,low,company:242,Morgane Mécanique,contact:278,team:sales-fr,2026-11-24,2026-12-03,2026-12-08
+ticket:393,Relance automatique en double,pipeline:service,stage:t_pending,open,normal,company:255,Lavaux Médias,contact:1028,team:sales-fr,2026-12-10,2026-12-15,
+ticket:394,Montant erroné sur un devis,pipeline:service,stage:t_pending,open,low,company:086,Cévenol Hôtels,contact:122,team:sales-fr,2026-12-14,2026-12-27,
+ticket:395,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:046,Roselend Textile,contact:772,team:sales-fr,2026-06-16,2026-06-29,2026-06-27
+ticket:396,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:015,Atlas Formation,contact:679,team:sales-ch,2026-11-21,2026-11-30,2026-11-23
+ticket:397,Mot de passe oublié,pipeline:service,stage:t_pending,open,urgent,company:005,Leman Analytics,contact:364,team:sales-fr,2026-12-09,2026-12-21,
+ticket:398,Licence expirée non détectée,pipeline:service,stage:t_new,open,urgent,company:193,Chartreuse Médias,contact:1196,team:sales-ch,2026-12-07,2026-12-18,
+ticket:399,Pièce jointe illisible,pipeline:service,stage:t_resolved,resolved,normal,company:032,Arvor Formation,contact:496,team:sales-fr,2026-05-09,2026-05-11,2026-05-19
+ticket:400,Facture introuvable,pipeline:service,stage:t_new,open,high,company:222,Salève Distribution,contact:1193,team:sales-ch,2026-12-09,2026-12-12,
+ticket:401,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:221,Brévent Logiciels,contact:595,team:sales-ch,2026-01-18,2026-01-26,2026-02-02
+ticket:402,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,low,company:246,Belledonne Données,contact:1037,team:sales-fr,2026-05-06,2026-05-13,2026-05-11
+ticket:403,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,low,company:167,Roselend Mécanique,contact:664,team:sales-fr,2026-07-15,2026-07-26,2026-07-29
+ticket:404,Email de relance non envoyé,pipeline:service,stage:t_resolved,resolved,low,company:157,Gruyère Textile,contact:193,team:sales-fr,2026-09-23,2026-10-06,2026-09-29
+ticket:405,Import CSV bloqué,pipeline:service,stage:t_new,open,low,company:103,Gruyère Hôtels,contact:139,team:sales-ch,2026-12-03,2026-12-07,
+ticket:406,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,high,company:006,Rhone Manufacturing,contact:891,team:sales-fr,2026-01-02,2026-01-04,2026-01-16
+ticket:407,Relance automatique en double,pipeline:service,stage:t_closed,closed,low,company:102,Morgane Textile,contact:138,team:sales-fr,2026-08-25,2026-08-28,2026-09-04
+ticket:408,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,low,company:280,Chartreuse Formation,contact:402,team:sales-fr,2026-12-15,2026-12-26,2026-12-21
+ticket:409,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,high,company:270,Jorat Conseil,contact:306,team:sales-ch,2025-11-29,2025-12-12,2025-12-09
+ticket:410,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,normal,company:224,Brévent Finance,contact:260,team:sales-ch,2026-01-19,2026-01-27,2026-01-20
+ticket:411,Export PDF vide,pipeline:service,stage:t_closed,closed,urgent,company:251,Arvor Données,contact:1116,team:sales-fr,2026-05-03,2026-05-11,2026-05-12
+ticket:412,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:097,Lavaux Formation,contact:592,team:sales-fr,2025-12-14,2025-12-27,2025-12-27
+ticket:413,Pièce jointe illisible,pipeline:service,stage:t_new,open,low,company:003,Montreux Hospitality,contact:634,team:sales-ch,2026-12-24,2026-12-28,
+ticket:414,Notification non reçue,pipeline:service,stage:t_resolved,resolved,urgent,company:180,Gruyère Distribution,contact:338,team:sales-ch,2026-07-20,2026-07-25,2026-07-29
+ticket:415,Montant erroné sur un devis,pipeline:service,stage:t_closed,closed,normal,company:079,Salève Mécanique,contact:530,team:sales-ch,2026-02-25,2026-03-02,2026-03-02
+ticket:416,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,normal,company:014,Cerisier Retail,contact:999,team:sales-fr,2026-07-12,2026-07-21,2026-07-18
+ticket:417,Mot de passe oublié,pipeline:service,stage:t_closed,closed,low,company:186,Gruyère Finance,contact:222,team:sales-ch,2026-10-12,2026-10-20,2026-10-15
+ticket:418,Facture introuvable,pipeline:service,stage:t_pending,open,low,company:154,Gruyère Médias,contact:702,team:sales-ch,2026-12-19,2026-12-22,
+ticket:419,Licence expirée non détectée,pipeline:service,stage:t_pending,open,high,company:024,Zenith Pharma,contact:442,team:sales-ch,2026-12-15,2026-12-17,
+ticket:420,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:002,Helvetia Logistics,contact:936,team:sales-fr,2026-10-09,2026-10-15,2026-10-10
+ticket:421,Connecteur ERP en échec,pipeline:service,stage:t_new,open,high,company:188,Calanque Santé,contact:224,team:sales-fr,2026-12-16,2026-12-19,
+ticket:422,Lenteur sur la recherche,pipeline:service,stage:t_resolved,resolved,normal,company:131,Oxalis Services,contact:779,team:sales-ch,2026-05-18,2026-05-29,2026-05-18
+ticket:423,Facture introuvable,pipeline:service,stage:t_pending,open,low,company:059,Lubéron Services,contact:705,team:sales-fr,2026-12-20,2026-12-29,
+ticket:424,Calendrier décalé d’une heure,pipeline:service,stage:t_resolved,resolved,normal,company:136,Roselend Services,contact:172,team:sales-fr,2026-09-30,2026-10-04,2026-10-13
+ticket:425,Connecteur ERP en échec,pipeline:service,stage:t_closed,closed,high,company:216,Lubéron Énergies,contact:363,team:sales-fr,2026-04-10,2026-04-22,2026-04-13
+ticket:426,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,low,company:281,Gruyère Santé,contact:1105,team:sales-fr,2026-02-18,2026-02-23,2026-03-03
+ticket:427,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,high,company:029,Calanque Logiciels,contact:1126,team:sales-fr,2025-11-26,2025-12-03,2025-12-09
+ticket:428,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:284,Roselend Médias,contact:320,team:sales-ch,2026-06-20,2026-06-23,2026-06-23
+ticket:429,Calendrier décalé d’une heure,pipeline:service,stage:t_closed,closed,normal,company:132,Vercors Énergies,contact:809,team:sales-fr,2026-07-13,2026-07-16,2026-07-25
+ticket:430,Accès refusé au tableau de bord,pipeline:service,stage:t_closed,closed,high,company:007,Alpeo Services,contact:055,team:sales-ch,2026-12-01,2026-12-06,2026-12-09
+ticket:431,Connecteur ERP en échec,pipeline:service,stage:t_pending,open,high,company:211,Salève Formation,contact:657,team:sales-fr,2026-12-03,2026-12-07,
+ticket:432,Pièce jointe illisible,pipeline:service,stage:t_pending,open,normal,company:163,Garonne Conseil,contact:199,team:sales-ch,2026-12-11,2026-12-25,
+ticket:433,Facture introuvable,pipeline:service,stage:t_closed,closed,normal,company:031,Gruyère Données,contact:067,team:sales-fr,2026-04-10,2026-04-13,2026-04-19
+ticket:434,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,low,company:010,Novara Health,contact:931,team:sales-fr,2026-08-18,2026-08-21,2026-08-31
+ticket:435,Facture introuvable,pipeline:service,stage:t_closed,closed,low,company:098,Morgane Conseil,contact:134,team:sales-ch,2026-08-25,2026-08-27,2026-09-09
+ticket:436,Mot de passe oublié,pipeline:service,stage:t_closed,closed,normal,company:092,Morgane Énergies,contact:128,team:sales-fr,2026-04-20,2026-05-04,2026-05-03
+ticket:437,Doublon entreprise,pipeline:service,stage:t_closed,closed,urgent,company:120,Mistral Services,contact:156,team:sales-fr,2026-02-27,2026-03-10,2026-03-13
+ticket:438,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,low,company:235,Lubéron Données,contact:271,team:sales-ch,2026-10-16,2026-10-19,2026-10-25
+ticket:439,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:067,Oxalis Formation,contact:103,team:sales-fr,2026-02-08,2026-02-17,2026-02-12
+ticket:440,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:095,Dranse Textile,contact:960,team:sales-fr,2026-04-06,2026-04-10,2026-04-08
+ticket:441,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,normal,company:212,Chartreuse Distribution,contact:248,team:sales-fr,2026-08-18,2026-08-20,2026-08-18
+ticket:442,Export PDF vide,pipeline:service,stage:t_closed,closed,high,company:030,Dranse Formation,contact:066,team:sales-fr,2026-01-10,2026-01-14,2026-01-17
+ticket:443,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,high,company:299,Oxalis Distribution,contact:1022,team:sales-fr,2026-09-02,2026-09-14,2026-09-05
+ticket:444,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,normal,company:029,Calanque Logiciels,contact:065,team:sales-fr,2026-08-25,2026-09-02,2026-08-30
+ticket:445,Email de relance non envoyé,pipeline:service,stage:t_closed,closed,normal,company:263,Brévent Médias,contact:453,team:sales-ch,2026-04-20,2026-05-01,2026-04-28
+ticket:446,Relance automatique en double,pipeline:service,stage:t_resolved,resolved,low,company:031,Gruyère Données,contact:698,team:sales-fr,2026-03-09,2026-03-15,2026-03-18
+ticket:447,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:266,Brévent Textile,contact:302,team:sales-ch,2026-11-06,2026-11-17,2026-11-08
+ticket:448,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,normal,company:020,Lumiere Studio,contact:044,team:sales-ch,2026-09-05,2026-09-17,2026-09-09
+ticket:449,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,normal,company:024,Zenith Pharma,contact:970,team:sales-ch,2025-12-26,2026-01-08,2025-12-31
+ticket:450,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,high,company:195,Pilatus Données,contact:468,team:sales-ch,2026-07-31,2026-08-09,2026-08-11
+ticket:451,Pièce jointe illisible,pipeline:service,stage:t_pending,open,high,company:128,Jorat Hôtels,contact:164,team:sales-fr,2026-12-13,2026-12-15,
+ticket:452,Facture introuvable,pipeline:service,stage:t_resolved,resolved,normal,company:111,Lavaux Données,contact:488,team:sales-fr,2026-05-29,2026-06-07,2026-05-30
+ticket:453,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:031,Gruyère Données,contact:537,team:sales-fr,2026-05-18,2026-06-01,2026-05-19
+ticket:454,Champ personnalisé absent,pipeline:service,stage:t_resolved,resolved,low,company:075,Lubéron Santé,contact:111,team:sales-fr,2026-07-15,2026-07-19,2026-07-24
+ticket:455,Facture introuvable,pipeline:service,stage:t_closed,closed,high,company:233,Garonne Hôtels,contact:852,team:sales-ch,2026-08-25,2026-08-28,2026-09-01
+ticket:456,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,high,company:140,Dranse Énergies,contact:676,team:sales-fr,2025-11-13,2025-11-27,2025-11-27
+ticket:457,Droits insuffisants sur un contact,pipeline:service,stage:t_closed,closed,normal,company:003,Montreux Hospitality,contact:501,team:sales-ch,2026-05-28,2026-06-05,2026-06-08
+ticket:458,Facture introuvable,pipeline:service,stage:t_resolved,resolved,low,company:080,Jorat Textile,contact:767,team:sales-fr,2026-10-21,2026-10-28,2026-10-24
+ticket:459,Filtre pipeline inactif,pipeline:service,stage:t_pending,open,urgent,company:019,Silvania Agro,contact:019,team:sales-ch,2026-12-21,2027-01-04,
+ticket:460,Demande de formation,pipeline:service,stage:t_resolved,resolved,low,company:233,Garonne Hôtels,contact:1188,team:sales-ch,2026-08-13,2026-08-15,2026-08-15
+ticket:461,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:047,Cévenol Transports,contact:880,team:sales-ch,2026-06-20,2026-06-30,2026-06-25
+ticket:462,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:028,Vercors Mécanique,contact:980,team:sales-ch,2026-02-12,2026-02-22,2026-02-26
+ticket:463,Mot de passe oublié,pipeline:service,stage:t_closed,closed,low,company:100,Lubéron Transports,contact:1141,team:sales-fr,2026-08-30,2026-09-08,2026-09-01
+ticket:464,Email de relance non envoyé,pipeline:service,stage:t_pending,open,high,company:038,Morgane Santé,contact:616,team:sales-ch,2026-12-21,2026-12-25,
+ticket:465,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:286,Belledonne Services,contact:322,team:sales-ch,2026-04-28,2026-05-07,2026-05-06
+ticket:466,Lenteur sur la recherche,pipeline:service,stage:t_closed,closed,normal,company:164,Jorat Transports,contact:1177,team:sales-fr,2025-12-24,2026-01-07,2026-01-08
+ticket:467,Import CSV bloqué,pipeline:service,stage:t_resolved,resolved,urgent,company:005,Leman Analytics,contact:1164,team:sales-fr,2026-09-29,2026-10-08,2026-10-07
+ticket:468,Notification non reçue,pipeline:service,stage:t_closed,closed,normal,company:013,Orion Robotics,contact:451,team:sales-fr,2026-02-07,2026-02-14,2026-02-15
+ticket:469,Filtre pipeline inactif,pipeline:service,stage:t_resolved,resolved,low,company:131,Oxalis Services,contact:401,team:sales-ch,2026-09-29,2026-10-11,2026-10-04
+ticket:470,Pièce jointe illisible,pipeline:service,stage:t_pending,open,low,company:202,Lubéron Finance,contact:238,team:sales-fr,2026-12-12,2026-12-25,
+ticket:471,Doublon entreprise,pipeline:service,stage:t_pending,open,high,company:119,Oxalis Conseil,contact:155,team:sales-fr,2026-12-06,2026-12-15,
+ticket:472,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:154,Gruyère Médias,contact:526,team:sales-ch,2026-10-07,2026-10-21,2026-10-23
+ticket:473,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,low,company:039,Belledonne Mécanique,contact:857,team:sales-fr,2026-07-08,2026-07-12,2026-07-18
+ticket:474,Demande de formation,pipeline:service,stage:t_closed,closed,low,company:040,Brévent Mécanique,contact:076,team:sales-fr,2026-11-06,2026-11-08,2026-11-13
+ticket:475,Notification non reçue,pipeline:service,stage:t_pending,open,urgent,company:055,Pilatus Formation,contact:1195,team:sales-fr,2026-12-07,2026-12-16,
+ticket:476,Mot de passe oublié,pipeline:service,stage:t_resolved,resolved,normal,company:283,Roselend Logiciels,contact:492,team:sales-ch,2026-05-23,2026-05-25,2026-06-01
+ticket:477,Notification non reçue,pipeline:service,stage:t_new,open,normal,company:105,Dranse Santé,contact:399,team:sales-fr,2026-12-14,2026-12-17,
+ticket:478,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,high,company:046,Roselend Textile,contact:082,team:sales-fr,2026-06-27,2026-07-01,2026-07-05
+ticket:479,Import CSV bloqué,pipeline:service,stage:t_closed,closed,normal,company:300,Dranse Mécanique,contact:865,team:sales-fr,2026-06-10,2026-06-12,2026-06-25
+ticket:480,Filtre pipeline inactif,pipeline:service,stage:t_new,open,urgent,company:031,Gruyère Données,contact:537,team:sales-fr,2026-12-06,2026-12-14,
+ticket:481,Demande de formation,pipeline:service,stage:t_closed,closed,normal,company:185,Brévent Énergies,contact:431,team:sales-ch,2025-11-13,2025-11-23,2025-11-24
+ticket:482,Notification non reçue,pipeline:service,stage:t_closed,closed,low,company:119,Oxalis Conseil,contact:155,team:sales-fr,2026-11-03,2026-11-07,2026-11-11
+ticket:483,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,normal,company:028,Vercors Mécanique,contact:695,team:sales-ch,2026-10-18,2026-10-25,2026-11-03
+ticket:484,Licence expirée non détectée,pipeline:service,stage:t_closed,closed,low,company:246,Belledonne Données,contact:1103,team:sales-fr,2026-11-05,2026-11-13,2026-11-21
+ticket:485,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:166,Dranse Services,contact:795,team:sales-ch,2026-07-16,2026-07-21,2026-07-24
+ticket:486,Demande de formation,pipeline:service,stage:t_resolved,resolved,normal,company:057,Lavaux Conseil,contact:1122,team:sales-fr,2026-10-01,2026-10-15,2026-10-09
+ticket:487,Email de relance non envoyé,pipeline:service,stage:t_pending,open,high,company:113,Mistral Textile,contact:973,team:sales-fr,2026-12-12,2026-12-23,
+ticket:488,Filtre pipeline inactif,pipeline:service,stage:t_closed,closed,high,company:188,Calanque Santé,contact:224,team:sales-fr,2026-02-21,2026-03-02,2026-03-09
+ticket:489,Facture introuvable,pipeline:service,stage:t_new,open,normal,company:126,Vercors Données,contact:580,team:sales-fr,2026-12-11,2026-12-23,
+ticket:490,Notification non reçue,pipeline:service,stage:t_new,open,normal,company:004,Jura Precision,contact:531,team:sales-ch,2026-12-10,2026-12-22,
+ticket:491,Montant erroné sur un devis,pipeline:service,stage:t_new,open,normal,company:200,Salève Finance,contact:560,team:sales-ch,2026-12-14,2026-12-22,
+ticket:492,Import CSV bloqué,pipeline:service,stage:t_pending,open,low,company:146,Roselend Transports,contact:861,team:sales-fr,2026-12-12,2026-12-21,
+ticket:493,Droits insuffisants sur un contact,pipeline:service,stage:t_resolved,resolved,low,company:004,Jura Precision,contact:597,team:sales-ch,2026-03-20,2026-03-25,2026-04-01
+ticket:494,Licence expirée non détectée,pipeline:service,stage:t_pending,open,normal,company:247,Estérel Conseil,contact:283,team:sales-fr,2026-12-23,2027-01-01,
+ticket:495,Montant erroné sur un devis,pipeline:service,stage:t_resolved,resolved,low,company:093,Morgane Données,contact:838,team:sales-fr,2026-08-16,2026-08-21,2026-08-30
+ticket:496,Demande de formation,pipeline:service,stage:t_closed,closed,low,company:209,Mistral Transports,contact:245,team:sales-ch,2026-04-27,2026-05-03,2026-05-03
+ticket:497,Demande de formation,pipeline:service,stage:t_resolved,resolved,urgent,company:013,Orion Robotics,contact:574,team:sales-fr,2026-05-12,2026-05-24,2026-05-27
+ticket:498,Connecteur ERP en échec,pipeline:service,stage:t_resolved,resolved,urgent,company:051,Chartreuse Logiciels,contact:087,team:sales-ch,2026-01-30,2026-02-13,2026-02-01
+ticket:499,Erreur de synchronisation mobile,pipeline:service,stage:t_closed,closed,high,company:109,Jorat Finance,contact:145,team:sales-ch,2026-09-29,2026-10-08,2026-10-03
+ticket:500,Erreur de synchronisation mobile,pipeline:service,stage:t_new,open,normal,company:210,Belledonne Immobilier,contact:246,team:sales-fr,2026-12-21,2026-12-24,

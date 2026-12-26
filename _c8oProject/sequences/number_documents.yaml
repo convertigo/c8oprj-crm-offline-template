@@ -4,21 +4,10 @@ responseTimeout: 120
 ↓WaitForLock [steps.SimpleStep-1798263518838]: 
   comment: 'One call at a time: two calls together would read the same last number. The lock is freed at the end, or ignored after 60 seconds.'
   expression: |
-    'var lockKey = new java.lang.String(''CrmHub.number_documents.running'');
-    var serverProperties = java.lang.System.getProperties();
-    var stamp = null;
-    for (var tries = 0; !stamp && tries < 400; tries++) {
-      var now = java.lang.System.currentTimeMillis();
-      var mine = new java.lang.String(String(now) + ''-'' + String(java.lang.Thread.currentThread().getId()));
-      var previous = serverProperties.putIfAbsent(lockKey, mine);
-      if (previous == null || (now - Number(String(previous).split(''-'')[0]) > 60000 && serverProperties.replace(lockKey, previous, mine))) { stamp = mine; }
-      else { java.lang.Thread.sleep(200); }
-    }
-    var ids = [];
-    for (var i = 0; doc && i < doc.getLength(); i++) {
-      ids.push(String(doc.item(i).getElementsByTagName(''_id'').item(0).getTextContent()));
-    }
-    ids.length;'
+    include("js/server_lock.js");
+    var stamp = takeLock();
+    var ids = receivedIds(doc);
+    ids.length;
 ↓ReceivedIds [steps.ElementStep-1798263518841]: 
   comment: The received documents, as a JSON array.
   expression: JSON.stringify(ids)
@@ -117,6 +106,6 @@ responseTimeout: 120
               - ↑value: ./text()
 ↓Unlock [steps.SimpleStep-1798263518868]: 
   comment: Free the lock, only if this call still holds it.
-  expression: if (stamp) { serverProperties.remove(lockKey, stamp); }
+  expression: freeLock(stamp);
 ↓doc [variables.RequestableVariable-1798263518836]: 
   description: The documents without a number, one item element per document. Set by the listener.

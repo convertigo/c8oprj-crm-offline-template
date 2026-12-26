@@ -1,0 +1,70 @@
+accessibility: Private
+comment: 'Give to the records received from the devices the FullSync group (c8oGrp) of the team chosen on their company, or on the lead. Called by the listener OnRecordsShared after each synchronization. The app only writes teamId on the company: a device cannot know all the records below it, and must not choose the rights itself.'
+responseTimeout: 120
+↓LoadHelpers [steps.SimpleStep-1798266769331]: 
+  comment: takeLock, receivedIds, accessWalk...
+  expression: |
+    include("js/server_lock.js");
+    include("js/teams.js");
+↓WaitForLock [steps.SimpleStep-1798266769333]: 
+  comment: 'One call at a time, numbering included: two calls could write the same document together.'
+  expression: |
+    'var lock = takeLock();
+    var walk = accessWalk(lock ? receivedIds(doc) : []);
+    walk.keys.length;'
+↓ReadAllLinks [steps.WhileStep-1798266769335]: 
+  comment: 'Up to the company of each record, then down to every record below: 4 turns at most with the present entities.'
+  condition: walk.keys.length > 0
+  ↓Keys [steps.ElementStep-1798266769337]: 
+    expression: JSON.stringify(walk.keys)
+    nodeName: keys
+    output: false
+  ↓ReadLinks [steps.TransactionStep-1798266769339]: 
+    sourceTransaction: CrmHub.crm.GetAccessLinks
+    ↓_use_keys [variables.StepVariable-1798266769341]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798266769337
+            - java.lang.String: 
+              - ↑value: ./text()
+  ↓linkRows [steps.SourceStep-1798266769343]: 
+    comment: One element per row of the view.
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798266769339
+          - java.lang.String: 
+            - ↑value: ./document//rows//value/..
+    variableName: linkRows
+  ↓AddLinks [steps.SimpleStep-1798266769346]: 
+    comment: Prepares the keys of the next turn.
+    expression: walkRows(walk, linkRows);
+↓Changes [steps.ElementStep-1798266769348]: 
+  comment: 'Only the records whose group is wrong: writing them does not call the listener again.'
+  expression: |
+    var changes = walkChanges(walk, new Date().toISOString());
+    JSON.stringify(changes);
+  nodeName: changes
+↓IfChanges [steps.IfStep-1798266769350]: 
+  condition: changes.length > 0
+  ↓WriteGroups [steps.TransactionStep-1798266769352]: 
+    comment: 'Merge: only c8oGrp changes. The owner stays the same (policy of the transaction).'
+    sourceTransaction: CrmHub.crm.MergeBulkDocuments
+    ↓_use_json_base [variables.StepVariable-1798266769354]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798266769348
+            - java.lang.String: 
+              - ↑value: ./text()
+↓Unlock [steps.SimpleStep-1798266769356]: 
+  expression: freeLock(lock);
+↓doc [variables.RequestableVariable-1798266769358]: 
+  description: The received records, one item element per document. Set by the listener.

@@ -286,6 +286,7 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
                       var so = page.router.sharedObject = page.router.sharedObject || {};
                       var views = [];
                       views.push(''list_rows'');
+                      views.push(''own_rows'');
                       views.push(''search_fields'');
                       views.push(''companies_by_owner'');
                       views.push(''companies_by_name'');

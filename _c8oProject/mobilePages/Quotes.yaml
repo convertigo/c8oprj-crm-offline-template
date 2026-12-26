@@ -147,7 +147,7 @@ title: Devis
                   '{
                    "ionBean": "SetLocalAction",
                    "Property": "plain:pager",
-                   "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20}"
+                   "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20, mine: page.local?.pager?.mine}"
                   }'
                 ↓SearchRows [ngx.components.UIDynamicAction-1798219827121]: 
                   beanData: |
@@ -158,19 +158,117 @@ title: Devis
                      "fsview": "plain:CrmHub.crm.crm_core.list_rows",
                      "__live": "plain:QuoteRows",
                      "include_docs": "plain:true",
-                     "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''quote'', {}]",
-                     "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''quote'']",
+                     "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : (page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user, {}] : [''quote'', {}])",
+                     "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : (page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user] : [''quote''])",
                      "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
                      "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
                      "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
                     }'
                   comment: Same read as LoadRows.
                   ↓view [ngx.components.UIControlVariable-1798219827122]: 
-                    comment: Replaces the view named in fsview.
+                    comment: 'Replaces the view named in fsview: search_fields for a typed text, own_rows for the records of the user, else list_rows.'
                     varValue: 
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+                        - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? ''search_fields'' : (page.local?.pager?.mine ? ''own_rows'' : ''list_rows'')'
+    ↓ScopeChoice [ngx.components.UIDynamicElement-1798267974655]: 
+      beanData: |
+        '{
+         "ionBean": "Segment",
+         "ControlName": "plain:name1798267974655",
+         "Value": "script:local?.pager?.mine && !local?.textFilter ? ''mine'' : ''all''"
+        }'
+      comment: Every record of the local database, or only mine (view own_rows). A typed text searches every record.
+      tagName: ion-segment
+      ↓Class [ngx.components.UIAttribute-1798267974657]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-scope
+      ↓BtnAll [ngx.components.UIDynamicElement-1798267974659]: 
+        beanData: '{"ionBean":"SegmentButton","Value":"plain:all"}'
+        tagName: ion-segment-button
+        ↓Label [ngx.components.UIDynamicElement-1798267974661]: 
+          beanData: '{"ionBean":"Label"}'
+          tagName: ion-label
+          ↓Text [ngx.components.UIText-1798267974663]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Toutes les fiches')
+      ↓BtnMine [ngx.components.UIDynamicElement-1798267974665]: 
+        beanData: '{"ionBean":"SegmentButton","Value":"plain:mine"}'
+        tagName: ion-segment-button
+        ↓Label [ngx.components.UIDynamicElement-1798267974667]: 
+          beanData: '{"ionBean":"Label"}'
+          tagName: ion-label
+          ↓Text [ngx.components.UIText-1798267974669]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Mes fiches')
+      ↓OnScopeChange [ngx.components.UIControlEvent-1798267974671]: 
+        attrName: (ionChange)
+        comment: Reads the first page and the count of the chosen list.
+        eventName: ionChange
+        ↓SetScope [ngx.components.UIDynamicAction-1798267975423]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:pager",
+             "Value": "script:{pageIndex: 0, pageSize: page.local?.pager?.pageSize || 20, mine: event?.detail?.value === ''mine''}"
+            }'
+          comment: Kept with the state of the pager.
+          ↓ClearSearch [ngx.components.UIDynamicAction-1798267976191]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:textFilter",
+               "Value": "script:''''"
+              }'
+            comment: The search does not apply to my records only.
+            ↓ReadScope [ngx.components.UIDynamicAction-1798267976193]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "marker": "plain:QuoteRows",
+                 "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                 "__live": "plain:QuoteRows",
+                 "include_docs": "plain:true",
+                 "startkey": "script:page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user, {}] : [''quote'', {}]",
+                 "endkey": "script:page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user] : [''quote'']",
+                 "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
+                 "skip": "script:0",
+                 "descending": "script:true"
+                }'
+              comment: Live read of the first page.
+              ↓view [ngx.components.UIControlVariable-1798267976195]: 
+                comment: Replaces the view named in fsview.
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: 'script:page.local?.pager?.mine ? ''own_rows'' : ''list_rows'''
+            ↓CountScope [ngx.components.UIDynamicAction-1798267976197]: 
+              beanData: |
+                '{
+                 "ionBean": "FullSyncViewAction",
+                 "noLoading": "plain:true",
+                 "marker": "plain:QuoteTotal",
+                 "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+                 "__live": "plain:QuoteTotal",
+                 "reduce": "plain:true",
+                 "startkey": "script:page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user] : [''quote'']",
+                 "endkey": "script:page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user, {}] : [''quote'', {}]"
+                }'
+              comment: Live count, shown by the pager.
+              ↓view [ngx.components.UIControlVariable-1798267976199]: 
+                comment: Replaces the view named in fsview.
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: 'script:page.local?.pager?.mine ? ''own_rows'' : ''list_rows'''
   ↓RecGridBox [ngx.components.UIDynamicElement-1798219827123]: 
     beanData: '{"ionBean":"DivTag"}'
     tagName: div
@@ -284,8 +382,9 @@ title: Devis
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:pager",
-             "Value": "script:event"
+             "Value": "script:{...event, mine: page.local?.pager?.mine}"
             }'
+          comment: The choice between every record and mine is kept.
           ↓ReadPage [ngx.components.UIDynamicAction-1798219827147]: 
             beanData: |
               '{
@@ -295,19 +394,19 @@ title: Devis
                "fsview": "plain:CrmHub.crm.crm_core.list_rows",
                "__live": "plain:QuoteRows",
                "include_docs": "plain:true",
-               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''quote'', {}]",
-               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''quote'']",
+               "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : (page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user, {}] : [''quote'', {}])",
+               "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : (page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user] : [''quote''])",
                "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
                "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
                "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
               }'
             comment: Same read as LoadRows.
             ↓view [ngx.components.UIControlVariable-1798219827148]: 
-              comment: Replaces the view named in fsview.
+              comment: 'Replaces the view named in fsview: search_fields for a typed text, own_rows for the records of the user, else list_rows.'
               varValue: 
                 - xmlizable: 
                   - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+                  - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? ''search_fields'' : (page.local?.pager?.mine ? ''own_rows'' : ''list_rows'')'
 ↓QuotesStyle [ngx.components.UIStyle-1798219827149]: 
   styleContent: 
     - xmlizable: 
@@ -339,19 +438,19 @@ title: Devis
        "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:QuoteRows",
        "include_docs": "plain:true",
-       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : [''quote'', {}]",
-       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : [''quote'']",
+       "startkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase()] : (page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user, {}] : [''quote'', {}])",
+       "endkey": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? [''quote'', String(page.local?.textFilter ?? '''').trim().toLowerCase() + ''\\ufff0''] : (page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user] : [''quote''])",
        "limit": "script:(page.local?.pager?.pageSize || 20) + 1",
        "skip": "script:(page.local?.pager?.pageIndex || 0) * (page.local?.pager?.pageSize || 20)",
        "descending": "script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? false : true"
       }'
     comment: 'Live read of one page of the list, and one more row to know if a next page exists. Typed text: the variable view selects search_fields.'
     ↓view [ngx.components.UIControlVariable-1798219827152]: 
-      comment: Replaces the view named in fsview.
+      comment: 'Replaces the view named in fsview: search_fields for a typed text, own_rows for the records of the user, else list_rows.'
       varValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim() ? ''search_fields'' : ''list_rows'''
+          - MobileSmartSourceType: 'script:String(page.local?.textFilter ?? '''').trim().toLowerCase() ? ''search_fields'' : (page.local?.pager?.mine ? ''own_rows'' : ''list_rows'')'
   ↓LoadTotal [ngx.components.UIDynamicAction-1798219827153]: 
     beanData: |
       '{
@@ -361,7 +460,13 @@ title: Devis
        "fsview": "plain:CrmHub.crm.crm_core.list_rows",
        "__live": "plain:QuoteTotal",
        "reduce": "plain:true",
-       "startkey": "script:[''quote'']",
-       "endkey": "script:[''quote'', {}]"
+       "startkey": "script:page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user] : [''quote'']",
+       "endkey": "script:page.local?.pager?.mine ? [''quote'', page.router.sharedObject?.user, {}] : [''quote'', {}]"
       }'
     comment: Live count of the list, shown by the pager.
+    ↓view [ngx.components.UIControlVariable-1798267972933]: 
+      comment: Replaces the view named in fsview.
+      varValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:page.local?.pager?.mine ? ''own_rows'' : ''list_rows'''

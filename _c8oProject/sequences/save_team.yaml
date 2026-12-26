@@ -1,0 +1,423 @@
+accessibility: Hidden
+authenticatedContextRequired: true
+comment: 'Create, change or delete a team: its members in the groups of the server, then its document. Reserved to the administrator, the account that initialized the CRM; needs the network, unlike the rest of the app, because the rights are on the server only. Answers result: done, not_admin, name_missing, member_invalid, admin_missing, team_unknown, team_in_use or team_not_saved.'
+responseTimeout: 120
+↓LoadHelpers [steps.SimpleStep-1798267145013]: 
+  comment: checkTeam, teamMembers, teamGroup...
+  expression: |
+    include("js/server_lock.js");
+    include("js/teams.js");
+    var me = null, setupOwner = null, createdAt = null, used = null, lock = null;
+↓getAuthenticatedUser [steps.GetAuthenticatedUserStep-1798267145015]: 
+  comment: The signed-in account, read in the server session.
+  nodeName: getAuthenticatedUser
+  output: false
+↓me [steps.SimpleSourceStep-1798267145017]: 
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798267145015
+        - java.lang.String: 
+          - ↑value: ./text()
+  variableName: me
+↓SetupKey [steps.ElementStep-1798267145019]: 
+  expression: '''crm:setup'''
+  nodeName: setupKey
+  output: false
+↓ReadSetup [steps.TransactionStep-1798267145021]: 
+  comment: 'Marker written by init_crm: its owner is the administrator.'
+  sourceTransaction: CrmHub.crm.GetDocument
+  ↓_use_docid [variables.StepVariable-1798267145023]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798267145019
+          - java.lang.String: 
+            - ↑value: ./text()
+↓setupOwner [steps.SimpleSourceStep-1798267145025]: 
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798267145021
+        - java.lang.String: 
+          - ↑value: ./document/couchdb_output/ownerId/text()
+  variableName: setupOwner
+↓CheckRequest [steps.SimpleStep-1798267145027]: 
+  comment: 'The hidden button of the app is not a protection: the server checks the administrator itself.'
+  expression: |
+    'var removing = String(remove) == ''true'';
+    var teamId = id ? String(id).trim() : '''';
+    var isNew = teamId == '''';
+    if (isNew) { teamId = ''team:'' + String(java.util.UUID.randomUUID()).slice(0, 8); }
+    var teamName = name ? String(name).trim() : '''';
+    var group = teamGroup(teamId);
+    var wanted = removing || !members ? [] : uniqueNames(JSON.parse(String(members)));
+    var refusal = '''';
+    if (!me || String(me) != String(setupOwner)) { refusal = ''not_admin''; }
+    else if (!/^team:[a-z0-9-]+$/.test(teamId) || (removing && isNew)) { refusal = ''team_unknown''; }
+    else if (!removing) { refusal = checkTeam(teamName, wanted, String(me)); }
+    refusal;'
+↓TeamKeys [steps.ElementStep-1798267145029]: 
+  expression: JSON.stringify([teamId])
+  nodeName: teamKeys
+  output: false
+↓TeamKey [steps.ElementStep-1798267145031]: 
+  expression: teamId
+  nodeName: teamKey
+  output: false
+↓GroupKey [steps.ElementStep-1798267145033]: 
+  expression: group
+  nodeName: groupKey
+  output: false
+↓IfRemoving [steps.IfStep-1798267145035]: 
+  comment: 'A team still chosen on a company or a lead stays: its records would lose their readers without warning.'
+  condition: refusal == '' && removing
+  ↓ReadUse [steps.TransactionStep-1798267145037]: 
+    sourceTransaction: CrmHub.crm.GetTeamUse
+    ↓_use_keys [variables.StepVariable-1798267145039]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145029
+            - java.lang.String: 
+              - ↑value: ./text()
+  ↓used [steps.SimpleSourceStep-1798267145041]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798267145037
+          - java.lang.String: 
+            - ↑value: ./document//rows//value/text()
+    variableName: used
+  ↓CheckUse [steps.SimpleStep-1798267145043]: 
+    expression: |
+      if (Number(used || 0) > 0) { refusal = 'team_in_use'; }
+      refusal;
+↓IfAccepted [steps.IfStep-1798267145045]: 
+  condition: refusal == ''
+  ↓WaitForLock [steps.SimpleStep-1798267145047]: 
+    comment: The sharing of the received records writes the same documents.
+    expression: lock = takeLock();
+  ↓ReadTeams [steps.TransactionStep-1798267145049]: 
+    sourceTransaction: CrmHub.crm.GetTeams
+  ↓teamRows [steps.SourceStep-1798267145051]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798267145049
+          - java.lang.String: 
+            - ↑value: ./document//rows//value/..
+    variableName: teamRows
+  ↓ReadTeam [steps.TransactionStep-1798267145053]: 
+    comment: Kept fields of an existing team.
+    sourceTransaction: CrmHub.crm.GetDocument
+    ↓_use_docid [variables.StepVariable-1798267145055]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145031
+            - java.lang.String: 
+              - ↑value: ./text()
+  ↓createdAt [steps.SimpleSourceStep-1798267145057]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798267145053
+          - java.lang.String: 
+            - ↑value: ./document/couchdb_output/createdAt/text()
+    variableName: createdAt
+  ↓ownName [steps.SimpleSourceStep-1798267145061]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798267145053
+          - java.lang.String: 
+            - ↑value: ./document/couchdb_output/name/text()
+    variableName: ownName
+  ↓ReadGroup [steps.SequenceStep-1798267145063]: 
+    comment: Present users of the group.
+    sourceSequence: lib_FullSyncGrp.UsersOf
+    ↓group [variables.StepVariable-1798267145065]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145033
+            - java.lang.String: 
+              - ↑value: ./text()
+  ↓groupUsers [steps.SourceStep-1798267145067]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798267145063
+          - java.lang.String: 
+            - ↑value: ./document/user
+    variableName: groupUsers
+  ↓PlanMembers [steps.SimpleStep-1798267145069]: 
+    comment: 'A member of a team is also a member of crm: it receives the pipelines and the catalogue.'
+    expression: |
+      var change = teamMembers(readTeams(teamRows), teamId, nodeTexts(groupUsers), wanted, String(me));
+      var changedKeys = change.leaving.map(function (user) { return [group, user]; })
+        .concat(change.leavingCrm.map(function (user) { return ['crm', user]; }));
+      var crmGroups = ['crm', group];
+  ↓IfJoining [steps.IfStep-1798267145071]: 
+    condition: change.joining.length > 0
+    ↓Joining [steps.ElementStep-1798267145073]: 
+      expression: JSON.stringify(change.joining)
+      nodeName: joining
+      output: false
+    ↓JoinedGroups [steps.ElementStep-1798267145075]: 
+      expression: JSON.stringify(crmGroups)
+      nodeName: joinedGroups
+      output: false
+    ↓AddMembers [steps.SequenceStep-1798267145077]: 
+      sourceSequence: lib_FullSyncGrp.SetUserInGroupBulkV2
+      ↓users [variables.StepVariable-1798267145079]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145073
+              - java.lang.String: 
+                - ↑value: ./text()
+      ↓groups [variables.StepVariable-1798267145081]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145075
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓joinErrors [steps.SourceStep-1798269624868]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145077
+            - java.lang.String: 
+              - ↑value: ./document//error[. != 'conflict']
+      variableName: joinErrors
+    ↓CheckAddMembers [steps.SimpleStep-1798269624933]: 
+      comment: 'conflict: the account is already in the group, nothing to do.'
+      expression: if (joinErrors.getLength() > 0) { refusal = 'team_not_saved'; }
+  ↓IfLeaving [steps.IfStep-1798267145083]: 
+    comment: 'The device of a former member empties its copies at the next sign-in: its groups changed (StartSync).'
+    condition: change.leaving.length > 0
+    ↓Leaving [steps.ElementStep-1798267145085]: 
+      expression: JSON.stringify(change.leaving)
+      nodeName: leaving
+      output: false
+    ↓LeftGroups [steps.ElementStep-1798267145087]: 
+      expression: JSON.stringify([group])
+      nodeName: leftGroups
+      output: false
+    ↓RemoveMembers [steps.SequenceStep-1798267145089]: 
+      sourceSequence: lib_FullSyncGrp.RemoveUserInGroupBulkV2
+      ↓users [variables.StepVariable-1798267145091]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145085
+              - java.lang.String: 
+                - ↑value: ./text()
+      ↓groups [variables.StepVariable-1798267145093]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145087
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓leaveErrors [steps.SourceStep-1798269624981]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145089
+            - java.lang.String: 
+              - ↑value: ./document//error
+      variableName: leaveErrors
+    ↓CheckRemoveMembers [steps.SimpleStep-1798269625033]: 
+      expression: if (leaveErrors.getLength() > 0) { refusal = 'team_not_saved'; }
+    ↓LeavingCrm [steps.ElementStep-1798267145095]: 
+      expression: JSON.stringify(change.leavingCrm)
+      nodeName: leavingCrm
+      output: false
+    ↓CrmGroup [steps.ElementStep-1798267145097]: 
+      expression: JSON.stringify(['crm'])
+      nodeName: crmGroup
+      output: false
+    ↓RemoveFromCrm [steps.SequenceStep-1798267145099]: 
+      comment: Only those who are in no other team.
+      sourceSequence: lib_FullSyncGrp.RemoveUserInGroupBulkV2
+      ↓users [variables.StepVariable-1798267145101]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145095
+              - java.lang.String: 
+                - ↑value: ./text()
+      ↓groups [variables.StepVariable-1798267145103]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145097
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓leaveCrmErrors [steps.SourceStep-1798269625118]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145099
+            - java.lang.String: 
+              - ↑value: ./document//error
+      variableName: leaveCrmErrors
+    ↓CheckRemoveFromCrm [steps.SimpleStep-1798269625173]: 
+      expression: if (leaveCrmErrors.getLength() > 0) { refusal = 'team_not_saved'; }
+    ↓ChangedKeys [steps.ElementStep-1798267145105]: 
+      expression: JSON.stringify(changedKeys)
+      nodeName: changedKeys
+      output: false
+    ↓ReadChanged [steps.TransactionStep-1798267145107]: 
+      comment: The server gave them the documents they changed last.
+      sourceTransaction: CrmHub.crm.GetChangedByMember
+      ↓_use_keys [variables.StepVariable-1798267145109]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145105
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓changedRows [steps.SourceStep-1798267145111]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145107
+            - java.lang.String: 
+              - ↑value: ./document//rows//value/..
+      variableName: changedRows
+    ↓GivenBack [steps.ElementStep-1798267145113]: 
+      expression: |
+        var givenBack = ownersBack(changedRows);
+        JSON.stringify(givenBack);
+      nodeName: givenBack
+      output: false
+    ↓IfGivenBack [steps.IfStep-1798267145115]: 
+      condition: givenBack.length > 0
+      ↓GiveBack [steps.TransactionStep-1798267145117]: 
+        comment: 'Merge: only the owner changes.'
+        sourceTransaction: CrmHub.crm.MergeBulkDocuments
+        ↓_use_json_base [variables.StepVariable-1798267145119]: 
+          sourceDefinition: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+              - com.twinsoft.convertigo.beans.common.XMLVector: 
+                - java.lang.String: 
+                  - ↑value: 1798267145113
+                - java.lang.String: 
+                  - ↑value: ./text()
+      ↓giveBackErrors [steps.SourceStep-1798269625233]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145117
+              - java.lang.String: 
+                - ↑value: ./document//error
+        variableName: giveBackErrors
+      ↓CheckGiveBack [steps.SimpleStep-1798269625286]: 
+        expression: if (giveBackErrors.getLength() > 0) { refusal = 'team_not_saved'; }
+  ↓IfRightsWritten [steps.IfStep-1798269625367]: 
+    comment: 'The document says what the groups give. A right that could not be written: the document stays as it was, and saving again starts from the groups of the server.'
+    condition: refusal == ''
+    ↓TeamDocument [steps.ElementStep-1798267145121]: 
+      comment: 'The devices read the teams in this document; the rights themselves are in the groups. The whole document is written: a merge would keep the removed members.'
+      expression: |
+        'var now = new Date().toISOString();
+        var team = {
+          _id: teamId, type: ''team'', name: teamName || String(ownName || ''''), members: wanted, ownerId: String(me), c8oGrp: ''crm'',
+          createdAt: createdAt ? String(createdAt) : now, updatedAt: now, deleted: removing, schemaVersion: 1
+        };
+        if (removing) { team.deletedAt = now; }
+        JSON.stringify([team]);'
+      nodeName: teamDocument
+      output: false
+    ↓WriteTeam [steps.TransactionStep-1798267145123]: 
+      comment: Owned by the administrator, read by the group crm.
+      sourceTransaction: CrmHub.crm.PostBulkDocuments
+      ↓_use_json_base [variables.StepVariable-1798267145125]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798267145121
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓writeErrors [steps.SourceStep-1798267145127]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798267145123
+            - java.lang.String: 
+              - ↑value: ./document//error
+      variableName: writeErrors
+    ↓CheckWriteTeam [steps.SimpleStep-1798269625536]: 
+      expression: if (writeErrors.getLength() > 0) { refusal = 'team_not_saved'; }
+  ↓Unlock [steps.SimpleStep-1798267145129]: 
+    expression: freeLock(lock);
+↓Result [steps.ElementStep-1798267145131]: 
+  expression: 'refusal == '''' ? ''done'' : refusal'
+  nodeName: result
+↓Team [steps.ElementStep-1798267145133]: 
+  expression: teamId
+  nodeName: team
+↓id [variables.RequestableVariable-1798267145135]: 
+  description: Id of the team; empty for a new one.
+↓name [variables.RequestableVariable-1798267145137]: 
+  description: Name shown in the app.
+↓members [variables.RequestableVariable-1798267145139]: 
+  description: JSON array of the e-mails of the members.
+↓remove [variables.RequestableVariable-1798267145141]: 
+  description: true to delete the team.

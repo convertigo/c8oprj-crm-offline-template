@@ -1,11 +1,13 @@
 # CrmHub — `crm` database schema and FullSync views
 
+CrmHub is a **model project**: every offline FullSync application that manages entities can reuse its patterns. Sections 1 and 5 describe the general rules (common fields, local writes, sharing, numbering); sections 2 to 4 describe the entities of this CRM.
+
 FullSync database `crm` (connector `CrmHub.cn:crm`), replicated locally (PouchDB) on the device.
-Design documents: `crm_core` (35 views, read by the application) and `crm_server` (2 views, read by the server only).
-Demo data is produced by the sequence `CrmHub.init_crm` (9 500 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
+Design documents: `crm_core` (36 views, read by the application) and `crm_server` (7 views, read by the server only).
+Demo data is produced by the sequence `CrmHub.init_crm` (9 502 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
 
 > **Sources.** Document fields come from the columns of `dataset/*.csv` and from the `import_*` sequences
-> (shared functions in `js/csv_import.js`). The pipelines and the user come from the step `BuildPipelines` of `init_crm`.
+> (shared functions in `js/csv_import.js`). The pipelines, the teams and the user come from the step `BuildPipelinesAndTeams` of `init_crm`.
 > Views (keys, values, `reduce`) are copied from the `crm_core` design document, defined in
 > `_c8oProject/connectors/crm.yaml` (read-only).
 > Demo data values (names, categories, labels) are in French; field names and identifiers are not.
@@ -14,22 +16,22 @@ Demo data is produced by the sequence `CrmHub.init_crm` (9 500 documents), which
 
 | Field | Type | Description |
 |---|---|---|
-| `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
-| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `lead`, `quote`, `order`, `subscription`, `invoice`, `association`, `setup`. |
+| `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`), teams (`team:sales-fr`; `team:` + a short id for those created in the app) and the user (`_id` = e-mail). |
+| `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `lead`, `quote`, `order`, `subscription`, `invoice`, `association`, `team`, `withdrawals`, `setup`. |
 | `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, required; on the first launch, the account signed in on the Welcome page). |
 | `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user, and to the members of `c8oGrp` if there is one. Reserved field, never written by the project: the server sets it from the user signed in to the session, when a document arrives by sync and when the transaction `PostBulkDocuments` writes it (`fullSyncAclPolicy` = `fromAuthenticatedUser`). Set on every document: none is anonymous. |
-| `c8oGrp` | string | FullSync group: its members also receive the document and can change it. Always `crm`, on `pipeline` and `product` only (see section 5, Sharing). |
-| `teamIds` | string[] | Teams (`team:sales-fr`, `team:sales-ch`); present on company, contact, deal, activity and pipeline. |
+| `c8oGrp` | string | FullSync group: its members also receive the document and can change it. `crm` on `pipeline`, `product` and `team`; the group of a team (`crm-sales-fr`) on the records shared with it; empty on a private record. On these records it is written by the server only (see section 5, Sharing). |
+| `teamId` | string | Team that shares the record (`team:sales-fr`), empty for a private record. Only on `company` and `lead`, where the user chooses it. |
 | `createdAt`, `updatedAt` | ISO 8601 | Creation and update dates. |
 | `deleted` | boolean | Soft delete: the document leaves every list and appears on the Trash page, where it can be restored. |
 | `deletedAt` | ISO 8601 | Date of the soft delete; empty string after a restore. |
 | `schemaVersion` | number | Always `1`. |
 
-Demo data breakdown (9 500 documents):
+Demo data breakdown (9 502 documents):
 
 | Sequence | Files of `dataset/` | Documents |
 |---|---|---|
-| `init_crm` | — | 1 user, 3 pipelines |
+| `init_crm` | — | 1 user, 3 pipelines, 2 teams |
 | `import_companies` | `companies.csv` | 300 |
 | `import_contacts` | `contacts.csv` | 1 200 |
 | `import_products` | `products.csv` | 100 |
@@ -43,7 +45,9 @@ Demo data breakdown (9 500 documents):
 | `import_subscriptions` | `subscriptions.csv`, `subscription_lines.csv` | 80 |
 | `import_invoices` | `invoices.csv`, and the files of the order or the subscription of each invoice | 656, including 3 drafts |
 
-`init_crm` then writes the marker `crm:setup` (see section 2), so the database holds 9 501 documents.
+`init_crm` then writes the marker `crm:setup` (see section 2), so the database holds 9 503 documents.
+
+In the CSV files, the column `teamId` is the team of the company of the line (or of the lead). The import turns it into `c8oGrp`, and keeps `teamId` only on `company` and `lead`.
 
 ### First launch
 1. The navigation guard calls `crm_status` once per app start. It answers `true`, `false` (no marker) or `unknown` (database not readable).
@@ -54,7 +58,7 @@ Demo data breakdown (9 500 documents):
 
 `crm_status` runs before any sign-in and only answers whether the database is initialized. `setup_crm` requires a signed-in user: until the first launch is done, the first account that runs it becomes the admin.
 
-Each account has its own local database (`<e-mail>_crm_device`). Another account receives nothing until it is a member of the group `crm`; then it receives the pipelines and the catalogue. Its own records stay private. `init_crm` adds the owner to the group.
+Each account has its own local database (`<e-mail>_crm_device`). Another account receives nothing until the administrator adds it to a team (page Teams); then it receives the pipelines, the catalogue and the records of its teams. `init_crm` adds the owner to the group `crm` and to the groups of the two demo teams.
 
 To change the demo data, edit the CSV files (UTF-8, comma, first line = field names) and run `init_crm` again.
 An empty cell leaves the field out. Dates are moved by the number of days elapsed since `CSV_REFERENCE_DATE` (`js/csv_import.js`).
@@ -62,12 +66,19 @@ An empty cell leaves the field out. Dates are moved by the number of days elapse
 ## 2. Document types
 
 ### `user` (1 document)
-`_id` = account e-mail, `email`, `name`, `ownerId`, `teamIds` (empty), `status` (`confirmed`).
+`_id` = account e-mail, `email`, `name`, `ownerId`, `status` (`confirmed`).
 Private: only its owner receives it.
 
 ### `setup` (1 document, `crm:setup`)
 Marker written by `init_crm` once every import succeeded: `ownerId`, `~c8oAcl`, `documents` (number written), `initializedAt`, `schemaVersion`.
 Deleting it makes the app show the Welcome page again; the demo records are then overwritten.
+
+### `team` (2 documents)
+`name`, `members[]` (e-mails), `ownerId` (the administrator), `c8oGrp` (`crm`: every member of the CRM can read the teams).
+Written by the sequence `save_team` only. The document is what the application shows; the rights are the groups of the server. The group of `team:sales-fr` is `crm-sales-fr`.
+
+### `withdrawals` (one per team that lost records, `withdrawals:sales-fr`)
+`records` (`{ "<record id>": "<date>" }`), `c8oGrp` (group of the team). Written by `share_documents`. It lists the records that left the team, so that the devices of its members remove their copies. The records that left with their parent are not listed.
 
 ### `pipeline` (3 documents)
 Shared with the group `crm` (`c8oGrp`).
@@ -83,7 +94,7 @@ Stages:
 - `pipeline:service`: `stage:t_new`, `stage:t_pending`, `stage:t_resolved`, `stage:t_closed`.
 
 ### `company` (300 documents)
-`name`, `domain`, `industry`, `city`, `country`.
+`name`, `domain`, `industry`, `city`, `country`, `teamId`. A company is a **root record**: its team applies to every record linked to it.
 
 ### `contact` (1 200 documents)
 `firstName`, `lastName`, `fullName`, `email`, `phone`, `jobTitle`, `companyId` → `company`, `companyName` (denormalized).
@@ -131,7 +142,7 @@ Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo
 `subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`, `description` (optional, typed in the ticket form). `status` and `closedAt` follow the stage chosen in the form.
 
 ### `lead` (200 documents) — person not qualified yet
-`firstName`, `lastName`, `fullName`, `companyName` (free text), `jobTitle`, `email`, `phone`, `source` (`web`, `call`, `event`, `referral`, `other`), `status` (`new`, `contacted`, `qualified`, `unqualified`, `converted`), `notes`.
+`firstName`, `lastName`, `fullName`, `companyName` (free text), `jobTitle`, `email`, `phone`, `source` (`web`, `call`, `event`, `referral`, `other`), `status` (`new`, `contacted`, `qualified`, `unqualified`, `converted`), `notes`, `teamId`. A lead is a root record too: it has no company yet. The conversion copies its `teamId` to a new company.
 
 The conversion (page `LeadConvert`) writes, on the device: a `contact`, or the existing contact that has the same e-mail; a `company`, or the one chosen in the list; a `deal` if wanted, at the first stage of the sales pipeline, with its associations. The lead stays, with `status: converted`, `contactId`, `companyId`, `dealId` (empty without an opportunity) and `convertedAt`. A converted lead cannot be converted again.
 
@@ -180,6 +191,7 @@ The primary company is changed only in the opportunity form. A former primary co
 ## 3. Relations
 
 ```
+team    1 ── n company, lead    (teamId; the records linked to the company follow it)
 company 1 ── n contact          (contact.companyId)
 company 1 ── n deal             (deal.companyId)
 company 1 ── n activity         (activity.companyId)
@@ -261,7 +273,8 @@ so their key date is their `createdAt`.
 ### Lists
 | View | Key | Value / reduce | Used by |
 |---|---|---|---|
-| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts), `lead` (by `createdAt`), `quote`, `order`, `invoice` (by `issuedAt`), `subscription` (active ones first, by `nextInvoiceAt`; the others start with `~`) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
+| `list_rows` | `[list, sort]` — `activity`, `task`, `ticket`, `deal`, `product`, `association`, `company`, `contact` (sorted by lower-case name, last name first for contacts), `lead` (by `createdAt`), `quote`, `order`, `invoice` (by `issuedAt`), `subscription` (active ones first, by `nextInvoiceAt`; the others start with `~`), `team` (by lower-case name) | `null`, read with `include_docs` — reduce `_count` | Every paged table without a search |
+| `own_rows` | `[list, ownerId, sort]` — same lists and same order as `list_rows`, without `team` | `null`, read with `include_docs` — reduce `_count` | The same tables with the filter "My records" (keys `[list, account]` to `[list, account, {}]`) |
 | `list_rows` | `['trash', deletedAt]` | `null`, read with `include_docs` — reduce `_count` | Trash page (deleted documents of every type) |
 | `search_fields` | `[type, text]` — each field in lower case, from every one of its words to its end (single words for `notes`) | `null`, read with `include_docs` | Every paged table during a search (`startkey` = text, `endkey` = text + `\ufff0`) |
 | `linked_records` | `[linkedId, deleted ? 1 : 0, type]` — one row per record linked to `linkedId` | `null` — reduce `_count` | Company, contact, product and opportunity forms: number of linked records before a deletion (`group_level=3`); copy of a new name. Company, contact, opportunity, ticket, quote, order and subscription record pages: the linked records themselves (keys `[id, 0]` to `[id, 0, {}]`, `include_docs`) |
@@ -280,16 +293,30 @@ Read by the server only: a device never queries these views, so it never builds 
 |---|---|---|---|
 | `documents_to_number` | document `_id` (quotes, orders, subscriptions and invoices without `number`, not deleted; draft invoices left out) | type | Listener `OnDocumentsReceived`, transaction `GetDocumentsToNumber` |
 | `document_numbers` | type | numeric part of `number` (trash included) — reduce `_stats` | Transaction `GetLastNumbers` (`group=true`: the highest number of each type) |
+| `shareable_records` | document `_id` (records of a company or a lead, that have a team, a group or a parent) | `null` | Listener `OnRecordsShared` |
+| `access_links` | `[_id, 0]`, and `[parent, 1]` when the record has one. Parent = `companyId`; `fromId` for an association | `{ type, root, parent, team, group, owner, editor }` | Transaction `GetAccessLinks` (`share_documents`) |
+| `teams` | team `_id` (deleted ones included) | `{ name, members, deleted }` | Transaction `GetTeams` (`save_team`) |
+| `changed_by_member` | `[c8oGrp, ~c8oAcl]`, when the last author is not the owner | `ownerId` | Transaction `GetChangedByMember` (`save_team`) |
+| `records_by_team` | `teamId` of companies and leads that are not deleted | `null` — reduce `_count` | Transaction `GetTeamUse` (`save_team`) |
 
 ## 5. Points of attention
-- **Numbers**: a number is written on the server about a second after the document arrives. A document edited on the device in this short time has two versions, and FullSync keeps one of them. A document removed from the database (not only moved to the trash) frees its number if it was the last one. The lock of `number_documents` is held in the memory of one Convertigo server: with several servers on the same database, use a shared lock.
+- **Numbers**: a number is written on the server about a second after the document arrives. A document edited on the device in this short time has two versions, and FullSync keeps one of them. A document removed from the database (not only moved to the trash) frees its number if it was the last one. The lock of `number_documents` and `share_documents` (`js/server_lock.js`) is held in the memory of one Convertigo server: with several servers on the same database, use a shared lock.
 - **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is sent to every signed-in user: never write one.
 - **Sharing**: `c8oGrp` holds the name of a group of the library `lib_FullSyncGrp` (sequences `SetUserInGroup`, `RemoveUserFromGroup`, `UsersOf`). The groups are common to every application of the server.
   - `c8oGrp` is a string (`'crm'`) or an object (`{ crm: true, other: true }`). An array does not work.
   - A member can read **and** change the document. There is no read-only member on the server.
   - The groups of a user are read at sign-in: after a change, the user must sign in again.
-  - A change made by a member replaces `~c8oAcl` with this member. The first author keeps the access through the group; `ownerId` does not change. A former member therefore keeps the documents they changed last.
-  - FullSync does not send the older documents of a group to a new member, and does not remove those of a former member. The shared action `StartSync` (step `RebuildWhenGroupsChange`) compares the groups of the session with those of the last sync. If they differ, it sends the pending changes, empties the local base and reloads the application, which receives everything again.
+  - A change made by a member replaces `~c8oAcl` with this member. The first author keeps the access through the group; `ownerId` does not change. When a record or a member leaves a team, the server must therefore give `~c8oAcl` back to `ownerId` (`share_documents`, `save_team`).
+  - FullSync does not send the older documents of a group to a new member, and does not remove the copies of a former member. The local base must be rebuilt (see below).
+- **Sharing by team**: the device writes `teamId` on the root record only; the server computes the rights.
+  1. A synchronization sends the company or one of its records.
+  2. The listener `OnRecordsShared` (view `shareable_records`) calls the private sequence `share_documents`.
+  3. The sequence climbs from parent to parent to the root record, then goes down to all its records (`access_links`), and corrects `c8oGrp` where it is wrong. An entity added to the project needs its parent in these two views, nothing else in the sequence.
+  4. The devices of the members receive the records. Sharing works offline: it takes effect at the next synchronization.
+- **Teams**: `save_team` changes the groups of the server, so the page Teams needs the network. The server checks that the caller is the administrator (owner of `crm:setup`); the hidden button is not a protection. A team used by a company or a lead cannot be deleted. The document is written only when every right was written: after a failure, saving again finishes the work.
+- **Rebuild of the local base**: `StartSync` (step `RebuildWhenGroupsChange`) runs at each page change. It rebuilds the base when the groups of the session changed, or when the base still holds a record listed in `withdrawals`. It sends the pending changes first, then empties the base and reloads the application. Without the network nothing is emptied.
+- **Refused changes**: the server refuses a whole batch (`_bulk_docs`, 403) when **one** of its documents is no longer accessible, and the replication tries again forever: one stale edit blocks every other change of the device. `RebuildWhenGroupsChange` sends with `retry: false`, finds the refused documents by halves (`doc_ids`), sends the others, then shows how many were refused.
+- **Limits of the sharing**: the groups are read at sign-in, so a member who leaves a team keeps the access until the next sign-in. Edits made on a record after its withdrawal are lost (a message tells it). `ownerId` and `teamId` are written by the application: a member of the team could change them with a modified application.
 - **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. The company and contact forms publish the event `recordRenamed` when a name changes; `NgxApp.OnRecordRenamed` reads `linked_records` and copies the new name. Names written in free text (activity subjects, deal names) are history and stay as they were.
 - **Writing with `merge`**: Post Data merges arrays item by item, so a shorter array keeps its old end. A variable `_use_merge_<field>` = `override` replaces the array (used for `lines`, `contactIds` and `associations`). Every control of a submitted form is written under its name, except names that start with `__` (used for controls that are not fields of the document).

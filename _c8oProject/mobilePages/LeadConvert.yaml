@@ -453,6 +453,12 @@ title: Convertir le prospect
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                         - MobileSmartSourceType: script:1
+                  ↓teamId [ngx.components.UIControlVariable-1798268089878]: 
+                    comment: The new company keeps the team of the lead.
+                    varValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:this.local.convert.lead.teamId || ''
               ↓IfNewContact [ngx.components.UIDynamicAction-1798220060719]: 
                 beanData: '{"ionBean":"IfAction","condition":"script:!page.local.convert.contact"}'
                 ↓SaveContact [ngx.components.UIDynamicAction-1798220060721]: 

@@ -576,11 +576,6 @@ title: Activité
                   - xmlizable: 
                     - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
                     - MobileSmartSourceType: 'script:this.local.activity.savedCompanyId && this.local.activity.savedCompanyId !== this.local.activity.companyId ? '''' : (this.local.activity.dealId || undefined)'
-              ↓teamIds [ngx.components.UIControlVariable-1798188349765]: 
-                varValue: 
-                  - xmlizable: 
-                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                    - MobileSmartSourceType: script:this.local.activity.teamIds || []
               ↓type [ngx.components.UIControlVariable-1798188349767]: 
                 varValue: 
                   - xmlizable: 

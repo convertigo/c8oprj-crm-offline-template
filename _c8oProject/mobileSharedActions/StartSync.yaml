@@ -11,27 +11,71 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
             const user: any = c8o.session?.user;
             // sessionId is empty when the app was started offline: the groups are not known.
             if (!so.authenticated || !user?.name || !user.sessionId || so.groupsRebuild) return;
-            const key = ''crm-groups-'' + user.name;
-            const groups = JSON.stringify([...(user.groups || [])].sort());
-            // No value yet: a base received before the groups existed is rebuilt too.
-            if (localStorage.getItem(key) === groups) return;
             so.groupsRebuild = true;
             const local = (verb: string, data: any) => new Promise<any>((ok, ko) => {
               c8o.callJsonObject(''fs://crm.'' + verb, data)
                 .then((r: any) => { ok(r); return null; })
                 .fail((e: any) => ko(e));
             });
-            const info = await local(''info'', {});
-            if (info.doc_count > 0) {
-              c8o.log.info(''Groups changed: the local base is sent, emptied, then received again'');
-              await local(''replicate_push'', { continuous: false });
-              await local(''reset'', {});
-              localStorage.setItem(key, groups);
-              window.location.reload();
-              return;
+            // retry false: a refused push must answer, by default the SDK tries it again without end.
+            const push = (ids?: string[]) =>
+              local(''replicate_push'', { continuous: false, retry: false, ...(ids ? { doc_ids: ids } : {}) });
+            // The server refuses a whole push when one document is no longer accessible: the refused documents
+            // are found by halves. A push of nothing works only when the server answers: a network failure
+            // throws, and the local base is then kept as it is.
+            const refusedOf = async (ids: string[]): Promise<string[]> => {
+              if (!ids.length) return [];
+              try { await push(ids); return []; } catch (e) { await push([''none'']); }
+              if (ids.length === 1) {
+                try { await push(ids); return []; } catch (e) { await push([''none'']); return ids; }
+              }
+              const half = Math.ceil(ids.length / 2);
+              return [...await refusedOf(ids.slice(0, half)), ...await refusedOf(ids.slice(half))];
+            };
+            const sendAll = async (): Promise<string[]> => {
+              try { await push(); return []; } catch (e) { await push([''none'']); }
+              const docs = ((await local(''all'', { include_docs: true })).rows || []).map((row: any) => row.doc)
+                .filter((doc: any) => doc && !doc._id.startsWith(''_design/''));
+              const own = docs.filter((doc: any) => doc.ownerId === user.name).map((doc: any) => doc._id);
+              // The user''s own records are never given up: if this push fails, nothing is emptied.
+              if (own.length) await push(own);
+              const refused = await refusedOf(docs.map((doc: any) => doc._id).filter((id: string) => !own.includes(id)));
+              if (refused.length) c8o.log.warn(''Access withdrawn, changes not sent: '' + refused.join('', ''));
+              return refused;
+            };
+          
+            const groupsKey = ''crm-groups-'' + user.name, withdrawnKey = ''crm-withdrawn-'' + user.name;
+            const groups = JSON.stringify([...(user.groups || [])].sort());
+            const filled = (await local(''info'', {})).doc_count > 0;
+            // 1. The user joined or left a group. No value yet: a base received before the groups existed.
+            let rebuild = filled && localStorage.getItem(groupsKey) !== groups;
+            // 2. Records left a team of the user: the server lists them in ''withdrawals:<team>'', with a date.
+            // The base is rebuilt only when it still holds a copy of one of them: the server gives the new
+            // version to the users who keep the access. Each date, always one of the server, is checked once.
+            const lists = ((await local(''all'', { startkey: ''withdrawals:'', endkey: ''withdrawals:\ufff0'', include_docs: true })).rows || [])
+              .map((row: any) => row.doc);
+            const checked = localStorage.getItem(withdrawnKey) || '''';
+            let newest = checked;
+            for (const list of lists) {
+              const left = Object.entries(list.records || {}).filter(([, date]) => String(date) > checked);
+              for (const [, date] of left) newest = String(date) > newest ? String(date) : newest;
+              if (rebuild || !left.length) continue;
+              const copies = (await local(''all'', { keys: left.map(([id]) => id), include_docs: true })).rows || [];
+              rebuild = copies.some((row: any) => row.doc?.c8oGrp === list.c8oGrp && row.doc.ownerId !== user.name);
             }
-            localStorage.setItem(key, groups);
+            if (rebuild) {
+              c8o.log.info(''Access changed: the local base is sent, emptied, then received again'');
+              const refused = await sendAll();
+              await local(''reset'', {});
+              // Shown once by TellRefused, after the reload.
+              if (refused.length) sessionStorage.setItem(''crm-refused'', String(refused.length));
+            }
+            localStorage.setItem(withdrawnKey, newest);
+            localStorage.setItem(groupsKey, groups);
+            if (rebuild) { window.location.reload(); return; }
             so.groupsRebuild = false;
+            so.refusedEdits = Number(sessionStorage.getItem(''crm-refused'') || 0);
+            sessionStorage.removeItem(''crm-refused'');
           };
           run().then(() => resolve(), (e: any) => {
             page.router.sharedObject.groupsRebuild = false;
@@ -39,7 +83,7 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
             resolve();
           });
           '
-  comment: 'The sync is differential: a user who joins a group does not receive the documents written before, and a user who leaves it keeps them. When the groups of the session changed since the last time on this device, the local changes are sent, the local base is emptied and the app is loaded again: the whole base is then received. No palette action resets a local base.'
+  comment: 'The sync is differential: a user who joins a group does not receive the documents written before, and a user who loses the access to a document keeps the local copy. When the groups of the session changed, or when this base still holds a record that left a team of the user (withdrawals), the local changes are sent, the local base is emptied and the app is loaded again: the whole base is then received. No palette action resets a local base.'
   ↓IfSyncNeeded [ngx.components.UIDynamicAction-1797963748796]: 
     beanData: '{"ionBean":"IfAction","condition":"script:!!page.router?.sharedObject?.authenticated && !page.router.sharedObject.groupsRebuild && !(page.c8o.database.registeredReplications?.[page.c8o.session.user.name] || []).some((r: any) => !r.canceled && !r.finished)"}'
     comment: Signed in, no rebuild of the local base going on, and no sync of this user already running.
@@ -62,3 +106,15 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
     ↓SyncCrm [ngx.components.UIDynamicAction-1797963749552]: 
       beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
       comment: Continuous two-way sync of the CRM documents of the signed-in user (one place for the whole app).
+  ↓IfRefused [ngx.components.UIDynamicAction-1798268805211]: 
+    beanData: '{"ionBean":"IfAction","condition":"script:(page.router?.sharedObject?.refusedEdits || 0) > 0"}'
+    comment: After a rebuild that had to give up changes the server refused (access withdrawn).
+    ↓TellRefused [ngx.components.UIDynamicAction-1798268805979]: 
+      beanData: |
+        '{
+         "ionBean": "ToastAction",
+         "IonColor": "plain:warning",
+         "message": "script:page.translate.instant(''Access_Withdrawn_Edits'', { count: page.router.sharedObject.refusedEdits })",
+         "duration": "plain:8000"
+        }'
+      comment: Tells the user that changes made on records they can no longer access were not sent.

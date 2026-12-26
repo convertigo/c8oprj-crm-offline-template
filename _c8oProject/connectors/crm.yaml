@@ -1,6 +1,20 @@
 comment: 'CRM FullSync database: JSON documents, relations by reference, local map/reduce views.'
 databaseName: crm
 secureDatabase: true
+↓GetAccessLinks [transactions.couchdb.GetViewTransaction]: 
+  comment: 'Links that give the access rights. Key [id, 0]: the record itself, with its parent, its team and its present group. Key [id, 1]: the records whose parent is this id.'
+  p_ddoc: crm_server
+  p_view: access_links
+  q_reduce: false
+  ↓_use_keys [variables.RequestableVariable-1798266706528]: 
+    description: JSON array of [id, 0] and [id, 1].
+↓GetChangedByMember [transactions.couchdb.GetViewTransaction]: 
+  comment: 'Shared documents whose last change was made by a member who is not the owner: the server gave them to this member. Value: the owner.'
+  p_ddoc: crm_server
+  p_view: changed_by_member
+  q_reduce: false
+  ↓_use_keys [variables.RequestableVariable-1798267098146]: 
+    description: JSON array of [group, member].
 ↓GetDocument [transactions.couchdb.GetDocumentTransaction]: 
   comment: Read one document of the CRM FullSync database; used by crm_status to find the marker crm:setup.
   ↓_use_docid [variables.RequestableVariable-1798139495356]: 
@@ -18,8 +32,21 @@ secureDatabase: true
   p_view: document_numbers
   q_group: true
   q_reduce: true
+↓GetTeams [transactions.couchdb.GetViewTransaction]: 
+  comment: Every team, with its members; read by save_team.
+  p_ddoc: crm_server
+  p_view: teams
+  q_reduce: false
+↓GetTeamUse [transactions.couchdb.GetViewTransaction]: 
+  comment: 'Number of companies and leads that use a team: it cannot be deleted before they leave it.'
+  p_ddoc: crm_server
+  p_view: records_by_team
+  q_reduce: true
+  ↓_use_keys [variables.RequestableVariable-1798267098417]: 
+    description: JSON array with the id of the team.
 ↓MergeBulkDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
-  comment: 'Add fields to existing documents: the fields that are not sent keep their value. The server sets the rights from the user signed in to the session.'
+  comment: 'Add fields to existing documents: the fields that are not sent keep their value. The owner does not change either (policy noOp): the server completes the document of a user, it does not take it.'
+  fullSyncAclPolicy: noOp
   policy: merge
   ↓_use_json_base [variables.RequestableVariable-1798219747481]: 
     description: JSON array of { _id, fields to write }.
@@ -284,7 +311,11 @@ secureDatabase: true
             "reduce": "_sum"
           },
           "list_rows": {
-            "map": "function (doc) { var t = doc.type; if (doc.deleted) { if (t && doc.ownerId) emit([''trash'', doc.deletedAt || doc.updatedAt || ''''], null); return; } if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'' || t === ''lead'') { emit([t, doc.createdAt || ''''], null); } else if (t === ''quote'' || t === ''order'' || t === ''invoice'') { emit([t, doc.issuedAt || ''''], null); } else if (t === ''subscription'') { emit([t, (doc.status === ''active'' ? '''' : ''~'') + (doc.nextInvoiceAt || '''')], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''company'') { if (doc.name) emit([''company'', String(doc.name).toLowerCase()], null); } else if (t === ''contact'') { emit([''contact'', String((doc.lastName || '''') + '' '' + (doc.firstName || '''')).trim().toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
+            "map": "function (doc) { var t = doc.type; if (doc.deleted) { if (t && t !== ''team'' && doc.ownerId) emit([''trash'', doc.deletedAt || doc.updatedAt || ''''], null); return; } if (t === ''activity'') { if (doc.ownerId) emit([''activity'', doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', doc.dueAt || ''''], null); } else if (t === ''ticket'' || t === ''lead'') { emit([t, doc.createdAt || ''''], null); } else if (t === ''quote'' || t === ''order'' || t === ''invoice'') { emit([t, doc.issuedAt || ''''], null); } else if (t === ''subscription'') { emit([t, (doc.status === ''active'' ? '''' : ''~'') + (doc.nextInvoiceAt || '''')], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', String(doc.name).toLowerCase()], null); } else if (t === ''company'') { if (doc.name) emit([''company'', String(doc.name).toLowerCase()], null); } else if (t === ''contact'') { emit([''contact'', String((doc.lastName || '''') + '' '' + (doc.firstName || '''')).trim().toLowerCase()], null); } else if (t === ''association'') { emit([''association'', String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } else if (t === ''team'') { emit([''team'', String(doc.name || '''').toLowerCase()], null); } }",
+            "reduce": "_count"
+          },
+          "own_rows": {
+            "map": "function (doc) { var t = doc.type; if (doc.deleted || !doc.ownerId) return; var me = doc.ownerId; if (t === ''activity'') { emit([''activity'', me, doc.occurredAt || doc.activityDate || doc.createdAt || ''''], null); if (doc.activityType === ''task'') emit([''task'', me, doc.dueAt || ''''], null); } else if (t === ''ticket'' || t === ''lead'') { emit([t, me, doc.createdAt || ''''], null); } else if (t === ''quote'' || t === ''order'' || t === ''invoice'') { emit([t, me, doc.issuedAt || ''''], null); } else if (t === ''subscription'') { emit([t, me, (doc.status === ''active'' ? '''' : ''~'') + (doc.nextInvoiceAt || '''')], null); } else if (t === ''deal'') { if (doc.pipelineId && doc.stageId) emit([''deal'', me, doc.closeDate || ''''], null); } else if (t === ''product'') { if (doc.name) emit([''product'', me, String(doc.name).toLowerCase()], null); } else if (t === ''company'') { if (doc.name) emit([''company'', me, String(doc.name).toLowerCase()], null); } else if (t === ''contact'') { emit([''contact'', me, String((doc.lastName || '''') + '' '' + (doc.firstName || '''')).trim().toLowerCase()], null); } else if (t === ''association'') { emit([''association'', me, String(doc.fromName || doc.fromId || '''').toLowerCase()], null); } }",
             "reduce": "_count"
           },
           "search_fields": {
@@ -311,6 +342,22 @@ secureDatabase: true
           "document_numbers": {
             "map": "function (doc) { var n = [''quote'', ''order'', ''invoice'', ''subscription''].indexOf(doc.type) >= 0 && doc.number ? parseInt(String(doc.number).replace(\/[^0-9]\/g, ''''), 10) : 0; if (n) emit(doc.type, n); }",
             "reduce": "_stats"
+          },
+          "shareable_records": {
+            "map": "function (doc) { var root = doc.type === ''company'' || doc.type === ''lead''; if (!root && [''contact'', ''deal'', ''activity'', ''ticket'', ''quote'', ''order'', ''subscription'', ''invoice'', ''association''].indexOf(doc.type) < 0) return; if (doc.c8oGrp || doc.teamId || (!root && (doc.companyId || doc.fromId))) emit(doc._id, null); }"
+          },
+          "access_links": {
+            "map": "function (doc) { var root = doc.type === ''company'' || doc.type === ''lead''; if (!root && [''contact'', ''deal'', ''activity'', ''ticket'', ''quote'', ''order'', ''subscription'', ''invoice'', ''association''].indexOf(doc.type) < 0) return; var parent = root ? '''' : (doc.type === ''association'' ? doc.fromId : doc.companyId) || ''''; var value = { type: doc.type, root: root, parent: parent, team: root ? doc.teamId || '''' : '''', group: doc.c8oGrp || '''', owner: doc.ownerId || '''', editor: doc[''~c8oAcl''] || '''' }; emit([doc._id, 0], value); if (parent) emit([parent, 1], value); }"
+          },
+          "teams": {
+            "map": "function (doc) { if (doc.type === ''team'') emit(doc._id, { name: doc.name, members: doc.members || [], deleted: !!doc.deleted }); }"
+          },
+          "changed_by_member": {
+            "map": "function (doc) { if (doc.c8oGrp && doc.ownerId && doc[''~c8oAcl''] && doc[''~c8oAcl''] !== doc.ownerId) emit([doc.c8oGrp, doc[''~c8oAcl'']], doc.ownerId); }"
+          },
+          "records_by_team": {
+            "map": "function (doc) { if ((doc.type === ''company'' || doc.type === ''lead'') && doc.teamId && !doc.deleted) emit(doc.teamId, null); }",
+            "reduce": "_count"
           }
         }
       }'
@@ -319,3 +366,8 @@ secureDatabase: true
   comment: After a device sent quotes, orders, invoices or subscriptions, runs number_documents with those that have no number.
   targetSequence: CrmHub.number_documents
   targetView: CrmHub.crm.crm_server.documents_to_number
+↓OnRecordsShared [couchdb.FullSyncListener]: 
+  chunk: 100
+  comment: 'After a device sent records that belong to a company or to a lead, runs share_documents: it gives them the group of the team.'
+  targetSequence: CrmHub.share_documents
+  targetView: CrmHub.crm.crm_server.shareable_records

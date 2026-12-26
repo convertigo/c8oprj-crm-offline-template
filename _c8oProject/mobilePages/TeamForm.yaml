@@ -1,0 +1,387 @@
+comment: 'Create, change or delete a team. The only form that is not saved locally: the rights are groups of the server, so it calls the sequence save_team and needs the network. The device then receives the team through the sync, like any other document.'
+icon: create
+inAutoMenu: false
+segment: team-form
+title: Équipe
+↓UseAppHeader [ngx.components.UIUseShared-1798267287514]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798267287515]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: 'script:(local?.team?.editing ? translate.instant(''Équipe'') : translate.instant(''Nouvelle équipe''))'
+↓Content [ngx.components.UIDynamicElement-1798267287516]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798267287517]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798267287518]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798267287519]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798267287520]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798267287521]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798267287522]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798267287523]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798267287524]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: 'script:(local?.team?.editing ? translate.instant(''Équipe'') : translate.instant(''Nouvelle équipe''))'
+  ↓IfLoaded [ngx.components.UIControlDirective-1798267287525]: 
+    comment: The form edits local.product, set when the page opens.
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!!local?.team
+    ↓TeamForm [ngx.components.UIForm-1798267287526]: 
+      identifier: productForm
+      ↓FormGrid [ngx.components.UIDynamicElement-1798267287527]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓FiName [ngx.components.UIDynamicElement-1798267287528]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798267287529]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field app-form-wide
+          ↓InName [ngx.components.UIDynamicElement-1798267287530]: 
+            beanData: |
+              '{
+               "ionBean": "Input",
+               "ControlName": "plain:name",
+               "DoubleBinding": "script:local?.team?.name",
+               "Label": "script:(''Nom'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Readonly": "source:{\"filter\":\"Database\",\"project\":\"CrmHub\",\"input\":\"\",\"model\":{\"data\":[{\"includeDocs\":false,\"connector\":\"CrmHub.crm\",\"document\":\"CrmHub.crm.crm_core\",\"queryview\":\"\",\"verb\":\"get\",\"marker\":\"TeamFormSetup\"}],\"path\":\"?.ownerId\",\"prefix\":\"!\",\"suffix\":\"\",\"custom\":\"\",\"useCustom\":false}}"
+              }'
+            tagName: ion-input
+        ↓FiMembers [ngx.components.UIDynamicElement-1798267406291]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798267406293]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field app-form-wide
+          ↓TaMembers [ngx.components.UIDynamicElement-1798267406295]: 
+            beanData: |
+              '{
+               "ionBean": "TextArea",
+               "ControlName": "plain:memberLines",
+               "DoubleBinding": "script:local?.team?.memberLines",
+               "AutoGrow": "plain:true",
+               "Label": "script:(''Membres (un e-mail par ligne)'' | translate) + '' *''",
+               "LabelPlacement": "plain:stacked",
+               "Readonly": "source:{\"filter\":\"Database\",\"project\":\"CrmHub\",\"input\":\"\",\"model\":{\"data\":[{\"includeDocs\":false,\"connector\":\"CrmHub.crm\",\"document\":\"CrmHub.crm.crm_core\",\"queryview\":\"\",\"verb\":\"get\",\"marker\":\"TeamFormSetup\"}],\"path\":\"?.ownerId\",\"prefix\":\"!\",\"suffix\":\"\",\"custom\":\"\",\"useCustom\":false}}",
+               "Rows": "plain:6"
+              }'
+            comment: One e-mail per line. The name of the control is not the one of the variable of save_team, which receives a list.
+            tagName: ion-textarea
+        ↓Help [ngx.components.UIDynamicElement-1798267408017]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798267408019]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-subtitle app-form-wide
+          ↓Text [ngx.components.UIText-1798267408021]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:translate.instant(!!listen([''fs://crm.get#TeamFormSetup''])?.ownerId ? ''Team_Help'' : ''Team_ReadOnly'')'
+        ↓Class [ngx.components.UIAttribute-1798267287546]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form
+        ↓ErrorMsg [ngx.components.UIDynamicElement-1798267287547]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798267287548]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-error
+          ↓Text [ngx.components.UIText-1798267287549]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:local?.team?.error ? translate.instant(''Team_error_'' + local.team.error) : '''''
+        ↓FormActions [ngx.components.UIDynamicElement-1798267287550]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓IfCanDelete [ngx.components.UIControlDirective-1798267413835]: 
+            comment: Existing team, administrator only.
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"TeamFormSetup"}],"path":"?.ownerId","prefix":"!!local?.team?.editing && !!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnDelete [ngx.components.UIDynamicElement-1798267415557]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "IonColor": "plain:danger",
+                 "IonFill": "plain:outline"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798267415559]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Supprimer')
+              ↓OnClick [ngx.components.UIControlEvent-1798267415561]: 
+                ↓AskConfirmation [ngx.components.UIDynamicAction-1798267416313]: 
+                  beanData: |
+                    '{
+                     "ionBean": "AlertAction",
+                     "header": "script:page.translate.instant(''Supprimer cette équipe ?'')",
+                     "message": "script:page.translate.instant(''Team_DeleteDetails'')",
+                     "button1": "script:page.translate.instant(''Annuler'')",
+                     "button2": "script:page.translate.instant(''Supprimer'')",
+                     "value2": "script:{confirmed: true}",
+                     "cancel1": "plain:cancel",
+                     "css2": "plain:app-alert-danger"
+                    }'
+                  comment: 'Standard Alert: only the Delete button answers confirmed.'
+                  ↓IfConfirmed [ngx.components.UIDynamicAction-1798267417081]: 
+                    beanData: '{"ionBean":"IfAction","condition":"script:parent.out?.data?.confirmed === true"}'
+                    ↓DeleteTeam [ngx.components.UIDynamicAction-1798267417083]: 
+                      beanData: '{"ionBean":"CallSequenceAction","requestable":"plain:CrmHub.save_team"}'
+                      comment: The server checks the administrator, then changes the groups and writes the document of the team.
+                      ↓OnNetworkFailure [ngx.components.UIActionFailureEvent-1798267417089]: 
+                        comment: The server cannot be reached.
+                        ↓ShowNetworkError [ngx.components.UIDynamicAction-1798267417809]: 
+                          beanData: |
+                            '{
+                             "ionBean": "SetLocalAction",
+                             "Property": "plain:team",
+                             "Value": "script:{...page.local.team, saving: false, error: ''network''}"
+                            }'
+                          comment: The form stays open.
+                      ↓ReadAnswer [ngx.components.UIDynamicAction-1798267417811]: 
+                        beanData: |
+                          '{
+                           "ionBean": "SetLocalAction",
+                           "Property": "plain:team",
+                           "Value": "script:{...page.local.team, saving: false, error: parent.out?.result === ''done'' ? '''' : (parent.out?.result || page.local.team.error || ''team_not_saved'')}"
+                          }'
+                        comment: 'Result of the server: done, or the reason of the refusal.'
+                        ↓IfDone [ngx.components.UIDynamicAction-1798267417813]: 
+                          beanData: '{"ionBean":"IfAction","condition":"script:!page.local.team.error"}'
+                          ↓GoBack [ngx.components.UIDynamicAction-1798267417815]: 
+                            beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/teams"}'
+                          ↓TellDone [ngx.components.UIDynamicAction-1798267417817]: 
+                            beanData: |
+                              '{
+                               "ionBean": "ToastAction",
+                               "IonColor": "plain:success",
+                               "message": "script:page.translate.instant(''Équipe supprimée.'')"
+                              }'
+                      ↓id [ngx.components.UIControlVariable-1798267417085]: 
+                        varValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: script:this.local.team._id
+                      ↓remove [ngx.components.UIControlVariable-1798267417087]: 
+                        varValue: 
+                          - xmlizable: 
+                            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                            - MobileSmartSourceType: plain:true
+          ↓Class [ngx.components.UIAttribute-1798267287551]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-actions
+          ↓BtnCancel [ngx.components.UIDynamicElement-1798267287562]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "IonColor": "plain:medium",
+               "IonFill": "plain:outline"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798267287563]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Annuler
+            ↓OnClick [ngx.components.UIControlEvent-1798267287564]: 
+              ↓Back [ngx.components.UIDynamicAction-1798267287565]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/teams"}'
+          ↓IfAdmin [ngx.components.UIControlDirective-1798267419595]: 
+            comment: Without the administrator marker the form is read only.
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"TeamFormSetup"}],"path":"?.ownerId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnSave [ngx.components.UIDynamicElement-1798267421317]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "ButtonFormType": "plain:submit",
+                 "Disabled": "script:!!local?.team?.saving",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:solid"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798267421319]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Enregistrer')
+      ↓OnSubmit [ngx.components.UIControlEvent-1798267409855]: 
+        attrName: (ngSubmit)
+        comment: Sends the team to the server.
+        eventName: onSubmit
+        ↓IfReady [ngx.components.UIDynamicAction-1798267410607]: 
+          beanData: '{"ionBean":"IfAction","condition":"script:!page.local.team.saving"}'
+          ↓MarkSaving [ngx.components.UIDynamicAction-1798267411375]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:team",
+               "Value": "script:{...page.local.team, saving: true, error: ''''}"
+              }'
+            comment: A second click is ignored.
+            ↓SaveTeam [ngx.components.UIDynamicAction-1798267411377]: 
+              beanData: '{"ionBean":"CallSequenceAction","requestable":"plain:CrmHub.save_team"}'
+              comment: The server checks the administrator, then changes the groups and writes the document of the team.
+              ↓OnNetworkFailure [ngx.components.UIActionFailureEvent-1798267411385]: 
+                comment: The server cannot be reached.
+                ↓ShowNetworkError [ngx.components.UIDynamicAction-1798267412105]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:team",
+                     "Value": "script:{...page.local.team, saving: false, error: ''network''}"
+                    }'
+                  comment: The form stays open.
+              ↓ReadAnswer [ngx.components.UIDynamicAction-1798267412107]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:team",
+                   "Value": "script:{...page.local.team, saving: false, error: parent.out?.result === ''done'' ? '''' : (parent.out?.result || page.local.team.error || ''team_not_saved'')}"
+                  }'
+                comment: 'Result of the server: done, or the reason of the refusal.'
+                ↓IfDone [ngx.components.UIDynamicAction-1798267412109]: 
+                  beanData: '{"ionBean":"IfAction","condition":"script:!page.local.team.error"}'
+                  ↓GoBack [ngx.components.UIDynamicAction-1798267412111]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/teams"}'
+                  ↓TellDone [ngx.components.UIDynamicAction-1798267412113]: 
+                    beanData: |
+                      '{
+                       "ionBean": "ToastAction",
+                       "IonColor": "plain:success",
+                       "message": "script:page.translate.instant(''Équipe enregistrée.'')"
+                      }'
+              ↓id [ngx.components.UIControlVariable-1798267411379]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.team._id
+              ↓name [ngx.components.UIControlVariable-1798267411381]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:this.local.team.name
+              ↓members [ngx.components.UIControlVariable-1798267411383]: 
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:JSON.stringify(this.local.team.memberLines.split(/[\s,;]+/).filter(Boolean))
+↓ProductFormStyle [ngx.components.UIStyle-1798267287588]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; max-width: 880px; padding: 16px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-form-field { min-width: 0; }
+          .app-form-wide { grid-column: 1 / -1; }
+          .app-form-error { grid-column: 1 / -1; color: var(--ion-color-danger, #d63f3f); font-weight: 600; }
+          .app-form-error:empty { display: none; }
+          .app-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+          @media (max-width: 767px) { .app-form { grid-template-columns: 1fr; } .app-form-wide { grid-column: auto; } }'
+↓OnEnter [ngx.components.UIPageEvent-1798267287589]: 
+  comment: Prepares the form and loads its lists.
+  ↓ReadSetup [ngx.components.UIDynamicAction-1798267422127]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:TeamFormSetup",
+       "_id": "plain:crm:setup",
+       "__live": "plain:TeamFormSetup"
+      }'
+    comment: 'Marker of the administrator. Absent for the other accounts: the form is read only.'
+  ↓NewTeam [ngx.components.UIDynamicAction-1798267422879]: 
+    beanData: |
+      '{
+       "ionBean": "SetLocalAction",
+       "Property": "plain:team",
+       "Value": "script:{_id: page.router.sharedObject?.editTeamId || ''team:'' + Math.random().toString(36).slice(2, 10), editing: !!page.router.sharedObject?.editTeamId, name: '''', memberLines: page.router.sharedObject?.user || '''', error: ''''}"
+      }'
+    comment: 'New team: the administrator is its first member. The _id is fixed here: sending twice writes the same team.'
+    ↓IfEditing [ngx.components.UIDynamicAction-1798267423647]: 
+      beanData: '{"ionBean":"IfAction","condition":"script:page.local.team.editing"}'
+      ↓ReadTeam [ngx.components.UIDynamicAction-1798267423649]: 
+        beanData: |
+          '{
+           "ionBean": "FullSyncGetAction",
+           "requestable": "plain:CrmHub.crm",
+           "noLoading": "plain:true",
+           "marker": "plain:TeamFormDoc",
+           "_id": "script:page.local.team._id"
+          }'
+        comment: The team to edit.
+        ↓FillForm [ngx.components.UIDynamicAction-1798267423651]: 
+          beanData: |
+            '{
+             "ionBean": "SetLocalAction",
+             "Property": "plain:team",
+             "Value": "script:{_id: parent.out._id, editing: true, name: parent.out.name, memberLines: (parent.out.members || []).join(''\\n''), error: ''''}"
+            }'
+          comment: One member per line.

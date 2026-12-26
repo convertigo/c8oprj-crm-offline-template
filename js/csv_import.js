@@ -1,5 +1,7 @@
 // Shared by the import_* sequences: turns the lines read by a Read CSV step into CRM documents.
 
+include("js/teams.js");
+
 // Day on which the dates of dataset/*.csv were written. The import moves every date
 // by the number of days elapsed since, so that the demo data always look recent.
 var CSV_REFERENCE_DATE = '2026-12-24';
@@ -53,9 +55,12 @@ function csvDocs(rows, type, account) {
     var doc = rows[i];
     doc._id = doc.id;
     delete doc.id;
+    // The column teamId is the team of the company. In the app the server gives the group itself
+    // (sequence share_documents); here it is written at once with the document. The team stays
+    // written on the records where the user chooses it: the company and the lead.
     if (doc.teamId) {
-      doc.teamIds = [doc.teamId];
-      delete doc.teamId;
+      doc.c8oGrp = teamGroup(doc.teamId);
+      if (type !== 'company' && type !== 'lead') { delete doc.teamId; }
     }
     doc.type = type;
     doc.ownerId = String(account);

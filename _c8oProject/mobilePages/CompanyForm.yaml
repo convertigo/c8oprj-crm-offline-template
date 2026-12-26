@@ -158,6 +158,74 @@ title: Entreprise
                "LabelPlacement": "plain:stacked"
               }'
             tagName: ion-input
+        ↓FiTeam [ngx.components.UIDynamicElement-1798268071248]: 
+          beanData: '{"ionBean":"FormItem"}'
+          tagName: ion-item
+          ↓Class [ngx.components.UIAttribute-1798268071250]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-field
+          ↓SelTeam [ngx.components.UIDynamicElement-1798268071252]: 
+            beanData: |
+              '{
+               "ionBean": "Select",
+               "ControlName": "plain:teamId",
+               "Disabled": "script:!!local?.company?.editing && !!local?.company?.ownerId && local.company.ownerId !== router.sharedObject?.user",
+               "DoubleBinding": "script:local?.company?.teamId",
+               "CancelText": "script:''Annuler'' | translate",
+               "OkText": "script:''OK'' | translate",
+               "Label": "script:''Partagé avec'' | translate",
+               "LabelPlacement": "plain:stacked",
+               "Placeholder": "script:''Privé'' | translate"
+              }'
+            comment: 'The only field the app writes to share a record: the server gives the FullSync group of the team to the record and to everything linked to it. Only the owner chooses: a member who made the record private would lose it. Disabled, the field is not in the values of the form: Post Data keeps the team.'
+            tagName: ion-select
+            ↓Private [ngx.components.UIDynamicElement-1798268071254]: 
+              beanData: '{"ionBean":"SelectOption","Value":"plain:"}'
+              tagName: ion-select-option
+              ↓Text [ngx.components.UIText-1798268071256]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:'Privé' | translate
+            ↓TeamLoop [ngx.components.UIControlDirective-1798268071258]: 
+              comment: Every team of the local database.
+              directiveItemName: team
+              directiveSource: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"list_rows","verb":"view","marker":"CompanyFormTeams"}],"path":"?.rows","prefix":"","suffix":" || []","custom":"","useCustom":false}}
+              ↓IfMember [ngx.components.UIControlDirective-1798268072980]: 
+                comment: Only the teams of the user, and the current team of the record.
+                directiveName: If
+                directiveSource: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:(team.doc?.members || []).includes(router.sharedObject?.user) || team.id === local?.company?.teamId
+                ↓TeamOption [ngx.components.UIDynamicElement-1798268072982]: 
+                  beanData: '{"ionBean":"SelectOption","Value":"script:team.id"}'
+                  tagName: ion-select-option
+                  ↓Text [ngx.components.UIText-1798268072984]: 
+                    textValue: 
+                      - xmlizable: 
+                        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                        - MobileSmartSourceType: script:team.doc?.name
+        ↓TeamHelp [ngx.components.UIDynamicElement-1798268074706]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798268074708]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-subtitle app-form-wide
+          ↓Text [ngx.components.UIText-1798268074710]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Team_Choice_Help')
         ↓Class [ngx.components.UIAttribute-1798189460795]: 
           attrName: class
           attrValue: 
@@ -405,7 +473,7 @@ title: Entreprise
       '{
        "ionBean": "SetLocalAction",
        "Property": "plain:company",
-       "Value": "script:{_id: page.router.sharedObject?.editCompanyId || ''company:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editCompanyId, name: '''', domain: '''', industry: '''', city: '''', country: '''', backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/companies''}"
+       "Value": "script:{_id: page.router.sharedObject?.editCompanyId || ''company:'' + new Date().toISOString().replace(\/\\D\/g, '''').slice(0, 14) + ''-'' + Math.random().toString(36).slice(2, 6), editing: !!page.router.sharedObject?.editCompanyId, name: '''', domain: '''', industry: '''', city: '''', country: '''', teamId: '''', backUrl: page.router.sharedObject?.formContext?.backUrl || ''\/companies''}"
       }'
     comment: 'Default values, filled in from the record page the form was opened from (formContext). The _id is fixed here: saving twice writes the same document.'
     ↓IfEditing [ngx.components.UIDynamicAction-1798189553490]: 
@@ -425,7 +493,7 @@ title: Entreprise
             '{
              "ionBean": "SetLocalAction",
              "Property": "plain:company",
-             "Value": "script:{...parent.out, editing: true, backUrl: page.local.company.backUrl, savedName: parent.out.name}"
+             "Value": "script:{...parent.out, teamId: parent.out.teamId || '''', editing: true, backUrl: page.local.company.backUrl, savedName: parent.out.name}"
             }'
           comment: The form shows the fields of the document. savedName tells later if the name was changed.
     ↓ForgetContext [ngx.components.UIDynamicAction-1798213140154]: 
@@ -436,3 +504,16 @@ title: Entreprise
          "Value": "script:null"
         }'
       comment: 'Used once: the lists open the form without it.'
+  ↓ReadTeams [ngx.components.UIDynamicAction-1798268069526]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncViewAction",
+       "noLoading": "plain:true",
+       "marker": "plain:CompanyFormTeams",
+       "fsview": "plain:CrmHub.crm.crm_core.list_rows",
+       "__live": "plain:CompanyFormTeams",
+       "include_docs": "plain:true",
+       "startkey": "script:[''team'']",
+       "endkey": "script:[''team'', {}]"
+      }'
+    comment: Teams of the CRM, live, for the list of the form.
