@@ -28,12 +28,6 @@ secureDatabase: true
   policy: override
   ↓_use_json_base [variables.RequestableVariable-1797790358231]: 
     description: JSON array of documents to upsert.
-↓PostSharedDocuments [transactions.couchdb.PostBulkDocumentsTransaction]: 
-  comment: 'Upsert a JSON array of documents that every user receives (pipelines, user profile): the server gives them no owner.'
-  fullSyncAclPolicy: anonymous
-  policy: override
-  ↓_use_json_base [variables.RequestableVariable-1798188005982]: 
-    description: JSON array of documents to upsert.
 ↓ResetDatabase [transactions.couchdb.ResetDatabaseTransaction]: 
   comment: Reset the CRM FullSync database; called only by init_crm when reset=true.
 ↓crm_core [couchdb.DesignDocument]: 

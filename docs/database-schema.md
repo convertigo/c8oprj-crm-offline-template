@@ -5,7 +5,7 @@ Design documents: `crm_core` (35 views, read by the application) and `crm_server
 Demo data is produced by the sequence `CrmHub.init_crm` (9 500 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
 
 > **Sources.** Document fields come from the columns of `dataset/*.csv` and from the `import_*` sequences
-> (shared functions in `js/csv_import.js`). The pipelines and the user come from the step `BuildSharedDocs` of `init_crm`.
+> (shared functions in `js/csv_import.js`). The pipelines and the user come from the step `BuildPipelines` of `init_crm`.
 > Views (keys, values, `reduce`) are copied from the `crm_core` design document, defined in
 > `_c8oProject/connectors/crm.yaml` (read-only).
 > Demo data values (names, categories, labels) are in French; field names and identifiers are not.
@@ -17,7 +17,8 @@ Demo data is produced by the sequence `CrmHub.init_crm` (9 500 documents), which
 | `_id` | string | `<type>:<number, at least 3 digits>` (`contact:001`, `activity:3000`…). Exceptions: pipelines (`pipeline:sales`, `pipeline:renewal`, `pipeline:service`) and the user (`_id` = e-mail). |
 | `type` | string | `user`, `pipeline`, `company`, `contact`, `deal`, `activity`, `product`, `ticket`, `lead`, `quote`, `order`, `subscription`, `invoice`, `association`, `setup`. |
 | `ownerId` | string | Owner = e-mail of the connected account (`owner` parameter of `init_crm`, required; on the first launch, the account signed in on the Welcome page). |
-| `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user. Reserved field, never written by the project: the server sets it from the user signed in to the session, when a document arrives by sync and when the transaction `PostBulkDocuments` writes it (`fullSyncAclPolicy` = `fromAuthenticatedUser`). Set on every type except `user` and `pipeline` (pipelines are shared). |
+| `~c8oAcl` | string | Native FullSync ACL: the document is only replicated to this user, and to the members of `c8oGrp` if there is one. Reserved field, never written by the project: the server sets it from the user signed in to the session, when a document arrives by sync and when the transaction `PostBulkDocuments` writes it (`fullSyncAclPolicy` = `fromAuthenticatedUser`). Set on every document: none is anonymous. |
+| `c8oGrp` | string | FullSync group: its members also receive the document and can change it. Always `crm`, on `pipeline` and `product` only (see section 5, Sharing). |
 | `teamIds` | string[] | Teams (`team:sales-fr`, `team:sales-ch`); present on company, contact, deal, activity and pipeline. |
 | `createdAt`, `updatedAt` | ISO 8601 | Creation and update dates. |
 | `deleted` | boolean | Soft delete: the document leaves every list and appears on the Trash page, where it can be restored. |
@@ -53,7 +54,7 @@ Demo data breakdown (9 500 documents):
 
 `crm_status` runs before any sign-in and only answers whether the database is initialized. `setup_crm` requires a signed-in user: until the first launch is done, the first account that runs it becomes the admin.
 
-Each account has its own local database (`<e-mail>_crm_device`). Another account only receives the shared documents (`user`, pipelines), so its CRM opens empty.
+Each account has its own local database (`<e-mail>_crm_device`). Another account receives nothing until it is a member of the group `crm`; then it receives the pipelines and the catalogue. Its own records stay private. `init_crm` adds the owner to the group.
 
 To change the demo data, edit the CSV files (UTF-8, comma, first line = field names) and run `init_crm` again.
 An empty cell leaves the field out. Dates are moved by the number of days elapsed since `CSV_REFERENCE_DATE` (`js/csv_import.js`).
@@ -62,13 +63,15 @@ An empty cell leaves the field out. Dates are moved by the number of days elapse
 
 ### `user` (1 document)
 `_id` = account e-mail, `email`, `name`, `ownerId`, `teamIds` (empty), `status` (`confirmed`).
-No `~c8oAcl` (shared profile, written like the pipelines by `PostSharedDocuments`).
+Private: only its owner receives it.
 
 ### `setup` (1 document, `crm:setup`)
 Marker written by `init_crm` once every import succeeded: `ownerId`, `~c8oAcl`, `documents` (number written), `initializedAt`, `schemaVersion`.
 Deleting it makes the app show the Welcome page again; the demo records are then overwritten.
 
 ### `pipeline` (3 documents)
+Shared with the group `crm` (`c8oGrp`).
+
 | Field | Description |
 |---|---|
 | `name` | "Sales Pipeline", "Renewal Pipeline", "Service client" |
@@ -122,7 +125,7 @@ The opportunity form (`/deal-form`) writes these fields:
 Tasks (`activityType = task`) have `status`, `priority`, `dueAt` and `assignedTo`; the other types have `occurredAt`, a priority, and a `dueAt` equal to the activity date.
 
 ### `product` (100 documents) — catalogue
-`name`, `sku`, `category` (Abonnement, Connecteur, Service, Support, Option), `price`, `currency` (`EUR`), `unit`.
+`name`, `sku`, `category` (Abonnement, Connecteur, Service, Support, Option), `price`, `currency` (`EUR`), `unit`, `c8oGrp` (`crm`: the catalogue is shared with the group).
 
 ### `ticket` (500 documents) — support
 `subject`, `pipelineId` (`pipeline:service`), `stageId` (`stage:t_*`), `status` (`open`, `resolved`, `closed`), `priority`, `companyId`, `companyName`, `contactId`, `createdAt`, `dueAt`, `closedAt`, `description` (optional, typed in the ticket form). `status` and `closedAt` follow the stage chosen in the form.
@@ -280,7 +283,13 @@ Read by the server only: a device never queries these views, so it never builds 
 
 ## 5. Points of attention
 - **Numbers**: a number is written on the server about a second after the document arrives. A document edited on the device in this short time has two versions, and FullSync keeps one of them. A document removed from the database (not only moved to the trash) frees its number if it was the last one. The lock of `number_documents` is held in the memory of one Convertigo server: with several servers on the same database, use a shared lock.
-- **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is not filtered by owner (intended for `user` and `pipeline`).
+- **Security**: document access relies on `~c8oAcl` (value = e-mail). `PostBulkDocuments` needs a signed-in user, otherwise the documents are sent to everyone: `init_crm` signs its `owner` in first (step `SignOwnerIn`). A document without this ACL is sent to every signed-in user: never write one.
+- **Sharing**: `c8oGrp` holds the name of a group of the library `lib_FullSyncGrp` (sequences `SetUserInGroup`, `RemoveUserFromGroup`, `UsersOf`). The groups are common to every application of the server.
+  - `c8oGrp` is a string (`'crm'`) or an object (`{ crm: true, other: true }`). An array does not work.
+  - A member can read **and** change the document. There is no read-only member on the server.
+  - The groups of a user are read at sign-in: after a change, the user must sign in again.
+  - A change made by a member replaces `~c8oAcl` with this member. The first author keeps the access through the group; `ownerId` does not change. A former member therefore keeps the documents they changed last.
+  - FullSync does not send the older documents of a group to a new member, and does not remove those of a former member. The shared action `StartSync` (step `RebuildWhenGroupsChange`) compares the groups of the session with those of the last sync. If they differ, it sends the pending changes, empties the local base and reloads the application, which receives everything again.
 - **Local base**: `setEnablePrefixBase(true)` gives each user their own local base (`<user>_crm_device`). Offline, the app starts again with the base of the last signed-in user; signing out forgets this user.
 - **Denormalization**: `companyName`, `deal.associations[]` and `association.fromName`/`toName` duplicate names. The company and contact forms publish the event `recordRenamed` when a name changes; `NgxApp.OnRecordRenamed` reads `linked_records` and copies the new name. Names written in free text (activity subjects, deal names) are history and stay as they were.
 - **Writing with `merge`**: Post Data merges arrays item by item, so a shorter array keeps its old end. A variable `_use_merge_<field>` = `override` replaces the array (used for `lines`, `contactIds` and `associations`). Every control of a submitted form is written under its name, except names that start with `__` (used for controls that are not fields of the document).

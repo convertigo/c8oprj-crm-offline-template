@@ -342,9 +342,10 @@ title: Produit
                  "requestable": "plain:CrmHub.crm",
                  "noLoading": "plain:true",
                  "_id": "script:page.local.product._id",
-                 "_use_policy": "plain:merge"
+                 "_use_policy": "plain:merge",
+                 "c8oGrp": "plain:crm"
                 }'
-              comment: Local write, sent by the sync. Post Data writes every field of the form by its control name; the variables add the fields that are not typed.
+              comment: 'Local write, sent by the sync. Post Data writes every field of the form by its control name; the variables add the fields that are not typed. Group: the members of the CRM share the catalogue.'
               ↓name [ngx.components.UIControlVariable-1798211038169]: 
                 varValue: 
                   - xmlizable: 

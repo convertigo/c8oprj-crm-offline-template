@@ -1,5 +1,5 @@
 accessibility: Private
-comment: 'Initialize the CRM FullSync database: shared documents, then the import_* sequences that read the demo data of dataset/*.csv.'
+comment: 'Initialize the CRM FullSync database: the owner joins the group crm, then the pipelines, then the import_* sequences that read the demo data of dataset/*.csv.'
 responseTimeout: 600
 ↓OwnerMissing [steps.IfStep-1798139544974]: 
   comment: 'Without the e-mail of the owner nobody could read the documents: stop before anything is changed.'
@@ -24,6 +24,51 @@ responseTimeout: 600
           - ↑mode: PLAIN
           - →→: The owner is required
   ↓StopWithoutOwner [steps.ReturnStep-1798139544980]: 
+↓ReadOwner [steps.SimpleStep-1798265353507]: 
+  comment: 'Group of the members of the CRM: they receive the pipelines and the catalogue.'
+  expression: |
+    var crmGroup = 'crm';
+    var ownerName = String(owner).trim();
+↓OwnerName [steps.ElementStep-1798265353574]: 
+  expression: ownerName
+  nodeName: ownerName
+  output: false
+↓GroupName [steps.ElementStep-1798265353636]: 
+  expression: crmGroup
+  nodeName: groupName
+  output: false
+↓AddOwnerToGroup [steps.SequenceStep-1798265353706]: 
+  comment: 'Before SignOwnerIn: the server reads the groups of a user when it signs in.'
+  sourceSequence: lib_FullSyncGrp.SetUserInGroup
+  ↓user [variables.StepVariable-1798265353709]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798265353574
+          - java.lang.String: 
+            - ↑value: ./text()
+  ↓group [variables.StepVariable-1798265353713]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798265353636
+          - java.lang.String: 
+            - ↑value: ./text()
+↓groupErrors [steps.SourceStep-1798265353790]: 
+  comment: Errors answered by the groups library.
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798265353706
+        - java.lang.String: 
+          - ↑value: ./document//error
+  variableName: groupErrors
 ↓SignOwnerIn [steps.SetAuthenticatedUserStep-1798188044444]: 
   comment: The server gives the documents to the user signed in to the session. From setup_crm it is already the owner; a run from the Studio has no signed-in user.
   userid: 
@@ -37,11 +82,11 @@ responseTimeout: 600
   condition: String(reset) == 'true'
   ↓ResetDatabase [steps.TransactionStep-1797796641591]: 
     sourceTransaction: CrmHub.crm.ResetDatabase
-↓BuildSharedDocs [steps.SimpleStep-1797790379429]: 
-  comment: 'Build the shared documents: three pipelines and the user document of the connected account. The other documents come from dataset/*.csv.'
+↓BuildPipelines [steps.SimpleStep-1797790379429]: 
+  comment: Build the three pipelines, given to the group crm, and the user document of the owner, private. The other documents come from dataset/*.csv.
   expression: |
     'var account = String(owner).trim();
-    function shared(id, type, name) {
+    function baseDoc(id, type, name) {
       return {
         _id: id,
         type: type,
@@ -53,7 +98,7 @@ responseTimeout: 600
         schemaVersion: 1
       };
     }
-    var sales = shared(''pipeline:sales'', ''pipeline'', ''Sales Pipeline'');
+    var sales = baseDoc(''pipeline:sales'', ''pipeline'', ''Sales Pipeline'');
     sales.teamIds = [''team:sales-fr'', ''team:sales-ch''];
     sales.stages = [
       { id: ''stage:new'', name: ''New'', order: 1, probability: 10 },
@@ -63,24 +108,25 @@ responseTimeout: 600
       { id: ''stage:won'', name: ''Won'', order: 5, probability: 100 },
       { id: ''stage:lost'', name: ''Lost'', order: 6, probability: 0 }
     ];
-    var renewal = shared(''pipeline:renewal'', ''pipeline'', ''Renewal Pipeline'');
+    var renewal = baseDoc(''pipeline:renewal'', ''pipeline'', ''Renewal Pipeline'');
     renewal.teamIds = [''team:sales-ch''];
     renewal.stages = [
       { id: ''stage:renewal_due'', name: ''Renewal due'', order: 1, probability: 40 },
       { id: ''stage:renewal_won'', name: ''Renewed'', order: 2, probability: 100 },
       { id: ''stage:renewal_lost'', name: ''Churned'', order: 3, probability: 0 }
     ];
-    var service = shared(''pipeline:service'', ''pipeline'', ''Service client'');
+    var service = baseDoc(''pipeline:service'', ''pipeline'', ''Service client'');
     service.stages = [
       { id: ''stage:t_new'', name: ''Nouveau'', order: 1, probability: 10 },
       { id: ''stage:t_pending'', name: ''En cours'', order: 2, probability: 50 },
       { id: ''stage:t_resolved'', name: ''Résolu'', order: 3, probability: 100 },
       { id: ''stage:t_closed'', name: ''Fermé'', order: 4, probability: 0 }
     ];
-    var user = shared(account, ''user'', account);
+    var user = baseDoc(account, ''user'', account);
     user.email = account;
     user.teamIds = [];
     user.status = ''confirmed'';
+    sales.c8oGrp = renewal.c8oGrp = service.c8oGrp = crmGroup;
     var docs = [sales, renewal, service, user];
     docs.length;'
 ↓Account [steps.ElementStep-1798126552006]: 
@@ -94,8 +140,8 @@ responseTimeout: 600
   nodeName: payload
   output: false
 ↓SeedFullSync [steps.TransactionStep-1797790388026]: 
-  comment: 'Create or update the shared documents: every user receives them.'
-  sourceTransaction: CrmHub.crm.PostSharedDocuments
+  comment: 'Create or update these documents: they belong to the owner.'
+  sourceTransaction: CrmHub.crm.PostBulkDocuments
   ↓_use_json_base [variables.StepVariable-1797790388033]: 
     description: JSON array produced by JsonPayload.
     sourceDefinition: 
@@ -106,8 +152,8 @@ responseTimeout: 600
             - ↑value: 1797792286324
           - java.lang.String: 
             - ↑value: ./text()
-↓sharedErrors [steps.SourceStep-1798126552025]: 
-  comment: Errors answered for the shared documents.
+↓pipelineErrors [steps.SourceStep-1798126552025]: 
+  comment: Errors answered for the pipelines and the user document.
   sourceDefinition: 
     - xmlizable: 
       - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
@@ -116,7 +162,7 @@ responseTimeout: 600
           - ↑value: 1797790388026
         - java.lang.String: 
           - ↑value: ./document//error
-  variableName: sharedErrors
+  variableName: pipelineErrors
 ↓ImportCompanies [steps.SequenceStep-1798126552034]: 
   comment: Import the companies of the CSV files.
   sourceSequence: CrmHub.import_companies
@@ -410,7 +456,8 @@ responseTimeout: 600
       subscriptions: Number(subscriptionsCount || 0),
       invoices: Number(invoicesCount || 0)
     };
-    var failed = sharedErrors.getLength() > 0 ? [''shared documents''] : [];
+    var failed = pipelineErrors.getLength() > 0 ? [''pipelines''] : [];
+    if (groupErrors.getLength() > 0) { failed.push(''group '' + crmGroup); }
     var documents = docs.length;
     for (var name in imported) {
       documents += imported[name];

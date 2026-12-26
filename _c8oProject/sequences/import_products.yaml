@@ -21,11 +21,12 @@ responseTimeout: 300
           - ↑value: .//line
   variableName: lines
 ↓BuildDocs [steps.SimpleStep-1798126528214]: 
-  comment: 'Build the product documents. The ids of the CSV are kept: a new import updates the same documents.'
+  comment: 'Build the product documents. The ids of the CSV are kept: a new import updates the same documents. The catalogue is given to the members of the group crm.'
   expression: |
     'var docs = csvDocs(csvRows(lines, { numbers: [''price''], dates: [''createdAt'', ''updatedAt''] }), ''product'', owner);
     for (var i = 0; i < docs.length; i++) {
       docs[i].currency = ''EUR'';
+      docs[i].c8oGrp = ''crm'';
     }
     docs.length;'
 ↓JsonPayload [steps.ElementStep-1798126528216]: 
