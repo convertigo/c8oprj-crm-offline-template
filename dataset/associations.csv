@@ -2,135 +2,135 @@ id,fromType,fromId,fromName,toType,toId,toName,label,isPrimary,teamId,createdAt,
 assoc:001,deal,deal:001,Alpine Digital - Opportunité nouvelle,contact,contact:001,Sophie Martin,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:002,deal,deal:001,Alpine Digital - Opportunité nouvelle,contact,contact:025,Camille Laurent,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:003,deal,deal:001,Alpine Digital - Opportunité nouvelle,company,company:001,Alpine Digital,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:004,deal,deal:002,Helvetia Logistics - Opportunité qualifiée,contact,contact:002,Lucas Schmid,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:005,deal,deal:002,Helvetia Logistics - Opportunité qualifiée,contact,contact:026,Hugo Rossi,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:006,deal,deal:002,Helvetia Logistics - Opportunité qualifiée,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:004,deal,deal:002,Helvetia Logistics - Opportunité qualifiée,contact,contact:002,Lucas Schmid,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:005,deal,deal:002,Helvetia Logistics - Opportunité qualifiée,contact,contact:026,Hugo Rossi,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:006,deal,deal:002,Helvetia Logistics - Opportunité qualifiée,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:007,deal,deal:003,Montreux Hospitality - Opportunité en proposition,contact,contact:003,Nora Garcia,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:008,deal,deal:003,Montreux Hospitality - Opportunité en proposition,contact,contact:027,Emma Meier,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:009,deal,deal:003,Montreux Hospitality - Opportunité en proposition,company,company:003,Montreux Hospitality,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:010,deal,deal:004,Jura Precision - Opportunité en négociation,contact,contact:004,Thomas Bernard,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:011,deal,deal:004,Jura Precision - Opportunité en négociation,contact,contact:028,Nathan Weber,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:012,deal,deal:004,Jura Precision - Opportunité en négociation,company,company:004,Jura Precision,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:013,deal,deal:005,Leman Analytics - Opportunité gagnée,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:014,deal,deal:005,Leman Analytics - Opportunité gagnée,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:015,deal,deal:005,Leman Analytics - Opportunité gagnée,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:013,deal,deal:005,Leman Analytics - Opportunité gagnée,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:014,deal,deal:005,Leman Analytics - Opportunité gagnée,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:015,deal,deal:005,Leman Analytics - Opportunité gagnée,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:016,deal,deal:006,Rhone Manufacturing - Opportunité perdue,contact,contact:006,Hugo Rossi,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:017,deal,deal:006,Rhone Manufacturing - Opportunité perdue,contact,contact:030,Louis Roux,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:018,deal,deal:006,Rhone Manufacturing - Opportunité perdue,company,company:006,Rhone Manufacturing,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:019,deal,deal:007,Alpeo Services - Opportunité nouvelle,contact,contact:007,Emma Meier,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:020,deal,deal:007,Alpeo Services - Opportunité nouvelle,contact,contact:031,Chloé Simon,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:021,deal,deal:007,Alpeo Services - Opportunité nouvelle,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:022,deal,deal:008,Cobalt Finance - Opportunité qualifiée,contact,contact:008,Nathan Weber,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:023,deal,deal:008,Cobalt Finance - Opportunité qualifiée,contact,contact:032,Gabriel Vogel,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:024,deal,deal:008,Cobalt Finance - Opportunité qualifiée,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:019,deal,deal:007,Alpeo Services - Opportunité nouvelle,contact,contact:007,Emma Meier,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:020,deal,deal:007,Alpeo Services - Opportunité nouvelle,contact,contact:031,Chloé Simon,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:021,deal,deal:007,Alpeo Services - Opportunité nouvelle,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:022,deal,deal:008,Cobalt Finance - Opportunité qualifiée,contact,contact:008,Nathan Weber,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:023,deal,deal:008,Cobalt Finance - Opportunité qualifiée,contact,contact:032,Gabriel Vogel,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:024,deal,deal:008,Cobalt Finance - Opportunité qualifiée,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:025,deal,deal:009,Verde Energie - Opportunité en proposition,contact,contact:009,Léa Lambert,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:026,deal,deal:009,Verde Energie - Opportunité en proposition,contact,contact:033,Manon Dubois,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:027,deal,deal:009,Verde Energie - Opportunité en proposition,company,company:009,Verde Energie,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:028,deal,deal:010,Novara Health - Opportunité en négociation,contact,contact:010,Louis Roux,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:029,deal,deal:010,Novara Health - Opportunité en négociation,contact,contact:034,Arthur Frei,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:030,deal,deal:010,Novara Health - Opportunité en négociation,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:031,deal,deal:011,Satis Conseil - Opportunité gagnée,contact,contact:011,Chloé Simon,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:032,deal,deal:011,Satis Conseil - Opportunité gagnée,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:033,deal,deal:011,Satis Conseil - Opportunité gagnée,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:028,deal,deal:010,Novara Health - Opportunité en négociation,contact,contact:010,Louis Roux,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:029,deal,deal:010,Novara Health - Opportunité en négociation,contact,contact:034,Arthur Frei,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:030,deal,deal:010,Novara Health - Opportunité en négociation,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:031,deal,deal:011,Satis Conseil - Opportunité gagnée,contact,contact:011,Chloé Simon,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:032,deal,deal:011,Satis Conseil - Opportunité gagnée,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:033,deal,deal:011,Satis Conseil - Opportunité gagnée,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:034,deal,deal:012,Bellerive Media - Opportunité perdue,contact,contact:012,Gabriel Vogel,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:035,deal,deal:012,Bellerive Media - Opportunité perdue,contact,contact:036,Jules Keller,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:036,deal,deal:012,Bellerive Media - Opportunité perdue,company,company:012,Bellerive Media,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:037,deal,deal:013,Orion Robotics - Opportunité nouvelle,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:038,deal,deal:013,Orion Robotics - Opportunité nouvelle,contact,contact:037,Sarah Michel,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:039,deal,deal:013,Orion Robotics - Opportunité nouvelle,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:037,deal,deal:013,Orion Robotics - Opportunité nouvelle,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:038,deal,deal:013,Orion Robotics - Opportunité nouvelle,contact,contact:037,Sarah Michel,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:039,deal,deal:013,Orion Robotics - Opportunité nouvelle,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:040,deal,deal:014,Cerisier Retail - Opportunité qualifiée,contact,contact:014,Arthur Frei,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:041,deal,deal:014,Cerisier Retail - Opportunité qualifiée,contact,contact:038,Adam Steiner,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:042,deal,deal:014,Cerisier Retail - Opportunité qualifiée,company,company:014,Cerisier Retail,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:043,deal,deal:015,Atlas Formation - Opportunité en proposition,contact,contact:015,Inès Fournier,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:044,deal,deal:015,Atlas Formation - Opportunité en proposition,contact,contact:039,Alice Moreau,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:045,deal,deal:015,Atlas Formation - Opportunité en proposition,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:043,deal,deal:015,Atlas Formation - Opportunité en proposition,contact,contact:015,Inès Fournier,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:044,deal,deal:015,Atlas Formation - Opportunité en proposition,contact,contact:039,Alice Moreau,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:045,deal,deal:015,Atlas Formation - Opportunité en proposition,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:046,deal,deal:016,Bellevue Immobilier - Opportunité en négociation,contact,contact:016,Jules Keller,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:047,deal,deal:016,Bellevue Immobilier - Opportunité en négociation,contact,contact:040,Raphaël Brun,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:048,deal,deal:016,Bellevue Immobilier - Opportunité en négociation,company,company:016,Bellevue Immobilier,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:049,deal,deal:017,Nordica Textile - Opportunité gagnée,contact,contact:017,Sarah Michel,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:050,deal,deal:017,Nordica Textile - Opportunité gagnée,contact,contact:041,Sophie Martin,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:051,deal,deal:017,Nordica Textile - Opportunité gagnée,company,company:017,Nordica Textile,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:052,deal,deal:018,Aquila Transport - Opportunité perdue,contact,contact:018,Adam Steiner,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:053,deal,deal:018,Aquila Transport - Opportunité perdue,contact,contact:042,Lucas Schmid,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:054,deal,deal:018,Aquila Transport - Opportunité perdue,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:055,deal,deal:019,Silvania Agro - Opportunité nouvelle,contact,contact:019,Alice Moreau,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:056,deal,deal:019,Silvania Agro - Opportunité nouvelle,contact,contact:043,Nora Garcia,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:057,deal,deal:019,Silvania Agro - Opportunité nouvelle,company,company:019,Silvania Agro,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:058,deal,deal:020,Lumiere Studio - Opportunité qualifiée,contact,contact:020,Raphaël Brun,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:059,deal,deal:020,Lumiere Studio - Opportunité qualifiée,contact,contact:044,Thomas Bernard,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:060,deal,deal:020,Lumiere Studio - Opportunité qualifiée,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:052,deal,deal:018,Aquila Transport - Opportunité perdue,contact,contact:018,Adam Steiner,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:053,deal,deal:018,Aquila Transport - Opportunité perdue,contact,contact:042,Lucas Schmid,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:054,deal,deal:018,Aquila Transport - Opportunité perdue,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:055,deal,deal:019,Silvania Agro - Opportunité nouvelle,contact,contact:019,Alice Moreau,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:056,deal,deal:019,Silvania Agro - Opportunité nouvelle,contact,contact:043,Nora Garcia,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:057,deal,deal:019,Silvania Agro - Opportunité nouvelle,company,company:019,Silvania Agro,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:058,deal,deal:020,Lumiere Studio - Opportunité qualifiée,contact,contact:020,Raphaël Brun,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:059,deal,deal:020,Lumiere Studio - Opportunité qualifiée,contact,contact:044,Thomas Bernard,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:060,deal,deal:020,Lumiere Studio - Opportunité qualifiée,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:061,deal,deal:021,Mercure Assurances - Opportunité en proposition,contact,contact:021,Sophie Martin,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:062,deal,deal:021,Mercure Assurances - Opportunité en proposition,contact,contact:045,Camille Laurent,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:063,deal,deal:021,Mercure Assurances - Opportunité en proposition,company,company:021,Mercure Assurances,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:064,deal,deal:022,Valmont Industries - Opportunité en négociation,contact,contact:022,Lucas Schmid,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:065,deal,deal:022,Valmont Industries - Opportunité en négociation,contact,contact:046,Hugo Rossi,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:066,deal,deal:022,Valmont Industries - Opportunité en négociation,company,company:022,Valmont Industries,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:067,deal,deal:023,Aurore Tourisme - Opportunité gagnée,contact,contact:023,Nora Garcia,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:068,deal,deal:023,Aurore Tourisme - Opportunité gagnée,contact,contact:047,Emma Meier,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:069,deal,deal:023,Aurore Tourisme - Opportunité gagnée,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:067,deal,deal:023,Aurore Tourisme - Opportunité gagnée,contact,contact:023,Nora Garcia,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:068,deal,deal:023,Aurore Tourisme - Opportunité gagnée,contact,contact:047,Emma Meier,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:069,deal,deal:023,Aurore Tourisme - Opportunité gagnée,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:070,deal,deal:024,Zenith Pharma - Opportunité perdue,contact,contact:024,Thomas Bernard,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:071,deal,deal:024,Zenith Pharma - Opportunité perdue,contact,contact:048,Nathan Weber,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:072,deal,deal:024,Zenith Pharma - Opportunité perdue,company,company:024,Zenith Pharma,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:073,deal,deal:025,Alpine Digital - Opportunité nouvelle,contact,contact:001,Sophie Martin,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:074,deal,deal:025,Alpine Digital - Opportunité nouvelle,contact,contact:025,Camille Laurent,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:075,deal,deal:025,Alpine Digital - Opportunité nouvelle,company,company:001,Alpine Digital,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:076,deal,deal:026,Helvetia Logistics - Opportunité qualifiée,contact,contact:002,Lucas Schmid,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:077,deal,deal:026,Helvetia Logistics - Opportunité qualifiée,contact,contact:026,Hugo Rossi,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:078,deal,deal:026,Helvetia Logistics - Opportunité qualifiée,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:076,deal,deal:026,Helvetia Logistics - Opportunité qualifiée,contact,contact:002,Lucas Schmid,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:077,deal,deal:026,Helvetia Logistics - Opportunité qualifiée,contact,contact:026,Hugo Rossi,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:078,deal,deal:026,Helvetia Logistics - Opportunité qualifiée,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:079,deal,deal:027,Montreux Hospitality - Opportunité en proposition,contact,contact:003,Nora Garcia,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:080,deal,deal:027,Montreux Hospitality - Opportunité en proposition,contact,contact:027,Emma Meier,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:081,deal,deal:027,Montreux Hospitality - Opportunité en proposition,company,company:003,Montreux Hospitality,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:082,deal,deal:028,Jura Precision - Opportunité en négociation,contact,contact:004,Thomas Bernard,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:083,deal,deal:028,Jura Precision - Opportunité en négociation,contact,contact:028,Nathan Weber,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:084,deal,deal:028,Jura Precision - Opportunité en négociation,company,company:004,Jura Precision,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:085,deal,deal:029,Leman Analytics - Opportunité gagnée,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:086,deal,deal:029,Leman Analytics - Opportunité gagnée,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:087,deal,deal:029,Leman Analytics - Opportunité gagnée,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:085,deal,deal:029,Leman Analytics - Opportunité gagnée,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:086,deal,deal:029,Leman Analytics - Opportunité gagnée,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:087,deal,deal:029,Leman Analytics - Opportunité gagnée,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:088,deal,deal:030,Rhone Manufacturing - Opportunité perdue,contact,contact:006,Hugo Rossi,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:089,deal,deal:030,Rhone Manufacturing - Opportunité perdue,contact,contact:030,Louis Roux,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:090,deal,deal:030,Rhone Manufacturing - Opportunité perdue,company,company:006,Rhone Manufacturing,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:091,deal,deal:031,Alpeo Services - Opportunité nouvelle,contact,contact:007,Emma Meier,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:092,deal,deal:031,Alpeo Services - Opportunité nouvelle,contact,contact:031,Chloé Simon,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:093,deal,deal:031,Alpeo Services - Opportunité nouvelle,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:094,deal,deal:032,Cobalt Finance - Opportunité qualifiée,contact,contact:008,Nathan Weber,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:095,deal,deal:032,Cobalt Finance - Opportunité qualifiée,contact,contact:032,Gabriel Vogel,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:096,deal,deal:032,Cobalt Finance - Opportunité qualifiée,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:091,deal,deal:031,Alpeo Services - Opportunité nouvelle,contact,contact:007,Emma Meier,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:092,deal,deal:031,Alpeo Services - Opportunité nouvelle,contact,contact:031,Chloé Simon,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:093,deal,deal:031,Alpeo Services - Opportunité nouvelle,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:094,deal,deal:032,Cobalt Finance - Opportunité qualifiée,contact,contact:008,Nathan Weber,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:095,deal,deal:032,Cobalt Finance - Opportunité qualifiée,contact,contact:032,Gabriel Vogel,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:096,deal,deal:032,Cobalt Finance - Opportunité qualifiée,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:097,deal,deal:033,Verde Energie - Opportunité en proposition,contact,contact:009,Léa Lambert,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:098,deal,deal:033,Verde Energie - Opportunité en proposition,contact,contact:033,Manon Dubois,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:099,deal,deal:033,Verde Energie - Opportunité en proposition,company,company:009,Verde Energie,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:100,deal,deal:034,Novara Health - Opportunité en négociation,contact,contact:010,Louis Roux,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:101,deal,deal:034,Novara Health - Opportunité en négociation,contact,contact:034,Arthur Frei,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:102,deal,deal:034,Novara Health - Opportunité en négociation,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:103,deal,deal:035,Satis Conseil - Opportunité gagnée,contact,contact:011,Chloé Simon,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:104,deal,deal:035,Satis Conseil - Opportunité gagnée,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:105,deal,deal:035,Satis Conseil - Opportunité gagnée,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:100,deal,deal:034,Novara Health - Opportunité en négociation,contact,contact:010,Louis Roux,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:101,deal,deal:034,Novara Health - Opportunité en négociation,contact,contact:034,Arthur Frei,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:102,deal,deal:034,Novara Health - Opportunité en négociation,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:103,deal,deal:035,Satis Conseil - Opportunité gagnée,contact,contact:011,Chloé Simon,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:104,deal,deal:035,Satis Conseil - Opportunité gagnée,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:105,deal,deal:035,Satis Conseil - Opportunité gagnée,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:106,deal,deal:036,Bellerive Media - Opportunité perdue,contact,contact:012,Gabriel Vogel,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:107,deal,deal:036,Bellerive Media - Opportunité perdue,contact,contact:036,Jules Keller,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:108,deal,deal:036,Bellerive Media - Opportunité perdue,company,company:012,Bellerive Media,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:109,deal,deal:037,Orion Robotics - Opportunité nouvelle,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:110,deal,deal:037,Orion Robotics - Opportunité nouvelle,contact,contact:037,Sarah Michel,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:111,deal,deal:037,Orion Robotics - Opportunité nouvelle,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:109,deal,deal:037,Orion Robotics - Opportunité nouvelle,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:110,deal,deal:037,Orion Robotics - Opportunité nouvelle,contact,contact:037,Sarah Michel,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:111,deal,deal:037,Orion Robotics - Opportunité nouvelle,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:112,deal,deal:038,Cerisier Retail - Opportunité qualifiée,contact,contact:014,Arthur Frei,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:113,deal,deal:038,Cerisier Retail - Opportunité qualifiée,contact,contact:038,Adam Steiner,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:114,deal,deal:038,Cerisier Retail - Opportunité qualifiée,company,company:014,Cerisier Retail,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:115,deal,deal:039,Atlas Formation - Opportunité en proposition,contact,contact:015,Inès Fournier,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:116,deal,deal:039,Atlas Formation - Opportunité en proposition,contact,contact:039,Alice Moreau,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:117,deal,deal:039,Atlas Formation - Opportunité en proposition,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:115,deal,deal:039,Atlas Formation - Opportunité en proposition,contact,contact:015,Inès Fournier,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:116,deal,deal:039,Atlas Formation - Opportunité en proposition,contact,contact:039,Alice Moreau,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:117,deal,deal:039,Atlas Formation - Opportunité en proposition,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:118,deal,deal:040,Bellevue Immobilier - Opportunité en négociation,contact,contact:016,Jules Keller,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:119,deal,deal:040,Bellevue Immobilier - Opportunité en négociation,contact,contact:040,Raphaël Brun,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:120,deal,deal:040,Bellevue Immobilier - Opportunité en négociation,company,company:016,Bellevue Immobilier,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:121,deal,deal:041,Nordica Textile - Opportunité gagnée,contact,contact:017,Sarah Michel,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:122,deal,deal:041,Nordica Textile - Opportunité gagnée,contact,contact:041,Sophie Martin,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:123,deal,deal:041,Nordica Textile - Opportunité gagnée,company,company:017,Nordica Textile,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:124,deal,deal:042,Aquila Transport - Opportunité perdue,contact,contact:018,Adam Steiner,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:125,deal,deal:042,Aquila Transport - Opportunité perdue,contact,contact:042,Lucas Schmid,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:126,deal,deal:042,Aquila Transport - Opportunité perdue,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:127,deal,deal:043,Silvania Agro - Opportunité nouvelle,contact,contact:019,Alice Moreau,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:128,deal,deal:043,Silvania Agro - Opportunité nouvelle,contact,contact:043,Nora Garcia,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:129,deal,deal:043,Silvania Agro - Opportunité nouvelle,company,company:019,Silvania Agro,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:130,deal,deal:044,Lumiere Studio - Opportunité qualifiée,contact,contact:020,Raphaël Brun,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:131,deal,deal:044,Lumiere Studio - Opportunité qualifiée,contact,contact:044,Thomas Bernard,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
-assoc:132,deal,deal:044,Lumiere Studio - Opportunité qualifiée,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:124,deal,deal:042,Aquila Transport - Opportunité perdue,contact,contact:018,Adam Steiner,deal_contact,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:125,deal,deal:042,Aquila Transport - Opportunité perdue,contact,contact:042,Lucas Schmid,deal_contact,false,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:126,deal,deal:042,Aquila Transport - Opportunité perdue,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:127,deal,deal:043,Silvania Agro - Opportunité nouvelle,contact,contact:019,Alice Moreau,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:128,deal,deal:043,Silvania Agro - Opportunité nouvelle,contact,contact:043,Nora Garcia,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:129,deal,deal:043,Silvania Agro - Opportunité nouvelle,company,company:019,Silvania Agro,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:130,deal,deal:044,Lumiere Studio - Opportunité qualifiée,contact,contact:020,Raphaël Brun,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:131,deal,deal:044,Lumiere Studio - Opportunité qualifiée,contact,contact:044,Thomas Bernard,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
+assoc:132,deal,deal:044,Lumiere Studio - Opportunité qualifiée,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:133,deal,deal:045,Mercure Assurances - Opportunité en proposition,contact,contact:021,Sophie Martin,deal_contact,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:134,deal,deal:045,Mercure Assurances - Opportunité en proposition,contact,contact:045,Camille Laurent,deal_contact,false,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
 assoc:135,deal,deal:045,Mercure Assurances - Opportunité en proposition,company,company:021,Mercure Assurances,deal_primary_company,true,team:sales-fr,2026-02-01T08:00:00Z,2026-06-01T08:00:00Z
@@ -246,9 +246,9 @@ assoc:244,deal,deal:082,Mistral Services - Audit Comptabilité,company,company:1
 assoc:245,deal,deal:083,Roselend Énergies - Module Ressources humaines,contact,contact:661,Nathan Martin,deal_contact,true,team:sales-fr,2026-02-10T09:00:00.000Z,2026-11-17T09:00:00.000Z
 assoc:246,deal,deal:083,Roselend Énergies - Module Ressources humaines,contact,contact:297,Sophie Rossi,deal_contact,false,team:sales-fr,2026-02-10T09:00:00.000Z,2026-11-17T09:00:00.000Z
 assoc:247,deal,deal:083,Roselend Énergies - Module Ressources humaines,company,company:261,Roselend Énergies,deal_primary_company,true,team:sales-fr,2026-02-10T09:00:00.000Z,2026-11-17T09:00:00.000Z
-assoc:248,deal,deal:084,Atlas Formation - Module Production,contact,contact:968,Alice Lambert,deal_contact,true,team:sales-ch,2026-12-11T09:00:00.000Z,2026-12-19T09:00:00.000Z
-assoc:249,deal,deal:084,Atlas Formation - Module Production,contact,contact:1139,Martin Baumann,deal_contact,false,team:sales-ch,2026-12-11T09:00:00.000Z,2026-12-19T09:00:00.000Z
-assoc:250,deal,deal:084,Atlas Formation - Module Production,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-12-11T09:00:00.000Z,2026-12-19T09:00:00.000Z
+assoc:248,deal,deal:084,Atlas Formation - Module Production,contact,contact:968,Alice Lambert,deal_contact,true,team:sales-fr,2026-12-11T09:00:00.000Z,2026-12-19T09:00:00.000Z
+assoc:249,deal,deal:084,Atlas Formation - Module Production,contact,contact:1139,Martin Baumann,deal_contact,false,team:sales-fr,2026-12-11T09:00:00.000Z,2026-12-19T09:00:00.000Z
+assoc:250,deal,deal:084,Atlas Formation - Module Production,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-12-11T09:00:00.000Z,2026-12-19T09:00:00.000Z
 assoc:251,deal,deal:085,Mercure Assurances - Pack Production,contact,contact:045,Camille Laurent,deal_contact,true,team:sales-fr,2025-11-01T09:00:00.000Z,2026-12-24T09:00:00.000Z
 assoc:252,deal,deal:085,Mercure Assurances - Pack Production,contact,contact:1098,Jules Fournier,deal_contact,false,team:sales-fr,2025-11-01T09:00:00.000Z,2026-12-24T09:00:00.000Z
 assoc:253,deal,deal:085,Mercure Assurances - Pack Production,company,company:021,Mercure Assurances,deal_primary_company,true,team:sales-fr,2025-11-01T09:00:00.000Z,2026-12-24T09:00:00.000Z
@@ -339,18 +339,18 @@ assoc:337,deal,deal:114,Gruyère Finance - Support Logistique,company,company:18
 assoc:338,deal,deal:115,Calanque Énergies - Pack Facturation,contact,contact:627,Antoine Girard,deal_contact,true,team:sales-fr,2026-08-24T09:00:00.000Z,2026-11-28T09:00:00.000Z
 assoc:339,deal,deal:115,Calanque Énergies - Pack Facturation,contact,contact:081,Marion Laurent,deal_contact,false,team:sales-fr,2026-08-24T09:00:00.000Z,2026-11-28T09:00:00.000Z
 assoc:340,deal,deal:115,Calanque Énergies - Pack Facturation,company,company:045,Calanque Énergies,deal_primary_company,true,team:sales-fr,2026-08-24T09:00:00.000Z,2026-11-28T09:00:00.000Z
-assoc:341,deal,deal:116,Alpeo Services - Licence Production,contact,contact:473,Julie Meier,deal_contact,true,team:sales-ch,2026-11-21T09:00:00.000Z,2026-11-21T09:00:00.000Z
-assoc:342,deal,deal:116,Alpeo Services - Licence Production,contact,contact:1185,Victor Chevalier,deal_contact,false,team:sales-ch,2026-11-21T09:00:00.000Z,2026-11-21T09:00:00.000Z
-assoc:343,deal,deal:116,Alpeo Services - Licence Production,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-11-21T09:00:00.000Z,2026-11-21T09:00:00.000Z
-assoc:344,deal,deal:117,Alpeo Services - Audit Ressources humaines,contact,contact:557,Paul Weber,deal_contact,true,team:sales-ch,2026-03-17T09:00:00.000Z,2026-12-13T09:00:00.000Z
-assoc:345,deal,deal:117,Alpeo Services - Audit Ressources humaines,contact,contact:901,Paul Robin,deal_contact,false,team:sales-ch,2026-03-17T09:00:00.000Z,2026-12-13T09:00:00.000Z
-assoc:346,deal,deal:117,Alpeo Services - Audit Ressources humaines,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-03-17T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:341,deal,deal:116,Alpeo Services - Licence Production,contact,contact:473,Julie Meier,deal_contact,true,team:sales-fr,2026-11-21T09:00:00.000Z,2026-11-21T09:00:00.000Z
+assoc:342,deal,deal:116,Alpeo Services - Licence Production,contact,contact:1185,Victor Chevalier,deal_contact,false,team:sales-fr,2026-11-21T09:00:00.000Z,2026-11-21T09:00:00.000Z
+assoc:343,deal,deal:116,Alpeo Services - Licence Production,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-11-21T09:00:00.000Z,2026-11-21T09:00:00.000Z
+assoc:344,deal,deal:117,Alpeo Services - Audit Ressources humaines,contact,contact:557,Paul Weber,deal_contact,true,team:sales-fr,2026-03-17T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:345,deal,deal:117,Alpeo Services - Audit Ressources humaines,contact,contact:901,Paul Robin,deal_contact,false,team:sales-fr,2026-03-17T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:346,deal,deal:117,Alpeo Services - Audit Ressources humaines,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-03-17T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:347,deal,deal:118,Oxalis Distribution - CRM Cloud - pack 10 licences,contact,contact:335,Pauline Bernard,deal_contact,true,team:sales-fr,2026-01-01T09:00:00.000Z,2026-12-03T09:00:00.000Z
 assoc:348,deal,deal:118,Oxalis Distribution - CRM Cloud - pack 10 licences,contact,contact:1022,Hélène Blanc,deal_contact,false,team:sales-fr,2026-01-01T09:00:00.000Z,2026-12-03T09:00:00.000Z
 assoc:349,deal,deal:118,Oxalis Distribution - CRM Cloud - pack 10 licences,company,company:299,Oxalis Distribution,deal_primary_company,true,team:sales-fr,2026-01-01T09:00:00.000Z,2026-12-03T09:00:00.000Z
-assoc:350,deal,deal:119,Lumiere Studio - Connecteur ERP,contact,contact:044,Thomas Bernard,deal_contact,true,team:sales-ch,2025-08-22T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:351,deal,deal:119,Lumiere Studio - Connecteur ERP,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-ch,2025-08-22T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:352,deal,deal:119,Lumiere Studio - Connecteur ERP,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2025-08-22T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:350,deal,deal:119,Lumiere Studio - Connecteur ERP,contact,contact:044,Thomas Bernard,deal_contact,true,team:sales-fr,2025-08-22T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:351,deal,deal:119,Lumiere Studio - Connecteur ERP,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-fr,2025-08-22T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:352,deal,deal:119,Lumiere Studio - Connecteur ERP,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2025-08-22T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:353,deal,deal:120,Calanque Médias - Intégration E-commerce,contact,contact:125,Karim Lefèvre,deal_contact,true,team:sales-ch,2026-06-12T09:00:00.000Z,2026-07-12T09:00:00.000Z
 assoc:354,deal,deal:120,Calanque Médias - Intégration E-commerce,contact,contact:833,Inès Moreau,deal_contact,false,team:sales-ch,2026-06-12T09:00:00.000Z,2026-07-12T09:00:00.000Z
 assoc:355,deal,deal:120,Calanque Médias - Intégration E-commerce,company,company:089,Calanque Médias,deal_primary_company,true,team:sales-ch,2026-06-12T09:00:00.000Z,2026-07-12T09:00:00.000Z
@@ -430,9 +430,9 @@ assoc:428,deal,deal:145,Mistral Textile - Tableau de bord Qualité,company,compa
 assoc:429,deal,deal:146,Garonne Conseil - Intégration E-commerce,contact,contact:1143,Anaïs Gauthier,deal_contact,true,team:sales-ch,2026-01-31T09:00:00.000Z,2026-11-19T09:00:00.000Z
 assoc:430,deal,deal:146,Garonne Conseil - Intégration E-commerce,contact,contact:199,Théo Vogel,deal_contact,false,team:sales-ch,2026-01-31T09:00:00.000Z,2026-11-19T09:00:00.000Z
 assoc:431,deal,deal:146,Garonne Conseil - Intégration E-commerce,company,company:163,Garonne Conseil,deal_primary_company,true,team:sales-ch,2026-01-31T09:00:00.000Z,2026-11-19T09:00:00.000Z
-assoc:432,deal,deal:147,Aquila Transport - Formation Production,contact,contact:783,Raphaël Perrin,deal_contact,true,team:sales-fr,2026-07-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
-assoc:433,deal,deal:147,Aquila Transport - Formation Production,contact,contact:018,Adam Steiner,deal_contact,false,team:sales-fr,2026-07-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
-assoc:434,deal,deal:147,Aquila Transport - Formation Production,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2026-07-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:432,deal,deal:147,Aquila Transport - Formation Production,contact,contact:783,Raphaël Perrin,deal_contact,true,team:sales-ch,2026-07-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:433,deal,deal:147,Aquila Transport - Formation Production,contact,contact:018,Adam Steiner,deal_contact,false,team:sales-ch,2026-07-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:434,deal,deal:147,Aquila Transport - Formation Production,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2026-07-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
 assoc:435,deal,deal:148,Brévent Logiciels - Atelier Production,contact,contact:588,Maxime Perrin,deal_contact,true,team:sales-ch,2026-12-19T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:436,deal,deal:148,Brévent Logiciels - Atelier Production,contact,contact:1020,Adam Benali,deal_contact,false,team:sales-ch,2026-12-19T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:437,deal,deal:148,Brévent Logiciels - Atelier Production,company,company:221,Brévent Logiciels,deal_primary_company,true,team:sales-ch,2026-12-19T09:00:00.000Z,2026-12-20T09:00:00.000Z
@@ -484,24 +484,24 @@ assoc:482,deal,deal:164,Calanque Hôtels - Pack Comptabilité,company,company:17
 assoc:483,deal,deal:165,Belledonne Hôtels - Licence Qualité,contact,contact:398,Paul Steiner,deal_contact,true,team:sales-ch,2026-04-03T09:00:00.000Z,2026-05-03T09:00:00.000Z
 assoc:484,deal,deal:165,Belledonne Hôtels - Licence Qualité,contact,contact:150,Louis Meier,deal_contact,false,team:sales-ch,2026-04-03T09:00:00.000Z,2026-05-03T09:00:00.000Z
 assoc:485,deal,deal:165,Belledonne Hôtels - Licence Qualité,company,company:114,Belledonne Hôtels,deal_primary_company,true,team:sales-ch,2026-04-03T09:00:00.000Z,2026-05-03T09:00:00.000Z
-assoc:486,deal,deal:166,Alpeo Services - Licence Achats,contact,contact:594,Inès Bernard,deal_contact,true,team:sales-ch,2025-11-23T09:00:00.000Z,2026-12-13T09:00:00.000Z
-assoc:487,deal,deal:166,Alpeo Services - Licence Achats,contact,contact:557,Paul Weber,deal_contact,false,team:sales-ch,2025-11-23T09:00:00.000Z,2026-12-13T09:00:00.000Z
-assoc:488,deal,deal:166,Alpeo Services - Licence Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2025-11-23T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:486,deal,deal:166,Alpeo Services - Licence Achats,contact,contact:594,Inès Bernard,deal_contact,true,team:sales-fr,2025-11-23T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:487,deal,deal:166,Alpeo Services - Licence Achats,contact,contact:557,Paul Weber,deal_contact,false,team:sales-fr,2025-11-23T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:488,deal,deal:166,Alpeo Services - Licence Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2025-11-23T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:489,deal,deal:167,Verde Energie - Audit Ressources humaines,contact,contact:009,Léa Lambert,deal_contact,true,team:sales-fr,2025-08-17T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:490,deal,deal:167,Verde Energie - Audit Ressources humaines,contact,contact:976,Lucas Frei,deal_contact,false,team:sales-fr,2025-08-17T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:491,deal,deal:167,Verde Energie - Audit Ressources humaines,company,company:009,Verde Energie,deal_primary_company,true,team:sales-fr,2025-08-17T09:00:00.000Z,2026-12-09T09:00:00.000Z
-assoc:492,deal,deal:168,Novara Health - Pack Facturation,contact,contact:034,Arthur Frei,deal_contact,true,team:sales-fr,2025-11-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
-assoc:493,deal,deal:168,Novara Health - Pack Facturation,contact,contact:1169,Gabriel Michel,deal_contact,false,team:sales-fr,2025-11-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
-assoc:494,deal,deal:168,Novara Health - Pack Facturation,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2025-11-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
+assoc:492,deal,deal:168,Novara Health - Pack Facturation,contact,contact:034,Arthur Frei,deal_contact,true,team:sales-ch,2025-11-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
+assoc:493,deal,deal:168,Novara Health - Pack Facturation,contact,contact:1169,Gabriel Michel,deal_contact,false,team:sales-ch,2025-11-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
+assoc:494,deal,deal:168,Novara Health - Pack Facturation,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2025-11-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
 assoc:495,deal,deal:169,Dranse Conseil - Formation Ressources humaines,contact,contact:527,Élise Garcia,deal_contact,true,team:sales-ch,2026-09-01T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:496,deal,deal:169,Dranse Conseil - Formation Ressources humaines,contact,contact:640,Zoé Masson,deal_contact,false,team:sales-ch,2026-09-01T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:497,deal,deal:169,Dranse Conseil - Formation Ressources humaines,company,company:238,Dranse Conseil,deal_primary_company,true,team:sales-ch,2026-09-01T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:498,deal,deal:170,Jorat Distribution - Atelier Production,contact,contact:220,Laure Michel,deal_contact,true,team:sales-ch,2026-01-17T09:00:00.000Z,2026-10-15T09:00:00.000Z
 assoc:499,deal,deal:170,Jorat Distribution - Atelier Production,contact,contact:1183,Adam Perrin,deal_contact,false,team:sales-ch,2026-01-17T09:00:00.000Z,2026-10-15T09:00:00.000Z
 assoc:500,deal,deal:170,Jorat Distribution - Atelier Production,company,company:184,Jorat Distribution,deal_primary_company,true,team:sales-ch,2026-01-17T09:00:00.000Z,2026-10-15T09:00:00.000Z
-assoc:501,deal,deal:171,Leman Analytics - Formation Logistique,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-fr,2025-07-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
-assoc:502,deal,deal:171,Leman Analytics - Formation Logistique,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-fr,2025-07-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
-assoc:503,deal,deal:171,Leman Analytics - Formation Logistique,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2025-07-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
+assoc:501,deal,deal:171,Leman Analytics - Formation Logistique,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-ch,2025-07-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
+assoc:502,deal,deal:171,Leman Analytics - Formation Logistique,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-ch,2025-07-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
+assoc:503,deal,deal:171,Leman Analytics - Formation Logistique,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2025-07-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
 assoc:504,deal,deal:172,Chartreuse Conseil - Atelier Achats,contact,contact:160,Laure Bonnet,deal_contact,true,team:sales-fr,2025-11-09T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:505,deal,deal:172,Chartreuse Conseil - Atelier Achats,contact,contact:949,Alice Dubois,deal_contact,false,team:sales-fr,2025-11-09T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:506,deal,deal:172,Chartreuse Conseil - Atelier Achats,company,company:124,Chartreuse Conseil,deal_primary_company,true,team:sales-fr,2025-11-09T09:00:00.000Z,2026-12-13T09:00:00.000Z
@@ -559,9 +559,9 @@ assoc:557,deal,deal:189,Arvor Distribution - Tableau de bord E-commerce,company,
 assoc:558,deal,deal:190,Jorat Santé - Formation Ressources humaines,contact,contact:707,Élise Morel,deal_contact,true,team:sales-fr,2026-12-08T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:559,deal,deal:190,Jorat Santé - Formation Ressources humaines,contact,contact:151,Emma Renaud,deal_contact,false,team:sales-fr,2026-12-08T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:560,deal,deal:190,Jorat Santé - Formation Ressources humaines,company,company:115,Jorat Santé,deal_primary_company,true,team:sales-fr,2026-12-08T09:00:00.000Z,2026-12-08T09:00:00.000Z
-assoc:561,deal,deal:191,Novara Health - Module Facturation,contact,contact:374,Alice Vogel,deal_contact,true,team:sales-fr,2026-10-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
-assoc:562,deal,deal:191,Novara Health - Module Facturation,contact,contact:812,Louis Mercier,deal_contact,false,team:sales-fr,2026-10-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
-assoc:563,deal,deal:191,Novara Health - Module Facturation,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-10-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
+assoc:561,deal,deal:191,Novara Health - Module Facturation,contact,contact:374,Alice Vogel,deal_contact,true,team:sales-ch,2026-10-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
+assoc:562,deal,deal:191,Novara Health - Module Facturation,contact,contact:812,Louis Mercier,deal_contact,false,team:sales-ch,2026-10-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
+assoc:563,deal,deal:191,Novara Health - Module Facturation,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-10-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
 assoc:564,deal,deal:192,Estérel Transports - Intégration Logistique,contact,contact:986,Nathan Morel,deal_contact,true,team:sales-fr,2026-11-22T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:565,deal,deal:192,Estérel Transports - Intégration Logistique,contact,contact:207,Sarah Colin,deal_contact,false,team:sales-fr,2026-11-22T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:566,deal,deal:192,Estérel Transports - Intégration Logistique,company,company:171,Estérel Transports,deal_primary_company,true,team:sales-fr,2026-11-22T09:00:00.000Z,2026-12-08T09:00:00.000Z
@@ -574,9 +574,9 @@ assoc:572,deal,deal:194,Lubéron Énergies - Licence Facturation,company,company
 assoc:573,deal,deal:195,Rhone Manufacturing - Atelier E-commerce,contact,contact:006,Hugo Rossi,deal_contact,true,team:sales-fr,2025-12-29T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:574,deal,deal:195,Rhone Manufacturing - Atelier E-commerce,contact,contact:760,Julie Roux,deal_contact,false,team:sales-fr,2025-12-29T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:575,deal,deal:195,Rhone Manufacturing - Atelier E-commerce,company,company:006,Rhone Manufacturing,deal_primary_company,true,team:sales-fr,2025-12-29T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:576,deal,deal:196,Aurore Tourisme - Support Comptabilité,contact,contact:771,Raphaël Garcia,deal_contact,true,team:sales-ch,2026-03-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
-assoc:577,deal,deal:196,Aurore Tourisme - Support Comptabilité,contact,contact:343,Arthur Vogel,deal_contact,false,team:sales-ch,2026-03-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
-assoc:578,deal,deal:196,Aurore Tourisme - Support Comptabilité,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-ch,2026-03-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:576,deal,deal:196,Aurore Tourisme - Support Comptabilité,contact,contact:771,Raphaël Garcia,deal_contact,true,team:sales-fr,2026-03-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:577,deal,deal:196,Aurore Tourisme - Support Comptabilité,contact,contact:343,Arthur Vogel,deal_contact,false,team:sales-fr,2026-03-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:578,deal,deal:196,Aurore Tourisme - Support Comptabilité,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-fr,2026-03-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
 assoc:579,deal,deal:197,Morgane Hôtels - Pack Logistique,contact,contact:975,Camille Mercier,deal_contact,true,team:sales-fr,2026-08-02T09:00:00.000Z,2026-11-27T09:00:00.000Z
 assoc:580,deal,deal:197,Morgane Hôtels - Pack Logistique,contact,contact:824,Adam Bonnet,deal_contact,false,team:sales-fr,2026-08-02T09:00:00.000Z,2026-11-27T09:00:00.000Z
 assoc:581,deal,deal:197,Morgane Hôtels - Pack Logistique,company,company:165,Morgane Hôtels,deal_primary_company,true,team:sales-fr,2026-08-02T09:00:00.000Z,2026-11-27T09:00:00.000Z
@@ -628,12 +628,12 @@ assoc:626,deal,deal:212,Montreux Hospitality - Intégration Logistique,company,c
 assoc:627,deal,deal:213,Jorat Services - Licence Achats,contact,contact:831,Manon Meier,deal_contact,true,team:sales-ch,2026-09-11T09:00:00.000Z,2026-11-15T09:00:00.000Z
 assoc:628,deal,deal:213,Jorat Services - Licence Achats,contact,contact:219,Élise Perrin,deal_contact,false,team:sales-ch,2026-09-11T09:00:00.000Z,2026-11-15T09:00:00.000Z
 assoc:629,deal,deal:213,Jorat Services - Licence Achats,company,company:183,Jorat Services,deal_primary_company,true,team:sales-ch,2026-09-11T09:00:00.000Z,2026-11-15T09:00:00.000Z
-assoc:630,deal,deal:214,Atlas Formation - Connecteur Marketing,contact,contact:884,Nora Mercier,deal_contact,true,team:sales-ch,2026-10-31T09:00:00.000Z,2026-12-06T09:00:00.000Z
-assoc:631,deal,deal:214,Atlas Formation - Connecteur Marketing,contact,contact:679,Clara Brun,deal_contact,false,team:sales-ch,2026-10-31T09:00:00.000Z,2026-12-06T09:00:00.000Z
-assoc:632,deal,deal:214,Atlas Formation - Connecteur Marketing,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-10-31T09:00:00.000Z,2026-12-06T09:00:00.000Z
-assoc:633,deal,deal:215,Alpeo Services - Licence Achats,contact,contact:1163,Julie Fontaine,deal_contact,true,team:sales-ch,2025-12-05T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:634,deal,deal:215,Alpeo Services - Licence Achats,contact,contact:594,Inès Bernard,deal_contact,false,team:sales-ch,2025-12-05T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:635,deal,deal:215,Alpeo Services - Licence Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2025-12-05T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:630,deal,deal:214,Atlas Formation - Connecteur Marketing,contact,contact:884,Nora Mercier,deal_contact,true,team:sales-fr,2026-10-31T09:00:00.000Z,2026-12-06T09:00:00.000Z
+assoc:631,deal,deal:214,Atlas Formation - Connecteur Marketing,contact,contact:679,Clara Brun,deal_contact,false,team:sales-fr,2026-10-31T09:00:00.000Z,2026-12-06T09:00:00.000Z
+assoc:632,deal,deal:214,Atlas Formation - Connecteur Marketing,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-10-31T09:00:00.000Z,2026-12-06T09:00:00.000Z
+assoc:633,deal,deal:215,Alpeo Services - Licence Achats,contact,contact:1163,Julie Fontaine,deal_contact,true,team:sales-fr,2025-12-05T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:634,deal,deal:215,Alpeo Services - Licence Achats,contact,contact:594,Inès Bernard,deal_contact,false,team:sales-fr,2025-12-05T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:635,deal,deal:215,Alpeo Services - Licence Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2025-12-05T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:636,deal,deal:216,Vercors Mécanique - Module Ressources humaines,contact,contact:1199,Gabriel Simon,deal_contact,true,team:sales-ch,2026-05-29T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:637,deal,deal:216,Vercors Mécanique - Module Ressources humaines,contact,contact:980,Julie Benali,deal_contact,false,team:sales-ch,2026-05-29T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:638,deal,deal:216,Vercors Mécanique - Module Ressources humaines,company,company:028,Vercors Mécanique,deal_primary_company,true,team:sales-ch,2026-05-29T09:00:00.000Z,2026-12-14T09:00:00.000Z
@@ -649,12 +649,12 @@ assoc:647,deal,deal:219,Belledonne Distribution - Connecteur Production,company,
 assoc:648,deal,deal:220,Brévent Immobilier - Licence Facturation,contact,contact:818,Zoé Robin,deal_contact,true,team:sales-ch,2026-08-28T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:649,deal,deal:220,Brévent Immobilier - Licence Facturation,contact,contact:926,Yasmine Morel,deal_contact,false,team:sales-ch,2026-08-28T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:650,deal,deal:220,Brévent Immobilier - Licence Facturation,company,company:068,Brévent Immobilier,deal_primary_company,true,team:sales-ch,2026-08-28T09:00:00.000Z,2026-12-22T09:00:00.000Z
-assoc:651,deal,deal:221,Atlas Formation - Pack E-commerce,contact,contact:039,Alice Moreau,deal_contact,true,team:sales-ch,2026-02-13T09:00:00.000Z,2026-11-26T09:00:00.000Z
-assoc:652,deal,deal:221,Atlas Formation - Pack E-commerce,contact,contact:884,Nora Mercier,deal_contact,false,team:sales-ch,2026-02-13T09:00:00.000Z,2026-11-26T09:00:00.000Z
-assoc:653,deal,deal:221,Atlas Formation - Pack E-commerce,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-02-13T09:00:00.000Z,2026-11-26T09:00:00.000Z
-assoc:654,deal,deal:222,Satis Conseil - Tableau de bord Service client,contact,contact:011,Chloé Simon,deal_contact,true,team:sales-ch,2025-12-22T09:00:00.000Z,2026-07-04T09:00:00.000Z
-assoc:655,deal,deal:222,Satis Conseil - Tableau de bord Service client,contact,contact:665,Bastien Gauthier,deal_contact,false,team:sales-ch,2025-12-22T09:00:00.000Z,2026-07-04T09:00:00.000Z
-assoc:656,deal,deal:222,Satis Conseil - Tableau de bord Service client,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2025-12-22T09:00:00.000Z,2026-07-04T09:00:00.000Z
+assoc:651,deal,deal:221,Atlas Formation - Pack E-commerce,contact,contact:039,Alice Moreau,deal_contact,true,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-26T09:00:00.000Z
+assoc:652,deal,deal:221,Atlas Formation - Pack E-commerce,contact,contact:884,Nora Mercier,deal_contact,false,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-26T09:00:00.000Z
+assoc:653,deal,deal:221,Atlas Formation - Pack E-commerce,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-26T09:00:00.000Z
+assoc:654,deal,deal:222,Satis Conseil - Tableau de bord Service client,contact,contact:011,Chloé Simon,deal_contact,true,team:sales-fr,2025-12-22T09:00:00.000Z,2026-07-04T09:00:00.000Z
+assoc:655,deal,deal:222,Satis Conseil - Tableau de bord Service client,contact,contact:665,Bastien Gauthier,deal_contact,false,team:sales-fr,2025-12-22T09:00:00.000Z,2026-07-04T09:00:00.000Z
+assoc:656,deal,deal:222,Satis Conseil - Tableau de bord Service client,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2025-12-22T09:00:00.000Z,2026-07-04T09:00:00.000Z
 assoc:657,deal,deal:223,Oxalis Formation - Support Logistique,contact,contact:103,Clara Colin,deal_contact,true,team:sales-fr,2025-10-05T09:00:00.000Z,2026-11-22T09:00:00.000Z
 assoc:658,deal,deal:223,Oxalis Formation - Support Logistique,contact,contact:579,Zoé Martin,deal_contact,false,team:sales-fr,2025-10-05T09:00:00.000Z,2026-11-22T09:00:00.000Z
 assoc:659,deal,deal:223,Oxalis Formation - Support Logistique,company,company:067,Oxalis Formation,deal_primary_company,true,team:sales-fr,2025-10-05T09:00:00.000Z,2026-11-22T09:00:00.000Z
@@ -697,12 +697,12 @@ assoc:695,deal,deal:236,Gruyère Formation - Support premium,company,company:190
 assoc:696,deal,deal:237,Calanque Énergies - Intégration Ressources humaines,contact,contact:627,Antoine Girard,deal_contact,true,team:sales-fr,2025-11-21T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:697,deal,deal:237,Calanque Énergies - Intégration Ressources humaines,contact,contact:585,Hugo Blanc,deal_contact,false,team:sales-fr,2025-11-21T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:698,deal,deal:237,Calanque Énergies - Intégration Ressources humaines,company,company:045,Calanque Énergies,deal_primary_company,true,team:sales-fr,2025-11-21T09:00:00.000Z,2026-12-14T09:00:00.000Z
-assoc:699,deal,deal:238,Lumiere Studio - Licence Achats,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-ch,2026-08-19T09:00:00.000Z,2026-12-12T09:00:00.000Z
-assoc:700,deal,deal:238,Lumiere Studio - Licence Achats,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-ch,2026-08-19T09:00:00.000Z,2026-12-12T09:00:00.000Z
-assoc:701,deal,deal:238,Lumiere Studio - Licence Achats,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2026-08-19T09:00:00.000Z,2026-12-12T09:00:00.000Z
-assoc:702,deal,deal:239,Cobalt Finance - Support Ressources humaines,contact,contact:909,Camille Moreau,deal_contact,true,team:sales-ch,2025-11-02T09:00:00.000Z,2026-11-09T09:00:00.000Z
-assoc:703,deal,deal:239,Cobalt Finance - Support Ressources humaines,contact,contact:846,Léa Gauthier,deal_contact,false,team:sales-ch,2025-11-02T09:00:00.000Z,2026-11-09T09:00:00.000Z
-assoc:704,deal,deal:239,Cobalt Finance - Support Ressources humaines,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2025-11-02T09:00:00.000Z,2026-11-09T09:00:00.000Z
+assoc:699,deal,deal:238,Lumiere Studio - Licence Achats,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-fr,2026-08-19T09:00:00.000Z,2026-12-12T09:00:00.000Z
+assoc:700,deal,deal:238,Lumiere Studio - Licence Achats,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-fr,2026-08-19T09:00:00.000Z,2026-12-12T09:00:00.000Z
+assoc:701,deal,deal:238,Lumiere Studio - Licence Achats,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2026-08-19T09:00:00.000Z,2026-12-12T09:00:00.000Z
+assoc:702,deal,deal:239,Cobalt Finance - Support Ressources humaines,contact,contact:909,Camille Moreau,deal_contact,true,team:sales-fr,2025-11-02T09:00:00.000Z,2026-11-09T09:00:00.000Z
+assoc:703,deal,deal:239,Cobalt Finance - Support Ressources humaines,contact,contact:846,Léa Gauthier,deal_contact,false,team:sales-fr,2025-11-02T09:00:00.000Z,2026-11-09T09:00:00.000Z
+assoc:704,deal,deal:239,Cobalt Finance - Support Ressources humaines,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2025-11-02T09:00:00.000Z,2026-11-09T09:00:00.000Z
 assoc:705,deal,deal:240,Garonne Énergies - Tableau de bord Facturation,contact,contact:957,Manon Baumann,deal_contact,true,team:sales-fr,2026-12-18T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:706,deal,deal:240,Garonne Énergies - Tableau de bord Facturation,contact,contact:365,Simon Steiner,deal_contact,false,team:sales-fr,2026-12-18T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:707,deal,deal:240,Garonne Énergies - Tableau de bord Facturation,company,company:042,Garonne Énergies,deal_primary_company,true,team:sales-fr,2026-12-18T09:00:00.000Z,2026-12-18T09:00:00.000Z
@@ -733,9 +733,9 @@ assoc:731,deal,deal:248,Vercors Immobilier - Atelier E-commerce,company,company:
 assoc:732,deal,deal:249,Nordica Textile - Audit E-commerce,contact,contact:520,Victor Brun,deal_contact,true,team:sales-fr,2026-01-25T09:00:00.000Z,2026-08-13T09:00:00.000Z
 assoc:733,deal,deal:249,Nordica Textile - Audit E-commerce,contact,contact:017,Sarah Michel,deal_contact,false,team:sales-fr,2026-01-25T09:00:00.000Z,2026-08-13T09:00:00.000Z
 assoc:734,deal,deal:249,Nordica Textile - Audit E-commerce,company,company:017,Nordica Textile,deal_primary_company,true,team:sales-fr,2026-01-25T09:00:00.000Z,2026-08-13T09:00:00.000Z
-assoc:735,deal,deal:250,Helvetia Logistics - Licence Achats,contact,contact:478,Antoine Benali,deal_contact,true,team:sales-fr,2026-03-14T09:00:00.000Z,2026-10-21T09:00:00.000Z
-assoc:736,deal,deal:250,Helvetia Logistics - Licence Achats,contact,contact:1035,Emma Bianchi,deal_contact,false,team:sales-fr,2026-03-14T09:00:00.000Z,2026-10-21T09:00:00.000Z
-assoc:737,deal,deal:250,Helvetia Logistics - Licence Achats,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-03-14T09:00:00.000Z,2026-10-21T09:00:00.000Z
+assoc:735,deal,deal:250,Helvetia Logistics - Licence Achats,contact,contact:478,Antoine Benali,deal_contact,true,team:sales-ch,2026-03-14T09:00:00.000Z,2026-10-21T09:00:00.000Z
+assoc:736,deal,deal:250,Helvetia Logistics - Licence Achats,contact,contact:1035,Emma Bianchi,deal_contact,false,team:sales-ch,2026-03-14T09:00:00.000Z,2026-10-21T09:00:00.000Z
+assoc:737,deal,deal:250,Helvetia Logistics - Licence Achats,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-03-14T09:00:00.000Z,2026-10-21T09:00:00.000Z
 assoc:738,deal,deal:251,Brévent Santé - CRM Cloud - pack 10 licences,contact,contact:624,Laure Dupont,deal_contact,true,team:sales-fr,2026-09-11T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:739,deal,deal:251,Brévent Santé - CRM Cloud - pack 10 licences,contact,contact:331,Simon Lefèvre,deal_contact,false,team:sales-fr,2026-09-11T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:740,deal,deal:251,Brévent Santé - CRM Cloud - pack 10 licences,company,company:295,Brévent Santé,deal_primary_company,true,team:sales-fr,2026-09-11T09:00:00.000Z,2026-12-18T09:00:00.000Z
@@ -802,35 +802,35 @@ assoc:800,deal,deal:271,Calanque Transports - Atelier Facturation,company,compan
 assoc:801,deal,deal:272,Montreux Hospitality - Tableau de bord Ressources humaines,contact,contact:501,Nathan Dubois,deal_contact,true,team:sales-ch,2026-10-04T09:00:00.000Z,2026-10-31T09:00:00.000Z
 assoc:802,deal,deal:272,Montreux Hospitality - Tableau de bord Ressources humaines,contact,contact:634,Zoé Steiner,deal_contact,false,team:sales-ch,2026-10-04T09:00:00.000Z,2026-10-31T09:00:00.000Z
 assoc:803,deal,deal:272,Montreux Hospitality - Tableau de bord Ressources humaines,company,company:003,Montreux Hospitality,deal_primary_company,true,team:sales-ch,2026-10-04T09:00:00.000Z,2026-10-31T09:00:00.000Z
-assoc:804,deal,deal:273,Atlas Formation - Pack Production,contact,contact:968,Alice Lambert,deal_contact,true,team:sales-ch,2026-01-25T09:00:00.000Z,2026-10-09T09:00:00.000Z
-assoc:805,deal,deal:273,Atlas Formation - Pack Production,contact,contact:015,Inès Fournier,deal_contact,false,team:sales-ch,2026-01-25T09:00:00.000Z,2026-10-09T09:00:00.000Z
-assoc:806,deal,deal:273,Atlas Formation - Pack Production,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-01-25T09:00:00.000Z,2026-10-09T09:00:00.000Z
+assoc:804,deal,deal:273,Atlas Formation - Pack Production,contact,contact:968,Alice Lambert,deal_contact,true,team:sales-fr,2026-01-25T09:00:00.000Z,2026-10-09T09:00:00.000Z
+assoc:805,deal,deal:273,Atlas Formation - Pack Production,contact,contact:015,Inès Fournier,deal_contact,false,team:sales-fr,2026-01-25T09:00:00.000Z,2026-10-09T09:00:00.000Z
+assoc:806,deal,deal:273,Atlas Formation - Pack Production,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-01-25T09:00:00.000Z,2026-10-09T09:00:00.000Z
 assoc:807,deal,deal:274,Mistral Formation - Pack Logistique,contact,contact:184,Victor Dubois,deal_contact,true,team:sales-fr,2025-09-17T09:00:00.000Z,2026-12-12T09:00:00.000Z
 assoc:808,deal,deal:274,Mistral Formation - Pack Logistique,contact,contact:495,Hugo Chevalier,deal_contact,false,team:sales-fr,2025-09-17T09:00:00.000Z,2026-12-12T09:00:00.000Z
 assoc:809,deal,deal:274,Mistral Formation - Pack Logistique,company,company:148,Mistral Formation,deal_primary_company,true,team:sales-fr,2025-09-17T09:00:00.000Z,2026-12-12T09:00:00.000Z
-assoc:810,deal,deal:275,Alpeo Services - Formation Production,contact,contact:594,Inès Bernard,deal_contact,true,team:sales-ch,2026-07-15T09:00:00.000Z,2026-12-03T09:00:00.000Z
-assoc:811,deal,deal:275,Alpeo Services - Formation Production,contact,contact:473,Julie Meier,deal_contact,false,team:sales-ch,2026-07-15T09:00:00.000Z,2026-12-03T09:00:00.000Z
-assoc:812,deal,deal:275,Alpeo Services - Formation Production,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-07-15T09:00:00.000Z,2026-12-03T09:00:00.000Z
+assoc:810,deal,deal:275,Alpeo Services - Formation Production,contact,contact:594,Inès Bernard,deal_contact,true,team:sales-fr,2026-07-15T09:00:00.000Z,2026-12-03T09:00:00.000Z
+assoc:811,deal,deal:275,Alpeo Services - Formation Production,contact,contact:473,Julie Meier,deal_contact,false,team:sales-fr,2026-07-15T09:00:00.000Z,2026-12-03T09:00:00.000Z
+assoc:812,deal,deal:275,Alpeo Services - Formation Production,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-07-15T09:00:00.000Z,2026-12-03T09:00:00.000Z
 assoc:813,deal,deal:276,Estérel Immobilier - Licence Production,contact,contact:293,Yasmine Martin,deal_contact,true,team:sales-fr,2025-08-10T09:00:00.000Z,2026-12-24T09:00:00.000Z
 assoc:814,deal,deal:276,Estérel Immobilier - Licence Production,company,company:257,Estérel Immobilier,deal_primary_company,true,team:sales-fr,2025-08-10T09:00:00.000Z,2026-12-24T09:00:00.000Z
-assoc:815,deal,deal:277,Aquila Transport - Audit E-commerce,contact,contact:671,Emma Simon,deal_contact,true,team:sales-fr,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
-assoc:816,deal,deal:277,Aquila Transport - Audit E-commerce,contact,contact:629,Chloé Vogel,deal_contact,false,team:sales-fr,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
-assoc:817,deal,deal:277,Aquila Transport - Audit E-commerce,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
+assoc:815,deal,deal:277,Aquila Transport - Audit E-commerce,contact,contact:671,Emma Simon,deal_contact,true,team:sales-ch,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
+assoc:816,deal,deal:277,Aquila Transport - Audit E-commerce,contact,contact:629,Chloé Vogel,deal_contact,false,team:sales-ch,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
+assoc:817,deal,deal:277,Aquila Transport - Audit E-commerce,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
 assoc:818,deal,deal:278,Calanque Services - Module Service client,contact,contact:234,Olivier Garcia,deal_contact,true,team:sales-fr,2026-10-05T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:819,deal,deal:278,Calanque Services - Module Service client,contact,contact:382,Adam Brun,deal_contact,false,team:sales-fr,2026-10-05T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:820,deal,deal:278,Calanque Services - Module Service client,company,company:198,Calanque Services,deal_primary_company,true,team:sales-fr,2026-10-05T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:821,deal,deal:279,Morgane Santé - Pack Service client,contact,contact:616,Zoé Bernard,deal_contact,true,team:sales-ch,2026-04-26T09:00:00.000Z,2026-12-21T09:00:00.000Z
 assoc:822,deal,deal:279,Morgane Santé - Pack Service client,contact,contact:074,Nathan Gauthier,deal_contact,false,team:sales-ch,2026-04-26T09:00:00.000Z,2026-12-21T09:00:00.000Z
 assoc:823,deal,deal:279,Morgane Santé - Pack Service client,company,company:038,Morgane Santé,deal_primary_company,true,team:sales-ch,2026-04-26T09:00:00.000Z,2026-12-21T09:00:00.000Z
-assoc:824,deal,deal:280,Leman Analytics - Support Comptabilité,contact,contact:873,Chloé Morel,deal_contact,true,team:sales-fr,2026-01-31T09:00:00.000Z,2026-02-03T09:00:00.000Z
-assoc:825,deal,deal:280,Leman Analytics - Support Comptabilité,contact,contact:1164,Pauline Blanc,deal_contact,false,team:sales-fr,2026-01-31T09:00:00.000Z,2026-02-03T09:00:00.000Z
-assoc:826,deal,deal:280,Leman Analytics - Support Comptabilité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-01-31T09:00:00.000Z,2026-02-03T09:00:00.000Z
+assoc:824,deal,deal:280,Leman Analytics - Support Comptabilité,contact,contact:873,Chloé Morel,deal_contact,true,team:sales-ch,2026-01-31T09:00:00.000Z,2026-02-03T09:00:00.000Z
+assoc:825,deal,deal:280,Leman Analytics - Support Comptabilité,contact,contact:1164,Pauline Blanc,deal_contact,false,team:sales-ch,2026-01-31T09:00:00.000Z,2026-02-03T09:00:00.000Z
+assoc:826,deal,deal:280,Leman Analytics - Support Comptabilité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-01-31T09:00:00.000Z,2026-02-03T09:00:00.000Z
 assoc:827,deal,deal:281,Dranse Formation - Connecteur Ressources humaines,contact,contact:066,Élise Michel,deal_contact,true,team:sales-fr,2026-11-30T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:828,deal,deal:281,Dranse Formation - Connecteur Ressources humaines,contact,contact:379,Paul Laurent,deal_contact,false,team:sales-fr,2026-11-30T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:829,deal,deal:281,Dranse Formation - Connecteur Ressources humaines,company,company:030,Dranse Formation,deal_primary_company,true,team:sales-fr,2026-11-30T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:830,deal,deal:282,Novara Health - Formation Service client,contact,contact:812,Louis Mercier,deal_contact,true,team:sales-fr,2026-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
-assoc:831,deal,deal:282,Novara Health - Formation Service client,contact,contact:374,Alice Vogel,deal_contact,false,team:sales-fr,2026-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
-assoc:832,deal,deal:282,Novara Health - Formation Service client,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
+assoc:830,deal,deal:282,Novara Health - Formation Service client,contact,contact:812,Louis Mercier,deal_contact,true,team:sales-ch,2026-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
+assoc:831,deal,deal:282,Novara Health - Formation Service client,contact,contact:374,Alice Vogel,deal_contact,false,team:sales-ch,2026-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
+assoc:832,deal,deal:282,Novara Health - Formation Service client,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
 assoc:833,deal,deal:283,Morgane Services - Stockage additionnel 100 Go,contact,contact:179,Chloé Baumann,deal_contact,true,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-21T09:00:00.000Z
 assoc:834,deal,deal:283,Morgane Services - Stockage additionnel 100 Go,contact,contact:445,Olivier Brun,deal_contact,false,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-21T09:00:00.000Z
 assoc:835,deal,deal:283,Morgane Services - Stockage additionnel 100 Go,company,company:143,Morgane Services,deal_primary_company,true,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-21T09:00:00.000Z
@@ -840,9 +840,9 @@ assoc:838,deal,deal:284,Lavaux Mécanique - Audit Production,company,company:139
 assoc:839,deal,deal:285,Valmont Industries - Audit de migration,contact,contact:519,Théo Morel,deal_contact,true,team:sales-fr,2025-09-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:840,deal,deal:285,Valmont Industries - Audit de migration,contact,contact:849,Camille Gauthier,deal_contact,false,team:sales-fr,2025-09-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:841,deal,deal:285,Valmont Industries - Audit de migration,company,company:022,Valmont Industries,deal_primary_company,true,team:sales-fr,2025-09-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:842,deal,deal:286,Alpeo Services - Audit Ressources humaines,contact,contact:1092,Pauline Baumann,deal_contact,true,team:sales-ch,2025-08-20T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:843,deal,deal:286,Alpeo Services - Audit Ressources humaines,contact,contact:1185,Victor Chevalier,deal_contact,false,team:sales-ch,2025-08-20T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:844,deal,deal:286,Alpeo Services - Audit Ressources humaines,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2025-08-20T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:842,deal,deal:286,Alpeo Services - Audit Ressources humaines,contact,contact:1092,Pauline Baumann,deal_contact,true,team:sales-fr,2025-08-20T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:843,deal,deal:286,Alpeo Services - Audit Ressources humaines,contact,contact:1185,Victor Chevalier,deal_contact,false,team:sales-fr,2025-08-20T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:844,deal,deal:286,Alpeo Services - Audit Ressources humaines,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2025-08-20T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:845,deal,deal:287,Arvor Immobilier - Atelier E-commerce,contact,contact:170,Maxime Rochat,deal_contact,true,team:sales-ch,2025-10-17T09:00:00.000Z,2026-09-19T09:00:00.000Z
 assoc:846,deal,deal:287,Arvor Immobilier - Atelier E-commerce,contact,contact:752,Chloé Masson,deal_contact,false,team:sales-ch,2025-10-17T09:00:00.000Z,2026-09-19T09:00:00.000Z
 assoc:847,deal,deal:287,Arvor Immobilier - Atelier E-commerce,company,company:134,Arvor Immobilier,deal_primary_company,true,team:sales-ch,2025-10-17T09:00:00.000Z,2026-09-19T09:00:00.000Z
@@ -894,9 +894,9 @@ assoc:892,deal,deal:302,Salève Données - Connecteur E-commerce,company,company
 assoc:893,deal,deal:303,Vercors Logiciels - Audit Service client,contact,contact:152,Emma Lambert,deal_contact,true,team:sales-fr,2025-12-09T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:894,deal,deal:303,Vercors Logiciels - Audit Service client,contact,contact:541,Emma Masson,deal_contact,false,team:sales-fr,2025-12-09T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:895,deal,deal:303,Vercors Logiciels - Audit Service client,company,company:116,Vercors Logiciels,deal_primary_company,true,team:sales-fr,2025-12-09T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:896,deal,deal:304,Alpeo Services - Atelier Comptabilité,contact,contact:594,Inès Bernard,deal_contact,true,team:sales-ch,2026-09-02T09:00:00.000Z,2026-12-04T09:00:00.000Z
-assoc:897,deal,deal:304,Alpeo Services - Atelier Comptabilité,contact,contact:1163,Julie Fontaine,deal_contact,false,team:sales-ch,2026-09-02T09:00:00.000Z,2026-12-04T09:00:00.000Z
-assoc:898,deal,deal:304,Alpeo Services - Atelier Comptabilité,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-09-02T09:00:00.000Z,2026-12-04T09:00:00.000Z
+assoc:896,deal,deal:304,Alpeo Services - Atelier Comptabilité,contact,contact:594,Inès Bernard,deal_contact,true,team:sales-fr,2026-09-02T09:00:00.000Z,2026-12-04T09:00:00.000Z
+assoc:897,deal,deal:304,Alpeo Services - Atelier Comptabilité,contact,contact:1163,Julie Fontaine,deal_contact,false,team:sales-fr,2026-09-02T09:00:00.000Z,2026-12-04T09:00:00.000Z
+assoc:898,deal,deal:304,Alpeo Services - Atelier Comptabilité,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-09-02T09:00:00.000Z,2026-12-04T09:00:00.000Z
 assoc:899,deal,deal:305,Pilatus Mécanique - Licence Qualité,contact,contact:143,Manon Benali,deal_contact,true,team:sales-ch,2025-09-19T09:00:00.000Z,2025-11-24T09:00:00.000Z
 assoc:900,deal,deal:305,Pilatus Mécanique - Licence Qualité,contact,contact:690,Zoé Simon,deal_contact,false,team:sales-ch,2025-09-19T09:00:00.000Z,2025-11-24T09:00:00.000Z
 assoc:901,deal,deal:305,Pilatus Mécanique - Licence Qualité,company,company:107,Pilatus Mécanique,deal_primary_company,true,team:sales-ch,2025-09-19T09:00:00.000Z,2025-11-24T09:00:00.000Z
@@ -921,9 +921,9 @@ assoc:919,deal,deal:311,Rhone Manufacturing - Audit Ressources humaines,company,
 assoc:920,deal,deal:312,Mistral Énergies - Atelier Production,contact,contact:166,Bastien Rossi,deal_contact,true,team:sales-fr,2026-07-03T09:00:00.000Z,2026-11-26T09:00:00.000Z
 assoc:921,deal,deal:312,Mistral Énergies - Atelier Production,contact,contact:447,Hélène Benali,deal_contact,false,team:sales-fr,2026-07-03T09:00:00.000Z,2026-11-26T09:00:00.000Z
 assoc:922,deal,deal:312,Mistral Énergies - Atelier Production,company,company:130,Mistral Énergies,deal_primary_company,true,team:sales-fr,2026-07-03T09:00:00.000Z,2026-11-26T09:00:00.000Z
-assoc:923,deal,deal:313,Satis Conseil - Pack Comptabilité,contact,contact:035,Inès Fournier,deal_contact,true,team:sales-ch,2025-09-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
-assoc:924,deal,deal:313,Satis Conseil - Pack Comptabilité,contact,contact:1019,Camille Brun,deal_contact,false,team:sales-ch,2025-09-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
-assoc:925,deal,deal:313,Satis Conseil - Pack Comptabilité,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2025-09-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
+assoc:923,deal,deal:313,Satis Conseil - Pack Comptabilité,contact,contact:035,Inès Fournier,deal_contact,true,team:sales-fr,2025-09-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
+assoc:924,deal,deal:313,Satis Conseil - Pack Comptabilité,contact,contact:1019,Camille Brun,deal_contact,false,team:sales-fr,2025-09-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
+assoc:925,deal,deal:313,Satis Conseil - Pack Comptabilité,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2025-09-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:926,deal,deal:314,Jorat Immobilier - Formation Production,contact,contact:177,Jules Renaud,deal_contact,true,team:sales-fr,2026-03-01T09:00:00.000Z,2026-10-18T09:00:00.000Z
 assoc:927,deal,deal:314,Jorat Immobilier - Formation Production,contact,contact:853,Anaïs Benali,deal_contact,false,team:sales-fr,2026-03-01T09:00:00.000Z,2026-10-18T09:00:00.000Z
 assoc:928,deal,deal:314,Jorat Immobilier - Formation Production,company,company:141,Jorat Immobilier,deal_primary_company,true,team:sales-fr,2026-03-01T09:00:00.000Z,2026-10-18T09:00:00.000Z
@@ -956,18 +956,18 @@ assoc:954,deal,deal:323,Estérel Conseil - Connecteur Facturation,company,compan
 assoc:955,deal,deal:324,Pilatus Transports - Formation Ressources humaines,contact,contact:1005,Laure Brun,deal_contact,true,team:sales-fr,2026-04-08T09:00:00.000Z,2026-12-16T09:00:00.000Z
 assoc:956,deal,deal:324,Pilatus Transports - Formation Ressources humaines,contact,contact:426,Emma Favre,deal_contact,false,team:sales-fr,2026-04-08T09:00:00.000Z,2026-12-16T09:00:00.000Z
 assoc:957,deal,deal:324,Pilatus Transports - Formation Ressources humaines,company,company:169,Pilatus Transports,deal_primary_company,true,team:sales-fr,2026-04-08T09:00:00.000Z,2026-12-16T09:00:00.000Z
-assoc:958,deal,deal:325,Helvetia Logistics - Module Logistique,contact,contact:1200,Victor Fournier,deal_contact,true,team:sales-fr,2025-07-21T09:00:00.000Z,2026-12-09T09:00:00.000Z
-assoc:959,deal,deal:325,Helvetia Logistics - Module Logistique,contact,contact:1171,Louis Martin,deal_contact,false,team:sales-fr,2025-07-21T09:00:00.000Z,2026-12-09T09:00:00.000Z
-assoc:960,deal,deal:325,Helvetia Logistics - Module Logistique,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2025-07-21T09:00:00.000Z,2026-12-09T09:00:00.000Z
+assoc:958,deal,deal:325,Helvetia Logistics - Module Logistique,contact,contact:1200,Victor Fournier,deal_contact,true,team:sales-ch,2025-07-21T09:00:00.000Z,2026-12-09T09:00:00.000Z
+assoc:959,deal,deal:325,Helvetia Logistics - Module Logistique,contact,contact:1171,Louis Martin,deal_contact,false,team:sales-ch,2025-07-21T09:00:00.000Z,2026-12-09T09:00:00.000Z
+assoc:960,deal,deal:325,Helvetia Logistics - Module Logistique,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2025-07-21T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:961,deal,deal:326,Morgane Immobilier - CRM Cloud - pack 10 licences,contact,contact:534,Lucas Mercier,deal_contact,true,team:sales-ch,2026-10-21T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:962,deal,deal:326,Morgane Immobilier - CRM Cloud - pack 10 licences,contact,contact:072,Nora Weber,deal_contact,false,team:sales-ch,2026-10-21T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:963,deal,deal:326,Morgane Immobilier - CRM Cloud - pack 10 licences,company,company:036,Morgane Immobilier,deal_primary_company,true,team:sales-ch,2026-10-21T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:964,deal,deal:327,Gruyère Distribution - Support premium,contact,contact:675,Théo Weber,deal_contact,true,team:sales-ch,2025-08-30T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:965,deal,deal:327,Gruyère Distribution - Support premium,contact,contact:338,Léa Brun,deal_contact,false,team:sales-ch,2025-08-30T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:966,deal,deal:327,Gruyère Distribution - Support premium,company,company:180,Gruyère Distribution,deal_primary_company,true,team:sales-ch,2025-08-30T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:967,deal,deal:328,Cobalt Finance - Atelier Logistique,contact,contact:008,Nathan Weber,deal_contact,true,team:sales-ch,2025-09-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:968,deal,deal:328,Cobalt Finance - Atelier Logistique,contact,contact:1014,Emma Blanc,deal_contact,false,team:sales-ch,2025-09-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:969,deal,deal:328,Cobalt Finance - Atelier Logistique,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2025-09-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
+assoc:967,deal,deal:328,Cobalt Finance - Atelier Logistique,contact,contact:008,Nathan Weber,deal_contact,true,team:sales-fr,2025-09-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
+assoc:968,deal,deal:328,Cobalt Finance - Atelier Logistique,contact,contact:1014,Emma Blanc,deal_contact,false,team:sales-fr,2025-09-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
+assoc:969,deal,deal:328,Cobalt Finance - Atelier Logistique,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2025-09-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:970,deal,deal:329,Oxalis Santé - Tableau de bord Comptabilité,contact,contact:497,Adam Robin,deal_contact,true,team:sales-ch,2025-10-29T09:00:00.000Z,2026-11-11T09:00:00.000Z
 assoc:971,deal,deal:329,Oxalis Santé - Tableau de bord Comptabilité,contact,contact:279,Arthur Chevalier,deal_contact,false,team:sales-ch,2025-10-29T09:00:00.000Z,2026-11-11T09:00:00.000Z
 assoc:972,deal,deal:329,Oxalis Santé - Tableau de bord Comptabilité,company,company:243,Oxalis Santé,deal_primary_company,true,team:sales-ch,2025-10-29T09:00:00.000Z,2026-11-11T09:00:00.000Z
@@ -1004,9 +1004,9 @@ assoc:1002,deal,deal:340,Morgane Textile - Audit Facturation,company,company:102
 assoc:1003,deal,deal:341,Pilatus Finance - Support premium,contact,contact:259,Théo Bernard,deal_contact,true,team:sales-fr,2026-01-24T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1004,deal,deal:341,Pilatus Finance - Support premium,contact,contact:395,Jules Blanc,deal_contact,false,team:sales-fr,2026-01-24T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1005,deal,deal:341,Pilatus Finance - Support premium,company,company:223,Pilatus Finance,deal_primary_company,true,team:sales-fr,2026-01-24T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:1006,deal,deal:342,Satis Conseil - Atelier Comptabilité,contact,contact:665,Bastien Gauthier,deal_contact,true,team:sales-ch,2025-10-21T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:1007,deal,deal:342,Satis Conseil - Atelier Comptabilité,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-ch,2025-10-21T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:1008,deal,deal:342,Satis Conseil - Atelier Comptabilité,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2025-10-21T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:1006,deal,deal:342,Satis Conseil - Atelier Comptabilité,contact,contact:665,Bastien Gauthier,deal_contact,true,team:sales-fr,2025-10-21T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:1007,deal,deal:342,Satis Conseil - Atelier Comptabilité,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-fr,2025-10-21T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:1008,deal,deal:342,Satis Conseil - Atelier Comptabilité,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2025-10-21T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:1009,deal,deal:343,Dranse Santé - Atelier Production,contact,contact:375,Chloé Bonnet,deal_contact,true,team:sales-fr,2026-04-17T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1010,deal,deal:343,Dranse Santé - Atelier Production,contact,contact:1130,Maxime Chevalier,deal_contact,false,team:sales-fr,2026-04-17T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1011,deal,deal:343,Dranse Santé - Atelier Production,company,company:105,Dranse Santé,deal_primary_company,true,team:sales-fr,2026-04-17T09:00:00.000Z,2026-11-25T09:00:00.000Z
@@ -1016,9 +1016,9 @@ assoc:1014,deal,deal:344,Vercors Formation - Atelier Production,company,company:
 assoc:1015,deal,deal:345,Chartreuse Hôtels - Connecteur Marketing,contact,contact:194,Bastien Simon,deal_contact,true,team:sales-fr,2025-11-29T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:1016,deal,deal:345,Chartreuse Hôtels - Connecteur Marketing,contact,contact:925,Yasmine Bernard,deal_contact,false,team:sales-fr,2025-11-29T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:1017,deal,deal:345,Chartreuse Hôtels - Connecteur Marketing,company,company:158,Chartreuse Hôtels,deal_primary_company,true,team:sales-fr,2025-11-29T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:1018,deal,deal:346,Helvetia Logistics - Licence Comptabilité,contact,contact:796,Julie Michel,deal_contact,true,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:1019,deal,deal:346,Helvetia Logistics - Licence Comptabilité,contact,contact:755,Raphaël Bianchi,deal_contact,false,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:1020,deal,deal:346,Helvetia Logistics - Licence Comptabilité,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:1018,deal,deal:346,Helvetia Logistics - Licence Comptabilité,contact,contact:796,Julie Michel,deal_contact,true,team:sales-ch,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:1019,deal,deal:346,Helvetia Logistics - Licence Comptabilité,contact,contact:755,Raphaël Bianchi,deal_contact,false,team:sales-ch,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:1020,deal,deal:346,Helvetia Logistics - Licence Comptabilité,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1021,deal,deal:347,Morgane Énergies - Pack Production,contact,contact:128,Antoine Schmid,deal_contact,true,team:sales-fr,2025-07-14T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:1022,deal,deal:347,Morgane Énergies - Pack Production,contact,contact:389,Maxime Benali,deal_contact,false,team:sales-fr,2025-07-14T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:1023,deal,deal:347,Morgane Énergies - Pack Production,company,company:092,Morgane Énergies,deal_primary_company,true,team:sales-fr,2025-07-14T09:00:00.000Z,2026-12-13T09:00:00.000Z
@@ -1034,9 +1034,9 @@ assoc:1032,deal,deal:350,Roselend Conseil - Audit Achats,company,company:149,Ros
 assoc:1033,deal,deal:351,Vercors Santé - Intégration Comptabilité,contact,contact:877,Lucas Bianchi,deal_contact,true,team:sales-fr,2026-09-30T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1034,deal,deal:351,Vercors Santé - Intégration Comptabilité,contact,contact:994,Yasmine Garcia,deal_contact,false,team:sales-fr,2026-09-30T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1035,deal,deal:351,Vercors Santé - Intégration Comptabilité,company,company:041,Vercors Santé,deal_primary_company,true,team:sales-fr,2026-09-30T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1036,deal,deal:352,Helvetia Logistics - Audit E-commerce,contact,contact:371,Adam Garcia,deal_contact,true,team:sales-fr,2026-07-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
-assoc:1037,deal,deal:352,Helvetia Logistics - Audit E-commerce,contact,contact:002,Lucas Schmid,deal_contact,false,team:sales-fr,2026-07-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
-assoc:1038,deal,deal:352,Helvetia Logistics - Audit E-commerce,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-07-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
+assoc:1036,deal,deal:352,Helvetia Logistics - Audit E-commerce,contact,contact:371,Adam Garcia,deal_contact,true,team:sales-ch,2026-07-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
+assoc:1037,deal,deal:352,Helvetia Logistics - Audit E-commerce,contact,contact:002,Lucas Schmid,deal_contact,false,team:sales-ch,2026-07-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
+assoc:1038,deal,deal:352,Helvetia Logistics - Audit E-commerce,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-07-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
 assoc:1039,deal,deal:353,Salève Formation - Atelier Logistique,contact,contact:247,Clara Morel,deal_contact,true,team:sales-fr,2025-11-16T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:1040,deal,deal:353,Salève Formation - Atelier Logistique,contact,contact:657,Nora Simon,deal_contact,false,team:sales-fr,2025-11-16T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:1041,deal,deal:353,Salève Formation - Atelier Logistique,company,company:211,Salève Formation,deal_primary_company,true,team:sales-fr,2025-11-16T09:00:00.000Z,2026-12-13T09:00:00.000Z
@@ -1055,9 +1055,9 @@ assoc:1053,deal,deal:357,Lavaux Formation - Audit Facturation,company,company:09
 assoc:1054,deal,deal:358,Estérel Formation - Atelier Production,contact,contact:146,Hélène Weber,deal_contact,true,team:sales-ch,2026-10-31T09:00:00.000Z,2026-11-20T09:00:00.000Z
 assoc:1055,deal,deal:358,Estérel Formation - Atelier Production,contact,contact:715,Clara Dubois,deal_contact,false,team:sales-ch,2026-10-31T09:00:00.000Z,2026-11-20T09:00:00.000Z
 assoc:1056,deal,deal:358,Estérel Formation - Atelier Production,company,company:110,Estérel Formation,deal_primary_company,true,team:sales-ch,2026-10-31T09:00:00.000Z,2026-11-20T09:00:00.000Z
-assoc:1057,deal,deal:359,Leman Analytics - Licence Ressources humaines,contact,contact:1164,Pauline Blanc,deal_contact,true,team:sales-fr,2026-11-09T09:00:00.000Z,2026-12-12T09:00:00.000Z
-assoc:1058,deal,deal:359,Leman Analytics - Licence Ressources humaines,contact,contact:716,Thomas Robin,deal_contact,false,team:sales-fr,2026-11-09T09:00:00.000Z,2026-12-12T09:00:00.000Z
-assoc:1059,deal,deal:359,Leman Analytics - Licence Ressources humaines,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-11-09T09:00:00.000Z,2026-12-12T09:00:00.000Z
+assoc:1057,deal,deal:359,Leman Analytics - Licence Ressources humaines,contact,contact:1164,Pauline Blanc,deal_contact,true,team:sales-ch,2026-11-09T09:00:00.000Z,2026-12-12T09:00:00.000Z
+assoc:1058,deal,deal:359,Leman Analytics - Licence Ressources humaines,contact,contact:716,Thomas Robin,deal_contact,false,team:sales-ch,2026-11-09T09:00:00.000Z,2026-12-12T09:00:00.000Z
+assoc:1059,deal,deal:359,Leman Analytics - Licence Ressources humaines,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-11-09T09:00:00.000Z,2026-12-12T09:00:00.000Z
 assoc:1060,deal,deal:360,Pilatus Données - Formation utilisateurs,contact,contact:231,Emma Chevalier,deal_contact,true,team:sales-ch,2026-08-18T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:1061,deal,deal:360,Pilatus Données - Formation utilisateurs,contact,contact:468,Laure Baumann,deal_contact,false,team:sales-ch,2026-08-18T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:1062,deal,deal:360,Pilatus Données - Formation utilisateurs,company,company:195,Pilatus Données,deal_primary_company,true,team:sales-ch,2026-08-18T09:00:00.000Z,2026-12-09T09:00:00.000Z
@@ -1084,9 +1084,9 @@ assoc:1082,deal,deal:367,Gruyère Formation - Stockage additionnel 100 Go,compan
 assoc:1083,deal,deal:368,Lubéron Logiciels - Intégration Ressources humaines,contact,contact:1127,Karim Fontaine,deal_contact,true,team:sales-ch,2026-03-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
 assoc:1084,deal,deal:368,Lubéron Logiciels - Intégration Ressources humaines,contact,contact:628,Maxime Brun,deal_contact,false,team:sales-ch,2026-03-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
 assoc:1085,deal,deal:368,Lubéron Logiciels - Intégration Ressources humaines,company,company:161,Lubéron Logiciels,deal_primary_company,true,team:sales-ch,2026-03-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
-assoc:1086,deal,deal:369,Cobalt Finance - Formation Ressources humaines,contact,contact:909,Camille Moreau,deal_contact,true,team:sales-ch,2025-12-12T09:00:00.000Z,2026-12-06T09:00:00.000Z
-assoc:1087,deal,deal:369,Cobalt Finance - Formation Ressources humaines,contact,contact:639,Camille Morel,deal_contact,false,team:sales-ch,2025-12-12T09:00:00.000Z,2026-12-06T09:00:00.000Z
-assoc:1088,deal,deal:369,Cobalt Finance - Formation Ressources humaines,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2025-12-12T09:00:00.000Z,2026-12-06T09:00:00.000Z
+assoc:1086,deal,deal:369,Cobalt Finance - Formation Ressources humaines,contact,contact:909,Camille Moreau,deal_contact,true,team:sales-fr,2025-12-12T09:00:00.000Z,2026-12-06T09:00:00.000Z
+assoc:1087,deal,deal:369,Cobalt Finance - Formation Ressources humaines,contact,contact:639,Camille Morel,deal_contact,false,team:sales-fr,2025-12-12T09:00:00.000Z,2026-12-06T09:00:00.000Z
+assoc:1088,deal,deal:369,Cobalt Finance - Formation Ressources humaines,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2025-12-12T09:00:00.000Z,2026-12-06T09:00:00.000Z
 assoc:1089,deal,deal:370,Calanque Énergies - Formation Facturation,contact,contact:081,Marion Laurent,deal_contact,true,team:sales-fr,2026-06-27T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:1090,deal,deal:370,Calanque Énergies - Formation Facturation,contact,contact:627,Antoine Girard,deal_contact,false,team:sales-fr,2026-06-27T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:1091,deal,deal:370,Calanque Énergies - Formation Facturation,company,company:045,Calanque Énergies,deal_primary_company,true,team:sales-fr,2026-06-27T09:00:00.000Z,2026-11-12T09:00:00.000Z
@@ -1159,9 +1159,9 @@ assoc:1157,deal,deal:393,Jorat Hôtels - Connecteur Production,company,company:1
 assoc:1158,deal,deal:394,Arvor Conseil - Module Statistiques,contact,contact:310,Marion Keller,deal_contact,true,team:sales-ch,2025-12-30T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:1159,deal,deal:394,Arvor Conseil - Module Statistiques,contact,contact:535,Marion Robin,deal_contact,false,team:sales-ch,2025-12-30T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:1160,deal,deal:394,Arvor Conseil - Module Statistiques,company,company:274,Arvor Conseil,deal_primary_company,true,team:sales-ch,2025-12-30T09:00:00.000Z,2026-12-20T09:00:00.000Z
-assoc:1161,deal,deal:395,Aurore Tourisme - Atelier Logistique,contact,contact:771,Raphaël Garcia,deal_contact,true,team:sales-ch,2026-06-07T09:00:00.000Z,2026-11-24T09:00:00.000Z
-assoc:1162,deal,deal:395,Aurore Tourisme - Atelier Logistique,contact,contact:415,Laure Laurent,deal_contact,false,team:sales-ch,2026-06-07T09:00:00.000Z,2026-11-24T09:00:00.000Z
-assoc:1163,deal,deal:395,Aurore Tourisme - Atelier Logistique,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-ch,2026-06-07T09:00:00.000Z,2026-11-24T09:00:00.000Z
+assoc:1161,deal,deal:395,Aurore Tourisme - Atelier Logistique,contact,contact:771,Raphaël Garcia,deal_contact,true,team:sales-fr,2026-06-07T09:00:00.000Z,2026-11-24T09:00:00.000Z
+assoc:1162,deal,deal:395,Aurore Tourisme - Atelier Logistique,contact,contact:415,Laure Laurent,deal_contact,false,team:sales-fr,2026-06-07T09:00:00.000Z,2026-11-24T09:00:00.000Z
+assoc:1163,deal,deal:395,Aurore Tourisme - Atelier Logistique,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-fr,2026-06-07T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1164,deal,deal:396,Garonne Santé - Connecteur Service client,contact,contact:080,Antoine Vogel,deal_contact,true,team:sales-fr,2026-12-17T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1165,deal,deal:396,Garonne Santé - Connecteur Service client,contact,contact:1010,Anaïs Garcia,deal_contact,false,team:sales-fr,2026-12-17T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1166,deal,deal:396,Garonne Santé - Connecteur Service client,company,company:044,Garonne Santé,deal_primary_company,true,team:sales-fr,2026-12-17T09:00:00.000Z,2026-12-18T09:00:00.000Z
@@ -1171,9 +1171,9 @@ assoc:1169,deal,deal:397,Morgane Distribution - Support Production,company,compa
 assoc:1170,deal,deal:398,Garonne Finance - Intégration Ressources humaines,contact,contact:391,Nathan Lambert,deal_contact,true,team:sales-fr,2026-11-06T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:1171,deal,deal:398,Garonne Finance - Intégration Ressources humaines,contact,contact:966,Léa Bianchi,deal_contact,false,team:sales-fr,2026-11-06T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:1172,deal,deal:398,Garonne Finance - Intégration Ressources humaines,company,company:187,Garonne Finance,deal_primary_company,true,team:sales-fr,2026-11-06T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:1173,deal,deal:399,Novara Health - Tableau de bord Production,contact,contact:812,Louis Mercier,deal_contact,true,team:sales-fr,2026-05-16T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:1174,deal,deal:399,Novara Health - Tableau de bord Production,contact,contact:010,Louis Roux,deal_contact,false,team:sales-fr,2026-05-16T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:1175,deal,deal:399,Novara Health - Tableau de bord Production,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-05-16T09:00:00.000Z,2026-12-02T09:00:00.000Z
+assoc:1173,deal,deal:399,Novara Health - Tableau de bord Production,contact,contact:812,Louis Mercier,deal_contact,true,team:sales-ch,2026-05-16T09:00:00.000Z,2026-12-02T09:00:00.000Z
+assoc:1174,deal,deal:399,Novara Health - Tableau de bord Production,contact,contact:010,Louis Roux,deal_contact,false,team:sales-ch,2026-05-16T09:00:00.000Z,2026-12-02T09:00:00.000Z
+assoc:1175,deal,deal:399,Novara Health - Tableau de bord Production,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-05-16T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1176,deal,deal:400,Morgane Conseil - Connecteur Comptabilité,contact,contact:134,Bastien Masson,deal_contact,true,team:sales-ch,2026-02-12T09:00:00.000Z,2026-10-22T09:00:00.000Z
 assoc:1177,deal,deal:400,Morgane Conseil - Connecteur Comptabilité,company,company:098,Morgane Conseil,deal_primary_company,true,team:sales-ch,2026-02-12T09:00:00.000Z,2026-10-22T09:00:00.000Z
 assoc:1178,deal,deal:401,Montreux Hospitality - Intégration Service client,contact,contact:634,Zoé Steiner,deal_contact,true,team:sales-ch,2026-05-20T09:00:00.000Z,2026-11-14T09:00:00.000Z
@@ -1191,9 +1191,9 @@ assoc:1189,deal,deal:404,Bellerive Media - Module Service client,company,company
 assoc:1190,deal,deal:405,Lubéron Données - Module Statistiques,contact,contact:271,Victor Blanc,deal_contact,true,team:sales-ch,2026-08-03T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1191,deal,deal:405,Lubéron Données - Module Statistiques,contact,contact:417,Emma Michel,deal_contact,false,team:sales-ch,2026-08-03T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1192,deal,deal:405,Lubéron Données - Module Statistiques,company,company:235,Lubéron Données,deal_primary_company,true,team:sales-ch,2026-08-03T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1193,deal,deal:406,Orion Robotics - Intégration Ressources humaines,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-fr,2026-05-04T09:00:00.000Z,2026-10-12T09:00:00.000Z
-assoc:1194,deal,deal:406,Orion Robotics - Intégration Ressources humaines,contact,contact:745,Sophie Rochat,deal_contact,false,team:sales-fr,2026-05-04T09:00:00.000Z,2026-10-12T09:00:00.000Z
-assoc:1195,deal,deal:406,Orion Robotics - Intégration Ressources humaines,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-fr,2026-05-04T09:00:00.000Z,2026-10-12T09:00:00.000Z
+assoc:1193,deal,deal:406,Orion Robotics - Intégration Ressources humaines,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-ch,2026-05-04T09:00:00.000Z,2026-10-12T09:00:00.000Z
+assoc:1194,deal,deal:406,Orion Robotics - Intégration Ressources humaines,contact,contact:745,Sophie Rochat,deal_contact,false,team:sales-ch,2026-05-04T09:00:00.000Z,2026-10-12T09:00:00.000Z
+assoc:1195,deal,deal:406,Orion Robotics - Intégration Ressources humaines,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-ch,2026-05-04T09:00:00.000Z,2026-10-12T09:00:00.000Z
 assoc:1196,deal,deal:407,Mistral Conseil - Audit Achats,contact,contact:921,Adam Keller,deal_contact,true,team:sales-ch,2025-07-02T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:1197,deal,deal:407,Mistral Conseil - Audit Achats,contact,contact:161,Théo Colin,deal_contact,false,team:sales-ch,2025-07-02T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:1198,deal,deal:407,Mistral Conseil - Audit Achats,company,company:125,Mistral Conseil,deal_primary_company,true,team:sales-ch,2025-07-02T09:00:00.000Z,2026-11-29T09:00:00.000Z
@@ -1226,9 +1226,9 @@ assoc:1224,deal,deal:416,Lavaux Médias - Atelier Qualité,company,company:255,L
 assoc:1225,deal,deal:417,Dranse Distribution - Module Comptabilité,contact,contact:932,Clara Bonnet,deal_contact,true,team:sales-fr,2026-09-23T09:00:00.000Z,2026-11-19T09:00:00.000Z
 assoc:1226,deal,deal:417,Dranse Distribution - Module Comptabilité,contact,contact:267,Inès Colin,deal_contact,false,team:sales-fr,2026-09-23T09:00:00.000Z,2026-11-19T09:00:00.000Z
 assoc:1227,deal,deal:417,Dranse Distribution - Module Comptabilité,company,company:231,Dranse Distribution,deal_primary_company,true,team:sales-fr,2026-09-23T09:00:00.000Z,2026-11-19T09:00:00.000Z
-assoc:1228,deal,deal:418,Novara Health - Tableau de bord Logistique,contact,contact:812,Louis Mercier,deal_contact,true,team:sales-fr,2025-09-25T09:00:00.000Z,2026-11-22T09:00:00.000Z
-assoc:1229,deal,deal:418,Novara Health - Tableau de bord Logistique,contact,contact:374,Alice Vogel,deal_contact,false,team:sales-fr,2025-09-25T09:00:00.000Z,2026-11-22T09:00:00.000Z
-assoc:1230,deal,deal:418,Novara Health - Tableau de bord Logistique,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2025-09-25T09:00:00.000Z,2026-11-22T09:00:00.000Z
+assoc:1228,deal,deal:418,Novara Health - Tableau de bord Logistique,contact,contact:812,Louis Mercier,deal_contact,true,team:sales-ch,2025-09-25T09:00:00.000Z,2026-11-22T09:00:00.000Z
+assoc:1229,deal,deal:418,Novara Health - Tableau de bord Logistique,contact,contact:374,Alice Vogel,deal_contact,false,team:sales-ch,2025-09-25T09:00:00.000Z,2026-11-22T09:00:00.000Z
+assoc:1230,deal,deal:418,Novara Health - Tableau de bord Logistique,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2025-09-25T09:00:00.000Z,2026-11-22T09:00:00.000Z
 assoc:1231,deal,deal:419,Morgane Logiciels - Tableau de bord Ressources humaines,contact,contact:349,Alice Keller,deal_contact,true,team:sales-fr,2025-10-20T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:1232,deal,deal:419,Morgane Logiciels - Tableau de bord Ressources humaines,contact,contact:084,Zoé Dubois,deal_contact,false,team:sales-fr,2025-10-20T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:1233,deal,deal:419,Morgane Logiciels - Tableau de bord Ressources humaines,company,company:048,Morgane Logiciels,deal_primary_company,true,team:sales-fr,2025-10-20T09:00:00.000Z,2026-12-13T09:00:00.000Z
@@ -1305,9 +1305,9 @@ assoc:1303,deal,deal:443,Nordica Textile - Stockage additionnel 100 Go,company,c
 assoc:1304,deal,deal:444,Zenith Pharma - Connecteur Achats,contact,contact:377,Sophie Vogel,deal_contact,true,team:sales-ch,2026-05-31T09:00:00.000Z,2026-11-27T09:00:00.000Z
 assoc:1305,deal,deal:444,Zenith Pharma - Connecteur Achats,contact,contact:582,Sophie Robin,deal_contact,false,team:sales-ch,2026-05-31T09:00:00.000Z,2026-11-27T09:00:00.000Z
 assoc:1306,deal,deal:444,Zenith Pharma - Connecteur Achats,company,company:024,Zenith Pharma,deal_primary_company,true,team:sales-ch,2026-05-31T09:00:00.000Z,2026-11-27T09:00:00.000Z
-assoc:1307,deal,deal:445,Alpeo Services - Licence Achats,contact,contact:1163,Julie Fontaine,deal_contact,true,team:sales-ch,2026-10-27T09:00:00.000Z,2026-12-19T09:00:00.000Z
-assoc:1308,deal,deal:445,Alpeo Services - Licence Achats,contact,contact:031,Chloé Simon,deal_contact,false,team:sales-ch,2026-10-27T09:00:00.000Z,2026-12-19T09:00:00.000Z
-assoc:1309,deal,deal:445,Alpeo Services - Licence Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-10-27T09:00:00.000Z,2026-12-19T09:00:00.000Z
+assoc:1307,deal,deal:445,Alpeo Services - Licence Achats,contact,contact:1163,Julie Fontaine,deal_contact,true,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-19T09:00:00.000Z
+assoc:1308,deal,deal:445,Alpeo Services - Licence Achats,contact,contact:031,Chloé Simon,deal_contact,false,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-19T09:00:00.000Z
+assoc:1309,deal,deal:445,Alpeo Services - Licence Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-19T09:00:00.000Z
 assoc:1310,deal,deal:446,Estérel Services - Pack Production,contact,contact:1003,Lucas Michel,deal_contact,true,team:sales-ch,2026-01-20T09:00:00.000Z,2026-08-24T09:00:00.000Z
 assoc:1311,deal,deal:446,Estérel Services - Pack Production,contact,contact:487,Simon Dupont,deal_contact,false,team:sales-ch,2026-01-20T09:00:00.000Z,2026-08-24T09:00:00.000Z
 assoc:1312,deal,deal:446,Estérel Services - Pack Production,company,company:267,Estérel Services,deal_primary_company,true,team:sales-ch,2026-01-20T09:00:00.000Z,2026-08-24T09:00:00.000Z
@@ -1323,12 +1323,12 @@ assoc:1321,deal,deal:449,Morgane Hôtels - Pack Service client,company,company:1
 assoc:1322,deal,deal:450,Oxalis Services - Formation Production,contact,contact:401,Gabriel Morel,deal_contact,true,team:sales-ch,2026-03-28T09:00:00.000Z,2026-08-31T09:00:00.000Z
 assoc:1323,deal,deal:450,Oxalis Services - Formation Production,contact,contact:1121,Léa Benali,deal_contact,false,team:sales-ch,2026-03-28T09:00:00.000Z,2026-08-31T09:00:00.000Z
 assoc:1324,deal,deal:450,Oxalis Services - Formation Production,company,company:131,Oxalis Services,deal_primary_company,true,team:sales-ch,2026-03-28T09:00:00.000Z,2026-08-31T09:00:00.000Z
-assoc:1325,deal,deal:451,Novara Health - Tableau de bord Achats,contact,contact:659,Théo Lambert,deal_contact,true,team:sales-fr,2026-01-27T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:1326,deal,deal:451,Novara Health - Tableau de bord Achats,contact,contact:010,Louis Roux,deal_contact,false,team:sales-fr,2026-01-27T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:1327,deal,deal:451,Novara Health - Tableau de bord Achats,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-01-27T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:1328,deal,deal:452,Novara Health - CRM Cloud - pack 10 licences,contact,contact:1111,Martin Fontaine,deal_contact,true,team:sales-fr,2026-06-15T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:1329,deal,deal:452,Novara Health - CRM Cloud - pack 10 licences,contact,contact:941,Manon Girard,deal_contact,false,team:sales-fr,2026-06-15T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:1330,deal,deal:452,Novara Health - CRM Cloud - pack 10 licences,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-06-15T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:1325,deal,deal:451,Novara Health - Tableau de bord Achats,contact,contact:659,Théo Lambert,deal_contact,true,team:sales-ch,2026-01-27T09:00:00.000Z,2026-11-13T09:00:00.000Z
+assoc:1326,deal,deal:451,Novara Health - Tableau de bord Achats,contact,contact:010,Louis Roux,deal_contact,false,team:sales-ch,2026-01-27T09:00:00.000Z,2026-11-13T09:00:00.000Z
+assoc:1327,deal,deal:451,Novara Health - Tableau de bord Achats,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-01-27T09:00:00.000Z,2026-11-13T09:00:00.000Z
+assoc:1328,deal,deal:452,Novara Health - CRM Cloud - pack 10 licences,contact,contact:1111,Martin Fontaine,deal_contact,true,team:sales-ch,2026-06-15T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:1329,deal,deal:452,Novara Health - CRM Cloud - pack 10 licences,contact,contact:941,Manon Girard,deal_contact,false,team:sales-ch,2026-06-15T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:1330,deal,deal:452,Novara Health - CRM Cloud - pack 10 licences,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-06-15T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:1331,deal,deal:453,Cévenol Distribution - Support Logistique,contact,contact:1194,Arthur Morel,deal_contact,true,team:sales-ch,2025-10-31T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1332,deal,deal:453,Cévenol Distribution - Support Logistique,contact,contact:915,Inès Steiner,deal_contact,false,team:sales-ch,2025-10-31T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1333,deal,deal:453,Cévenol Distribution - Support Logistique,company,company:035,Cévenol Distribution,deal_primary_company,true,team:sales-ch,2025-10-31T09:00:00.000Z,2026-11-24T09:00:00.000Z
@@ -1340,9 +1340,9 @@ assoc:1338,deal,deal:455,Roselend Services - Support Achats,company,company:136,
 assoc:1339,deal,deal:456,Estérel Finance - Tableau de bord Facturation,contact,contact:848,Léa Fontaine,deal_contact,true,team:sales-fr,2026-01-13T09:00:00.000Z,2026-02-10T09:00:00.000Z
 assoc:1340,deal,deal:456,Estérel Finance - Tableau de bord Facturation,contact,contact:383,Chloé Robin,deal_contact,false,team:sales-fr,2026-01-13T09:00:00.000Z,2026-02-10T09:00:00.000Z
 assoc:1341,deal,deal:456,Estérel Finance - Tableau de bord Facturation,company,company:073,Estérel Finance,deal_primary_company,true,team:sales-fr,2026-01-13T09:00:00.000Z,2026-02-10T09:00:00.000Z
-assoc:1342,deal,deal:457,Novara Health - Atelier Ressources humaines,contact,contact:010,Louis Roux,deal_contact,true,team:sales-fr,2026-04-20T09:00:00.000Z,2026-10-08T09:00:00.000Z
-assoc:1343,deal,deal:457,Novara Health - Atelier Ressources humaines,contact,contact:812,Louis Mercier,deal_contact,false,team:sales-fr,2026-04-20T09:00:00.000Z,2026-10-08T09:00:00.000Z
-assoc:1344,deal,deal:457,Novara Health - Atelier Ressources humaines,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-04-20T09:00:00.000Z,2026-10-08T09:00:00.000Z
+assoc:1342,deal,deal:457,Novara Health - Atelier Ressources humaines,contact,contact:010,Louis Roux,deal_contact,true,team:sales-ch,2026-04-20T09:00:00.000Z,2026-10-08T09:00:00.000Z
+assoc:1343,deal,deal:457,Novara Health - Atelier Ressources humaines,contact,contact:812,Louis Mercier,deal_contact,false,team:sales-ch,2026-04-20T09:00:00.000Z,2026-10-08T09:00:00.000Z
+assoc:1344,deal,deal:457,Novara Health - Atelier Ressources humaines,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-04-20T09:00:00.000Z,2026-10-08T09:00:00.000Z
 assoc:1345,deal,deal:458,Mistral Distribution - Support Qualité,contact,contact:101,Élise Laurent,deal_contact,true,team:sales-ch,2026-05-06T09:00:00.000Z,2026-06-10T09:00:00.000Z
 assoc:1346,deal,deal:458,Mistral Distribution - Support Qualité,contact,contact:1036,Olivier Simon,deal_contact,false,team:sales-ch,2026-05-06T09:00:00.000Z,2026-06-10T09:00:00.000Z
 assoc:1347,deal,deal:458,Mistral Distribution - Support Qualité,company,company:065,Mistral Distribution,deal_primary_company,true,team:sales-ch,2026-05-06T09:00:00.000Z,2026-06-10T09:00:00.000Z
@@ -1353,9 +1353,9 @@ assoc:1351,deal,deal:460,Lavaux Hôtels - Atelier Production,company,company:234
 assoc:1352,deal,deal:461,Bellevue Immobilier - Audit Ressources humaines,contact,contact:512,Hugo Rochat,deal_contact,true,team:sales-ch,2026-04-26T09:00:00.000Z,2026-11-26T09:00:00.000Z
 assoc:1353,deal,deal:461,Bellevue Immobilier - Audit Ressources humaines,contact,contact:1034,Victor Lefèvre,deal_contact,false,team:sales-ch,2026-04-26T09:00:00.000Z,2026-11-26T09:00:00.000Z
 assoc:1354,deal,deal:461,Bellevue Immobilier - Audit Ressources humaines,company,company:016,Bellevue Immobilier,deal_primary_company,true,team:sales-ch,2026-04-26T09:00:00.000Z,2026-11-26T09:00:00.000Z
-assoc:1355,deal,deal:462,Leman Analytics - Audit Qualité,contact,contact:029,Léa Lambert,deal_contact,true,team:sales-fr,2026-10-10T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:1356,deal,deal:462,Leman Analytics - Audit Qualité,contact,contact:1164,Pauline Blanc,deal_contact,false,team:sales-fr,2026-10-10T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:1357,deal,deal:462,Leman Analytics - Audit Qualité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-10-10T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1355,deal,deal:462,Leman Analytics - Audit Qualité,contact,contact:029,Léa Lambert,deal_contact,true,team:sales-ch,2026-10-10T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1356,deal,deal:462,Leman Analytics - Audit Qualité,contact,contact:1164,Pauline Blanc,deal_contact,false,team:sales-ch,2026-10-10T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1357,deal,deal:462,Leman Analytics - Audit Qualité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-10-10T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1358,deal,deal:463,Pilatus Transports - Audit de migration,contact,contact:426,Emma Favre,deal_contact,true,team:sales-fr,2025-10-28T09:00:00.000Z,2026-12-05T09:00:00.000Z
 assoc:1359,deal,deal:463,Pilatus Transports - Audit de migration,contact,contact:205,Léa Masson,deal_contact,false,team:sales-fr,2025-10-28T09:00:00.000Z,2026-12-05T09:00:00.000Z
 assoc:1360,deal,deal:463,Pilatus Transports - Audit de migration,company,company:169,Pilatus Transports,deal_primary_company,true,team:sales-fr,2025-10-28T09:00:00.000Z,2026-12-05T09:00:00.000Z
@@ -1368,9 +1368,9 @@ assoc:1366,deal,deal:465,Lavaux Finance - Connecteur E-commerce,company,company:
 assoc:1367,deal,deal:466,Gruyère Logiciels - Licence Comptabilité,contact,contact:243,Simon Martin,deal_contact,true,team:sales-fr,2026-09-08T09:00:00.000Z,2026-10-09T09:00:00.000Z
 assoc:1368,deal,deal:466,Gruyère Logiciels - Licence Comptabilité,contact,contact:602,Nathan Masson,deal_contact,false,team:sales-fr,2026-09-08T09:00:00.000Z,2026-10-09T09:00:00.000Z
 assoc:1369,deal,deal:466,Gruyère Logiciels - Licence Comptabilité,company,company:207,Gruyère Logiciels,deal_primary_company,true,team:sales-fr,2026-09-08T09:00:00.000Z,2026-10-09T09:00:00.000Z
-assoc:1370,deal,deal:467,Aquila Transport - Audit Comptabilité,contact,contact:629,Chloé Vogel,deal_contact,true,team:sales-fr,2026-01-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:1371,deal,deal:467,Aquila Transport - Audit Comptabilité,contact,contact:042,Lucas Schmid,deal_contact,false,team:sales-fr,2026-01-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:1372,deal,deal:467,Aquila Transport - Audit Comptabilité,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2026-01-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:1370,deal,deal:467,Aquila Transport - Audit Comptabilité,contact,contact:629,Chloé Vogel,deal_contact,true,team:sales-ch,2026-01-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:1371,deal,deal:467,Aquila Transport - Audit Comptabilité,contact,contact:042,Lucas Schmid,deal_contact,false,team:sales-ch,2026-01-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:1372,deal,deal:467,Aquila Transport - Audit Comptabilité,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2026-01-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:1373,deal,deal:468,Vercors Mécanique - Pack Production,contact,contact:742,Marion Simon,deal_contact,true,team:sales-ch,2026-08-18T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:1374,deal,deal:468,Vercors Mécanique - Pack Production,contact,contact:1199,Gabriel Simon,deal_contact,false,team:sales-ch,2026-08-18T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:1375,deal,deal:468,Vercors Mécanique - Pack Production,company,company:028,Vercors Mécanique,deal_primary_company,true,team:sales-ch,2026-08-18T09:00:00.000Z,2026-12-15T09:00:00.000Z
@@ -1424,15 +1424,15 @@ assoc:1422,deal,deal:484,Pilatus Textile - Formation Achats,company,company:177,
 assoc:1423,deal,deal:485,Lavaux Finance - Licence Achats,contact,contact:173,Anaïs Weber,deal_contact,true,team:sales-ch,2026-10-08T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1424,deal,deal:485,Lavaux Finance - Licence Achats,contact,contact:1090,Alice Robin,deal_contact,false,team:sales-ch,2026-10-08T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1425,deal,deal:485,Lavaux Finance - Licence Achats,company,company:137,Lavaux Finance,deal_primary_company,true,team:sales-ch,2026-10-08T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:1426,deal,deal:486,Aurore Tourisme - Connecteur Logistique,contact,contact:415,Laure Laurent,deal_contact,true,team:sales-ch,2026-08-13T09:00:00.000Z,2026-11-20T09:00:00.000Z
-assoc:1427,deal,deal:486,Aurore Tourisme - Connecteur Logistique,contact,contact:1137,Yasmine Lambert,deal_contact,false,team:sales-ch,2026-08-13T09:00:00.000Z,2026-11-20T09:00:00.000Z
-assoc:1428,deal,deal:486,Aurore Tourisme - Connecteur Logistique,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-ch,2026-08-13T09:00:00.000Z,2026-11-20T09:00:00.000Z
+assoc:1426,deal,deal:486,Aurore Tourisme - Connecteur Logistique,contact,contact:415,Laure Laurent,deal_contact,true,team:sales-fr,2026-08-13T09:00:00.000Z,2026-11-20T09:00:00.000Z
+assoc:1427,deal,deal:486,Aurore Tourisme - Connecteur Logistique,contact,contact:1137,Yasmine Lambert,deal_contact,false,team:sales-fr,2026-08-13T09:00:00.000Z,2026-11-20T09:00:00.000Z
+assoc:1428,deal,deal:486,Aurore Tourisme - Connecteur Logistique,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-fr,2026-08-13T09:00:00.000Z,2026-11-20T09:00:00.000Z
 assoc:1429,deal,deal:487,Belledonne Hôtels - Audit Service client,contact,contact:398,Paul Steiner,deal_contact,true,team:sales-ch,2026-01-23T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1430,deal,deal:487,Belledonne Hôtels - Audit Service client,contact,contact:150,Louis Meier,deal_contact,false,team:sales-ch,2026-01-23T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1431,deal,deal:487,Belledonne Hôtels - Audit Service client,company,company:114,Belledonne Hôtels,deal_primary_company,true,team:sales-ch,2026-01-23T09:00:00.000Z,2026-12-02T09:00:00.000Z
-assoc:1432,deal,deal:488,Novara Health - Module E-commerce,contact,contact:941,Manon Girard,deal_contact,true,team:sales-fr,2026-08-19T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:1433,deal,deal:488,Novara Health - Module E-commerce,contact,contact:058,Adam Steiner,deal_contact,false,team:sales-fr,2026-08-19T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:1434,deal,deal:488,Novara Health - Module E-commerce,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-08-19T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:1432,deal,deal:488,Novara Health - Module E-commerce,contact,contact:941,Manon Girard,deal_contact,true,team:sales-ch,2026-08-19T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:1433,deal,deal:488,Novara Health - Module E-commerce,contact,contact:058,Adam Steiner,deal_contact,false,team:sales-ch,2026-08-19T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:1434,deal,deal:488,Novara Health - Module E-commerce,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-08-19T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:1435,deal,deal:489,Oxalis Mécanique - Module Logistique,contact,contact:962,Arthur Perrin,deal_contact,true,team:sales-fr,2025-08-07T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1436,deal,deal:489,Oxalis Mécanique - Module Logistique,contact,contact:268,Antoine Baumann,deal_contact,false,team:sales-fr,2025-08-07T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1437,deal,deal:489,Oxalis Mécanique - Module Logistique,company,company:232,Oxalis Mécanique,deal_primary_company,true,team:sales-fr,2025-08-07T09:00:00.000Z,2026-11-25T09:00:00.000Z
@@ -1450,9 +1450,9 @@ assoc:1448,deal,deal:493,Gruyère Hôtels - Module Achats,company,company:103,Gr
 assoc:1449,deal,deal:494,Pilatus Finance - Licence Production,contact,contact:395,Jules Blanc,deal_contact,true,team:sales-fr,2026-07-16T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:1450,deal,deal:494,Pilatus Finance - Licence Production,contact,contact:626,Marion Mercier,deal_contact,false,team:sales-fr,2026-07-16T09:00:00.000Z,2026-12-15T09:00:00.000Z
 assoc:1451,deal,deal:494,Pilatus Finance - Licence Production,company,company:223,Pilatus Finance,deal_primary_company,true,team:sales-fr,2026-07-16T09:00:00.000Z,2026-12-15T09:00:00.000Z
-assoc:1452,deal,deal:495,Leman Analytics - Intégration Comptabilité,contact,contact:053,Manon Dubois,deal_contact,true,team:sales-fr,2026-11-08T09:00:00.000Z,2026-12-21T09:00:00.000Z
-assoc:1453,deal,deal:495,Leman Analytics - Intégration Comptabilité,contact,contact:977,Laure Chevalier,deal_contact,false,team:sales-fr,2026-11-08T09:00:00.000Z,2026-12-21T09:00:00.000Z
-assoc:1454,deal,deal:495,Leman Analytics - Intégration Comptabilité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-11-08T09:00:00.000Z,2026-12-21T09:00:00.000Z
+assoc:1452,deal,deal:495,Leman Analytics - Intégration Comptabilité,contact,contact:053,Manon Dubois,deal_contact,true,team:sales-ch,2026-11-08T09:00:00.000Z,2026-12-21T09:00:00.000Z
+assoc:1453,deal,deal:495,Leman Analytics - Intégration Comptabilité,contact,contact:977,Laure Chevalier,deal_contact,false,team:sales-ch,2026-11-08T09:00:00.000Z,2026-12-21T09:00:00.000Z
+assoc:1454,deal,deal:495,Leman Analytics - Intégration Comptabilité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-11-08T09:00:00.000Z,2026-12-21T09:00:00.000Z
 assoc:1455,deal,deal:496,Brévent Distribution - Tableau de bord Logistique,contact,contact:1107,Hélène Laurent,deal_contact,true,team:sales-fr,2026-09-12T09:00:00.000Z,2026-10-25T09:00:00.000Z
 assoc:1456,deal,deal:496,Brévent Distribution - Tableau de bord Logistique,contact,contact:881,Paul Schmid,deal_contact,false,team:sales-fr,2026-09-12T09:00:00.000Z,2026-10-25T09:00:00.000Z
 assoc:1457,deal,deal:496,Brévent Distribution - Tableau de bord Logistique,company,company:087,Brévent Distribution,deal_primary_company,true,team:sales-fr,2026-09-12T09:00:00.000Z,2026-10-25T09:00:00.000Z
@@ -1541,9 +1541,9 @@ assoc:1539,deal,deal:524,Chartreuse Hôtels - Pack Achats,company,company:158,Ch
 assoc:1540,deal,deal:525,Calanque Logiciels - Pack Logistique,contact,contact:065,Sophie Favre,deal_contact,true,team:sales-fr,2026-07-10T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1541,deal,deal:525,Calanque Logiciels - Pack Logistique,contact,contact:517,Antoine Bernard,deal_contact,false,team:sales-fr,2026-07-10T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1542,deal,deal:525,Calanque Logiciels - Pack Logistique,company,company:029,Calanque Logiciels,deal_primary_company,true,team:sales-fr,2026-07-10T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1543,deal,deal:526,Leman Analytics - Support Facturation,contact,contact:873,Chloé Morel,deal_contact,true,team:sales-fr,2025-09-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1544,deal,deal:526,Leman Analytics - Support Facturation,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-fr,2025-09-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1545,deal,deal:526,Leman Analytics - Support Facturation,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2025-09-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:1543,deal,deal:526,Leman Analytics - Support Facturation,contact,contact:873,Chloé Morel,deal_contact,true,team:sales-ch,2025-09-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:1544,deal,deal:526,Leman Analytics - Support Facturation,contact,contact:029,Léa Lambert,deal_contact,false,team:sales-ch,2025-09-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:1545,deal,deal:526,Leman Analytics - Support Facturation,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2025-09-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1546,deal,deal:527,Brévent Services - Intégration Production,contact,contact:110,Camille Bernard,deal_contact,true,team:sales-fr,2025-07-22T09:00:00.000Z,2026-02-27T09:00:00.000Z
 assoc:1547,deal,deal:527,Brévent Services - Intégration Production,contact,contact:525,Chloé Benali,deal_contact,false,team:sales-fr,2025-07-22T09:00:00.000Z,2026-02-27T09:00:00.000Z
 assoc:1548,deal,deal:527,Brévent Services - Intégration Production,company,company:074,Brévent Services,deal_primary_company,true,team:sales-fr,2025-07-22T09:00:00.000Z,2026-02-27T09:00:00.000Z
@@ -1561,9 +1561,9 @@ assoc:1559,deal,deal:531,Pilatus Médias - Atelier Service client,company,compan
 assoc:1560,deal,deal:532,Lavaux Formation - Module Service client,contact,contact:609,Nora Bernard,deal_contact,true,team:sales-fr,2026-02-26T09:00:00.000Z,2026-11-19T09:00:00.000Z
 assoc:1561,deal,deal:532,Lavaux Formation - Module Service client,contact,contact:688,Sophie Meier,deal_contact,false,team:sales-fr,2026-02-26T09:00:00.000Z,2026-11-19T09:00:00.000Z
 assoc:1562,deal,deal:532,Lavaux Formation - Module Service client,company,company:097,Lavaux Formation,deal_primary_company,true,team:sales-fr,2026-02-26T09:00:00.000Z,2026-11-19T09:00:00.000Z
-assoc:1563,deal,deal:533,Lumiere Studio - Audit Achats,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-ch,2026-02-07T09:00:00.000Z,2026-11-18T09:00:00.000Z
-assoc:1564,deal,deal:533,Lumiere Studio - Audit Achats,contact,contact:044,Thomas Bernard,deal_contact,false,team:sales-ch,2026-02-07T09:00:00.000Z,2026-11-18T09:00:00.000Z
-assoc:1565,deal,deal:533,Lumiere Studio - Audit Achats,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2026-02-07T09:00:00.000Z,2026-11-18T09:00:00.000Z
+assoc:1563,deal,deal:533,Lumiere Studio - Audit Achats,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-fr,2026-02-07T09:00:00.000Z,2026-11-18T09:00:00.000Z
+assoc:1564,deal,deal:533,Lumiere Studio - Audit Achats,contact,contact:044,Thomas Bernard,deal_contact,false,team:sales-fr,2026-02-07T09:00:00.000Z,2026-11-18T09:00:00.000Z
+assoc:1565,deal,deal:533,Lumiere Studio - Audit Achats,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2026-02-07T09:00:00.000Z,2026-11-18T09:00:00.000Z
 assoc:1566,deal,deal:534,Vercors Énergies - Support premium,contact,contact:168,Emma Benali,deal_contact,true,team:sales-fr,2026-01-02T09:00:00.000Z,2026-01-30T09:00:00.000Z
 assoc:1567,deal,deal:534,Vercors Énergies - Support premium,contact,contact:809,Martin Garcia,deal_contact,false,team:sales-fr,2026-01-02T09:00:00.000Z,2026-01-30T09:00:00.000Z
 assoc:1568,deal,deal:534,Vercors Énergies - Support premium,company,company:132,Vercors Énergies,deal_primary_company,true,team:sales-fr,2026-01-02T09:00:00.000Z,2026-01-30T09:00:00.000Z
@@ -1588,9 +1588,9 @@ assoc:1586,deal,deal:540,Estérel Formation - Licence Achats,company,company:110
 assoc:1587,deal,deal:541,Chartreuse Transports - Pack Comptabilité,contact,contact:439,Hélène Schmid,deal_contact,true,team:sales-fr,2026-08-17T09:00:00.000Z,2026-11-17T09:00:00.000Z
 assoc:1588,deal,deal:541,Chartreuse Transports - Pack Comptabilité,contact,contact:189,Hélène Bonnet,deal_contact,false,team:sales-fr,2026-08-17T09:00:00.000Z,2026-11-17T09:00:00.000Z
 assoc:1589,deal,deal:541,Chartreuse Transports - Pack Comptabilité,company,company:153,Chartreuse Transports,deal_primary_company,true,team:sales-fr,2026-08-17T09:00:00.000Z,2026-11-17T09:00:00.000Z
-assoc:1590,deal,deal:542,Helvetia Logistics - Intégration Facturation,contact,contact:026,Hugo Rossi,deal_contact,true,team:sales-fr,2026-02-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1591,deal,deal:542,Helvetia Logistics - Intégration Facturation,contact,contact:376,Marion Frei,deal_contact,false,team:sales-fr,2026-02-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:1592,deal,deal:542,Helvetia Logistics - Intégration Facturation,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-02-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:1590,deal,deal:542,Helvetia Logistics - Intégration Facturation,contact,contact:026,Hugo Rossi,deal_contact,true,team:sales-ch,2026-02-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:1591,deal,deal:542,Helvetia Logistics - Intégration Facturation,contact,contact:376,Marion Frei,deal_contact,false,team:sales-ch,2026-02-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
+assoc:1592,deal,deal:542,Helvetia Logistics - Intégration Facturation,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-02-18T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:1593,deal,deal:543,Pilatus Distribution - Audit Achats,contact,contact:1071,Manon Colin,deal_contact,true,team:sales-fr,2026-11-28T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1594,deal,deal:543,Pilatus Distribution - Audit Achats,contact,contact:906,Gabriel Mercier,deal_contact,false,team:sales-fr,2026-11-28T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1595,deal,deal:543,Pilatus Distribution - Audit Achats,company,company:269,Pilatus Distribution,deal_primary_company,true,team:sales-fr,2026-11-28T09:00:00.000Z,2026-12-02T09:00:00.000Z
@@ -1667,9 +1667,9 @@ assoc:1665,deal,deal:567,Cévenol Hôtels - Licence Service client,company,compa
 assoc:1666,deal,deal:568,Roselend Logiciels - Tableau de bord E-commerce,contact,contact:638,Sophie Blanc,deal_contact,true,team:sales-ch,2025-09-26T09:00:00.000Z,2026-10-03T09:00:00.000Z
 assoc:1667,deal,deal:568,Roselend Logiciels - Tableau de bord E-commerce,contact,contact:319,Simon Frei,deal_contact,false,team:sales-ch,2025-09-26T09:00:00.000Z,2026-10-03T09:00:00.000Z
 assoc:1668,deal,deal:568,Roselend Logiciels - Tableau de bord E-commerce,company,company:283,Roselend Logiciels,deal_primary_company,true,team:sales-ch,2025-09-26T09:00:00.000Z,2026-10-03T09:00:00.000Z
-assoc:1669,deal,deal:569,Alpeo Services - Module Production,contact,contact:901,Paul Robin,deal_contact,true,team:sales-ch,2026-08-22T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:1670,deal,deal:569,Alpeo Services - Module Production,contact,contact:900,Raphaël Dupont,deal_contact,false,team:sales-ch,2026-08-22T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:1671,deal,deal:569,Alpeo Services - Module Production,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-08-22T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:1669,deal,deal:569,Alpeo Services - Module Production,contact,contact:901,Paul Robin,deal_contact,true,team:sales-fr,2026-08-22T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:1670,deal,deal:569,Alpeo Services - Module Production,contact,contact:900,Raphaël Dupont,deal_contact,false,team:sales-fr,2026-08-22T09:00:00.000Z,2026-12-18T09:00:00.000Z
+assoc:1671,deal,deal:569,Alpeo Services - Module Production,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-08-22T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1672,deal,deal:570,Calanque Textile - Formation Qualité,contact,contact:345,Pauline Vogel,deal_contact,true,team:sales-fr,2026-12-12T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:1673,deal,deal:570,Calanque Textile - Formation Qualité,contact,contact:106,Julie Gauthier,deal_contact,false,team:sales-fr,2026-12-12T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:1674,deal,deal:570,Calanque Textile - Formation Qualité,company,company:070,Calanque Textile,deal_primary_company,true,team:sales-fr,2026-12-12T09:00:00.000Z,2026-12-20T09:00:00.000Z
@@ -1705,9 +1705,9 @@ assoc:1703,deal,deal:580,Lubéron Santé - Licence Facturation,company,company:0
 assoc:1704,deal,deal:581,Nordica Textile - Audit Comptabilité,contact,contact:520,Victor Brun,deal_contact,true,team:sales-fr,2025-10-14T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1705,deal,deal:581,Nordica Textile - Audit Comptabilité,contact,contact:041,Sophie Martin,deal_contact,false,team:sales-fr,2025-10-14T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1706,deal,deal:581,Nordica Textile - Audit Comptabilité,company,company:017,Nordica Textile,deal_primary_company,true,team:sales-fr,2025-10-14T09:00:00.000Z,2026-11-24T09:00:00.000Z
-assoc:1707,deal,deal:582,Orion Robotics - Licence Achats,contact,contact:037,Sarah Michel,deal_contact,true,team:sales-fr,2026-11-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:1708,deal,deal:582,Orion Robotics - Licence Achats,contact,contact:451,Julie Schmid,deal_contact,false,team:sales-fr,2026-11-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:1709,deal,deal:582,Orion Robotics - Licence Achats,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-fr,2026-11-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1707,deal,deal:582,Orion Robotics - Licence Achats,contact,contact:037,Sarah Michel,deal_contact,true,team:sales-ch,2026-11-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1708,deal,deal:582,Orion Robotics - Licence Achats,contact,contact:451,Julie Schmid,deal_contact,false,team:sales-ch,2026-11-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1709,deal,deal:582,Orion Robotics - Licence Achats,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-ch,2026-11-23T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1710,deal,deal:583,Mercure Assurances - Audit Comptabilité,contact,contact:1098,Jules Fournier,deal_contact,true,team:sales-fr,2025-08-31T09:00:00.000Z,2026-12-24T09:00:00.000Z
 assoc:1711,deal,deal:583,Mercure Assurances - Audit Comptabilité,contact,contact:927,Adam Girard,deal_contact,false,team:sales-fr,2025-08-31T09:00:00.000Z,2026-12-24T09:00:00.000Z
 assoc:1712,deal,deal:583,Mercure Assurances - Audit Comptabilité,company,company:021,Mercure Assurances,deal_primary_company,true,team:sales-fr,2025-08-31T09:00:00.000Z,2026-12-24T09:00:00.000Z
@@ -1725,9 +1725,9 @@ assoc:1723,deal,deal:587,Lavaux Hôtels - Module Qualité,company,company:234,La
 assoc:1724,deal,deal:588,Morgane Textile - Connecteur Facturation,contact,contact:138,Pauline Chevalier,deal_contact,true,team:sales-fr,2026-03-20T09:00:00.000Z,2026-07-16T09:00:00.000Z
 assoc:1725,deal,deal:588,Morgane Textile - Connecteur Facturation,contact,contact:569,Hélène Colin,deal_contact,false,team:sales-fr,2026-03-20T09:00:00.000Z,2026-07-16T09:00:00.000Z
 assoc:1726,deal,deal:588,Morgane Textile - Connecteur Facturation,company,company:102,Morgane Textile,deal_primary_company,true,team:sales-fr,2026-03-20T09:00:00.000Z,2026-07-16T09:00:00.000Z
-assoc:1727,deal,deal:589,Cobalt Finance - Module Comptabilité,contact,contact:1099,Olivier Masson,deal_contact,true,team:sales-ch,2026-01-29T09:00:00.000Z,2026-08-25T09:00:00.000Z
-assoc:1728,deal,deal:589,Cobalt Finance - Module Comptabilité,contact,contact:593,Lucas Robin,deal_contact,false,team:sales-ch,2026-01-29T09:00:00.000Z,2026-08-25T09:00:00.000Z
-assoc:1729,deal,deal:589,Cobalt Finance - Module Comptabilité,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2026-01-29T09:00:00.000Z,2026-08-25T09:00:00.000Z
+assoc:1727,deal,deal:589,Cobalt Finance - Module Comptabilité,contact,contact:1099,Olivier Masson,deal_contact,true,team:sales-fr,2026-01-29T09:00:00.000Z,2026-08-25T09:00:00.000Z
+assoc:1728,deal,deal:589,Cobalt Finance - Module Comptabilité,contact,contact:593,Lucas Robin,deal_contact,false,team:sales-fr,2026-01-29T09:00:00.000Z,2026-08-25T09:00:00.000Z
+assoc:1729,deal,deal:589,Cobalt Finance - Module Comptabilité,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2026-01-29T09:00:00.000Z,2026-08-25T09:00:00.000Z
 assoc:1730,deal,deal:590,Valmont Industries - Pack Facturation,contact,contact:536,Lucas Brun,deal_contact,true,team:sales-fr,2026-02-16T09:00:00.000Z,2026-03-12T09:00:00.000Z
 assoc:1731,deal,deal:590,Valmont Industries - Pack Facturation,contact,contact:406,Nora Morel,deal_contact,false,team:sales-fr,2026-02-16T09:00:00.000Z,2026-03-12T09:00:00.000Z
 assoc:1732,deal,deal:590,Valmont Industries - Pack Facturation,company,company:022,Valmont Industries,deal_primary_company,true,team:sales-fr,2026-02-16T09:00:00.000Z,2026-03-12T09:00:00.000Z
@@ -1746,9 +1746,9 @@ assoc:1744,deal,deal:594,Pilatus Finance - Pack Logistique,company,company:223,P
 assoc:1745,deal,deal:595,Jorat Conseil - Formation Ressources humaines,contact,contact:643,Simon Simon,deal_contact,true,team:sales-ch,2025-08-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:1746,deal,deal:595,Jorat Conseil - Formation Ressources humaines,contact,contact:306,Alice Michel,deal_contact,false,team:sales-ch,2025-08-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
 assoc:1747,deal,deal:595,Jorat Conseil - Formation Ressources humaines,company,company:270,Jorat Conseil,deal_primary_company,true,team:sales-ch,2025-08-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
-assoc:1748,deal,deal:596,Alpeo Services - Support Ressources humaines,contact,contact:900,Raphaël Dupont,deal_contact,true,team:sales-ch,2026-06-21T09:00:00.000Z,2026-07-12T09:00:00.000Z
-assoc:1749,deal,deal:596,Alpeo Services - Support Ressources humaines,contact,contact:007,Emma Meier,deal_contact,false,team:sales-ch,2026-06-21T09:00:00.000Z,2026-07-12T09:00:00.000Z
-assoc:1750,deal,deal:596,Alpeo Services - Support Ressources humaines,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-06-21T09:00:00.000Z,2026-07-12T09:00:00.000Z
+assoc:1748,deal,deal:596,Alpeo Services - Support Ressources humaines,contact,contact:900,Raphaël Dupont,deal_contact,true,team:sales-fr,2026-06-21T09:00:00.000Z,2026-07-12T09:00:00.000Z
+assoc:1749,deal,deal:596,Alpeo Services - Support Ressources humaines,contact,contact:007,Emma Meier,deal_contact,false,team:sales-fr,2026-06-21T09:00:00.000Z,2026-07-12T09:00:00.000Z
+assoc:1750,deal,deal:596,Alpeo Services - Support Ressources humaines,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-06-21T09:00:00.000Z,2026-07-12T09:00:00.000Z
 assoc:1751,deal,deal:597,Lubéron Santé - Pack Ressources humaines,contact,contact:1053,Paul Moreau,deal_contact,true,team:sales-fr,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
 assoc:1752,deal,deal:597,Lubéron Santé - Pack Ressources humaines,contact,contact:111,Sophie Schmid,deal_contact,false,team:sales-fr,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
 assoc:1753,deal,deal:597,Lubéron Santé - Pack Ressources humaines,company,company:075,Lubéron Santé,deal_primary_company,true,team:sales-fr,2026-11-09T09:00:00.000Z,2026-11-10T09:00:00.000Z
@@ -1794,9 +1794,9 @@ assoc:1792,deal,deal:610,Mistral Distribution - Connecteur ERP,company,company:0
 assoc:1793,deal,deal:611,Salève Distribution - Formation E-commerce,contact,contact:1152,Adam Chevalier,deal_contact,true,team:sales-ch,2026-10-26T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:1794,deal,deal:611,Salève Distribution - Formation E-commerce,contact,contact:258,Camille Colin,deal_contact,false,team:sales-ch,2026-10-26T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:1795,deal,deal:611,Salève Distribution - Formation E-commerce,company,company:222,Salève Distribution,deal_primary_company,true,team:sales-ch,2026-10-26T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:1796,deal,deal:612,Alpeo Services - Intégration Achats,contact,contact:1163,Julie Fontaine,deal_contact,true,team:sales-ch,2026-07-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
-assoc:1797,deal,deal:612,Alpeo Services - Intégration Achats,contact,contact:901,Paul Robin,deal_contact,false,team:sales-ch,2026-07-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
-assoc:1798,deal,deal:612,Alpeo Services - Intégration Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-ch,2026-07-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
+assoc:1796,deal,deal:612,Alpeo Services - Intégration Achats,contact,contact:1163,Julie Fontaine,deal_contact,true,team:sales-fr,2026-07-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
+assoc:1797,deal,deal:612,Alpeo Services - Intégration Achats,contact,contact:901,Paul Robin,deal_contact,false,team:sales-fr,2026-07-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
+assoc:1798,deal,deal:612,Alpeo Services - Intégration Achats,company,company:007,Alpeo Services,deal_primary_company,true,team:sales-fr,2026-07-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
 assoc:1799,deal,deal:613,Mistral Formation - Support Comptabilité,contact,contact:412,Élise Benali,deal_contact,true,team:sales-fr,2025-07-20T09:00:00.000Z,2026-11-28T09:00:00.000Z
 assoc:1800,deal,deal:613,Mistral Formation - Support Comptabilité,contact,contact:184,Victor Dubois,deal_contact,false,team:sales-fr,2025-07-20T09:00:00.000Z,2026-11-28T09:00:00.000Z
 assoc:1801,deal,deal:613,Mistral Formation - Support Comptabilité,company,company:148,Mistral Formation,deal_primary_company,true,team:sales-fr,2025-07-20T09:00:00.000Z,2026-11-28T09:00:00.000Z
@@ -1827,21 +1827,21 @@ assoc:1825,deal,deal:621,Garonne Transports - Licence Achats,company,company:025
 assoc:1826,deal,deal:622,Vercors Énergies - Licence Ressources humaines,contact,contact:168,Emma Benali,deal_contact,true,team:sales-fr,2026-10-09T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1827,deal,deal:622,Vercors Énergies - Licence Ressources humaines,contact,contact:809,Martin Garcia,deal_contact,false,team:sales-fr,2026-10-09T09:00:00.000Z,2026-11-24T09:00:00.000Z
 assoc:1828,deal,deal:622,Vercors Énergies - Licence Ressources humaines,company,company:132,Vercors Énergies,deal_primary_company,true,team:sales-fr,2026-10-09T09:00:00.000Z,2026-11-24T09:00:00.000Z
-assoc:1829,deal,deal:623,Orion Robotics - CRM Cloud - pack 10 licences,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-fr,2026-05-02T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:1830,deal,deal:623,Orion Robotics - CRM Cloud - pack 10 licences,contact,contact:451,Julie Schmid,deal_contact,false,team:sales-fr,2026-05-02T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:1831,deal,deal:623,Orion Robotics - CRM Cloud - pack 10 licences,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-fr,2026-05-02T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:1829,deal,deal:623,Orion Robotics - CRM Cloud - pack 10 licences,contact,contact:013,Manon Dubois,deal_contact,true,team:sales-ch,2026-05-02T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:1830,deal,deal:623,Orion Robotics - CRM Cloud - pack 10 licences,contact,contact:451,Julie Schmid,deal_contact,false,team:sales-ch,2026-05-02T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:1831,deal,deal:623,Orion Robotics - CRM Cloud - pack 10 licences,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-ch,2026-05-02T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:1832,deal,deal:624,Salève Distribution - Module E-commerce,contact,contact:1193,Élise Mercier,deal_contact,true,team:sales-ch,2026-02-13T09:00:00.000Z,2026-06-19T09:00:00.000Z
 assoc:1833,deal,deal:624,Salève Distribution - Module E-commerce,contact,contact:1152,Adam Chevalier,deal_contact,false,team:sales-ch,2026-02-13T09:00:00.000Z,2026-06-19T09:00:00.000Z
 assoc:1834,deal,deal:624,Salève Distribution - Module E-commerce,company,company:222,Salève Distribution,deal_primary_company,true,team:sales-ch,2026-02-13T09:00:00.000Z,2026-06-19T09:00:00.000Z
-assoc:1835,deal,deal:625,Atlas Formation - Support premium,contact,contact:968,Alice Lambert,deal_contact,true,team:sales-ch,2026-05-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
-assoc:1836,deal,deal:625,Atlas Formation - Support premium,contact,contact:1139,Martin Baumann,deal_contact,false,team:sales-ch,2026-05-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
-assoc:1837,deal,deal:625,Atlas Formation - Support premium,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-05-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
+assoc:1835,deal,deal:625,Atlas Formation - Support premium,contact,contact:968,Alice Lambert,deal_contact,true,team:sales-fr,2026-05-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
+assoc:1836,deal,deal:625,Atlas Formation - Support premium,contact,contact:1139,Martin Baumann,deal_contact,false,team:sales-fr,2026-05-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
+assoc:1837,deal,deal:625,Atlas Formation - Support premium,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-05-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
 assoc:1838,deal,deal:626,Pilatus Finance - Formation Comptabilité,contact,contact:410,Gabriel Laurent,deal_contact,true,team:sales-fr,2026-09-26T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:1839,deal,deal:626,Pilatus Finance - Formation Comptabilité,contact,contact:259,Théo Bernard,deal_contact,false,team:sales-fr,2026-09-26T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:1840,deal,deal:626,Pilatus Finance - Formation Comptabilité,company,company:223,Pilatus Finance,deal_primary_company,true,team:sales-fr,2026-09-26T09:00:00.000Z,2026-12-14T09:00:00.000Z
-assoc:1841,deal,deal:627,Aquila Transport - Support Production,contact,contact:919,Zoé Roux,deal_contact,true,team:sales-fr,2025-12-16T09:00:00.000Z,2026-09-02T09:00:00.000Z
-assoc:1842,deal,deal:627,Aquila Transport - Support Production,contact,contact:656,Karim Roux,deal_contact,false,team:sales-fr,2025-12-16T09:00:00.000Z,2026-09-02T09:00:00.000Z
-assoc:1843,deal,deal:627,Aquila Transport - Support Production,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2025-12-16T09:00:00.000Z,2026-09-02T09:00:00.000Z
+assoc:1841,deal,deal:627,Aquila Transport - Support Production,contact,contact:919,Zoé Roux,deal_contact,true,team:sales-ch,2025-12-16T09:00:00.000Z,2026-09-02T09:00:00.000Z
+assoc:1842,deal,deal:627,Aquila Transport - Support Production,contact,contact:656,Karim Roux,deal_contact,false,team:sales-ch,2025-12-16T09:00:00.000Z,2026-09-02T09:00:00.000Z
+assoc:1843,deal,deal:627,Aquila Transport - Support Production,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2025-12-16T09:00:00.000Z,2026-09-02T09:00:00.000Z
 assoc:1844,deal,deal:628,Dranse Formation - Stockage additionnel 100 Go,contact,contact:066,Élise Michel,deal_contact,true,team:sales-fr,2026-11-08T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1845,deal,deal:628,Dranse Formation - Stockage additionnel 100 Go,contact,contact:379,Paul Laurent,deal_contact,false,team:sales-fr,2026-11-08T09:00:00.000Z,2026-12-02T09:00:00.000Z
 assoc:1846,deal,deal:628,Dranse Formation - Stockage additionnel 100 Go,company,company:030,Dranse Formation,deal_primary_company,true,team:sales-fr,2026-11-08T09:00:00.000Z,2026-12-02T09:00:00.000Z
@@ -1861,15 +1861,15 @@ assoc:1859,deal,deal:633,Pilatus Hôtels - Atelier Achats,contact,contact:738,Ol
 assoc:1860,deal,deal:633,Pilatus Hôtels - Atelier Achats,company,company:168,Pilatus Hôtels,deal_primary_company,true,team:sales-fr,2026-01-20T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:1861,deal,deal:634,Lavaux Santé - Audit Logistique,contact,contact:272,Alice Roux,deal_contact,true,team:sales-ch,2026-04-11T09:00:00.000Z,2026-12-05T09:00:00.000Z
 assoc:1862,deal,deal:634,Lavaux Santé - Audit Logistique,company,company:236,Lavaux Santé,deal_primary_company,true,team:sales-ch,2026-04-11T09:00:00.000Z,2026-12-05T09:00:00.000Z
-assoc:1863,deal,deal:635,Aquila Transport - Connecteur ERP,contact,contact:629,Chloé Vogel,deal_contact,true,team:sales-fr,2026-08-17T09:00:00.000Z,2026-11-27T09:00:00.000Z
-assoc:1864,deal,deal:635,Aquila Transport - Connecteur ERP,contact,contact:656,Karim Roux,deal_contact,false,team:sales-fr,2026-08-17T09:00:00.000Z,2026-11-27T09:00:00.000Z
-assoc:1865,deal,deal:635,Aquila Transport - Connecteur ERP,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-fr,2026-08-17T09:00:00.000Z,2026-11-27T09:00:00.000Z
+assoc:1863,deal,deal:635,Aquila Transport - Connecteur ERP,contact,contact:629,Chloé Vogel,deal_contact,true,team:sales-ch,2026-08-17T09:00:00.000Z,2026-11-27T09:00:00.000Z
+assoc:1864,deal,deal:635,Aquila Transport - Connecteur ERP,contact,contact:656,Karim Roux,deal_contact,false,team:sales-ch,2026-08-17T09:00:00.000Z,2026-11-27T09:00:00.000Z
+assoc:1865,deal,deal:635,Aquila Transport - Connecteur ERP,company,company:018,Aquila Transport,deal_primary_company,true,team:sales-ch,2026-08-17T09:00:00.000Z,2026-11-27T09:00:00.000Z
 assoc:1866,deal,deal:636,Dranse Distribution - Intégration Service client,contact,contact:932,Clara Bonnet,deal_contact,true,team:sales-fr,2025-09-20T09:00:00.000Z,2026-06-29T09:00:00.000Z
 assoc:1867,deal,deal:636,Dranse Distribution - Intégration Service client,contact,contact:946,Karim Girard,deal_contact,false,team:sales-fr,2025-09-20T09:00:00.000Z,2026-06-29T09:00:00.000Z
 assoc:1868,deal,deal:636,Dranse Distribution - Intégration Service client,company,company:231,Dranse Distribution,deal_primary_company,true,team:sales-fr,2025-09-20T09:00:00.000Z,2026-06-29T09:00:00.000Z
-assoc:1869,deal,deal:637,Lumiere Studio - Tableau de bord E-commerce,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-ch,2026-09-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
-assoc:1870,deal,deal:637,Lumiere Studio - Tableau de bord E-commerce,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-ch,2026-09-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
-assoc:1871,deal,deal:637,Lumiere Studio - Tableau de bord E-commerce,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2026-09-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
+assoc:1869,deal,deal:637,Lumiere Studio - Tableau de bord E-commerce,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-fr,2026-09-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
+assoc:1870,deal,deal:637,Lumiere Studio - Tableau de bord E-commerce,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-fr,2026-09-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
+assoc:1871,deal,deal:637,Lumiere Studio - Tableau de bord E-commerce,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2026-09-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
 assoc:1872,deal,deal:638,Belledonne Conseil - Tableau de bord Service client,contact,contact:424,Camille Benali,deal_contact,true,team:sales-ch,2026-11-21T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:1873,deal,deal:638,Belledonne Conseil - Tableau de bord Service client,contact,contact:1048,Léa Weber,deal_contact,false,team:sales-ch,2026-11-21T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:1874,deal,deal:638,Belledonne Conseil - Tableau de bord Service client,company,company:123,Belledonne Conseil,deal_primary_company,true,team:sales-ch,2026-11-21T09:00:00.000Z,2026-12-08T09:00:00.000Z
@@ -1897,9 +1897,9 @@ assoc:1895,deal,deal:645,Vercors Médias - Support Ressources humaines,company,c
 assoc:1896,deal,deal:646,Garonne Formation - Tableau de bord Facturation,contact,contact:098,Emma Gauthier,deal_contact,true,team:sales-ch,2026-03-06T09:00:00.000Z,2026-11-21T09:00:00.000Z
 assoc:1897,deal,deal:646,Garonne Formation - Tableau de bord Facturation,contact,contact:600,Laure Garcia,deal_contact,false,team:sales-ch,2026-03-06T09:00:00.000Z,2026-11-21T09:00:00.000Z
 assoc:1898,deal,deal:646,Garonne Formation - Tableau de bord Facturation,company,company:062,Garonne Formation,deal_primary_company,true,team:sales-ch,2026-03-06T09:00:00.000Z,2026-11-21T09:00:00.000Z
-assoc:1899,deal,deal:647,Novara Health - Licence Production,contact,contact:374,Alice Vogel,deal_contact,true,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-28T09:00:00.000Z
-assoc:1900,deal,deal:647,Novara Health - Licence Production,contact,contact:1169,Gabriel Michel,deal_contact,false,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-28T09:00:00.000Z
-assoc:1901,deal,deal:647,Novara Health - Licence Production,company,company:010,Novara Health,deal_primary_company,true,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-28T09:00:00.000Z
+assoc:1899,deal,deal:647,Novara Health - Licence Production,contact,contact:374,Alice Vogel,deal_contact,true,team:sales-ch,2026-02-13T09:00:00.000Z,2026-11-28T09:00:00.000Z
+assoc:1900,deal,deal:647,Novara Health - Licence Production,contact,contact:1169,Gabriel Michel,deal_contact,false,team:sales-ch,2026-02-13T09:00:00.000Z,2026-11-28T09:00:00.000Z
+assoc:1901,deal,deal:647,Novara Health - Licence Production,company,company:010,Novara Health,deal_primary_company,true,team:sales-ch,2026-02-13T09:00:00.000Z,2026-11-28T09:00:00.000Z
 assoc:1902,deal,deal:648,Brévent Formation - CRM Cloud - pack 10 licences,contact,contact:989,Hélène Renaud,deal_contact,true,team:sales-ch,2026-04-18T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:1903,deal,deal:648,Brévent Formation - CRM Cloud - pack 10 licences,contact,contact:385,Clara Moreau,deal_contact,false,team:sales-ch,2026-04-18T09:00:00.000Z,2026-12-14T09:00:00.000Z
 assoc:1904,deal,deal:648,Brévent Formation - CRM Cloud - pack 10 licences,company,company:262,Brévent Formation,deal_primary_company,true,team:sales-ch,2026-04-18T09:00:00.000Z,2026-12-14T09:00:00.000Z
@@ -1933,9 +1933,9 @@ assoc:1931,deal,deal:658,Arvor Hôtels - Intégration Achats,company,company:091
 assoc:1932,deal,deal:659,Lubéron Données - Support Qualité,contact,contact:271,Victor Blanc,deal_contact,true,team:sales-ch,2026-03-16T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1933,deal,deal:659,Lubéron Données - Support Qualité,contact,contact:417,Emma Michel,deal_contact,false,team:sales-ch,2026-03-16T09:00:00.000Z,2026-12-18T09:00:00.000Z
 assoc:1934,deal,deal:659,Lubéron Données - Support Qualité,company,company:235,Lubéron Données,deal_primary_company,true,team:sales-ch,2026-03-16T09:00:00.000Z,2026-12-18T09:00:00.000Z
-assoc:1935,deal,deal:660,Cobalt Finance - Audit Logistique,contact,contact:669,Sarah Renaud,deal_contact,true,team:sales-ch,2026-07-14T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:1936,deal,deal:660,Cobalt Finance - Audit Logistique,contact,contact:008,Nathan Weber,deal_contact,false,team:sales-ch,2026-07-14T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:1937,deal,deal:660,Cobalt Finance - Audit Logistique,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2026-07-14T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1935,deal,deal:660,Cobalt Finance - Audit Logistique,contact,contact:669,Sarah Renaud,deal_contact,true,team:sales-fr,2026-07-14T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1936,deal,deal:660,Cobalt Finance - Audit Logistique,contact,contact:008,Nathan Weber,deal_contact,false,team:sales-fr,2026-07-14T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:1937,deal,deal:660,Cobalt Finance - Audit Logistique,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2026-07-14T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:1938,deal,deal:661,Jorat Hôtels - Audit de migration,contact,contact:164,Yasmine Moreau,deal_contact,true,team:sales-fr,2026-05-30T09:00:00.000Z,2026-10-31T09:00:00.000Z
 assoc:1939,deal,deal:661,Jorat Hôtels - Audit de migration,company,company:128,Jorat Hôtels,deal_primary_company,true,team:sales-fr,2026-05-30T09:00:00.000Z,2026-10-31T09:00:00.000Z
 assoc:1940,deal,deal:662,Salève Conseil - Licence Statistiques,contact,contact:169,Chloé Perrin,deal_contact,true,team:sales-fr,2026-04-01T09:00:00.000Z,2026-12-15T09:00:00.000Z
@@ -1971,9 +1971,9 @@ assoc:1969,deal,deal:671,Brévent Médias - Atelier Comptabilité,company,compan
 assoc:1970,deal,deal:672,Oxalis Immobilier - Pack Ressources humaines,contact,contact:1040,Antoine Dubois,deal_contact,true,team:sales-fr,2026-04-05T09:00:00.000Z,2026-07-28T09:00:00.000Z
 assoc:1971,deal,deal:672,Oxalis Immobilier - Pack Ressources humaines,contact,contact:090,Adam Meier,deal_contact,false,team:sales-fr,2026-04-05T09:00:00.000Z,2026-07-28T09:00:00.000Z
 assoc:1972,deal,deal:672,Oxalis Immobilier - Pack Ressources humaines,company,company:054,Oxalis Immobilier,deal_primary_company,true,team:sales-fr,2026-04-05T09:00:00.000Z,2026-07-28T09:00:00.000Z
-assoc:1973,deal,deal:673,Helvetia Logistics - Atelier Comptabilité,contact,contact:755,Raphaël Bianchi,deal_contact,true,team:sales-fr,2026-04-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
-assoc:1974,deal,deal:673,Helvetia Logistics - Atelier Comptabilité,contact,contact:936,Emma Girard,deal_contact,false,team:sales-fr,2026-04-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
-assoc:1975,deal,deal:673,Helvetia Logistics - Atelier Comptabilité,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-fr,2026-04-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
+assoc:1973,deal,deal:673,Helvetia Logistics - Atelier Comptabilité,contact,contact:755,Raphaël Bianchi,deal_contact,true,team:sales-ch,2026-04-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
+assoc:1974,deal,deal:673,Helvetia Logistics - Atelier Comptabilité,contact,contact:936,Emma Girard,deal_contact,false,team:sales-ch,2026-04-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
+assoc:1975,deal,deal:673,Helvetia Logistics - Atelier Comptabilité,company,company:002,Helvetia Logistics,deal_primary_company,true,team:sales-ch,2026-04-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
 assoc:1976,deal,deal:674,Brévent Mécanique - Support Ressources humaines,contact,contact:1052,Sarah Steiner,deal_contact,true,team:sales-fr,2026-11-03T09:00:00.000Z,2026-11-23T09:00:00.000Z
 assoc:1977,deal,deal:674,Brévent Mécanique - Support Ressources humaines,contact,contact:076,Zoé Laurent,deal_contact,false,team:sales-fr,2026-11-03T09:00:00.000Z,2026-11-23T09:00:00.000Z
 assoc:1978,deal,deal:674,Brévent Mécanique - Support Ressources humaines,company,company:040,Brévent Mécanique,deal_primary_company,true,team:sales-fr,2026-11-03T09:00:00.000Z,2026-11-23T09:00:00.000Z
@@ -2001,9 +2001,9 @@ assoc:1999,deal,deal:681,Gruyère Données - Intégration Ressources humaines,co
 assoc:2000,deal,deal:682,Salève Données - Atelier Facturation,contact,contact:726,Paul Garcia,deal_contact,true,team:sales-fr,2026-07-17T09:00:00.000Z,2026-11-14T09:00:00.000Z
 assoc:2001,deal,deal:682,Salève Données - Atelier Facturation,contact,contact:370,Olivier Morel,deal_contact,false,team:sales-fr,2026-07-17T09:00:00.000Z,2026-11-14T09:00:00.000Z
 assoc:2002,deal,deal:682,Salève Données - Atelier Facturation,company,company:117,Salève Données,deal_primary_company,true,team:sales-fr,2026-07-17T09:00:00.000Z,2026-11-14T09:00:00.000Z
-assoc:2003,deal,deal:683,Cobalt Finance - Connecteur E-commerce,contact,contact:669,Sarah Renaud,deal_contact,true,team:sales-ch,2026-07-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:2004,deal,deal:683,Cobalt Finance - Connecteur E-commerce,contact,contact:662,Nathan Girard,deal_contact,false,team:sales-ch,2026-07-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
-assoc:2005,deal,deal:683,Cobalt Finance - Connecteur E-commerce,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2026-07-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:2003,deal,deal:683,Cobalt Finance - Connecteur E-commerce,contact,contact:669,Sarah Renaud,deal_contact,true,team:sales-fr,2026-07-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:2004,deal,deal:683,Cobalt Finance - Connecteur E-commerce,contact,contact:662,Nathan Girard,deal_contact,false,team:sales-fr,2026-07-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
+assoc:2005,deal,deal:683,Cobalt Finance - Connecteur E-commerce,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2026-07-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
 assoc:2006,deal,deal:684,Estérel Données - Intégration E-commerce,contact,contact:681,Thomas Colin,deal_contact,true,team:sales-fr,2026-10-19T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:2007,deal,deal:684,Estérel Données - Intégration E-commerce,contact,contact:206,Camille Dupont,deal_contact,false,team:sales-fr,2026-10-19T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:2008,deal,deal:684,Estérel Données - Intégration E-commerce,company,company:170,Estérel Données,deal_primary_company,true,team:sales-fr,2026-10-19T09:00:00.000Z,2026-11-13T09:00:00.000Z
@@ -2076,18 +2076,18 @@ assoc:2074,deal,deal:707,Garonne Médias - Support Logistique,company,company:22
 assoc:2075,deal,deal:708,Estérel Formation - Support Facturation,contact,contact:715,Clara Dubois,deal_contact,true,team:sales-ch,2026-09-08T09:00:00.000Z,2026-11-09T09:00:00.000Z
 assoc:2076,deal,deal:708,Estérel Formation - Support Facturation,contact,contact:146,Hélène Weber,deal_contact,false,team:sales-ch,2026-09-08T09:00:00.000Z,2026-11-09T09:00:00.000Z
 assoc:2077,deal,deal:708,Estérel Formation - Support Facturation,company,company:110,Estérel Formation,deal_primary_company,true,team:sales-ch,2026-09-08T09:00:00.000Z,2026-11-09T09:00:00.000Z
-assoc:2078,deal,deal:709,Leman Analytics - Tableau de bord Qualité,contact,contact:873,Chloé Morel,deal_contact,true,team:sales-fr,2025-12-05T09:00:00.000Z,2026-11-11T09:00:00.000Z
-assoc:2079,deal,deal:709,Leman Analytics - Tableau de bord Qualité,contact,contact:407,Clara Meier,deal_contact,false,team:sales-fr,2025-12-05T09:00:00.000Z,2026-11-11T09:00:00.000Z
-assoc:2080,deal,deal:709,Leman Analytics - Tableau de bord Qualité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2025-12-05T09:00:00.000Z,2026-11-11T09:00:00.000Z
+assoc:2078,deal,deal:709,Leman Analytics - Tableau de bord Qualité,contact,contact:873,Chloé Morel,deal_contact,true,team:sales-ch,2025-12-05T09:00:00.000Z,2026-11-11T09:00:00.000Z
+assoc:2079,deal,deal:709,Leman Analytics - Tableau de bord Qualité,contact,contact:407,Clara Meier,deal_contact,false,team:sales-ch,2025-12-05T09:00:00.000Z,2026-11-11T09:00:00.000Z
+assoc:2080,deal,deal:709,Leman Analytics - Tableau de bord Qualité,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2025-12-05T09:00:00.000Z,2026-11-11T09:00:00.000Z
 assoc:2081,deal,deal:710,Chartreuse Conseil - Intégration Achats,contact,contact:160,Laure Bonnet,deal_contact,true,team:sales-fr,2026-03-21T09:00:00.000Z,2026-11-14T09:00:00.000Z
 assoc:2082,deal,deal:710,Chartreuse Conseil - Intégration Achats,contact,contact:949,Alice Dubois,deal_contact,false,team:sales-fr,2026-03-21T09:00:00.000Z,2026-11-14T09:00:00.000Z
 assoc:2083,deal,deal:710,Chartreuse Conseil - Intégration Achats,company,company:124,Chartreuse Conseil,deal_primary_company,true,team:sales-fr,2026-03-21T09:00:00.000Z,2026-11-14T09:00:00.000Z
-assoc:2084,deal,deal:711,Aurore Tourisme - Connecteur Facturation,contact,contact:343,Arthur Vogel,deal_contact,true,team:sales-ch,2025-10-12T09:00:00.000Z,2026-12-15T09:00:00.000Z
-assoc:2085,deal,deal:711,Aurore Tourisme - Connecteur Facturation,contact,contact:415,Laure Laurent,deal_contact,false,team:sales-ch,2025-10-12T09:00:00.000Z,2026-12-15T09:00:00.000Z
-assoc:2086,deal,deal:711,Aurore Tourisme - Connecteur Facturation,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-ch,2025-10-12T09:00:00.000Z,2026-12-15T09:00:00.000Z
-assoc:2087,deal,deal:712,Cobalt Finance - Pack Ressources humaines,contact,contact:662,Nathan Girard,deal_contact,true,team:sales-ch,2026-10-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:2088,deal,deal:712,Cobalt Finance - Pack Ressources humaines,contact,contact:860,Sarah Perrin,deal_contact,false,team:sales-ch,2026-10-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:2089,deal,deal:712,Cobalt Finance - Pack Ressources humaines,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-ch,2026-10-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
+assoc:2084,deal,deal:711,Aurore Tourisme - Connecteur Facturation,contact,contact:343,Arthur Vogel,deal_contact,true,team:sales-fr,2025-10-12T09:00:00.000Z,2026-12-15T09:00:00.000Z
+assoc:2085,deal,deal:711,Aurore Tourisme - Connecteur Facturation,contact,contact:415,Laure Laurent,deal_contact,false,team:sales-fr,2025-10-12T09:00:00.000Z,2026-12-15T09:00:00.000Z
+assoc:2086,deal,deal:711,Aurore Tourisme - Connecteur Facturation,company,company:023,Aurore Tourisme,deal_primary_company,true,team:sales-fr,2025-10-12T09:00:00.000Z,2026-12-15T09:00:00.000Z
+assoc:2087,deal,deal:712,Cobalt Finance - Pack Ressources humaines,contact,contact:662,Nathan Girard,deal_contact,true,team:sales-fr,2026-10-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
+assoc:2088,deal,deal:712,Cobalt Finance - Pack Ressources humaines,contact,contact:860,Sarah Perrin,deal_contact,false,team:sales-fr,2026-10-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
+assoc:2089,deal,deal:712,Cobalt Finance - Pack Ressources humaines,company,company:008,Cobalt Finance,deal_primary_company,true,team:sales-fr,2026-10-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:2090,deal,deal:713,Pilatus Hôtels - Audit Production,contact,contact:204,Jules Benali,deal_contact,true,team:sales-fr,2025-11-07T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:2091,deal,deal:713,Pilatus Hôtels - Audit Production,contact,contact:738,Olivier Michel,deal_contact,false,team:sales-fr,2025-11-07T09:00:00.000Z,2026-12-08T09:00:00.000Z
 assoc:2092,deal,deal:713,Pilatus Hôtels - Audit Production,company,company:168,Pilatus Hôtels,deal_primary_company,true,team:sales-fr,2025-11-07T09:00:00.000Z,2026-12-08T09:00:00.000Z
@@ -2117,9 +2117,9 @@ assoc:2115,deal,deal:721,Brévent Mécanique - Pack Comptabilité,company,compan
 assoc:2116,deal,deal:722,Vercors Santé - Pack Ressources humaines,contact,contact:871,Paul Frei,deal_contact,true,team:sales-fr,2026-07-18T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:2117,deal,deal:722,Vercors Santé - Pack Ressources humaines,contact,contact:994,Yasmine Garcia,deal_contact,false,team:sales-fr,2026-07-18T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:2118,deal,deal:722,Vercors Santé - Pack Ressources humaines,company,company:041,Vercors Santé,deal_primary_company,true,team:sales-fr,2026-07-18T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:2119,deal,deal:723,Leman Analytics - Formation utilisateurs,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-fr,2026-08-10T09:00:00.000Z,2026-11-08T09:00:00.000Z
-assoc:2120,deal,deal:723,Leman Analytics - Formation utilisateurs,contact,contact:364,Nathan Simon,deal_contact,false,team:sales-fr,2026-08-10T09:00:00.000Z,2026-11-08T09:00:00.000Z
-assoc:2121,deal,deal:723,Leman Analytics - Formation utilisateurs,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-08-10T09:00:00.000Z,2026-11-08T09:00:00.000Z
+assoc:2119,deal,deal:723,Leman Analytics - Formation utilisateurs,contact,contact:005,Camille Laurent,deal_contact,true,team:sales-ch,2026-08-10T09:00:00.000Z,2026-11-08T09:00:00.000Z
+assoc:2120,deal,deal:723,Leman Analytics - Formation utilisateurs,contact,contact:364,Nathan Simon,deal_contact,false,team:sales-ch,2026-08-10T09:00:00.000Z,2026-11-08T09:00:00.000Z
+assoc:2121,deal,deal:723,Leman Analytics - Formation utilisateurs,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-08-10T09:00:00.000Z,2026-11-08T09:00:00.000Z
 assoc:2122,deal,deal:724,Morgane Immobilier - Connecteur ERP,contact,contact:072,Nora Weber,deal_contact,true,team:sales-ch,2026-06-14T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:2123,deal,deal:724,Morgane Immobilier - Connecteur ERP,contact,contact:534,Lucas Mercier,deal_contact,false,team:sales-ch,2026-06-14T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:2124,deal,deal:724,Morgane Immobilier - Connecteur ERP,company,company:036,Morgane Immobilier,deal_primary_company,true,team:sales-ch,2026-06-14T09:00:00.000Z,2026-12-17T09:00:00.000Z
@@ -2147,9 +2147,9 @@ assoc:2145,deal,deal:731,Vercors Conseil - Tableau de bord Achats,company,compan
 assoc:2146,deal,deal:732,Lubéron Services - Audit Service client,contact,contact:1067,Sophie Roux,deal_contact,true,team:sales-fr,2026-08-09T09:00:00.000Z,2026-11-09T09:00:00.000Z
 assoc:2147,deal,deal:732,Lubéron Services - Audit Service client,contact,contact:908,Yasmine Weber,deal_contact,false,team:sales-fr,2026-08-09T09:00:00.000Z,2026-11-09T09:00:00.000Z
 assoc:2148,deal,deal:732,Lubéron Services - Audit Service client,company,company:059,Lubéron Services,deal_primary_company,true,team:sales-fr,2026-08-09T09:00:00.000Z,2026-11-09T09:00:00.000Z
-assoc:2149,deal,deal:733,Leman Analytics - Connecteur Production,contact,contact:420,Alice Fournier,deal_contact,true,team:sales-fr,2026-11-30T09:00:00.000Z,2026-12-13T09:00:00.000Z
-assoc:2150,deal,deal:733,Leman Analytics - Connecteur Production,contact,contact:873,Chloé Morel,deal_contact,false,team:sales-fr,2026-11-30T09:00:00.000Z,2026-12-13T09:00:00.000Z
-assoc:2151,deal,deal:733,Leman Analytics - Connecteur Production,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-fr,2026-11-30T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:2149,deal,deal:733,Leman Analytics - Connecteur Production,contact,contact:420,Alice Fournier,deal_contact,true,team:sales-ch,2026-11-30T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:2150,deal,deal:733,Leman Analytics - Connecteur Production,contact,contact:873,Chloé Morel,deal_contact,false,team:sales-ch,2026-11-30T09:00:00.000Z,2026-12-13T09:00:00.000Z
+assoc:2151,deal,deal:733,Leman Analytics - Connecteur Production,company,company:005,Leman Analytics,deal_primary_company,true,team:sales-ch,2026-11-30T09:00:00.000Z,2026-12-13T09:00:00.000Z
 assoc:2152,deal,deal:734,Lavaux Logiciels - Connecteur Qualité,contact,contact:751,Bastien Laurent,deal_contact,true,team:sales-ch,2026-01-20T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:2153,deal,deal:734,Lavaux Logiciels - Connecteur Qualité,contact,contact:140,Sophie Fournier,deal_contact,false,team:sales-ch,2026-01-20T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:2154,deal,deal:734,Lavaux Logiciels - Connecteur Qualité,company,company:104,Lavaux Logiciels,deal_primary_company,true,team:sales-ch,2026-01-20T09:00:00.000Z,2026-11-25T09:00:00.000Z
@@ -2201,9 +2201,9 @@ assoc:2199,deal,deal:749,Brévent Mécanique - Audit Achats,company,company:040,
 assoc:2200,deal,deal:750,Pilatus Conseil - Module Facturation,contact,contact:326,Maxime Blanc,deal_contact,true,team:sales-fr,2026-07-13T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:2201,deal,deal:750,Pilatus Conseil - Module Facturation,contact,contact:724,Arthur Blanc,deal_contact,false,team:sales-fr,2026-07-13T09:00:00.000Z,2026-12-09T09:00:00.000Z
 assoc:2202,deal,deal:750,Pilatus Conseil - Module Facturation,company,company:290,Pilatus Conseil,deal_primary_company,true,team:sales-fr,2026-07-13T09:00:00.000Z,2026-12-09T09:00:00.000Z
-assoc:2203,deal,deal:751,Satis Conseil - Atelier Facturation,contact,contact:665,Bastien Gauthier,deal_contact,true,team:sales-ch,2026-06-28T09:00:00.000Z,2026-11-16T09:00:00.000Z
-assoc:2204,deal,deal:751,Satis Conseil - Atelier Facturation,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-ch,2026-06-28T09:00:00.000Z,2026-11-16T09:00:00.000Z
-assoc:2205,deal,deal:751,Satis Conseil - Atelier Facturation,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2026-06-28T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:2203,deal,deal:751,Satis Conseil - Atelier Facturation,contact,contact:665,Bastien Gauthier,deal_contact,true,team:sales-fr,2026-06-28T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:2204,deal,deal:751,Satis Conseil - Atelier Facturation,contact,contact:035,Inès Fournier,deal_contact,false,team:sales-fr,2026-06-28T09:00:00.000Z,2026-11-16T09:00:00.000Z
+assoc:2205,deal,deal:751,Satis Conseil - Atelier Facturation,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2026-06-28T09:00:00.000Z,2026-11-16T09:00:00.000Z
 assoc:2206,deal,deal:752,Arvor Énergies - Licence Facturation,contact,contact:1135,Laure Gauthier,deal_contact,true,team:sales-ch,2026-03-16T09:00:00.000Z,2026-11-18T09:00:00.000Z
 assoc:2207,deal,deal:752,Arvor Énergies - Licence Facturation,contact,contact:261,Manon Fontaine,deal_contact,false,team:sales-ch,2026-03-16T09:00:00.000Z,2026-11-18T09:00:00.000Z
 assoc:2208,deal,deal:752,Arvor Énergies - Licence Facturation,company,company:225,Arvor Énergies,deal_primary_company,true,team:sales-ch,2026-03-16T09:00:00.000Z,2026-11-18T09:00:00.000Z
@@ -2231,9 +2231,9 @@ assoc:2229,deal,deal:759,Dranse Énergies - Tableau de bord Logistique,company,c
 assoc:2230,deal,deal:760,Jorat Finance - Module Logistique,contact,contact:145,Nora Steiner,deal_contact,true,team:sales-ch,2025-11-11T09:00:00.000Z,2026-11-17T09:00:00.000Z
 assoc:2231,deal,deal:760,Jorat Finance - Module Logistique,contact,contact:823,Sophie Dupont,deal_contact,false,team:sales-ch,2025-11-11T09:00:00.000Z,2026-11-17T09:00:00.000Z
 assoc:2232,deal,deal:760,Jorat Finance - Module Logistique,company,company:109,Jorat Finance,deal_primary_company,true,team:sales-ch,2025-11-11T09:00:00.000Z,2026-11-17T09:00:00.000Z
-assoc:2233,deal,deal:761,Orion Robotics - Support E-commerce,contact,contact:037,Sarah Michel,deal_contact,true,team:sales-fr,2026-12-10T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:2234,deal,deal:761,Orion Robotics - Support E-commerce,contact,contact:013,Manon Dubois,deal_contact,false,team:sales-fr,2026-12-10T09:00:00.000Z,2026-12-10T09:00:00.000Z
-assoc:2235,deal,deal:761,Orion Robotics - Support E-commerce,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-fr,2026-12-10T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:2233,deal,deal:761,Orion Robotics - Support E-commerce,contact,contact:037,Sarah Michel,deal_contact,true,team:sales-ch,2026-12-10T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:2234,deal,deal:761,Orion Robotics - Support E-commerce,contact,contact:013,Manon Dubois,deal_contact,false,team:sales-ch,2026-12-10T09:00:00.000Z,2026-12-10T09:00:00.000Z
+assoc:2235,deal,deal:761,Orion Robotics - Support E-commerce,company,company:013,Orion Robotics,deal_primary_company,true,team:sales-ch,2026-12-10T09:00:00.000Z,2026-12-10T09:00:00.000Z
 assoc:2236,deal,deal:762,Jorat Logiciels - Pack Qualité,contact,contact:963,Pauline Steiner,deal_contact,true,team:sales-fr,2026-03-25T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:2237,deal,deal:762,Jorat Logiciels - Pack Qualité,contact,contact:132,Louis Rochat,deal_contact,false,team:sales-fr,2026-03-25T09:00:00.000Z,2026-12-22T09:00:00.000Z
 assoc:2238,deal,deal:762,Jorat Logiciels - Pack Qualité,company,company:096,Jorat Logiciels,deal_primary_company,true,team:sales-fr,2026-03-25T09:00:00.000Z,2026-12-22T09:00:00.000Z
@@ -2293,18 +2293,18 @@ assoc:2291,deal,deal:780,Morgane Textile - Formation Achats,company,company:102,
 assoc:2292,deal,deal:781,Dranse Distribution - Module Facturation,contact,contact:946,Karim Girard,deal_contact,true,team:sales-fr,2026-04-24T09:00:00.000Z,2026-11-22T09:00:00.000Z
 assoc:2293,deal,deal:781,Dranse Distribution - Module Facturation,contact,contact:267,Inès Colin,deal_contact,false,team:sales-fr,2026-04-24T09:00:00.000Z,2026-11-22T09:00:00.000Z
 assoc:2294,deal,deal:781,Dranse Distribution - Module Facturation,company,company:231,Dranse Distribution,deal_primary_company,true,team:sales-fr,2026-04-24T09:00:00.000Z,2026-11-22T09:00:00.000Z
-assoc:2295,deal,deal:782,Lumiere Studio - Support Achats,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-ch,2026-11-15T09:00:00.000Z,2026-11-23T09:00:00.000Z
-assoc:2296,deal,deal:782,Lumiere Studio - Support Achats,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-ch,2026-11-15T09:00:00.000Z,2026-11-23T09:00:00.000Z
-assoc:2297,deal,deal:782,Lumiere Studio - Support Achats,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-ch,2026-11-15T09:00:00.000Z,2026-11-23T09:00:00.000Z
+assoc:2295,deal,deal:782,Lumiere Studio - Support Achats,contact,contact:543,Gabriel Rochat,deal_contact,true,team:sales-fr,2026-11-15T09:00:00.000Z,2026-11-23T09:00:00.000Z
+assoc:2296,deal,deal:782,Lumiere Studio - Support Achats,contact,contact:020,Raphaël Brun,deal_contact,false,team:sales-fr,2026-11-15T09:00:00.000Z,2026-11-23T09:00:00.000Z
+assoc:2297,deal,deal:782,Lumiere Studio - Support Achats,company,company:020,Lumiere Studio,deal_primary_company,true,team:sales-fr,2026-11-15T09:00:00.000Z,2026-11-23T09:00:00.000Z
 assoc:2298,deal,deal:783,Brévent Distribution - Connecteur Ressources humaines,contact,contact:123,Laure Rossi,deal_contact,true,team:sales-fr,2026-12-16T09:00:00.000Z,2026-12-16T09:00:00.000Z
 assoc:2299,deal,deal:783,Brévent Distribution - Connecteur Ressources humaines,contact,contact:1107,Hélène Laurent,deal_contact,false,team:sales-fr,2026-12-16T09:00:00.000Z,2026-12-16T09:00:00.000Z
 assoc:2300,deal,deal:783,Brévent Distribution - Connecteur Ressources humaines,company,company:087,Brévent Distribution,deal_primary_company,true,team:sales-fr,2026-12-16T09:00:00.000Z,2026-12-16T09:00:00.000Z
 assoc:2301,deal,deal:784,Zenith Pharma - Tableau de bord E-commerce,contact,contact:024,Thomas Bernard,deal_contact,true,team:sales-ch,2026-09-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:2302,deal,deal:784,Zenith Pharma - Tableau de bord E-commerce,contact,contact:048,Nathan Weber,deal_contact,false,team:sales-ch,2026-09-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
 assoc:2303,deal,deal:784,Zenith Pharma - Tableau de bord E-commerce,company,company:024,Zenith Pharma,deal_primary_company,true,team:sales-ch,2026-09-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
-assoc:2304,deal,deal:785,Satis Conseil - Tableau de bord Comptabilité,contact,contact:1019,Camille Brun,deal_contact,true,team:sales-ch,2026-05-27T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:2305,deal,deal:785,Satis Conseil - Tableau de bord Comptabilité,contact,contact:011,Chloé Simon,deal_contact,false,team:sales-ch,2026-05-27T09:00:00.000Z,2026-11-25T09:00:00.000Z
-assoc:2306,deal,deal:785,Satis Conseil - Tableau de bord Comptabilité,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-ch,2026-05-27T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:2304,deal,deal:785,Satis Conseil - Tableau de bord Comptabilité,contact,contact:1019,Camille Brun,deal_contact,true,team:sales-fr,2026-05-27T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:2305,deal,deal:785,Satis Conseil - Tableau de bord Comptabilité,contact,contact:011,Chloé Simon,deal_contact,false,team:sales-fr,2026-05-27T09:00:00.000Z,2026-11-25T09:00:00.000Z
+assoc:2306,deal,deal:785,Satis Conseil - Tableau de bord Comptabilité,company,company:011,Satis Conseil,deal_primary_company,true,team:sales-fr,2026-05-27T09:00:00.000Z,2026-11-25T09:00:00.000Z
 assoc:2307,deal,deal:786,Vercors Hôtels - Atelier Comptabilité,contact,contact:904,Nathan Keller,deal_contact,true,team:sales-fr,2025-08-03T09:00:00.000Z,2026-10-24T09:00:00.000Z
 assoc:2308,deal,deal:786,Vercors Hôtels - Atelier Comptabilité,contact,contact:992,Théo Roux,deal_contact,false,team:sales-fr,2025-08-03T09:00:00.000Z,2026-10-24T09:00:00.000Z
 assoc:2309,deal,deal:786,Vercors Hôtels - Atelier Comptabilité,company,company:287,Vercors Hôtels,deal_primary_company,true,team:sales-fr,2025-08-03T09:00:00.000Z,2026-10-24T09:00:00.000Z
@@ -2338,9 +2338,9 @@ assoc:2336,deal,deal:795,Mistral Conseil - Support Achats,company,company:125,Mi
 assoc:2337,deal,deal:796,Estérel Médias - Module Facturation,contact,contact:1108,Yasmine Roux,deal_contact,true,team:sales-fr,2025-07-06T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:2338,deal,deal:796,Estérel Médias - Module Facturation,contact,contact:646,Yasmine Bianchi,deal_contact,false,team:sales-fr,2025-07-06T09:00:00.000Z,2026-12-17T09:00:00.000Z
 assoc:2339,deal,deal:796,Estérel Médias - Module Facturation,company,company:191,Estérel Médias,deal_primary_company,true,team:sales-fr,2025-07-06T09:00:00.000Z,2026-12-17T09:00:00.000Z
-assoc:2340,deal,deal:797,Atlas Formation - Audit Facturation,contact,contact:1139,Martin Baumann,deal_contact,true,team:sales-ch,2026-09-02T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:2341,deal,deal:797,Atlas Formation - Audit Facturation,contact,contact:884,Nora Mercier,deal_contact,false,team:sales-ch,2026-09-02T09:00:00.000Z,2026-11-12T09:00:00.000Z
-assoc:2342,deal,deal:797,Atlas Formation - Audit Facturation,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-ch,2026-09-02T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:2340,deal,deal:797,Atlas Formation - Audit Facturation,contact,contact:1139,Martin Baumann,deal_contact,true,team:sales-fr,2026-09-02T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:2341,deal,deal:797,Atlas Formation - Audit Facturation,contact,contact:884,Nora Mercier,deal_contact,false,team:sales-fr,2026-09-02T09:00:00.000Z,2026-11-12T09:00:00.000Z
+assoc:2342,deal,deal:797,Atlas Formation - Audit Facturation,company,company:015,Atlas Formation,deal_primary_company,true,team:sales-fr,2026-09-02T09:00:00.000Z,2026-11-12T09:00:00.000Z
 assoc:2343,deal,deal:798,Estérel Immobilier - Pack E-commerce,contact,contact:293,Yasmine Martin,deal_contact,true,team:sales-fr,2026-08-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
 assoc:2344,deal,deal:798,Estérel Immobilier - Pack E-commerce,company,company:257,Estérel Immobilier,deal_primary_company,true,team:sales-fr,2026-08-23T09:00:00.000Z,2026-11-01T09:00:00.000Z
 assoc:2345,deal,deal:799,Calanque Conseil - Atelier Ressources humaines,contact,contact:276,Louis Renaud,deal_contact,true,team:sales-fr,2026-11-01T09:00:00.000Z,2026-11-11T09:00:00.000Z

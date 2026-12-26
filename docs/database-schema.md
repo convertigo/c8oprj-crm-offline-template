@@ -47,7 +47,7 @@ Demo data breakdown (9 502 documents):
 
 `init_crm` then writes the marker `crm:setup` (see section 2), so the database holds 9 503 documents.
 
-In the CSV files, the column `teamId` is the team of the company of the line (or of the lead). The import turns it into `c8oGrp`, and keeps `teamId` only on `company` and `lead`.
+In the CSV files, the column `teamId` is the team of the company of the line (or of the lead). The import turns it into `c8oGrp`, and keeps `teamId` only on `company` and `lead`. A French company belongs to `team:sales-fr`, a Swiss one to `team:sales-ch`; a converted lead has the team of its company.
 
 ### First launch
 1. The navigation guard calls `crm_status` once per app start. It answers `true`, `false` (no marker) or `unknown` (database not readable).

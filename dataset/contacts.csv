@@ -1,63 +1,63 @@
 id,firstName,lastName,email,phone,jobTitle,companyId,companyName,teamId,createdAt,updatedAt
 contact:001,Sophie,Martin,sophie.martin.1@example.test,+33 1 55 10 10 10,Directrice commerciale,company:001,Alpine Digital,team:sales-fr,2026-02-01T00:00:00.000Z,2026-06-01T00:00:00.000Z
-contact:002,Lucas,Schmid,lucas.schmid.2@example.test,+33 1 55 11 11 11,Responsable opérations,company:002,Helvetia Logistics,team:sales-fr,2026-02-02T00:00:00.000Z,2026-06-02T00:00:00.000Z
+contact:002,Lucas,Schmid,lucas.schmid.2@example.test,+33 1 55 11 11 11,Responsable opérations,company:002,Helvetia Logistics,team:sales-ch,2026-02-02T00:00:00.000Z,2026-06-02T00:00:00.000Z
 contact:003,Nora,Garcia,nora.garcia.3@example.test,+33 1 55 12 12 12,Directeur général,company:003,Montreux Hospitality,team:sales-ch,2026-02-03T00:00:00.000Z,2026-06-03T00:00:00.000Z
 contact:004,Thomas,Bernard,thomas.bernard.4@example.test,+33 1 55 13 13 13,Responsable achats,company:004,Jura Precision,team:sales-ch,2026-02-04T00:00:00.000Z,2026-06-04T00:00:00.000Z
-contact:005,Camille,Laurent,camille.laurent.5@example.test,+33 1 55 14 14 14,Head of Sales,company:005,Leman Analytics,team:sales-fr,2026-02-05T00:00:00.000Z,2026-06-05T00:00:00.000Z
+contact:005,Camille,Laurent,camille.laurent.5@example.test,+33 1 55 14 14 14,Head of Sales,company:005,Leman Analytics,team:sales-ch,2026-02-05T00:00:00.000Z,2026-06-05T00:00:00.000Z
 contact:006,Hugo,Rossi,hugo.rossi.6@example.test,+33 1 55 15 15 15,Customer Success Manager,company:006,Rhone Manufacturing,team:sales-fr,2026-02-06T00:00:00.000Z,2026-06-06T00:00:00.000Z
-contact:007,Emma,Meier,emma.meier.7@example.test,+33 1 55 16 16 16,CFO,company:007,Alpeo Services,team:sales-ch,2026-02-07T00:00:00.000Z,2026-06-07T00:00:00.000Z
-contact:008,Nathan,Weber,nathan.weber.8@example.test,+33 1 55 17 17 17,Marketing Manager,company:008,Cobalt Finance,team:sales-ch,2026-02-08T00:00:00.000Z,2026-06-08T00:00:00.000Z
+contact:007,Emma,Meier,emma.meier.7@example.test,+33 1 55 16 16 16,CFO,company:007,Alpeo Services,team:sales-fr,2026-02-07T00:00:00.000Z,2026-06-07T00:00:00.000Z
+contact:008,Nathan,Weber,nathan.weber.8@example.test,+33 1 55 17 17 17,Marketing Manager,company:008,Cobalt Finance,team:sales-fr,2026-02-08T00:00:00.000Z,2026-06-08T00:00:00.000Z
 contact:009,Léa,Lambert,léa.lambert.9@example.test,+33 1 55 18 18 18,Directrice commerciale,company:009,Verde Energie,team:sales-fr,2026-02-09T00:00:00.000Z,2026-06-09T00:00:00.000Z
-contact:010,Louis,Roux,louis.roux.10@example.test,+33 1 55 19 19 19,Responsable opérations,company:010,Novara Health,team:sales-fr,2026-02-10T00:00:00.000Z,2026-06-10T00:00:00.000Z
-contact:011,Chloé,Simon,chloé.simon.11@example.test,+33 1 55 20 20 20,Directeur général,company:011,Satis Conseil,team:sales-ch,2026-02-11T00:00:00.000Z,2026-06-11T00:00:00.000Z
+contact:010,Louis,Roux,louis.roux.10@example.test,+33 1 55 19 19 19,Responsable opérations,company:010,Novara Health,team:sales-ch,2026-02-10T00:00:00.000Z,2026-06-10T00:00:00.000Z
+contact:011,Chloé,Simon,chloé.simon.11@example.test,+33 1 55 20 20 20,Directeur général,company:011,Satis Conseil,team:sales-fr,2026-02-11T00:00:00.000Z,2026-06-11T00:00:00.000Z
 contact:012,Gabriel,Vogel,gabriel.vogel.12@example.test,+33 1 55 21 21 21,Responsable achats,company:012,Bellerive Media,team:sales-ch,2026-02-12T00:00:00.000Z,2026-06-12T00:00:00.000Z
-contact:013,Manon,Dubois,manon.dubois.13@example.test,+33 1 55 22 22 22,Head of Sales,company:013,Orion Robotics,team:sales-fr,2026-02-13T00:00:00.000Z,2026-06-13T00:00:00.000Z
+contact:013,Manon,Dubois,manon.dubois.13@example.test,+33 1 55 22 22 22,Head of Sales,company:013,Orion Robotics,team:sales-ch,2026-02-13T00:00:00.000Z,2026-06-13T00:00:00.000Z
 contact:014,Arthur,Frei,arthur.frei.14@example.test,+33 1 55 23 23 23,Customer Success Manager,company:014,Cerisier Retail,team:sales-fr,2026-02-14T00:00:00.000Z,2026-06-14T00:00:00.000Z
-contact:015,Inès,Fournier,inès.fournier.15@example.test,+33 1 55 24 24 24,CFO,company:015,Atlas Formation,team:sales-ch,2026-02-15T00:00:00.000Z,2026-06-15T00:00:00.000Z
+contact:015,Inès,Fournier,inès.fournier.15@example.test,+33 1 55 24 24 24,CFO,company:015,Atlas Formation,team:sales-fr,2026-02-15T00:00:00.000Z,2026-06-15T00:00:00.000Z
 contact:016,Jules,Keller,jules.keller.16@example.test,+33 1 55 25 25 25,Marketing Manager,company:016,Bellevue Immobilier,team:sales-ch,2026-02-16T00:00:00.000Z,2026-06-16T00:00:00.000Z
 contact:017,Sarah,Michel,sarah.michel.17@example.test,+33 1 55 26 26 26,Directrice commerciale,company:017,Nordica Textile,team:sales-fr,2026-02-17T00:00:00.000Z,2026-06-17T00:00:00.000Z
-contact:018,Adam,Steiner,adam.steiner.18@example.test,+33 1 55 27 27 27,Responsable opérations,company:018,Aquila Transport,team:sales-fr,2026-02-18T00:00:00.000Z,2026-06-18T00:00:00.000Z
-contact:019,Alice,Moreau,alice.moreau.19@example.test,+33 1 55 28 28 28,Directeur général,company:019,Silvania Agro,team:sales-ch,2026-02-19T00:00:00.000Z,2026-06-19T00:00:00.000Z
-contact:020,Raphaël,Brun,raphaël.brun.20@example.test,+33 1 55 29 29 29,Responsable achats,company:020,Lumiere Studio,team:sales-ch,2026-02-20T00:00:00.000Z,2026-06-20T00:00:00.000Z
+contact:018,Adam,Steiner,adam.steiner.18@example.test,+33 1 55 27 27 27,Responsable opérations,company:018,Aquila Transport,team:sales-ch,2026-02-18T00:00:00.000Z,2026-06-18T00:00:00.000Z
+contact:019,Alice,Moreau,alice.moreau.19@example.test,+33 1 55 28 28 28,Directeur général,company:019,Silvania Agro,team:sales-fr,2026-02-19T00:00:00.000Z,2026-06-19T00:00:00.000Z
+contact:020,Raphaël,Brun,raphaël.brun.20@example.test,+33 1 55 29 29 29,Responsable achats,company:020,Lumiere Studio,team:sales-fr,2026-02-20T00:00:00.000Z,2026-06-20T00:00:00.000Z
 contact:021,Sophie,Martin,sophie.martin.21@example.test,+33 1 55 30 30 30,Head of Sales,company:021,Mercure Assurances,team:sales-fr,2026-02-21T00:00:00.000Z,2026-06-01T00:00:00.000Z
 contact:022,Lucas,Schmid,lucas.schmid.22@example.test,+33 1 55 31 31 31,Customer Success Manager,company:022,Valmont Industries,team:sales-fr,2026-02-22T00:00:00.000Z,2026-06-02T00:00:00.000Z
-contact:023,Nora,Garcia,nora.garcia.23@example.test,+33 1 55 32 32 32,CFO,company:023,Aurore Tourisme,team:sales-ch,2026-02-23T00:00:00.000Z,2026-06-03T00:00:00.000Z
+contact:023,Nora,Garcia,nora.garcia.23@example.test,+33 1 55 32 32 32,CFO,company:023,Aurore Tourisme,team:sales-fr,2026-02-23T00:00:00.000Z,2026-06-03T00:00:00.000Z
 contact:024,Thomas,Bernard,thomas.bernard.24@example.test,+33 1 55 33 33 33,Marketing Manager,company:024,Zenith Pharma,team:sales-ch,2026-02-24T00:00:00.000Z,2026-06-04T00:00:00.000Z
 contact:025,Camille,Laurent,camille.laurent.25@example.test,+33 1 55 34 34 34,Directrice commerciale,company:001,Alpine Digital,team:sales-fr,2026-02-25T00:00:00.000Z,2026-06-05T00:00:00.000Z
-contact:026,Hugo,Rossi,hugo.rossi.26@example.test,+33 1 55 35 35 35,Responsable opérations,company:002,Helvetia Logistics,team:sales-fr,2026-02-01T00:00:00.000Z,2026-06-06T00:00:00.000Z
+contact:026,Hugo,Rossi,hugo.rossi.26@example.test,+33 1 55 35 35 35,Responsable opérations,company:002,Helvetia Logistics,team:sales-ch,2026-02-01T00:00:00.000Z,2026-06-06T00:00:00.000Z
 contact:027,Emma,Meier,emma.meier.27@example.test,+33 1 55 36 36 36,Directeur général,company:003,Montreux Hospitality,team:sales-ch,2026-02-02T00:00:00.000Z,2026-06-07T00:00:00.000Z
 contact:028,Nathan,Weber,nathan.weber.28@example.test,+33 1 55 37 37 37,Responsable achats,company:004,Jura Precision,team:sales-ch,2026-02-03T00:00:00.000Z,2026-06-08T00:00:00.000Z
-contact:029,Léa,Lambert,léa.lambert.29@example.test,+33 1 55 38 38 38,Head of Sales,company:005,Leman Analytics,team:sales-fr,2026-02-04T00:00:00.000Z,2026-06-09T00:00:00.000Z
+contact:029,Léa,Lambert,léa.lambert.29@example.test,+33 1 55 38 38 38,Head of Sales,company:005,Leman Analytics,team:sales-ch,2026-02-04T00:00:00.000Z,2026-06-09T00:00:00.000Z
 contact:030,Louis,Roux,louis.roux.30@example.test,+33 1 55 39 39 39,Customer Success Manager,company:006,Rhone Manufacturing,team:sales-fr,2026-02-05T00:00:00.000Z,2026-06-10T00:00:00.000Z
-contact:031,Chloé,Simon,chloé.simon.31@example.test,+33 1 55 40 40 40,CFO,company:007,Alpeo Services,team:sales-ch,2026-02-06T00:00:00.000Z,2026-06-11T00:00:00.000Z
-contact:032,Gabriel,Vogel,gabriel.vogel.32@example.test,+33 1 55 41 41 41,Marketing Manager,company:008,Cobalt Finance,team:sales-ch,2026-02-07T00:00:00.000Z,2026-06-12T00:00:00.000Z
+contact:031,Chloé,Simon,chloé.simon.31@example.test,+33 1 55 40 40 40,CFO,company:007,Alpeo Services,team:sales-fr,2026-02-06T00:00:00.000Z,2026-06-11T00:00:00.000Z
+contact:032,Gabriel,Vogel,gabriel.vogel.32@example.test,+33 1 55 41 41 41,Marketing Manager,company:008,Cobalt Finance,team:sales-fr,2026-02-07T00:00:00.000Z,2026-06-12T00:00:00.000Z
 contact:033,Manon,Dubois,manon.dubois.33@example.test,+33 1 55 42 42 42,Directrice commerciale,company:009,Verde Energie,team:sales-fr,2026-02-08T00:00:00.000Z,2026-06-13T00:00:00.000Z
-contact:034,Arthur,Frei,arthur.frei.34@example.test,+33 1 55 43 43 43,Responsable opérations,company:010,Novara Health,team:sales-fr,2026-02-09T00:00:00.000Z,2026-06-14T00:00:00.000Z
-contact:035,Inès,Fournier,inès.fournier.35@example.test,+33 1 55 44 44 44,Directeur général,company:011,Satis Conseil,team:sales-ch,2026-02-10T00:00:00.000Z,2026-06-15T00:00:00.000Z
+contact:034,Arthur,Frei,arthur.frei.34@example.test,+33 1 55 43 43 43,Responsable opérations,company:010,Novara Health,team:sales-ch,2026-02-09T00:00:00.000Z,2026-06-14T00:00:00.000Z
+contact:035,Inès,Fournier,inès.fournier.35@example.test,+33 1 55 44 44 44,Directeur général,company:011,Satis Conseil,team:sales-fr,2026-02-10T00:00:00.000Z,2026-06-15T00:00:00.000Z
 contact:036,Jules,Keller,jules.keller.36@example.test,+33 1 55 45 45 45,Responsable achats,company:012,Bellerive Media,team:sales-ch,2026-02-11T00:00:00.000Z,2026-06-16T00:00:00.000Z
-contact:037,Sarah,Michel,sarah.michel.37@example.test,+33 1 55 46 46 46,Head of Sales,company:013,Orion Robotics,team:sales-fr,2026-02-12T00:00:00.000Z,2026-06-17T00:00:00.000Z
+contact:037,Sarah,Michel,sarah.michel.37@example.test,+33 1 55 46 46 46,Head of Sales,company:013,Orion Robotics,team:sales-ch,2026-02-12T00:00:00.000Z,2026-06-17T00:00:00.000Z
 contact:038,Adam,Steiner,adam.steiner.38@example.test,+33 1 55 47 47 47,Customer Success Manager,company:014,Cerisier Retail,team:sales-fr,2026-02-13T00:00:00.000Z,2026-06-18T00:00:00.000Z
-contact:039,Alice,Moreau,alice.moreau.39@example.test,+33 1 55 48 48 48,CFO,company:015,Atlas Formation,team:sales-ch,2026-02-14T00:00:00.000Z,2026-06-19T00:00:00.000Z
+contact:039,Alice,Moreau,alice.moreau.39@example.test,+33 1 55 48 48 48,CFO,company:015,Atlas Formation,team:sales-fr,2026-02-14T00:00:00.000Z,2026-06-19T00:00:00.000Z
 contact:040,Raphaël,Brun,raphaël.brun.40@example.test,+33 1 55 49 49 49,Marketing Manager,company:016,Bellevue Immobilier,team:sales-ch,2026-02-15T00:00:00.000Z,2026-06-20T00:00:00.000Z
 contact:041,Sophie,Martin,sophie.martin.41@example.test,+33 1 55 50 50 50,Directrice commerciale,company:017,Nordica Textile,team:sales-fr,2026-02-16T00:00:00.000Z,2026-06-01T00:00:00.000Z
-contact:042,Lucas,Schmid,lucas.schmid.42@example.test,+33 1 55 51 51 51,Responsable opérations,company:018,Aquila Transport,team:sales-fr,2026-02-17T00:00:00.000Z,2026-06-02T00:00:00.000Z
-contact:043,Nora,Garcia,nora.garcia.43@example.test,+33 1 55 52 52 52,Directeur général,company:019,Silvania Agro,team:sales-ch,2026-02-18T00:00:00.000Z,2026-06-03T00:00:00.000Z
-contact:044,Thomas,Bernard,thomas.bernard.44@example.test,+33 1 55 53 53 53,Responsable achats,company:020,Lumiere Studio,team:sales-ch,2026-02-19T00:00:00.000Z,2026-06-04T00:00:00.000Z
+contact:042,Lucas,Schmid,lucas.schmid.42@example.test,+33 1 55 51 51 51,Responsable opérations,company:018,Aquila Transport,team:sales-ch,2026-02-17T00:00:00.000Z,2026-06-02T00:00:00.000Z
+contact:043,Nora,Garcia,nora.garcia.43@example.test,+33 1 55 52 52 52,Directeur général,company:019,Silvania Agro,team:sales-fr,2026-02-18T00:00:00.000Z,2026-06-03T00:00:00.000Z
+contact:044,Thomas,Bernard,thomas.bernard.44@example.test,+33 1 55 53 53 53,Responsable achats,company:020,Lumiere Studio,team:sales-fr,2026-02-19T00:00:00.000Z,2026-06-04T00:00:00.000Z
 contact:045,Camille,Laurent,camille.laurent.45@example.test,+33 1 55 54 54 54,Head of Sales,company:021,Mercure Assurances,team:sales-fr,2026-02-20T00:00:00.000Z,2026-06-05T00:00:00.000Z
 contact:046,Hugo,Rossi,hugo.rossi.46@example.test,+33 1 55 55 55 55,Customer Success Manager,company:022,Valmont Industries,team:sales-fr,2026-02-21T00:00:00.000Z,2026-06-06T00:00:00.000Z
-contact:047,Emma,Meier,emma.meier.47@example.test,+33 1 55 56 56 56,CFO,company:023,Aurore Tourisme,team:sales-ch,2026-02-22T00:00:00.000Z,2026-06-07T00:00:00.000Z
+contact:047,Emma,Meier,emma.meier.47@example.test,+33 1 55 56 56 56,CFO,company:023,Aurore Tourisme,team:sales-fr,2026-02-22T00:00:00.000Z,2026-06-07T00:00:00.000Z
 contact:048,Nathan,Weber,nathan.weber.48@example.test,+33 1 55 57 57 57,Marketing Manager,company:024,Zenith Pharma,team:sales-ch,2026-02-23T00:00:00.000Z,2026-06-08T00:00:00.000Z
 contact:049,Léa,Lambert,léa.lambert.49@example.test,+33 1 55 58 58 58,Directrice commerciale,company:001,Alpine Digital,team:sales-fr,2026-02-24T00:00:00.000Z,2026-06-09T00:00:00.000Z
-contact:050,Louis,Roux,louis.roux.50@example.test,+33 1 55 59 59 59,Responsable opérations,company:002,Helvetia Logistics,team:sales-fr,2026-02-25T00:00:00.000Z,2026-06-10T00:00:00.000Z
+contact:050,Louis,Roux,louis.roux.50@example.test,+33 1 55 59 59 59,Responsable opérations,company:002,Helvetia Logistics,team:sales-ch,2026-02-25T00:00:00.000Z,2026-06-10T00:00:00.000Z
 contact:051,Chloé,Simon,chloé.simon.51@example.test,+33 1 55 60 60 60,Directeur général,company:003,Montreux Hospitality,team:sales-ch,2026-02-01T00:00:00.000Z,2026-06-11T00:00:00.000Z
 contact:052,Gabriel,Vogel,gabriel.vogel.52@example.test,+33 1 55 61 61 61,Responsable achats,company:004,Jura Precision,team:sales-ch,2026-02-02T00:00:00.000Z,2026-06-12T00:00:00.000Z
-contact:053,Manon,Dubois,manon.dubois.53@example.test,+33 1 55 62 62 62,Head of Sales,company:005,Leman Analytics,team:sales-fr,2026-02-03T00:00:00.000Z,2026-06-13T00:00:00.000Z
+contact:053,Manon,Dubois,manon.dubois.53@example.test,+33 1 55 62 62 62,Head of Sales,company:005,Leman Analytics,team:sales-ch,2026-02-03T00:00:00.000Z,2026-06-13T00:00:00.000Z
 contact:054,Arthur,Frei,arthur.frei.54@example.test,+33 1 55 63 63 63,Customer Success Manager,company:006,Rhone Manufacturing,team:sales-fr,2026-02-04T00:00:00.000Z,2026-06-14T00:00:00.000Z
-contact:055,Inès,Fournier,inès.fournier.55@example.test,+33 1 55 64 64 64,CFO,company:007,Alpeo Services,team:sales-ch,2026-02-05T00:00:00.000Z,2026-06-15T00:00:00.000Z
-contact:056,Jules,Keller,jules.keller.56@example.test,+33 1 55 65 65 65,Marketing Manager,company:008,Cobalt Finance,team:sales-ch,2026-02-06T00:00:00.000Z,2026-06-16T00:00:00.000Z
+contact:055,Inès,Fournier,inès.fournier.55@example.test,+33 1 55 64 64 64,CFO,company:007,Alpeo Services,team:sales-fr,2026-02-05T00:00:00.000Z,2026-06-15T00:00:00.000Z
+contact:056,Jules,Keller,jules.keller.56@example.test,+33 1 55 65 65 65,Marketing Manager,company:008,Cobalt Finance,team:sales-fr,2026-02-06T00:00:00.000Z,2026-06-16T00:00:00.000Z
 contact:057,Sarah,Michel,sarah.michel.57@example.test,+33 1 55 66 66 66,Directrice commerciale,company:009,Verde Energie,team:sales-fr,2026-02-07T00:00:00.000Z,2026-06-17T00:00:00.000Z
-contact:058,Adam,Steiner,adam.steiner.58@example.test,+33 1 55 67 67 67,Responsable opérations,company:010,Novara Health,team:sales-fr,2026-02-08T00:00:00.000Z,2026-06-18T00:00:00.000Z
-contact:059,Alice,Moreau,alice.moreau.59@example.test,+33 1 55 68 68 68,Directeur général,company:011,Satis Conseil,team:sales-ch,2026-02-09T00:00:00.000Z,2026-06-19T00:00:00.000Z
+contact:058,Adam,Steiner,adam.steiner.58@example.test,+33 1 55 67 67 67,Responsable opérations,company:010,Novara Health,team:sales-ch,2026-02-08T00:00:00.000Z,2026-06-18T00:00:00.000Z
+contact:059,Alice,Moreau,alice.moreau.59@example.test,+33 1 55 68 68 68,Directeur général,company:011,Satis Conseil,team:sales-fr,2026-02-09T00:00:00.000Z,2026-06-19T00:00:00.000Z
 contact:060,Raphaël,Brun,raphaël.brun.60@example.test,+33 1 55 69 69 69,Responsable achats,company:012,Bellerive Media,team:sales-ch,2026-02-10T00:00:00.000Z,2026-06-20T00:00:00.000Z
 contact:061,Zoé,Baumann,zoe.baumann.61@example.test,+33 1 99 00 00 61,Responsable service client,company:025,Garonne Transports,team:sales-ch,2025-07-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
 contact:062,Zoé,Chevalier,zoe.chevalier.62@example.test,+33 1 99 00 00 62,Responsable opérations,company:026,Jorat Énergies,team:sales-fr,2025-03-23T09:00:00.000Z,2026-09-29T09:00:00.000Z
@@ -341,7 +341,7 @@ contact:339,Anaïs,Roux,anais.roux.339@example.test,+33 1 99 00 03 39,Assistante
 contact:340,Hélène,Meier,helene.meier.340@example.test,+33 1 99 00 03 40,Directeur général,company:026,Jorat Énergies,team:sales-fr,2026-06-14T09:00:00.000Z,2026-10-15T09:00:00.000Z
 contact:341,Sophie,Dubois,sophie.dubois.341@example.test,+33 1 99 00 03 41,Responsable achats,company:122,Jorat Médias,team:sales-ch,2025-11-29T09:00:00.000Z,2026-12-07T09:00:00.000Z
 contact:342,Thomas,Chevalier,thomas.chevalier.342@example.test,+33 1 99 00 03 42,Responsable achats,company:001,Alpine Digital,team:sales-fr,2025-07-08T09:00:00.000Z,2026-11-25T09:00:00.000Z
-contact:343,Arthur,Vogel,arthur.vogel.343@example.test,+33 1 99 00 03 43,Responsable marketing,company:023,Aurore Tourisme,team:sales-ch,2025-05-30T09:00:00.000Z,2026-10-08T09:00:00.000Z
+contact:343,Arthur,Vogel,arthur.vogel.343@example.test,+33 1 99 00 03 43,Responsable marketing,company:023,Aurore Tourisme,team:sales-fr,2025-05-30T09:00:00.000Z,2026-10-08T09:00:00.000Z
 contact:344,Louis,Dubois,louis.dubois.344@example.test,+33 1 99 00 03 44,Chef de projet,company:017,Nordica Textile,team:sales-fr,2026-04-21T09:00:00.000Z,2026-11-06T09:00:00.000Z
 contact:345,Pauline,Vogel,pauline.vogel.345@example.test,+33 1 99 00 03 45,Responsable opérations,company:070,Calanque Textile,team:sales-fr,2026-11-24T09:00:00.000Z,2026-12-02T09:00:00.000Z
 contact:346,Victor,Robin,victor.robin.346@example.test,+33 1 99 00 03 46,Directrice financière,company:093,Morgane Données,team:sales-fr,2026-11-26T09:00:00.000Z,2026-12-21T09:00:00.000Z
@@ -362,23 +362,23 @@ contact:360,Yasmine,Fournier,yasmine.fournier.360@example.test,+33 1 99 00 03 60
 contact:361,Théo,Meier,theo.meier.361@example.test,+33 1 99 00 03 61,Responsable logistique,company:134,Arvor Immobilier,team:sales-ch,2026-05-25T09:00:00.000Z,2026-10-03T09:00:00.000Z
 contact:362,Sarah,Baumann,sarah.baumann.362@example.test,+33 1 99 00 03 62,Directeur général,company:271,Chartreuse Finance,team:sales-fr,2025-03-06T09:00:00.000Z,2026-11-23T09:00:00.000Z
 contact:363,Nora,Schmid,nora.schmid.363@example.test,+33 1 99 00 03 63,Directrice financière,company:216,Lubéron Énergies,team:sales-fr,2026-05-22T09:00:00.000Z,2026-09-28T09:00:00.000Z
-contact:364,Nathan,Simon,nathan.simon.364@example.test,+33 1 99 00 03 64,Directrice financière,company:005,Leman Analytics,team:sales-fr,2025-04-22T09:00:00.000Z,2026-10-31T09:00:00.000Z
+contact:364,Nathan,Simon,nathan.simon.364@example.test,+33 1 99 00 03 64,Directrice financière,company:005,Leman Analytics,team:sales-ch,2025-04-22T09:00:00.000Z,2026-10-31T09:00:00.000Z
 contact:365,Simon,Steiner,simon.steiner.365@example.test,+33 1 99 00 03 65,Responsable service client,company:042,Garonne Énergies,team:sales-fr,2026-06-25T09:00:00.000Z,2026-09-25T09:00:00.000Z
 contact:366,Arthur,Keller,arthur.keller.366@example.test,+33 1 99 00 03 66,Responsable marketing,company:120,Mistral Services,team:sales-fr,2026-06-12T09:00:00.000Z,2026-10-26T09:00:00.000Z
 contact:367,Emma,Mercier,emma.mercier.367@example.test,+33 1 99 00 03 67,Responsable opérations,company:032,Arvor Formation,team:sales-fr,2025-11-13T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:368,Zoé,Fournier,zoe.fournier.368@example.test,+33 1 99 00 03 68,Chef de projet,company:239,Lubéron Immobilier,team:sales-ch,2026-04-29T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:369,Yasmine,Meier,yasmine.meier.369@example.test,+33 1 99 00 03 69,Directrice financière,company:221,Brévent Logiciels,team:sales-ch,2026-06-29T09:00:00.000Z,2026-10-06T09:00:00.000Z
 contact:370,Olivier,Morel,olivier.morel.370@example.test,+33 1 99 00 03 70,Assistante de direction,company:117,Salève Données,team:sales-fr,2026-10-01T09:00:00.000Z,2026-11-22T09:00:00.000Z
-contact:371,Adam,Garcia,adam.garcia.371@example.test,+33 1 99 00 03 71,Responsable informatique,company:002,Helvetia Logistics,team:sales-fr,2025-11-23T09:00:00.000Z,2026-10-27T09:00:00.000Z
+contact:371,Adam,Garcia,adam.garcia.371@example.test,+33 1 99 00 03 71,Responsable informatique,company:002,Helvetia Logistics,team:sales-ch,2025-11-23T09:00:00.000Z,2026-10-27T09:00:00.000Z
 contact:372,Sarah,Masson,sarah.masson.372@example.test,+33 1 99 00 03 72,Responsable informatique,company:003,Montreux Hospitality,team:sales-ch,2026-11-04T09:00:00.000Z,2026-12-22T09:00:00.000Z
 contact:373,Alice,Martin,alice.martin.373@example.test,+33 1 99 00 03 73,Assistante de direction,company:081,Estérel Distribution,team:sales-ch,2026-08-26T09:00:00.000Z,2026-11-04T09:00:00.000Z
-contact:374,Alice,Vogel,alice.vogel.374@example.test,+33 1 99 00 03 74,Ingénieur commercial,company:010,Novara Health,team:sales-fr,2026-06-07T09:00:00.000Z,2026-11-21T09:00:00.000Z
+contact:374,Alice,Vogel,alice.vogel.374@example.test,+33 1 99 00 03 74,Ingénieur commercial,company:010,Novara Health,team:sales-ch,2026-06-07T09:00:00.000Z,2026-11-21T09:00:00.000Z
 contact:375,Chloé,Bonnet,chloe.bonnet.375@example.test,+33 1 99 00 03 75,Assistante de direction,company:105,Dranse Santé,team:sales-fr,2025-04-14T09:00:00.000Z,2026-10-29T09:00:00.000Z
-contact:376,Marion,Frei,marion.frei.376@example.test,+33 1 99 00 03 76,Directeur général,company:002,Helvetia Logistics,team:sales-fr,2026-07-16T09:00:00.000Z,2026-09-25T09:00:00.000Z
+contact:376,Marion,Frei,marion.frei.376@example.test,+33 1 99 00 03 76,Directeur général,company:002,Helvetia Logistics,team:sales-ch,2026-07-16T09:00:00.000Z,2026-09-25T09:00:00.000Z
 contact:377,Sophie,Vogel,sophie.vogel.377@example.test,+33 1 99 00 03 77,Responsable informatique,company:024,Zenith Pharma,team:sales-ch,2025-09-17T09:00:00.000Z,2026-11-20T09:00:00.000Z
 contact:378,Chloé,Lefèvre,chloe.lefevre.378@example.test,+33 1 99 00 03 78,Assistante de direction,company:279,Cévenol Énergies,team:sales-fr,2025-10-22T09:00:00.000Z,2026-12-05T09:00:00.000Z
 contact:379,Paul,Laurent,paul.laurent.379@example.test,+33 1 99 00 03 79,Responsable marketing,company:030,Dranse Formation,team:sales-fr,2025-12-06T09:00:00.000Z,2026-11-17T09:00:00.000Z
-contact:380,Pauline,Morel,pauline.morel.380@example.test,+33 1 99 00 03 80,Responsable marketing,company:007,Alpeo Services,team:sales-ch,2025-10-05T09:00:00.000Z,2026-11-17T09:00:00.000Z
+contact:380,Pauline,Morel,pauline.morel.380@example.test,+33 1 99 00 03 80,Responsable marketing,company:007,Alpeo Services,team:sales-fr,2025-10-05T09:00:00.000Z,2026-11-17T09:00:00.000Z
 contact:381,Antoine,Mercier,antoine.mercier.381@example.test,+33 1 99 00 03 81,Ingénieur commercial,company:050,Oxalis Textile,team:sales-fr,2025-08-05T09:00:00.000Z,2026-11-23T09:00:00.000Z
 contact:382,Adam,Brun,adam.brun.382@example.test,+33 1 99 00 03 82,Responsable achats,company:198,Calanque Services,team:sales-fr,2025-10-25T09:00:00.000Z,2026-11-30T09:00:00.000Z
 contact:383,Chloé,Robin,chloe.robin.383@example.test,+33 1 99 00 03 83,Responsable logistique,company:073,Estérel Finance,team:sales-fr,2025-12-22T09:00:00.000Z,2026-11-24T09:00:00.000Z
@@ -405,7 +405,7 @@ contact:403,Nora,Benali,nora.benali.403@example.test,+33 1 99 00 04 03,Assistant
 contact:404,Maxime,Rossi,maxime.rossi.404@example.test,+33 1 99 00 04 04,Directrice commerciale,company:177,Pilatus Textile,team:sales-ch,2025-05-29T09:00:00.000Z,2026-10-14T09:00:00.000Z
 contact:405,Pauline,Fournier,pauline.fournier.405@example.test,+33 1 99 00 04 05,Responsable marketing,company:254,Belledonne Finance,team:sales-fr,2025-12-01T09:00:00.000Z,2026-11-28T09:00:00.000Z
 contact:406,Nora,Morel,nora.morel.406@example.test,+33 1 99 00 04 06,Responsable logistique,company:022,Valmont Industries,team:sales-fr,2026-09-05T09:00:00.000Z,2026-11-28T09:00:00.000Z
-contact:407,Clara,Meier,clara.meier.407@example.test,+33 1 99 00 04 07,Ingénieur commercial,company:005,Leman Analytics,team:sales-fr,2025-03-24T09:00:00.000Z,2026-11-28T09:00:00.000Z
+contact:407,Clara,Meier,clara.meier.407@example.test,+33 1 99 00 04 07,Ingénieur commercial,company:005,Leman Analytics,team:sales-ch,2025-03-24T09:00:00.000Z,2026-11-28T09:00:00.000Z
 contact:408,Élise,Fontaine,elise.fontaine.408@example.test,+33 1 99 00 04 08,Responsable marketing,company:251,Arvor Données,team:sales-fr,2026-11-12T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:409,Gabriel,Bianchi,gabriel.bianchi.409@example.test,+33 1 99 00 04 09,Responsable marketing,company:189,Oxalis Finance,team:sales-fr,2025-08-28T09:00:00.000Z,2026-09-26T09:00:00.000Z
 contact:410,Gabriel,Laurent,gabriel.laurent.410@example.test,+33 1 99 00 04 10,Directrice commerciale,company:223,Pilatus Finance,team:sales-fr,2026-09-15T09:00:00.000Z,2026-11-24T09:00:00.000Z
@@ -413,15 +413,15 @@ contact:411,Pauline,Favre,pauline.favre.411@example.test,+33 1 99 00 04 11,Respo
 contact:412,Élise,Benali,elise.benali.412@example.test,+33 1 99 00 04 12,Chef de projet,company:148,Mistral Formation,team:sales-fr,2026-05-04T09:00:00.000Z,2026-12-23T09:00:00.000Z
 contact:413,Adam,Mercier,adam.mercier.413@example.test,+33 1 99 00 04 13,Responsable logistique,company:012,Bellerive Media,team:sales-ch,2026-04-25T09:00:00.000Z,2026-10-18T09:00:00.000Z
 contact:414,Anaïs,Lambert,anais.lambert.414@example.test,+33 1 99 00 04 14,Responsable opérations,company:106,Cévenol Conseil,team:sales-fr,2025-05-19T09:00:00.000Z,2026-11-28T09:00:00.000Z
-contact:415,Laure,Laurent,laure.laurent.415@example.test,+33 1 99 00 04 15,Directrice financière,company:023,Aurore Tourisme,team:sales-ch,2026-05-18T09:00:00.000Z,2026-09-27T09:00:00.000Z
+contact:415,Laure,Laurent,laure.laurent.415@example.test,+33 1 99 00 04 15,Directrice financière,company:023,Aurore Tourisme,team:sales-fr,2026-05-18T09:00:00.000Z,2026-09-27T09:00:00.000Z
 contact:416,Clara,Roux,clara.roux.416@example.test,+33 1 99 00 04 16,Assistante de direction,company:217,Chartreuse Énergies,team:sales-fr,2025-08-02T09:00:00.000Z,2026-10-29T09:00:00.000Z
 contact:417,Emma,Michel,emma.michel.417@example.test,+33 1 99 00 04 17,Directrice commerciale,company:235,Lubéron Données,team:sales-ch,2025-10-11T09:00:00.000Z,2026-09-28T09:00:00.000Z
 contact:418,Clara,Girard,clara.girard.418@example.test,+33 1 99 00 04 18,Responsable service client,company:151,Lubéron Médias,team:sales-fr,2026-06-24T09:00:00.000Z,2026-11-20T09:00:00.000Z
 contact:419,Inès,Blanc,ines.blanc.419@example.test,+33 1 99 00 04 19,Assistante de direction,company:115,Jorat Santé,team:sales-fr,2025-04-07T09:00:00.000Z,2026-10-13T09:00:00.000Z
-contact:420,Alice,Fournier,alice.fournier.420@example.test,+33 1 99 00 04 20,Directrice financière,company:005,Leman Analytics,team:sales-fr,2026-02-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
-contact:421,Théo,Steiner,theo.steiner.421@example.test,+33 1 99 00 04 21,Directrice commerciale,company:002,Helvetia Logistics,team:sales-fr,2025-03-27T09:00:00.000Z,2026-11-19T09:00:00.000Z
-contact:422,Victor,Renaud,victor.renaud.422@example.test,+33 1 99 00 04 22,Responsable achats,company:008,Cobalt Finance,team:sales-ch,2025-03-21T09:00:00.000Z,2026-11-26T09:00:00.000Z
-contact:423,Anaïs,Renaud,anais.renaud.423@example.test,+33 1 99 00 04 23,Chef de projet,company:002,Helvetia Logistics,team:sales-fr,2025-12-21T09:00:00.000Z,2026-12-20T09:00:00.000Z
+contact:420,Alice,Fournier,alice.fournier.420@example.test,+33 1 99 00 04 20,Directrice financière,company:005,Leman Analytics,team:sales-ch,2026-02-12T09:00:00.000Z,2026-12-23T09:00:00.000Z
+contact:421,Théo,Steiner,theo.steiner.421@example.test,+33 1 99 00 04 21,Directrice commerciale,company:002,Helvetia Logistics,team:sales-ch,2025-03-27T09:00:00.000Z,2026-11-19T09:00:00.000Z
+contact:422,Victor,Renaud,victor.renaud.422@example.test,+33 1 99 00 04 22,Responsable achats,company:008,Cobalt Finance,team:sales-fr,2025-03-21T09:00:00.000Z,2026-11-26T09:00:00.000Z
+contact:423,Anaïs,Renaud,anais.renaud.423@example.test,+33 1 99 00 04 23,Chef de projet,company:002,Helvetia Logistics,team:sales-ch,2025-12-21T09:00:00.000Z,2026-12-20T09:00:00.000Z
 contact:424,Camille,Benali,camille.benali.424@example.test,+33 1 99 00 04 24,Ingénieur commercial,company:123,Belledonne Conseil,team:sales-ch,2026-08-03T09:00:00.000Z,2026-11-04T09:00:00.000Z
 contact:425,Inès,Lefèvre,ines.lefevre.425@example.test,+33 1 99 00 04 25,Chef de projet,company:291,Roselend Immobilier,team:sales-fr,2026-04-29T09:00:00.000Z,2026-10-30T09:00:00.000Z
 contact:426,Emma,Favre,emma.favre.426@example.test,+33 1 99 00 04 26,Responsable opérations,company:169,Pilatus Transports,team:sales-fr,2025-03-17T09:00:00.000Z,2026-11-14T09:00:00.000Z
@@ -449,7 +449,7 @@ contact:447,Hélène,Benali,helene.benali.447@example.test,+33 1 99 00 04 47,Che
 contact:448,Yasmine,Renaud,yasmine.renaud.448@example.test,+33 1 99 00 04 48,Assistante de direction,company:092,Morgane Énergies,team:sales-fr,2026-09-17T09:00:00.000Z,2026-11-03T09:00:00.000Z
 contact:449,Nora,Roux,nora.roux.449@example.test,+33 1 99 00 04 49,Responsable service client,company:052,Dranse Transports,team:sales-ch,2025-07-25T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:450,Marion,Colin,marion.colin.450@example.test,+33 1 99 00 04 50,Directrice financière,company:080,Jorat Textile,team:sales-fr,2025-06-14T09:00:00.000Z,2026-10-25T09:00:00.000Z
-contact:451,Julie,Schmid,julie.schmid.451@example.test,+33 1 99 00 04 51,Responsable logistique,company:013,Orion Robotics,team:sales-fr,2026-10-09T09:00:00.000Z,2026-10-10T09:00:00.000Z
+contact:451,Julie,Schmid,julie.schmid.451@example.test,+33 1 99 00 04 51,Responsable logistique,company:013,Orion Robotics,team:sales-ch,2026-10-09T09:00:00.000Z,2026-10-10T09:00:00.000Z
 contact:452,Karim,Masson,karim.masson.452@example.test,+33 1 99 00 04 52,Chef de projet,company:282,Mistral Données,team:sales-fr,2025-01-28T09:00:00.000Z,2026-11-12T09:00:00.000Z
 contact:453,Julie,Baumann,julie.baumann.453@example.test,+33 1 99 00 04 53,Responsable service client,company:263,Brévent Médias,team:sales-ch,2026-06-11T09:00:00.000Z,2026-12-18T09:00:00.000Z
 contact:454,Raphaël,Blanc,raphael.blanc.454@example.test,+33 1 99 00 04 54,Responsable service client,company:028,Vercors Mécanique,team:sales-ch,2025-10-28T09:00:00.000Z,2026-12-10T09:00:00.000Z
@@ -459,7 +459,7 @@ contact:457,Julie,Fournier,julie.fournier.457@example.test,+33 1 99 00 04 57,Res
 contact:458,Camille,Lambert,camille.lambert.458@example.test,+33 1 99 00 04 58,Directrice financière,company:012,Bellerive Media,team:sales-ch,2026-03-02T09:00:00.000Z,2026-10-14T09:00:00.000Z
 contact:459,Manon,Bonnet,manon.bonnet.459@example.test,+33 1 99 00 04 59,Responsable logistique,company:016,Bellevue Immobilier,team:sales-ch,2026-09-10T09:00:00.000Z,2026-12-04T09:00:00.000Z
 contact:460,Pauline,Rossi,pauline.rossi.460@example.test,+33 1 99 00 04 60,Directrice commerciale,company:014,Cerisier Retail,team:sales-fr,2025-12-07T09:00:00.000Z,2026-12-20T09:00:00.000Z
-contact:461,Maxime,Vogel,maxime.vogel.461@example.test,+33 1 99 00 04 61,Responsable service client,company:007,Alpeo Services,team:sales-ch,2026-04-30T09:00:00.000Z,2026-11-10T09:00:00.000Z
+contact:461,Maxime,Vogel,maxime.vogel.461@example.test,+33 1 99 00 04 61,Responsable service client,company:007,Alpeo Services,team:sales-fr,2026-04-30T09:00:00.000Z,2026-11-10T09:00:00.000Z
 contact:462,Léa,Lefèvre,lea.lefevre.462@example.test,+33 1 99 00 04 62,Responsable opérations,company:001,Alpine Digital,team:sales-fr,2025-02-12T09:00:00.000Z,2026-10-24T09:00:00.000Z
 contact:463,Marion,Roux,marion.roux.463@example.test,+33 1 99 00 04 63,Responsable service client,company:014,Cerisier Retail,team:sales-fr,2025-06-11T09:00:00.000Z,2026-10-04T09:00:00.000Z
 contact:464,Olivier,Bianchi,olivier.bianchi.464@example.test,+33 1 99 00 04 64,Responsable achats,company:299,Oxalis Distribution,team:sales-fr,2025-03-08T09:00:00.000Z,2026-12-01T09:00:00.000Z
@@ -471,15 +471,15 @@ contact:469,Anaïs,Rochat,anais.rochat.469@example.test,+33 1 99 00 04 69,Direct
 contact:470,Léa,Dupont,lea.dupont.470@example.test,+33 1 99 00 04 70,Responsable service client,company:091,Arvor Hôtels,team:sales-fr,2026-03-02T09:00:00.000Z,2026-11-08T09:00:00.000Z
 contact:471,Hélène,Rochat,helene.rochat.471@example.test,+33 1 99 00 04 71,Directrice commerciale,company:221,Brévent Logiciels,team:sales-ch,2025-12-04T09:00:00.000Z,2026-10-03T09:00:00.000Z
 contact:472,Inès,Mercier,ines.mercier.472@example.test,+33 1 99 00 04 72,Responsable logistique,company:026,Jorat Énergies,team:sales-fr,2025-12-10T09:00:00.000Z,2026-10-01T09:00:00.000Z
-contact:473,Julie,Meier,julie.meier.473@example.test,+33 1 99 00 04 73,Responsable achats,company:007,Alpeo Services,team:sales-ch,2026-07-04T09:00:00.000Z,2026-11-09T09:00:00.000Z
+contact:473,Julie,Meier,julie.meier.473@example.test,+33 1 99 00 04 73,Responsable achats,company:007,Alpeo Services,team:sales-fr,2026-07-04T09:00:00.000Z,2026-11-09T09:00:00.000Z
 contact:474,Antoine,Lambert,antoine.lambert.474@example.test,+33 1 99 00 04 74,Responsable logistique,company:120,Mistral Services,team:sales-fr,2025-05-31T09:00:00.000Z,2026-10-30T09:00:00.000Z
-contact:475,Julie,Bonnet,julie.bonnet.475@example.test,+33 1 99 00 04 75,Directeur général,company:002,Helvetia Logistics,team:sales-fr,2026-11-17T09:00:00.000Z,2026-12-18T09:00:00.000Z
+contact:475,Julie,Bonnet,julie.bonnet.475@example.test,+33 1 99 00 04 75,Directeur général,company:002,Helvetia Logistics,team:sales-ch,2026-11-17T09:00:00.000Z,2026-12-18T09:00:00.000Z
 contact:476,Emma,Rossi,emma.rossi.476@example.test,+33 1 99 00 04 76,Responsable achats,company:233,Garonne Hôtels,team:sales-ch,2025-05-28T09:00:00.000Z,2026-11-14T09:00:00.000Z
 contact:477,Bastien,Meier,bastien.meier.477@example.test,+33 1 99 00 04 77,Responsable logistique,company:022,Valmont Industries,team:sales-fr,2026-02-15T09:00:00.000Z,2026-11-20T09:00:00.000Z
-contact:478,Antoine,Benali,antoine.benali.478@example.test,+33 1 99 00 04 78,Responsable logistique,company:002,Helvetia Logistics,team:sales-fr,2026-11-01T09:00:00.000Z,2026-12-09T09:00:00.000Z
+contact:478,Antoine,Benali,antoine.benali.478@example.test,+33 1 99 00 04 78,Responsable logistique,company:002,Helvetia Logistics,team:sales-ch,2026-11-01T09:00:00.000Z,2026-12-09T09:00:00.000Z
 contact:479,Gabriel,Weber,gabriel.weber.479@example.test,+33 1 99 00 04 79,Responsable opérations,company:138,Vercors Textile,team:sales-fr,2025-06-24T09:00:00.000Z,2026-10-13T09:00:00.000Z
 contact:480,Martin,Steiner,martin.steiner.480@example.test,+33 1 99 00 04 80,Responsable logistique,company:027,Arvor Médias,team:sales-fr,2026-10-29T09:00:00.000Z,2026-12-20T09:00:00.000Z
-contact:481,Nathan,Benali,nathan.benali.481@example.test,+33 1 99 00 04 81,Responsable service client,company:019,Silvania Agro,team:sales-ch,2026-02-03T09:00:00.000Z,2026-11-08T09:00:00.000Z
+contact:481,Nathan,Benali,nathan.benali.481@example.test,+33 1 99 00 04 81,Responsable service client,company:019,Silvania Agro,team:sales-fr,2026-02-03T09:00:00.000Z,2026-11-08T09:00:00.000Z
 contact:482,Zoé,Girard,zoe.girard.482@example.test,+33 1 99 00 04 82,Assistante de direction,company:026,Jorat Énergies,team:sales-fr,2025-07-22T09:00:00.000Z,2026-10-03T09:00:00.000Z
 contact:483,Élise,Martin,elise.martin.483@example.test,+33 1 99 00 04 83,Responsable informatique,company:207,Gruyère Logiciels,team:sales-fr,2025-08-22T09:00:00.000Z,2026-12-07T09:00:00.000Z
 contact:484,Manon,Simon,manon.simon.484@example.test,+33 1 99 00 04 84,Responsable marketing,company:037,Calanque Mécanique,team:sales-fr,2025-08-26T09:00:00.000Z,2026-12-03T09:00:00.000Z
@@ -491,7 +491,7 @@ contact:489,Emma,Weber,emma.weber.489@example.test,+33 1 99 00 04 89,Responsable
 contact:490,Louis,Simon,louis.simon.490@example.test,+33 1 99 00 04 90,Directrice financière,company:099,Arvor Distribution,team:sales-fr,2025-12-02T09:00:00.000Z,2026-11-20T09:00:00.000Z
 contact:491,Théo,Renaud,theo.renaud.491@example.test,+33 1 99 00 04 91,Directrice commerciale,company:036,Morgane Immobilier,team:sales-ch,2026-02-23T09:00:00.000Z,2026-10-22T09:00:00.000Z
 contact:492,Maxime,Laurent,maxime.laurent.492@example.test,+33 1 99 00 04 92,Responsable marketing,company:283,Roselend Logiciels,team:sales-ch,2026-02-20T09:00:00.000Z,2026-11-04T09:00:00.000Z
-contact:493,Sophie,Bianchi,sophie.bianchi.493@example.test,+33 1 99 00 04 93,Chef de projet,company:008,Cobalt Finance,team:sales-ch,2025-03-22T09:00:00.000Z,2026-11-15T09:00:00.000Z
+contact:493,Sophie,Bianchi,sophie.bianchi.493@example.test,+33 1 99 00 04 93,Chef de projet,company:008,Cobalt Finance,team:sales-fr,2025-03-22T09:00:00.000Z,2026-11-15T09:00:00.000Z
 contact:494,Marion,Fontaine,marion.fontaine.494@example.test,+33 1 99 00 04 94,Responsable logistique,company:061,Oxalis Données,team:sales-fr,2026-07-21T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:495,Hugo,Chevalier,hugo.chevalier.495@example.test,+33 1 99 00 04 95,Responsable marketing,company:148,Mistral Formation,team:sales-fr,2026-12-01T09:00:00.000Z,2026-12-01T09:00:00.000Z
 contact:496,Anaïs,Lefèvre,anais.lefevre.496@example.test,+33 1 99 00 04 96,Directrice financière,company:032,Arvor Formation,team:sales-fr,2025-04-23T09:00:00.000Z,2026-11-15T09:00:00.000Z
@@ -506,7 +506,7 @@ contact:504,Élise,Lambert,elise.lambert.504@example.test,+33 1 99 00 05 04,Resp
 contact:505,Théo,Blanc,theo.blanc.505@example.test,+33 1 99 00 05 05,Ingénieur commercial,company:173,Roselend Distribution,team:sales-fr,2026-06-08T09:00:00.000Z,2026-12-06T09:00:00.000Z
 contact:506,Élise,Meier,elise.meier.506@example.test,+33 1 99 00 05 06,Responsable service client,company:084,Mistral Hôtels,team:sales-fr,2025-08-26T09:00:00.000Z,2026-11-04T09:00:00.000Z
 contact:507,Sophie,Steiner,sophie.steiner.507@example.test,+33 1 99 00 05 07,Responsable informatique,company:122,Jorat Médias,team:sales-ch,2026-03-30T09:00:00.000Z,2026-10-21T09:00:00.000Z
-contact:508,Hélène,Dupont,helene.dupont.508@example.test,+33 1 99 00 05 08,Directrice commerciale,company:011,Satis Conseil,team:sales-ch,2025-04-27T09:00:00.000Z,2026-10-07T09:00:00.000Z
+contact:508,Hélène,Dupont,helene.dupont.508@example.test,+33 1 99 00 05 08,Directrice commerciale,company:011,Satis Conseil,team:sales-fr,2025-04-27T09:00:00.000Z,2026-10-07T09:00:00.000Z
 contact:509,Adam,Roux,adam.roux.509@example.test,+33 1 99 00 05 09,Directrice commerciale,company:100,Lubéron Transports,team:sales-fr,2025-05-06T09:00:00.000Z,2026-11-14T09:00:00.000Z
 contact:510,Clara,Gauthier,clara.gauthier.510@example.test,+33 1 99 00 05 10,Directrice financière,company:273,Vercors Immobilier,team:sales-ch,2025-04-10T09:00:00.000Z,2026-11-03T09:00:00.000Z
 contact:511,Thomas,Moreau,thomas.moreau.511@example.test,+33 1 99 00 05 11,Chef de projet,company:244,Cévenol Logiciels,team:sales-fr,2026-02-21T09:00:00.000Z,2026-11-23T09:00:00.000Z
@@ -541,7 +541,7 @@ contact:539,Nathan,Fontaine,nathan.fontaine.539@example.test,+33 1 99 00 05 39,R
 contact:540,Manon,Rossi,manon.rossi.540@example.test,+33 1 99 00 05 40,Responsable marketing,company:192,Vercors Services,team:sales-fr,2025-08-27T09:00:00.000Z,2026-10-10T09:00:00.000Z
 contact:541,Emma,Masson,emma.masson.541@example.test,+33 1 99 00 05 41,Responsable service client,company:116,Vercors Logiciels,team:sales-fr,2025-09-07T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:542,Emma,Moreau,emma.moreau.542@example.test,+33 1 99 00 05 42,Responsable logistique,company:068,Brévent Immobilier,team:sales-ch,2026-05-12T09:00:00.000Z,2026-12-19T09:00:00.000Z
-contact:543,Gabriel,Rochat,gabriel.rochat.543@example.test,+33 1 99 00 05 43,Assistante de direction,company:020,Lumiere Studio,team:sales-ch,2026-10-23T09:00:00.000Z,2026-12-11T09:00:00.000Z
+contact:543,Gabriel,Rochat,gabriel.rochat.543@example.test,+33 1 99 00 05 43,Assistante de direction,company:020,Lumiere Studio,team:sales-fr,2026-10-23T09:00:00.000Z,2026-12-11T09:00:00.000Z
 contact:544,Léa,Frei,lea.frei.544@example.test,+33 1 99 00 05 44,Responsable logistique,company:004,Jura Precision,team:sales-ch,2026-05-02T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:545,Olivier,Lefèvre,olivier.lefevre.545@example.test,+33 1 99 00 05 45,Directrice commerciale,company:256,Morgane Médias,team:sales-ch,2026-10-17T09:00:00.000Z,2026-12-19T09:00:00.000Z
 contact:546,Olivier,Frei,olivier.frei.546@example.test,+33 1 99 00 05 46,Responsable marketing,company:210,Belledonne Immobilier,team:sales-fr,2026-04-29T09:00:00.000Z,2026-11-04T09:00:00.000Z
@@ -550,12 +550,12 @@ contact:548,Théo,Benali,theo.benali.548@example.test,+33 1 99 00 05 48,Responsa
 contact:549,Yasmine,Steiner,yasmine.steiner.549@example.test,+33 1 99 00 05 49,Responsable informatique,company:278,Garonne Services,team:sales-fr,2025-03-19T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:550,Inès,Keller,ines.keller.550@example.test,+33 1 99 00 05 50,Responsable service client,company:220,Garonne Médias,team:sales-fr,2026-05-01T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:551,Louis,Masson,louis.masson.551@example.test,+33 1 99 00 05 51,Responsable service client,company:241,Mistral Finance,team:sales-fr,2025-02-16T09:00:00.000Z,2026-12-18T09:00:00.000Z
-contact:552,Nora,Bianchi,nora.bianchi.552@example.test,+33 1 99 00 05 52,Responsable opérations,company:002,Helvetia Logistics,team:sales-fr,2026-10-28T09:00:00.000Z,2026-12-13T09:00:00.000Z
+contact:552,Nora,Bianchi,nora.bianchi.552@example.test,+33 1 99 00 05 52,Responsable opérations,company:002,Helvetia Logistics,team:sales-ch,2026-10-28T09:00:00.000Z,2026-12-13T09:00:00.000Z
 contact:553,Nathan,Vogel,nathan.vogel.553@example.test,+33 1 99 00 05 53,Assistante de direction,company:001,Alpine Digital,team:sales-fr,2025-04-26T09:00:00.000Z,2026-11-28T09:00:00.000Z
 contact:554,Olivier,Fournier,olivier.fournier.554@example.test,+33 1 99 00 05 54,Responsable opérations,company:113,Mistral Textile,team:sales-fr,2025-11-17T09:00:00.000Z,2026-12-24T09:00:00.000Z
 contact:555,Adam,Colin,adam.colin.555@example.test,+33 1 99 00 05 55,Responsable opérations,company:101,Brévent Conseil,team:sales-fr,2025-03-29T09:00:00.000Z,2026-10-27T09:00:00.000Z
 contact:556,Pauline,Robin,pauline.robin.556@example.test,+33 1 99 00 05 56,Ingénieur commercial,company:108,Lavaux Services,team:sales-fr,2026-07-11T09:00:00.000Z,2026-11-28T09:00:00.000Z
-contact:557,Paul,Weber,paul.weber.557@example.test,+33 1 99 00 05 57,Chef de projet,company:007,Alpeo Services,team:sales-ch,2026-09-21T09:00:00.000Z,2026-12-03T09:00:00.000Z
+contact:557,Paul,Weber,paul.weber.557@example.test,+33 1 99 00 05 57,Chef de projet,company:007,Alpeo Services,team:sales-fr,2026-09-21T09:00:00.000Z,2026-12-03T09:00:00.000Z
 contact:558,Antoine,Favre,antoine.favre.558@example.test,+33 1 99 00 05 58,Assistante de direction,company:129,Mistral Médias,team:sales-fr,2025-07-03T09:00:00.000Z,2026-10-06T09:00:00.000Z
 contact:559,Louis,Steiner,louis.steiner.559@example.test,+33 1 99 00 05 59,Chef de projet,company:207,Gruyère Logiciels,team:sales-fr,2026-06-30T09:00:00.000Z,2026-11-15T09:00:00.000Z
 contact:560,Théo,Dubois,theo.dubois.560@example.test,+33 1 99 00 05 60,Ingénieur commercial,company:200,Salève Finance,team:sales-ch,2026-09-30T09:00:00.000Z,2026-11-15T09:00:00.000Z
@@ -572,7 +572,7 @@ contact:570,Louis,Fournier,louis.fournier.570@example.test,+33 1 99 00 05 70,Dir
 contact:571,Gabriel,Brun,gabriel.brun.571@example.test,+33 1 99 00 05 71,Responsable marketing,company:181,Mistral Immobilier,team:sales-fr,2025-11-02T09:00:00.000Z,2026-12-09T09:00:00.000Z
 contact:572,Nathan,Garcia,nathan.garcia.572@example.test,+33 1 99 00 05 72,Assistante de direction,company:238,Dranse Conseil,team:sales-ch,2025-11-21T09:00:00.000Z,2026-11-23T09:00:00.000Z
 contact:573,Laure,Weber,laure.weber.573@example.test,+33 1 99 00 05 73,Ingénieur commercial,company:022,Valmont Industries,team:sales-fr,2025-12-17T09:00:00.000Z,2026-10-25T09:00:00.000Z
-contact:574,Hélène,Fournier,helene.fournier.574@example.test,+33 1 99 00 05 74,Responsable opérations,company:013,Orion Robotics,team:sales-fr,2026-10-18T09:00:00.000Z,2026-12-08T09:00:00.000Z
+contact:574,Hélène,Fournier,helene.fournier.574@example.test,+33 1 99 00 05 74,Responsable opérations,company:013,Orion Robotics,team:sales-ch,2026-10-18T09:00:00.000Z,2026-12-08T09:00:00.000Z
 contact:575,Léa,Bonnet,lea.bonnet.575@example.test,+33 1 99 00 05 75,Responsable marketing,company:072,Cévenol Formation,team:sales-fr,2026-05-21T09:00:00.000Z,2026-12-11T09:00:00.000Z
 contact:576,Zoé,Lefèvre,zoe.lefevre.576@example.test,+33 1 99 00 05 76,Responsable achats,company:112,Lubéron Mécanique,team:sales-fr,2026-02-19T09:00:00.000Z,2026-10-27T09:00:00.000Z
 contact:577,Martin,Dubois,martin.dubois.577@example.test,+33 1 99 00 05 77,Responsable logistique,company:164,Jorat Transports,team:sales-fr,2026-08-24T09:00:00.000Z,2026-12-11T09:00:00.000Z
@@ -585,14 +585,14 @@ contact:583,Lucas,Masson,lucas.masson.583@example.test,+33 1 99 00 05 83,Respons
 contact:584,Nora,Fontaine,nora.fontaine.584@example.test,+33 1 99 00 05 84,Assistante de direction,company:252,Lavaux Textile,team:sales-fr,2026-02-26T09:00:00.000Z,2026-09-26T09:00:00.000Z
 contact:585,Hugo,Blanc,hugo.blanc.585@example.test,+33 1 99 00 05 85,Responsable service client,company:045,Calanque Énergies,team:sales-fr,2025-12-20T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:586,Karim,Colin,karim.colin.586@example.test,+33 1 99 00 05 86,Ingénieur commercial,company:059,Lubéron Services,team:sales-fr,2026-07-02T09:00:00.000Z,2026-11-20T09:00:00.000Z
-contact:587,Pauline,Schmid,pauline.schmid.587@example.test,+33 1 99 00 05 87,Responsable achats,company:023,Aurore Tourisme,team:sales-ch,2026-02-14T09:00:00.000Z,2026-12-17T09:00:00.000Z
+contact:587,Pauline,Schmid,pauline.schmid.587@example.test,+33 1 99 00 05 87,Responsable achats,company:023,Aurore Tourisme,team:sales-fr,2026-02-14T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:588,Maxime,Perrin,maxime.perrin.588@example.test,+33 1 99 00 05 88,Responsable achats,company:221,Brévent Logiciels,team:sales-ch,2025-05-02T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:589,Thomas,Simon,thomas.simon.589@example.test,+33 1 99 00 05 89,Responsable informatique,company:014,Cerisier Retail,team:sales-fr,2026-03-13T09:00:00.000Z,2026-10-03T09:00:00.000Z
 contact:590,Olivier,Mercier,olivier.mercier.590@example.test,+33 1 99 00 05 90,Responsable opérations,company:133,Salève Conseil,team:sales-fr,2026-08-30T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:591,Zoé,Blanc,zoe.blanc.591@example.test,+33 1 99 00 05 91,Responsable achats,company:091,Arvor Hôtels,team:sales-fr,2025-05-07T09:00:00.000Z,2026-11-12T09:00:00.000Z
 contact:592,Nora,Baumann,nora.baumann.592@example.test,+33 1 99 00 05 92,Directrice commerciale,company:097,Lavaux Formation,team:sales-fr,2025-09-08T09:00:00.000Z,2026-10-29T09:00:00.000Z
-contact:593,Lucas,Robin,lucas.robin.593@example.test,+33 1 99 00 05 93,Directrice financière,company:008,Cobalt Finance,team:sales-ch,2025-04-30T09:00:00.000Z,2026-11-18T09:00:00.000Z
-contact:594,Inès,Bernard,ines.bernard.594@example.test,+33 1 99 00 05 94,Responsable marketing,company:007,Alpeo Services,team:sales-ch,2026-06-28T09:00:00.000Z,2026-12-16T09:00:00.000Z
+contact:593,Lucas,Robin,lucas.robin.593@example.test,+33 1 99 00 05 93,Directrice financière,company:008,Cobalt Finance,team:sales-fr,2025-04-30T09:00:00.000Z,2026-11-18T09:00:00.000Z
+contact:594,Inès,Bernard,ines.bernard.594@example.test,+33 1 99 00 05 94,Responsable marketing,company:007,Alpeo Services,team:sales-fr,2026-06-28T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:595,Gabriel,Roux,gabriel.roux.595@example.test,+33 1 99 00 05 95,Assistante de direction,company:221,Brévent Logiciels,team:sales-ch,2025-04-28T09:00:00.000Z,2026-11-08T09:00:00.000Z
 contact:596,Emma,Keller,emma.keller.596@example.test,+33 1 99 00 05 96,Responsable achats,company:040,Brévent Mécanique,team:sales-fr,2026-02-08T09:00:00.000Z,2026-12-12T09:00:00.000Z
 contact:597,Adam,Laurent,adam.laurent.597@example.test,+33 1 99 00 05 97,Chef de projet,company:004,Jura Precision,team:sales-ch,2026-02-15T09:00:00.000Z,2026-12-24T09:00:00.000Z
@@ -604,7 +604,7 @@ contact:602,Nathan,Masson,nathan.masson.602@example.test,+33 1 99 00 06 02,Ingé
 contact:603,Olivier,Vogel,olivier.vogel.603@example.test,+33 1 99 00 06 03,Chef de projet,company:230,Gruyère Transports,team:sales-fr,2025-10-10T09:00:00.000Z,2026-12-04T09:00:00.000Z
 contact:604,Élise,Bernard,elise.bernard.604@example.test,+33 1 99 00 06 04,Ingénieur commercial,company:144,Garonne Logiciels,team:sales-ch,2025-08-26T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:605,Maxime,Bianchi,maxime.bianchi.605@example.test,+33 1 99 00 06 05,Responsable opérations,company:144,Garonne Logiciels,team:sales-ch,2026-01-13T09:00:00.000Z,2026-11-19T09:00:00.000Z
-contact:606,Paul,Rossi,paul.rossi.606@example.test,+33 1 99 00 06 06,Responsable informatique,company:002,Helvetia Logistics,team:sales-fr,2025-06-09T09:00:00.000Z,2026-10-21T09:00:00.000Z
+contact:606,Paul,Rossi,paul.rossi.606@example.test,+33 1 99 00 06 06,Responsable informatique,company:002,Helvetia Logistics,team:sales-ch,2025-06-09T09:00:00.000Z,2026-10-21T09:00:00.000Z
 contact:607,Hugo,Steiner,hugo.steiner.607@example.test,+33 1 99 00 06 07,Responsable informatique,company:161,Lubéron Logiciels,team:sales-ch,2026-03-11T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:608,Lucas,Morel,lucas.morel.608@example.test,+33 1 99 00 06 08,Directrice commerciale,company:022,Valmont Industries,team:sales-fr,2026-05-08T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:609,Nora,Bernard,nora.bernard.609@example.test,+33 1 99 00 06 09,Responsable marketing,company:097,Lavaux Formation,team:sales-fr,2025-03-01T09:00:00.000Z,2026-11-17T09:00:00.000Z
@@ -612,7 +612,7 @@ contact:610,Hugo,Bernard,hugo.bernard.610@example.test,+33 1 99 00 06 10,Ingéni
 contact:611,Jules,Masson,jules.masson.611@example.test,+33 1 99 00 06 11,Responsable informatique,company:075,Lubéron Santé,team:sales-fr,2025-05-13T09:00:00.000Z,2026-12-19T09:00:00.000Z
 contact:612,Inès,Girard,ines.girard.612@example.test,+33 1 99 00 06 12,Chef de projet,company:238,Dranse Conseil,team:sales-ch,2025-08-16T09:00:00.000Z,2026-11-17T09:00:00.000Z
 contact:613,Camille,Simon,camille.simon.613@example.test,+33 1 99 00 06 13,Responsable service client,company:078,Estérel Logiciels,team:sales-fr,2025-12-23T09:00:00.000Z,2026-10-08T09:00:00.000Z
-contact:614,Nathan,Blanc,nathan.blanc.614@example.test,+33 1 99 00 06 14,Directeur général,company:018,Aquila Transport,team:sales-fr,2025-05-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
+contact:614,Nathan,Blanc,nathan.blanc.614@example.test,+33 1 99 00 06 14,Directeur général,company:018,Aquila Transport,team:sales-ch,2025-05-21T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:615,Gabriel,Blanc,gabriel.blanc.615@example.test,+33 1 99 00 06 15,Responsable logistique,company:198,Calanque Services,team:sales-fr,2025-03-25T09:00:00.000Z,2026-12-06T09:00:00.000Z
 contact:616,Zoé,Bernard,zoe.bernard.616@example.test,+33 1 99 00 06 16,Assistante de direction,company:038,Morgane Santé,team:sales-ch,2026-11-03T09:00:00.000Z,2026-11-03T09:00:00.000Z
 contact:617,Inès,Dubois,ines.dubois.617@example.test,+33 1 99 00 06 17,Responsable logistique,company:003,Montreux Hospitality,team:sales-ch,2025-09-20T09:00:00.000Z,2026-09-25T09:00:00.000Z
@@ -627,7 +627,7 @@ contact:625,Sarah,Simon,sarah.simon.625@example.test,+33 1 99 00 06 25,Responsab
 contact:626,Marion,Mercier,marion.mercier.626@example.test,+33 1 99 00 06 26,Responsable opérations,company:223,Pilatus Finance,team:sales-fr,2026-10-12T09:00:00.000Z,2026-11-12T09:00:00.000Z
 contact:627,Antoine,Girard,antoine.girard.627@example.test,+33 1 99 00 06 27,Responsable marketing,company:045,Calanque Énergies,team:sales-fr,2025-04-08T09:00:00.000Z,2026-10-27T09:00:00.000Z
 contact:628,Maxime,Brun,maxime.brun.628@example.test,+33 1 99 00 06 28,Responsable opérations,company:161,Lubéron Logiciels,team:sales-ch,2026-04-17T09:00:00.000Z,2026-10-08T09:00:00.000Z
-contact:629,Chloé,Vogel,chloe.vogel.629@example.test,+33 1 99 00 06 29,Responsable informatique,company:018,Aquila Transport,team:sales-fr,2025-06-12T09:00:00.000Z,2026-09-28T09:00:00.000Z
+contact:629,Chloé,Vogel,chloe.vogel.629@example.test,+33 1 99 00 06 29,Responsable informatique,company:018,Aquila Transport,team:sales-ch,2025-06-12T09:00:00.000Z,2026-09-28T09:00:00.000Z
 contact:630,Inès,Dupont,ines.dupont.630@example.test,+33 1 99 00 06 30,Responsable marketing,company:004,Jura Precision,team:sales-ch,2025-09-03T09:00:00.000Z,2026-12-03T09:00:00.000Z
 contact:631,Léa,Simon,lea.simon.631@example.test,+33 1 99 00 06 31,Responsable service client,company:215,Pilatus Santé,team:sales-ch,2026-01-29T09:00:00.000Z,2026-11-16T09:00:00.000Z
 contact:632,Sarah,Fournier,sarah.fournier.632@example.test,+33 1 99 00 06 32,Assistante de direction,company:120,Mistral Services,team:sales-fr,2026-12-02T09:00:00.000Z,2026-12-13T09:00:00.000Z
@@ -637,7 +637,7 @@ contact:635,Antoine,Perrin,antoine.perrin.635@example.test,+33 1 99 00 06 35,Dir
 contact:636,Victor,Favre,victor.favre.636@example.test,+33 1 99 00 06 36,Assistante de direction,company:100,Lubéron Transports,team:sales-fr,2025-07-18T09:00:00.000Z,2026-11-25T09:00:00.000Z
 contact:637,Léa,Robin,lea.robin.637@example.test,+33 1 99 00 06 37,Ingénieur commercial,company:276,Arvor Transports,team:sales-ch,2025-10-02T09:00:00.000Z,2026-10-16T09:00:00.000Z
 contact:638,Sophie,Blanc,sophie.blanc.638@example.test,+33 1 99 00 06 38,Ingénieur commercial,company:283,Roselend Logiciels,team:sales-ch,2026-07-25T09:00:00.000Z,2026-10-18T09:00:00.000Z
-contact:639,Camille,Morel,camille.morel.639@example.test,+33 1 99 00 06 39,Assistante de direction,company:008,Cobalt Finance,team:sales-ch,2025-09-22T09:00:00.000Z,2026-10-20T09:00:00.000Z
+contact:639,Camille,Morel,camille.morel.639@example.test,+33 1 99 00 06 39,Assistante de direction,company:008,Cobalt Finance,team:sales-fr,2025-09-22T09:00:00.000Z,2026-10-20T09:00:00.000Z
 contact:640,Zoé,Masson,zoe.masson.640@example.test,+33 1 99 00 06 40,Responsable marketing,company:238,Dranse Conseil,team:sales-ch,2025-05-16T09:00:00.000Z,2026-10-21T09:00:00.000Z
 contact:641,Thomas,Meier,thomas.meier.641@example.test,+33 1 99 00 06 41,Responsable logistique,company:004,Jura Precision,team:sales-ch,2025-11-21T09:00:00.000Z,2026-10-24T09:00:00.000Z
 contact:642,Sophie,Lefèvre,sophie.lefevre.642@example.test,+33 1 99 00 06 42,Responsable marketing,company:239,Lubéron Immobilier,team:sales-ch,2025-06-17T09:00:00.000Z,2026-10-18T09:00:00.000Z
@@ -645,31 +645,31 @@ contact:643,Simon,Simon,simon.simon.643@example.test,+33 1 99 00 06 43,Directric
 contact:644,Paul,Mercier,paul.mercier.644@example.test,+33 1 99 00 06 44,Responsable logistique,company:060,Vercors Médias,team:sales-fr,2025-05-04T09:00:00.000Z,2026-10-09T09:00:00.000Z
 contact:645,Sarah,Blanc,sarah.blanc.645@example.test,+33 1 99 00 06 45,Directrice commerciale,company:228,Jorat Formation,team:sales-fr,2025-03-05T09:00:00.000Z,2026-11-08T09:00:00.000Z
 contact:646,Yasmine,Bianchi,yasmine.bianchi.646@example.test,+33 1 99 00 06 46,Responsable informatique,company:191,Estérel Médias,team:sales-fr,2026-06-15T09:00:00.000Z,2026-10-08T09:00:00.000Z
-contact:647,Maxime,Bonnet,maxime.bonnet.647@example.test,+33 1 99 00 06 47,Directrice financière,company:002,Helvetia Logistics,team:sales-fr,2026-03-02T09:00:00.000Z,2026-12-15T09:00:00.000Z
+contact:647,Maxime,Bonnet,maxime.bonnet.647@example.test,+33 1 99 00 06 47,Directrice financière,company:002,Helvetia Logistics,team:sales-ch,2026-03-02T09:00:00.000Z,2026-12-15T09:00:00.000Z
 contact:648,Emma,Dupont,emma.dupont.648@example.test,+33 1 99 00 06 48,Assistante de direction,company:101,Brévent Conseil,team:sales-fr,2025-10-10T09:00:00.000Z,2026-10-07T09:00:00.000Z
 contact:649,Thomas,Laurent,thomas.laurent.649@example.test,+33 1 99 00 06 49,Directrice commerciale,company:075,Lubéron Santé,team:sales-fr,2025-09-20T09:00:00.000Z,2026-12-11T09:00:00.000Z
 contact:650,Sophie,Benali,sophie.benali.650@example.test,+33 1 99 00 06 50,Chef de projet,company:251,Arvor Données,team:sales-fr,2025-11-08T09:00:00.000Z,2026-11-08T09:00:00.000Z
 contact:651,Karim,Renaud,karim.renaud.651@example.test,+33 1 99 00 06 51,Ingénieur commercial,company:160,Salève Santé,team:sales-ch,2025-04-23T09:00:00.000Z,2026-11-22T09:00:00.000Z
-contact:652,Léa,Martin,lea.martin.652@example.test,+33 1 99 00 06 52,Directrice commerciale,company:013,Orion Robotics,team:sales-fr,2026-07-21T09:00:00.000Z,2026-10-17T09:00:00.000Z
+contact:652,Léa,Martin,lea.martin.652@example.test,+33 1 99 00 06 52,Directrice commerciale,company:013,Orion Robotics,team:sales-ch,2026-07-21T09:00:00.000Z,2026-10-17T09:00:00.000Z
 contact:653,Paul,Roux,paul.roux.653@example.test,+33 1 99 00 06 53,Directrice financière,company:276,Arvor Transports,team:sales-ch,2025-07-03T09:00:00.000Z,2026-11-22T09:00:00.000Z
 contact:654,Nora,Moreau,nora.moreau.654@example.test,+33 1 99 00 06 54,Responsable informatique,company:040,Brévent Mécanique,team:sales-fr,2026-04-30T09:00:00.000Z,2026-10-31T09:00:00.000Z
 contact:655,Élise,Blanc,elise.blanc.655@example.test,+33 1 99 00 06 55,Responsable informatique,company:281,Gruyère Santé,team:sales-fr,2025-03-04T09:00:00.000Z,2026-09-27T09:00:00.000Z
-contact:656,Karim,Roux,karim.roux.656@example.test,+33 1 99 00 06 56,Responsable informatique,company:018,Aquila Transport,team:sales-fr,2026-10-04T09:00:00.000Z,2026-10-29T09:00:00.000Z
+contact:656,Karim,Roux,karim.roux.656@example.test,+33 1 99 00 06 56,Responsable informatique,company:018,Aquila Transport,team:sales-ch,2026-10-04T09:00:00.000Z,2026-10-29T09:00:00.000Z
 contact:657,Nora,Simon,nora.simon.657@example.test,+33 1 99 00 06 57,Responsable achats,company:211,Salève Formation,team:sales-fr,2025-10-07T09:00:00.000Z,2026-11-17T09:00:00.000Z
 contact:658,Marion,Steiner,marion.steiner.658@example.test,+33 1 99 00 06 58,Responsable logistique,company:001,Alpine Digital,team:sales-fr,2025-07-10T09:00:00.000Z,2026-11-07T09:00:00.000Z
-contact:659,Théo,Lambert,theo.lambert.659@example.test,+33 1 99 00 06 59,Directeur général,company:010,Novara Health,team:sales-fr,2025-07-24T09:00:00.000Z,2026-12-19T09:00:00.000Z
+contact:659,Théo,Lambert,theo.lambert.659@example.test,+33 1 99 00 06 59,Directeur général,company:010,Novara Health,team:sales-ch,2025-07-24T09:00:00.000Z,2026-12-19T09:00:00.000Z
 contact:660,Emma,Steiner,emma.steiner.660@example.test,+33 1 99 00 06 60,Ingénieur commercial,company:162,Arvor Finance,team:sales-fr,2025-06-08T09:00:00.000Z,2026-11-17T09:00:00.000Z
 contact:661,Nathan,Martin,nathan.martin.661@example.test,+33 1 99 00 06 61,Responsable opérations,company:261,Roselend Énergies,team:sales-fr,2026-11-12T09:00:00.000Z,2026-11-26T09:00:00.000Z
-contact:662,Nathan,Girard,nathan.girard.662@example.test,+33 1 99 00 06 62,Responsable achats,company:008,Cobalt Finance,team:sales-ch,2026-03-30T09:00:00.000Z,2026-12-10T09:00:00.000Z
+contact:662,Nathan,Girard,nathan.girard.662@example.test,+33 1 99 00 06 62,Responsable achats,company:008,Cobalt Finance,team:sales-fr,2026-03-30T09:00:00.000Z,2026-12-10T09:00:00.000Z
 contact:663,Chloé,Martin,chloe.martin.663@example.test,+33 1 99 00 06 63,Responsable opérations,company:009,Verde Energie,team:sales-fr,2025-04-20T09:00:00.000Z,2026-11-03T09:00:00.000Z
 contact:664,Bastien,Moreau,bastien.moreau.664@example.test,+33 1 99 00 06 64,Responsable marketing,company:167,Roselend Mécanique,team:sales-fr,2026-08-17T09:00:00.000Z,2026-10-30T09:00:00.000Z
-contact:665,Bastien,Gauthier,bastien.gauthier.665@example.test,+33 1 99 00 06 65,Directrice financière,company:011,Satis Conseil,team:sales-ch,2025-03-10T09:00:00.000Z,2026-11-21T09:00:00.000Z
+contact:665,Bastien,Gauthier,bastien.gauthier.665@example.test,+33 1 99 00 06 65,Directrice financière,company:011,Satis Conseil,team:sales-fr,2025-03-10T09:00:00.000Z,2026-11-21T09:00:00.000Z
 contact:666,Maxime,Garcia,maxime.garcia.666@example.test,+33 1 99 00 06 66,Directeur général,company:001,Alpine Digital,team:sales-fr,2026-10-27T09:00:00.000Z,2026-12-18T09:00:00.000Z
 contact:667,Chloé,Renaud,chloe.renaud.667@example.test,+33 1 99 00 06 67,Directeur général,company:159,Arvor Services,team:sales-fr,2026-03-16T09:00:00.000Z,2026-09-25T09:00:00.000Z
 contact:668,Sarah,Brun,sarah.brun.668@example.test,+33 1 99 00 06 68,Responsable logistique,company:199,Pilatus Immobilier,team:sales-ch,2026-04-03T09:00:00.000Z,2026-11-26T09:00:00.000Z
-contact:669,Sarah,Renaud,sarah.renaud.669@example.test,+33 1 99 00 06 69,Directeur général,company:008,Cobalt Finance,team:sales-ch,2026-09-30T09:00:00.000Z,2026-11-02T09:00:00.000Z
+contact:669,Sarah,Renaud,sarah.renaud.669@example.test,+33 1 99 00 06 69,Directeur général,company:008,Cobalt Finance,team:sales-fr,2026-09-30T09:00:00.000Z,2026-11-02T09:00:00.000Z
 contact:670,Hélène,Rossi,helene.rossi.670@example.test,+33 1 99 00 06 70,Ingénieur commercial,company:001,Alpine Digital,team:sales-fr,2026-05-19T09:00:00.000Z,2026-10-15T09:00:00.000Z
-contact:671,Emma,Simon,emma.simon.671@example.test,+33 1 99 00 06 71,Directrice commerciale,company:018,Aquila Transport,team:sales-fr,2025-06-01T09:00:00.000Z,2026-12-14T09:00:00.000Z
+contact:671,Emma,Simon,emma.simon.671@example.test,+33 1 99 00 06 71,Directrice commerciale,company:018,Aquila Transport,team:sales-ch,2025-06-01T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:672,Olivier,Favre,olivier.favre.672@example.test,+33 1 99 00 06 72,Ingénieur commercial,company:034,Cévenol Données,team:sales-fr,2026-10-21T09:00:00.000Z,2026-10-26T09:00:00.000Z
 contact:673,Victor,Dupont,victor.dupont.673@example.test,+33 1 99 00 06 73,Responsable achats,company:016,Bellevue Immobilier,team:sales-ch,2026-05-29T09:00:00.000Z,2026-11-11T09:00:00.000Z
 contact:674,Léa,Steiner,lea.steiner.674@example.test,+33 1 99 00 06 74,Responsable marketing,company:237,Vercors Finance,team:sales-fr,2026-11-20T09:00:00.000Z,2026-12-04T09:00:00.000Z
@@ -677,7 +677,7 @@ contact:675,Théo,Weber,theo.weber.675@example.test,+33 1 99 00 06 75,Responsabl
 contact:676,Jules,Weber,jules.weber.676@example.test,+33 1 99 00 06 76,Directeur général,company:140,Dranse Énergies,team:sales-fr,2026-01-02T09:00:00.000Z,2026-10-20T09:00:00.000Z
 contact:677,Victor,Laurent,victor.laurent.677@example.test,+33 1 99 00 06 77,Directrice financière,company:209,Mistral Transports,team:sales-ch,2025-04-14T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:678,Laure,Fontaine,laure.fontaine.678@example.test,+33 1 99 00 06 78,Responsable service client,company:001,Alpine Digital,team:sales-fr,2026-11-12T09:00:00.000Z,2026-11-15T09:00:00.000Z
-contact:679,Clara,Brun,clara.brun.679@example.test,+33 1 99 00 06 79,Directrice financière,company:015,Atlas Formation,team:sales-ch,2026-05-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
+contact:679,Clara,Brun,clara.brun.679@example.test,+33 1 99 00 06 79,Directrice financière,company:015,Atlas Formation,team:sales-fr,2026-05-20T09:00:00.000Z,2026-11-11T09:00:00.000Z
 contact:680,Sophie,Chevalier,sophie.chevalier.680@example.test,+33 1 99 00 06 80,Assistante de direction,company:071,Mistral Santé,team:sales-fr,2025-09-26T09:00:00.000Z,2026-10-08T09:00:00.000Z
 contact:681,Thomas,Colin,thomas.colin.681@example.test,+33 1 99 00 06 81,Assistante de direction,company:170,Estérel Données,team:sales-fr,2026-01-11T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:682,Marion,Bernard,marion.bernard.682@example.test,+33 1 99 00 06 82,Directeur général,company:036,Morgane Immobilier,team:sales-ch,2025-01-23T09:00:00.000Z,2026-10-16T09:00:00.000Z
@@ -714,7 +714,7 @@ contact:712,Bastien,Colin,bastien.colin.712@example.test,+33 1 99 00 07 12,Respo
 contact:713,Chloé,Laurent,chloe.laurent.713@example.test,+33 1 99 00 07 13,Assistante de direction,company:120,Mistral Services,team:sales-fr,2025-09-05T09:00:00.000Z,2026-10-25T09:00:00.000Z
 contact:714,Camille,Fournier,camille.fournier.714@example.test,+33 1 99 00 07 14,Responsable logistique,company:202,Lubéron Finance,team:sales-fr,2025-11-13T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:715,Clara,Dubois,clara.dubois.715@example.test,+33 1 99 00 07 15,Responsable informatique,company:110,Estérel Formation,team:sales-ch,2025-01-23T09:00:00.000Z,2026-11-24T09:00:00.000Z
-contact:716,Thomas,Robin,thomas.robin.716@example.test,+33 1 99 00 07 16,Responsable informatique,company:005,Leman Analytics,team:sales-fr,2026-03-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
+contact:716,Thomas,Robin,thomas.robin.716@example.test,+33 1 99 00 07 16,Responsable informatique,company:005,Leman Analytics,team:sales-ch,2026-03-17T09:00:00.000Z,2026-11-13T09:00:00.000Z
 contact:717,Pauline,Benali,pauline.benali.717@example.test,+33 1 99 00 07 17,Ingénieur commercial,company:001,Alpine Digital,team:sales-fr,2025-06-08T09:00:00.000Z,2026-12-19T09:00:00.000Z
 contact:718,Sarah,Gauthier,sarah.gauthier.718@example.test,+33 1 99 00 07 18,Directeur général,company:264,Garonne Textile,team:sales-ch,2025-03-13T09:00:00.000Z,2026-12-05T09:00:00.000Z
 contact:719,Sarah,Vogel,sarah.vogel.719@example.test,+33 1 99 00 07 19,Responsable logistique,company:130,Mistral Énergies,team:sales-fr,2025-11-17T09:00:00.000Z,2026-11-26T09:00:00.000Z
@@ -743,7 +743,7 @@ contact:741,Sarah,Roux,sarah.roux.741@example.test,+33 1 99 00 07 41,Directrice 
 contact:742,Marion,Simon,marion.simon.742@example.test,+33 1 99 00 07 42,Chef de projet,company:028,Vercors Mécanique,team:sales-ch,2026-09-01T09:00:00.000Z,2026-10-25T09:00:00.000Z
 contact:743,Victor,Steiner,victor.steiner.743@example.test,+33 1 99 00 07 43,Responsable logistique,company:255,Lavaux Médias,team:sales-fr,2026-05-11T09:00:00.000Z,2026-10-29T09:00:00.000Z
 contact:744,Sarah,Laurent,sarah.laurent.744@example.test,+33 1 99 00 07 44,Directrice commerciale,company:209,Mistral Transports,team:sales-ch,2025-01-28T09:00:00.000Z,2026-12-23T09:00:00.000Z
-contact:745,Sophie,Rochat,sophie.rochat.745@example.test,+33 1 99 00 07 45,Directrice financière,company:013,Orion Robotics,team:sales-fr,2025-06-20T09:00:00.000Z,2026-11-27T09:00:00.000Z
+contact:745,Sophie,Rochat,sophie.rochat.745@example.test,+33 1 99 00 07 45,Directrice financière,company:013,Orion Robotics,team:sales-ch,2025-06-20T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:746,Adam,Bianchi,adam.bianchi.746@example.test,+33 1 99 00 07 46,Directeur général,company:222,Salève Distribution,team:sales-ch,2025-12-26T09:00:00.000Z,2026-10-27T09:00:00.000Z
 contact:747,Adam,Weber,adam.weber.747@example.test,+33 1 99 00 07 47,Directrice financière,company:215,Pilatus Santé,team:sales-ch,2026-04-25T09:00:00.000Z,2026-09-29T09:00:00.000Z
 contact:748,Jules,Schmid,jules.schmid.748@example.test,+33 1 99 00 07 48,Responsable logistique,company:162,Arvor Finance,team:sales-fr,2026-07-29T09:00:00.000Z,2026-10-09T09:00:00.000Z
@@ -753,7 +753,7 @@ contact:751,Bastien,Laurent,bastien.laurent.751@example.test,+33 1 99 00 07 51,D
 contact:752,Chloé,Masson,chloe.masson.752@example.test,+33 1 99 00 07 52,Responsable informatique,company:134,Arvor Immobilier,team:sales-ch,2025-07-22T09:00:00.000Z,2026-10-24T09:00:00.000Z
 contact:753,Paul,Perrin,paul.perrin.753@example.test,+33 1 99 00 07 53,Chef de projet,company:001,Alpine Digital,team:sales-fr,2026-09-11T09:00:00.000Z,2026-10-01T09:00:00.000Z
 contact:754,Hélène,Girard,helene.girard.754@example.test,+33 1 99 00 07 54,Responsable logistique,company:150,Chartreuse Santé,team:sales-fr,2026-04-11T09:00:00.000Z,2026-10-16T09:00:00.000Z
-contact:755,Raphaël,Bianchi,raphael.bianchi.755@example.test,+33 1 99 00 07 55,Chef de projet,company:002,Helvetia Logistics,team:sales-fr,2026-04-14T09:00:00.000Z,2026-10-22T09:00:00.000Z
+contact:755,Raphaël,Bianchi,raphael.bianchi.755@example.test,+33 1 99 00 07 55,Chef de projet,company:002,Helvetia Logistics,team:sales-ch,2026-04-14T09:00:00.000Z,2026-10-22T09:00:00.000Z
 contact:756,Julie,Laurent,julie.laurent.756@example.test,+33 1 99 00 07 56,Responsable marketing,company:033,Pilatus Services,team:sales-ch,2026-12-03T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:757,Pauline,Bonnet,pauline.bonnet.757@example.test,+33 1 99 00 07 57,Directrice financière,company:288,Belledonne Textile,team:sales-fr,2025-03-26T09:00:00.000Z,2026-10-08T09:00:00.000Z
 contact:758,Louis,Fontaine,louis.fontaine.758@example.test,+33 1 99 00 07 58,Chef de projet,company:088,Salève Textile,team:sales-ch,2025-12-02T09:00:00.000Z,2026-12-16T09:00:00.000Z
@@ -764,12 +764,12 @@ contact:762,Simon,Keller,simon.keller.762@example.test,+33 1 99 00 07 62,Directe
 contact:763,Yasmine,Chevalier,yasmine.chevalier.763@example.test,+33 1 99 00 07 63,Chef de projet,company:298,Dranse Immobilier,team:sales-fr,2026-02-13T09:00:00.000Z,2026-11-11T09:00:00.000Z
 contact:764,Martin,Lambert,martin.lambert.764@example.test,+33 1 99 00 07 64,Responsable achats,company:179,Lubéron Distribution,team:sales-ch,2025-05-30T09:00:00.000Z,2026-10-31T09:00:00.000Z
 contact:765,Paul,Chevalier,paul.chevalier.765@example.test,+33 1 99 00 07 65,Ingénieur commercial,company:076,Dranse Logiciels,team:sales-fr,2026-02-26T09:00:00.000Z,2026-10-18T09:00:00.000Z
-contact:766,Julie,Frei,julie.frei.766@example.test,+33 1 99 00 07 66,Responsable informatique,company:010,Novara Health,team:sales-fr,2025-09-18T09:00:00.000Z,2026-10-22T09:00:00.000Z
+contact:766,Julie,Frei,julie.frei.766@example.test,+33 1 99 00 07 66,Responsable informatique,company:010,Novara Health,team:sales-ch,2025-09-18T09:00:00.000Z,2026-10-22T09:00:00.000Z
 contact:767,Louis,Baumann,louis.baumann.767@example.test,+33 1 99 00 07 67,Responsable logistique,company:080,Jorat Textile,team:sales-fr,2025-05-24T09:00:00.000Z,2026-10-24T09:00:00.000Z
 contact:768,Nora,Rossi,nora.rossi.768@example.test,+33 1 99 00 07 68,Responsable service client,company:266,Brévent Textile,team:sales-ch,2025-11-16T09:00:00.000Z,2026-10-09T09:00:00.000Z
 contact:769,Louis,Perrin,louis.perrin.769@example.test,+33 1 99 00 07 69,Ingénieur commercial,company:004,Jura Precision,team:sales-ch,2026-06-26T09:00:00.000Z,2026-10-10T09:00:00.000Z
 contact:770,Antoine,Dupont,antoine.dupont.770@example.test,+33 1 99 00 07 70,Directrice financière,company:095,Dranse Textile,team:sales-fr,2026-01-20T09:00:00.000Z,2026-12-06T09:00:00.000Z
-contact:771,Raphaël,Garcia,raphael.garcia.771@example.test,+33 1 99 00 07 71,Responsable opérations,company:023,Aurore Tourisme,team:sales-ch,2026-02-01T09:00:00.000Z,2026-10-30T09:00:00.000Z
+contact:771,Raphaël,Garcia,raphael.garcia.771@example.test,+33 1 99 00 07 71,Responsable opérations,company:023,Aurore Tourisme,team:sales-fr,2026-02-01T09:00:00.000Z,2026-10-30T09:00:00.000Z
 contact:772,Arthur,Girard,arthur.girard.772@example.test,+33 1 99 00 07 72,Responsable marketing,company:046,Roselend Textile,team:sales-fr,2026-03-30T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:773,Gabriel,Bonnet,gabriel.bonnet.773@example.test,+33 1 99 00 07 73,Responsable achats,company:014,Cerisier Retail,team:sales-fr,2026-09-03T09:00:00.000Z,2026-10-27T09:00:00.000Z
 contact:774,Sophie,Fontaine,sophie.fontaine.774@example.test,+33 1 99 00 07 74,Responsable informatique,company:227,Salève Immobilier,team:sales-ch,2025-04-18T09:00:00.000Z,2026-12-23T09:00:00.000Z
@@ -781,7 +781,7 @@ contact:779,Maxime,Dubois,maxime.dubois.779@example.test,+33 1 99 00 07 79,Respo
 contact:780,Gabriel,Martin,gabriel.martin.780@example.test,+33 1 99 00 07 80,Directrice commerciale,company:017,Nordica Textile,team:sales-fr,2026-10-15T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:781,Élise,Keller,elise.keller.781@example.test,+33 1 99 00 07 81,Directrice commerciale,company:247,Estérel Conseil,team:sales-fr,2025-03-29T09:00:00.000Z,2026-10-14T09:00:00.000Z
 contact:782,Lucas,Roux,lucas.roux.782@example.test,+33 1 99 00 07 82,Ingénieur commercial,company:049,Dranse Médias,team:sales-fr,2026-10-21T09:00:00.000Z,2026-12-15T09:00:00.000Z
-contact:783,Raphaël,Perrin,raphael.perrin.783@example.test,+33 1 99 00 07 83,Responsable achats,company:018,Aquila Transport,team:sales-fr,2026-08-07T09:00:00.000Z,2026-11-25T09:00:00.000Z
+contact:783,Raphaël,Perrin,raphael.perrin.783@example.test,+33 1 99 00 07 83,Responsable achats,company:018,Aquila Transport,team:sales-ch,2026-08-07T09:00:00.000Z,2026-11-25T09:00:00.000Z
 contact:784,Camille,Bianchi,camille.bianchi.784@example.test,+33 1 99 00 07 84,Responsable informatique,company:149,Roselend Conseil,team:sales-fr,2026-02-10T09:00:00.000Z,2026-10-13T09:00:00.000Z
 contact:785,Lucas,Bonnet,lucas.bonnet.785@example.test,+33 1 99 00 07 85,Responsable service client,company:251,Arvor Données,team:sales-fr,2026-04-14T09:00:00.000Z,2026-12-04T09:00:00.000Z
 contact:786,Élise,Lefèvre,elise.lefevre.786@example.test,+33 1 99 00 07 86,Directrice commerciale,company:283,Roselend Logiciels,team:sales-ch,2026-02-24T09:00:00.000Z,2026-12-10T09:00:00.000Z
@@ -794,7 +794,7 @@ contact:792,Inès,Vogel,ines.vogel.792@example.test,+33 1 99 00 07 92,Responsabl
 contact:793,Anaïs,Perrin,anais.perrin.793@example.test,+33 1 99 00 07 93,Directrice financière,company:268,Oxalis Hôtels,team:sales-fr,2025-03-14T09:00:00.000Z,2026-10-29T09:00:00.000Z
 contact:794,Adam,Frei,adam.frei.794@example.test,+33 1 99 00 07 94,Directrice commerciale,company:094,Lubéron Conseil,team:sales-fr,2026-09-16T09:00:00.000Z,2026-10-03T09:00:00.000Z
 contact:795,Bastien,Girard,bastien.girard.795@example.test,+33 1 99 00 07 95,Responsable service client,company:166,Dranse Services,team:sales-ch,2025-08-27T09:00:00.000Z,2026-11-06T09:00:00.000Z
-contact:796,Julie,Michel,julie.michel.796@example.test,+33 1 99 00 07 96,Responsable service client,company:002,Helvetia Logistics,team:sales-fr,2026-11-28T09:00:00.000Z,2026-12-24T09:00:00.000Z
+contact:796,Julie,Michel,julie.michel.796@example.test,+33 1 99 00 07 96,Responsable service client,company:002,Helvetia Logistics,team:sales-ch,2026-11-28T09:00:00.000Z,2026-12-24T09:00:00.000Z
 contact:797,Bastien,Benali,bastien.benali.797@example.test,+33 1 99 00 07 97,Responsable logistique,company:026,Jorat Énergies,team:sales-fr,2026-12-03T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:798,Arthur,Rochat,arthur.rochat.798@example.test,+33 1 99 00 07 98,Chef de projet,company:156,Jorat Données,team:sales-ch,2026-09-19T09:00:00.000Z,2026-09-26T09:00:00.000Z
 contact:799,Olivier,Roux,olivier.roux.799@example.test,+33 1 99 00 07 99,Directeur général,company:001,Alpine Digital,team:sales-fr,2025-02-19T09:00:00.000Z,2026-12-16T09:00:00.000Z
@@ -806,11 +806,11 @@ contact:804,Raphaël,Mercier,raphael.mercier.804@example.test,+33 1 99 00 08 04,
 contact:805,Simon,Mercier,simon.mercier.805@example.test,+33 1 99 00 08 05,Responsable achats,company:292,Calanque Données,team:sales-ch,2025-11-05T09:00:00.000Z,2026-11-18T09:00:00.000Z
 contact:806,Clara,Bianchi,clara.bianchi.806@example.test,+33 1 99 00 08 06,Ingénieur commercial,company:139,Lavaux Mécanique,team:sales-ch,2025-09-13T09:00:00.000Z,2026-11-10T09:00:00.000Z
 contact:807,Clara,Favre,clara.favre.807@example.test,+33 1 99 00 08 07,Directrice commerciale,company:293,Dranse Finance,team:sales-ch,2026-01-16T09:00:00.000Z,2026-11-06T09:00:00.000Z
-contact:808,Maxime,Martin,maxime.martin.808@example.test,+33 1 99 00 08 08,Responsable service client,company:002,Helvetia Logistics,team:sales-fr,2025-02-22T09:00:00.000Z,2026-12-21T09:00:00.000Z
+contact:808,Maxime,Martin,maxime.martin.808@example.test,+33 1 99 00 08 08,Responsable service client,company:002,Helvetia Logistics,team:sales-ch,2025-02-22T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:809,Martin,Garcia,martin.garcia.809@example.test,+33 1 99 00 08 09,Directeur général,company:132,Vercors Énergies,team:sales-fr,2026-02-09T09:00:00.000Z,2026-11-28T09:00:00.000Z
 contact:810,Nathan,Baumann,nathan.baumann.810@example.test,+33 1 99 00 08 10,Responsable service client,company:057,Lavaux Conseil,team:sales-fr,2025-04-13T09:00:00.000Z,2026-10-18T09:00:00.000Z
 contact:811,Chloé,Keller,chloe.keller.811@example.test,+33 1 99 00 08 11,Responsable logistique,company:016,Bellevue Immobilier,team:sales-ch,2025-04-11T09:00:00.000Z,2026-11-26T09:00:00.000Z
-contact:812,Louis,Mercier,louis.mercier.812@example.test,+33 1 99 00 08 12,Responsable service client,company:010,Novara Health,team:sales-fr,2025-07-20T09:00:00.000Z,2026-10-17T09:00:00.000Z
+contact:812,Louis,Mercier,louis.mercier.812@example.test,+33 1 99 00 08 12,Responsable service client,company:010,Novara Health,team:sales-ch,2025-07-20T09:00:00.000Z,2026-10-17T09:00:00.000Z
 contact:813,Lucas,Blanc,lucas.blanc.813@example.test,+33 1 99 00 08 13,Responsable service client,company:290,Pilatus Conseil,team:sales-fr,2026-03-06T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:814,Martin,Weber,martin.weber.814@example.test,+33 1 99 00 08 14,Responsable achats,company:021,Mercure Assurances,team:sales-fr,2026-11-20T09:00:00.000Z,2026-12-09T09:00:00.000Z
 contact:815,Victor,Perrin,victor.perrin.815@example.test,+33 1 99 00 08 15,Ingénieur commercial,company:064,Belledonne Formation,team:sales-fr,2026-05-28T09:00:00.000Z,2026-12-04T09:00:00.000Z
@@ -827,7 +827,7 @@ contact:825,Victor,Garcia,victor.garcia.825@example.test,+33 1 99 00 08 25,Assis
 contact:826,Maxime,Robin,maxime.robin.826@example.test,+33 1 99 00 08 26,Responsable marketing,company:047,Cévenol Transports,team:sales-ch,2025-08-23T09:00:00.000Z,2026-11-23T09:00:00.000Z
 contact:827,Chloé,Dubois,chloe.dubois.827@example.test,+33 1 99 00 08 27,Responsable logistique,company:227,Salève Immobilier,team:sales-ch,2025-02-19T09:00:00.000Z,2026-09-26T09:00:00.000Z
 contact:828,Marion,Schmid,marion.schmid.828@example.test,+33 1 99 00 08 28,Responsable informatique,company:052,Dranse Transports,team:sales-ch,2026-11-28T09:00:00.000Z,2026-12-10T09:00:00.000Z
-contact:829,Bastien,Michel,bastien.michel.829@example.test,+33 1 99 00 08 29,Directeur général,company:019,Silvania Agro,team:sales-ch,2026-01-30T09:00:00.000Z,2026-10-28T09:00:00.000Z
+contact:829,Bastien,Michel,bastien.michel.829@example.test,+33 1 99 00 08 29,Directeur général,company:019,Silvania Agro,team:sales-fr,2026-01-30T09:00:00.000Z,2026-10-28T09:00:00.000Z
 contact:830,Théo,Perrin,theo.perrin.830@example.test,+33 1 99 00 08 30,Responsable marketing,company:004,Jura Precision,team:sales-ch,2026-01-02T09:00:00.000Z,2026-11-02T09:00:00.000Z
 contact:831,Manon,Meier,manon.meier.831@example.test,+33 1 99 00 08 31,Responsable informatique,company:183,Jorat Services,team:sales-ch,2026-05-25T09:00:00.000Z,2026-11-23T09:00:00.000Z
 contact:832,Jules,Dupont,jules.dupont.832@example.test,+33 1 99 00 08 32,Chef de projet,company:042,Garonne Énergies,team:sales-fr,2026-11-23T09:00:00.000Z,2026-12-11T09:00:00.000Z
@@ -840,11 +840,11 @@ contact:838,Louis,Lefèvre,louis.lefevre.838@example.test,+33 1 99 00 08 38,Dire
 contact:839,Nora,Keller,nora.keller.839@example.test,+33 1 99 00 08 39,Directrice commerciale,company:298,Dranse Immobilier,team:sales-fr,2026-08-12T09:00:00.000Z,2026-12-11T09:00:00.000Z
 contact:840,Hélène,Dubois,helene.dubois.840@example.test,+33 1 99 00 08 40,Responsable informatique,company:078,Estérel Logiciels,team:sales-fr,2026-09-18T09:00:00.000Z,2026-10-06T09:00:00.000Z
 contact:841,Martin,Martin,martin.martin.841@example.test,+33 1 99 00 08 41,Directeur général,company:041,Vercors Santé,team:sales-fr,2025-02-07T09:00:00.000Z,2026-11-06T09:00:00.000Z
-contact:842,Marion,Meier,marion.meier.842@example.test,+33 1 99 00 08 42,Directrice financière,company:002,Helvetia Logistics,team:sales-fr,2025-06-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
+contact:842,Marion,Meier,marion.meier.842@example.test,+33 1 99 00 08 42,Directrice financière,company:002,Helvetia Logistics,team:sales-ch,2025-06-05T09:00:00.000Z,2026-11-16T09:00:00.000Z
 contact:843,Victor,Bianchi,victor.bianchi.843@example.test,+33 1 99 00 08 43,Responsable logistique,company:233,Garonne Hôtels,team:sales-ch,2026-11-23T09:00:00.000Z,2026-11-24T09:00:00.000Z
 contact:844,Clara,Steiner,clara.steiner.844@example.test,+33 1 99 00 08 44,Assistante de direction,company:159,Arvor Services,team:sales-fr,2025-02-27T09:00:00.000Z,2026-10-24T09:00:00.000Z
 contact:845,Emma,Lefèvre,emma.lefevre.845@example.test,+33 1 99 00 08 45,Responsable informatique,company:284,Roselend Médias,team:sales-ch,2025-04-01T09:00:00.000Z,2026-10-09T09:00:00.000Z
-contact:846,Léa,Gauthier,lea.gauthier.846@example.test,+33 1 99 00 08 46,Directeur général,company:008,Cobalt Finance,team:sales-ch,2025-09-13T09:00:00.000Z,2026-11-13T09:00:00.000Z
+contact:846,Léa,Gauthier,lea.gauthier.846@example.test,+33 1 99 00 08 46,Directeur général,company:008,Cobalt Finance,team:sales-fr,2025-09-13T09:00:00.000Z,2026-11-13T09:00:00.000Z
 contact:847,Zoé,Rochat,zoe.rochat.847@example.test,+33 1 99 00 08 47,Ingénieur commercial,company:053,Roselend Finance,team:sales-fr,2025-05-08T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:848,Léa,Fontaine,lea.fontaine.848@example.test,+33 1 99 00 08 48,Responsable achats,company:073,Estérel Finance,team:sales-fr,2025-04-03T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:849,Camille,Gauthier,camille.gauthier.849@example.test,+33 1 99 00 08 49,Responsable informatique,company:022,Valmont Industries,team:sales-fr,2026-06-03T09:00:00.000Z,2026-11-18T09:00:00.000Z
@@ -858,7 +858,7 @@ contact:856,Bastien,Morel,bastien.morel.856@example.test,+33 1 99 00 08 56,Respo
 contact:857,Arthur,Meier,arthur.meier.857@example.test,+33 1 99 00 08 57,Responsable service client,company:039,Belledonne Mécanique,team:sales-fr,2025-02-14T09:00:00.000Z,2026-09-28T09:00:00.000Z
 contact:858,Manon,Favre,manon.favre.858@example.test,+33 1 99 00 08 58,Chef de projet,company:202,Lubéron Finance,team:sales-fr,2025-08-10T09:00:00.000Z,2026-12-15T09:00:00.000Z
 contact:859,Nora,Laurent,nora.laurent.859@example.test,+33 1 99 00 08 59,Assistante de direction,company:192,Vercors Services,team:sales-fr,2025-05-30T09:00:00.000Z,2026-10-11T09:00:00.000Z
-contact:860,Sarah,Perrin,sarah.perrin.860@example.test,+33 1 99 00 08 60,Ingénieur commercial,company:008,Cobalt Finance,team:sales-ch,2025-03-31T09:00:00.000Z,2026-12-16T09:00:00.000Z
+contact:860,Sarah,Perrin,sarah.perrin.860@example.test,+33 1 99 00 08 60,Ingénieur commercial,company:008,Cobalt Finance,team:sales-fr,2025-03-31T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:861,Chloé,Rochat,chloe.rochat.861@example.test,+33 1 99 00 08 61,Responsable opérations,company:146,Roselend Transports,team:sales-fr,2025-12-30T09:00:00.000Z,2026-10-03T09:00:00.000Z
 contact:862,Karim,Benali,karim.benali.862@example.test,+33 1 99 00 08 62,Responsable service client,company:038,Morgane Santé,team:sales-ch,2025-04-05T09:00:00.000Z,2026-12-01T09:00:00.000Z
 contact:863,Maxime,Masson,maxime.masson.863@example.test,+33 1 99 00 08 63,Responsable opérations,company:085,Mistral Logiciels,team:sales-ch,2026-08-18T09:00:00.000Z,2026-10-06T09:00:00.000Z
@@ -871,18 +871,18 @@ contact:869,Yasmine,Michel,yasmine.michel.869@example.test,+33 1 99 00 08 69,Res
 contact:870,Raphaël,Rochat,raphael.rochat.870@example.test,+33 1 99 00 08 70,Directrice financière,company:158,Chartreuse Hôtels,team:sales-fr,2025-04-09T09:00:00.000Z,2026-09-28T09:00:00.000Z
 contact:871,Paul,Frei,paul.frei.871@example.test,+33 1 99 00 08 71,Assistante de direction,company:041,Vercors Santé,team:sales-fr,2026-03-22T09:00:00.000Z,2026-10-13T09:00:00.000Z
 contact:872,Adam,Martin,adam.martin.872@example.test,+33 1 99 00 08 72,Assistante de direction,company:216,Lubéron Énergies,team:sales-fr,2025-05-28T09:00:00.000Z,2026-11-26T09:00:00.000Z
-contact:873,Chloé,Morel,chloe.morel.873@example.test,+33 1 99 00 08 73,Responsable service client,company:005,Leman Analytics,team:sales-fr,2026-01-15T09:00:00.000Z,2026-12-17T09:00:00.000Z
+contact:873,Chloé,Morel,chloe.morel.873@example.test,+33 1 99 00 08 73,Responsable service client,company:005,Leman Analytics,team:sales-ch,2026-01-15T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:874,Alice,Morel,alice.morel.874@example.test,+33 1 99 00 08 74,Responsable opérations,company:071,Mistral Santé,team:sales-fr,2026-07-24T09:00:00.000Z,2026-11-02T09:00:00.000Z
 contact:875,Karim,Perrin,karim.perrin.875@example.test,+33 1 99 00 08 75,Responsable service client,company:247,Estérel Conseil,team:sales-fr,2025-11-04T09:00:00.000Z,2026-10-22T09:00:00.000Z
 contact:876,Jules,Perrin,jules.perrin.876@example.test,+33 1 99 00 08 76,Responsable service client,company:017,Nordica Textile,team:sales-fr,2026-07-28T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:877,Lucas,Bianchi,lucas.bianchi.877@example.test,+33 1 99 00 08 77,Responsable opérations,company:041,Vercors Santé,team:sales-fr,2025-08-31T09:00:00.000Z,2026-10-03T09:00:00.000Z
-contact:878,Hugo,Dubois,hugo.dubois.878@example.test,+33 1 99 00 08 78,Directrice commerciale,company:010,Novara Health,team:sales-fr,2025-07-25T09:00:00.000Z,2026-09-26T09:00:00.000Z
+contact:878,Hugo,Dubois,hugo.dubois.878@example.test,+33 1 99 00 08 78,Directrice commerciale,company:010,Novara Health,team:sales-ch,2025-07-25T09:00:00.000Z,2026-09-26T09:00:00.000Z
 contact:879,Gabriel,Steiner,gabriel.steiner.879@example.test,+33 1 99 00 08 79,Assistante de direction,company:285,Dranse Hôtels,team:sales-fr,2026-10-02T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:880,Zoé,Michel,zoe.michel.880@example.test,+33 1 99 00 08 80,Directrice commerciale,company:047,Cévenol Transports,team:sales-ch,2026-03-22T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:881,Paul,Schmid,paul.schmid.881@example.test,+33 1 99 00 08 81,Directrice commerciale,company:087,Brévent Distribution,team:sales-fr,2026-05-26T09:00:00.000Z,2026-11-24T09:00:00.000Z
 contact:882,Simon,Chevalier,simon.chevalier.882@example.test,+33 1 99 00 08 82,Directeur général,company:033,Pilatus Services,team:sales-ch,2025-05-08T09:00:00.000Z,2026-09-29T09:00:00.000Z
 contact:883,Martin,Chevalier,martin.chevalier.883@example.test,+33 1 99 00 08 83,Directrice financière,company:072,Cévenol Formation,team:sales-fr,2025-10-14T09:00:00.000Z,2026-10-25T09:00:00.000Z
-contact:884,Nora,Mercier,nora.mercier.884@example.test,+33 1 99 00 08 84,Responsable achats,company:015,Atlas Formation,team:sales-ch,2026-06-16T09:00:00.000Z,2026-10-11T09:00:00.000Z
+contact:884,Nora,Mercier,nora.mercier.884@example.test,+33 1 99 00 08 84,Responsable achats,company:015,Atlas Formation,team:sales-fr,2026-06-16T09:00:00.000Z,2026-10-11T09:00:00.000Z
 contact:885,Gabriel,Fontaine,gabriel.fontaine.885@example.test,+33 1 99 00 08 85,Responsable service client,company:081,Estérel Distribution,team:sales-ch,2026-04-09T09:00:00.000Z,2026-11-05T09:00:00.000Z
 contact:886,Louis,Colin,louis.colin.886@example.test,+33 1 99 00 08 86,Directeur général,company:108,Lavaux Services,team:sales-fr,2026-09-27T09:00:00.000Z,2026-10-06T09:00:00.000Z
 contact:887,Martin,Blanc,martin.blanc.887@example.test,+33 1 99 00 08 87,Directeur général,company:080,Jorat Textile,team:sales-fr,2026-05-15T09:00:00.000Z,2026-09-30T09:00:00.000Z
@@ -891,15 +891,15 @@ contact:889,Anaïs,Bonnet,anais.bonnet.889@example.test,+33 1 99 00 08 89,Direct
 contact:890,Simon,Girard,simon.girard.890@example.test,+33 1 99 00 08 90,Responsable marketing,company:072,Cévenol Formation,team:sales-fr,2025-07-16T09:00:00.000Z,2026-10-21T09:00:00.000Z
 contact:891,Martin,Perrin,martin.perrin.891@example.test,+33 1 99 00 08 91,Responsable opérations,company:006,Rhone Manufacturing,team:sales-fr,2026-09-13T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:892,Louis,Rossi,louis.rossi.892@example.test,+33 1 99 00 08 92,Responsable service client,company:116,Vercors Logiciels,team:sales-fr,2026-04-29T09:00:00.000Z,2026-12-01T09:00:00.000Z
-contact:893,Hugo,Renaud,hugo.renaud.893@example.test,+33 1 99 00 08 93,Directrice commerciale,company:002,Helvetia Logistics,team:sales-fr,2026-05-15T09:00:00.000Z,2026-11-16T09:00:00.000Z
+contact:893,Hugo,Renaud,hugo.renaud.893@example.test,+33 1 99 00 08 93,Directrice commerciale,company:002,Helvetia Logistics,team:sales-ch,2026-05-15T09:00:00.000Z,2026-11-16T09:00:00.000Z
 contact:894,Hélène,Moreau,helene.moreau.894@example.test,+33 1 99 00 08 94,Responsable marketing,company:040,Brévent Mécanique,team:sales-fr,2025-12-07T09:00:00.000Z,2026-10-21T09:00:00.000Z
 contact:895,Pauline,Dubois,pauline.dubois.895@example.test,+33 1 99 00 08 95,Ingénieur commercial,company:201,Gruyère Services,team:sales-fr,2026-07-25T09:00:00.000Z,2026-10-04T09:00:00.000Z
 contact:896,Paul,Simon,paul.simon.896@example.test,+33 1 99 00 08 96,Ingénieur commercial,company:027,Arvor Médias,team:sales-fr,2026-07-27T09:00:00.000Z,2026-11-20T09:00:00.000Z
 contact:897,Chloé,Brun,chloe.brun.897@example.test,+33 1 99 00 08 97,Responsable opérations,company:172,Lavaux Énergies,team:sales-fr,2025-02-22T09:00:00.000Z,2026-11-02T09:00:00.000Z
 contact:898,Chloé,Colin,chloe.colin.898@example.test,+33 1 99 00 08 98,Responsable opérations,company:120,Mistral Services,team:sales-fr,2025-02-24T09:00:00.000Z,2026-10-28T09:00:00.000Z
 contact:899,Paul,Martin,paul.martin.899@example.test,+33 1 99 00 08 99,Responsable opérations,company:207,Gruyère Logiciels,team:sales-fr,2026-01-16T09:00:00.000Z,2026-11-04T09:00:00.000Z
-contact:900,Raphaël,Dupont,raphael.dupont.900@example.test,+33 1 99 00 09 00,Responsable achats,company:007,Alpeo Services,team:sales-ch,2026-03-22T09:00:00.000Z,2026-11-14T09:00:00.000Z
-contact:901,Paul,Robin,paul.robin.901@example.test,+33 1 99 00 09 01,Responsable achats,company:007,Alpeo Services,team:sales-ch,2026-04-01T09:00:00.000Z,2026-12-13T09:00:00.000Z
+contact:900,Raphaël,Dupont,raphael.dupont.900@example.test,+33 1 99 00 09 00,Responsable achats,company:007,Alpeo Services,team:sales-fr,2026-03-22T09:00:00.000Z,2026-11-14T09:00:00.000Z
+contact:901,Paul,Robin,paul.robin.901@example.test,+33 1 99 00 09 01,Responsable achats,company:007,Alpeo Services,team:sales-fr,2026-04-01T09:00:00.000Z,2026-12-13T09:00:00.000Z
 contact:902,Hugo,Fournier,hugo.fournier.902@example.test,+33 1 99 00 09 02,Responsable service client,company:001,Alpine Digital,team:sales-fr,2026-03-26T09:00:00.000Z,2026-11-26T09:00:00.000Z
 contact:903,Emma,Robin,emma.robin.903@example.test,+33 1 99 00 09 03,Assistante de direction,company:229,Lavaux Distribution,team:sales-fr,2026-05-11T09:00:00.000Z,2026-10-09T09:00:00.000Z
 contact:904,Nathan,Keller,nathan.keller.904@example.test,+33 1 99 00 09 04,Directeur général,company:287,Vercors Hôtels,team:sales-fr,2025-09-03T09:00:00.000Z,2026-11-04T09:00:00.000Z
@@ -907,7 +907,7 @@ contact:905,Bastien,Martin,bastien.martin.905@example.test,+33 1 99 00 09 05,Ing
 contact:906,Gabriel,Mercier,gabriel.mercier.906@example.test,+33 1 99 00 09 06,Responsable marketing,company:269,Pilatus Distribution,team:sales-fr,2026-06-16T09:00:00.000Z,2026-11-03T09:00:00.000Z
 contact:907,Sarah,Rossi,sarah.rossi.907@example.test,+33 1 99 00 09 07,Responsable logistique,company:001,Alpine Digital,team:sales-fr,2025-12-29T09:00:00.000Z,2026-11-08T09:00:00.000Z
 contact:908,Yasmine,Weber,yasmine.weber.908@example.test,+33 1 99 00 09 08,Responsable opérations,company:059,Lubéron Services,team:sales-fr,2025-11-05T09:00:00.000Z,2026-12-15T09:00:00.000Z
-contact:909,Camille,Moreau,camille.moreau.909@example.test,+33 1 99 00 09 09,Ingénieur commercial,company:008,Cobalt Finance,team:sales-ch,2026-08-07T09:00:00.000Z,2026-10-05T09:00:00.000Z
+contact:909,Camille,Moreau,camille.moreau.909@example.test,+33 1 99 00 09 09,Ingénieur commercial,company:008,Cobalt Finance,team:sales-fr,2026-08-07T09:00:00.000Z,2026-10-05T09:00:00.000Z
 contact:910,Julie,Bianchi,julie.bianchi.910@example.test,+33 1 99 00 09 10,Directeur général,company:194,Calanque Formation,team:sales-ch,2025-05-24T09:00:00.000Z,2026-12-12T09:00:00.000Z
 contact:911,Élise,Girard,elise.girard.911@example.test,+33 1 99 00 09 11,Chef de projet,company:027,Arvor Médias,team:sales-fr,2026-03-29T09:00:00.000Z,2026-11-18T09:00:00.000Z
 contact:912,Emma,Rochat,emma.rochat.912@example.test,+33 1 99 00 09 12,Responsable opérations,company:045,Calanque Énergies,team:sales-fr,2026-05-10T09:00:00.000Z,2026-10-21T09:00:00.000Z
@@ -917,10 +917,10 @@ contact:915,Inès,Steiner,ines.steiner.915@example.test,+33 1 99 00 09 15,Respon
 contact:916,Olivier,Girard,olivier.girard.916@example.test,+33 1 99 00 09 16,Responsable achats,company:296,Gruyère Mécanique,team:sales-fr,2025-06-27T09:00:00.000Z,2026-11-24T09:00:00.000Z
 contact:917,Nathan,Rochat,nathan.rochat.917@example.test,+33 1 99 00 09 17,Directrice financière,company:001,Alpine Digital,team:sales-fr,2025-11-04T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:918,Louis,Frei,louis.frei.918@example.test,+33 1 99 00 09 18,Directeur général,company:003,Montreux Hospitality,team:sales-ch,2025-06-25T09:00:00.000Z,2026-11-23T09:00:00.000Z
-contact:919,Zoé,Roux,zoe.roux.919@example.test,+33 1 99 00 09 19,Responsable marketing,company:018,Aquila Transport,team:sales-fr,2025-07-02T09:00:00.000Z,2026-12-08T09:00:00.000Z
+contact:919,Zoé,Roux,zoe.roux.919@example.test,+33 1 99 00 09 19,Responsable marketing,company:018,Aquila Transport,team:sales-ch,2025-07-02T09:00:00.000Z,2026-12-08T09:00:00.000Z
 contact:920,Yasmine,Perrin,yasmine.perrin.920@example.test,+33 1 99 00 09 20,Responsable opérations,company:027,Arvor Médias,team:sales-fr,2025-06-16T09:00:00.000Z,2026-11-23T09:00:00.000Z
 contact:921,Adam,Keller,adam.keller.921@example.test,+33 1 99 00 09 21,Assistante de direction,company:125,Mistral Conseil,team:sales-ch,2025-09-10T09:00:00.000Z,2026-10-01T09:00:00.000Z
-contact:922,Nora,Vogel,nora.vogel.922@example.test,+33 1 99 00 09 22,Responsable service client,company:015,Atlas Formation,team:sales-ch,2026-09-21T09:00:00.000Z,2026-12-03T09:00:00.000Z
+contact:922,Nora,Vogel,nora.vogel.922@example.test,+33 1 99 00 09 22,Responsable service client,company:015,Atlas Formation,team:sales-fr,2026-09-21T09:00:00.000Z,2026-12-03T09:00:00.000Z
 contact:923,Zoé,Meier,zoe.meier.923@example.test,+33 1 99 00 09 23,Responsable informatique,company:139,Lavaux Mécanique,team:sales-ch,2026-05-09T09:00:00.000Z,2026-12-07T09:00:00.000Z
 contact:924,Julie,Robin,julie.robin.924@example.test,+33 1 99 00 09 24,Responsable marketing,company:247,Estérel Conseil,team:sales-fr,2025-04-02T09:00:00.000Z,2026-09-30T09:00:00.000Z
 contact:925,Yasmine,Bernard,yasmine.bernard.925@example.test,+33 1 99 00 09 25,Directeur général,company:158,Chartreuse Hôtels,team:sales-fr,2025-09-17T09:00:00.000Z,2026-12-06T09:00:00.000Z
@@ -929,17 +929,17 @@ contact:927,Adam,Girard,adam.girard.927@example.test,+33 1 99 00 09 27,Ingénieu
 contact:928,Anaïs,Girard,anais.girard.928@example.test,+33 1 99 00 09 28,Directeur général,company:034,Cévenol Données,team:sales-fr,2026-02-12T09:00:00.000Z,2026-10-30T09:00:00.000Z
 contact:929,Clara,Benali,clara.benali.929@example.test,+33 1 99 00 09 29,Chef de projet,company:164,Jorat Transports,team:sales-fr,2025-03-13T09:00:00.000Z,2026-10-30T09:00:00.000Z
 contact:930,Théo,Schmid,theo.schmid.930@example.test,+33 1 99 00 09 30,Directrice commerciale,company:070,Calanque Textile,team:sales-fr,2025-12-11T09:00:00.000Z,2026-11-19T09:00:00.000Z
-contact:931,Emma,Morel,emma.morel.931@example.test,+33 1 99 00 09 31,Directeur général,company:010,Novara Health,team:sales-fr,2026-09-24T09:00:00.000Z,2026-10-25T09:00:00.000Z
+contact:931,Emma,Morel,emma.morel.931@example.test,+33 1 99 00 09 31,Directeur général,company:010,Novara Health,team:sales-ch,2026-09-24T09:00:00.000Z,2026-10-25T09:00:00.000Z
 contact:932,Clara,Bonnet,clara.bonnet.932@example.test,+33 1 99 00 09 32,Directeur général,company:231,Dranse Distribution,team:sales-fr,2025-07-15T09:00:00.000Z,2026-12-08T09:00:00.000Z
 contact:933,Pauline,Brun,pauline.brun.933@example.test,+33 1 99 00 09 33,Responsable logistique,company:017,Nordica Textile,team:sales-fr,2025-10-08T09:00:00.000Z,2026-10-04T09:00:00.000Z
 contact:934,Julie,Girard,julie.girard.934@example.test,+33 1 99 00 09 34,Directeur général,company:218,Salève Énergies,team:sales-ch,2025-08-30T09:00:00.000Z,2026-11-13T09:00:00.000Z
 contact:935,Zoé,Garcia,zoe.garcia.935@example.test,+33 1 99 00 09 35,Directrice commerciale,company:108,Lavaux Services,team:sales-fr,2026-05-06T09:00:00.000Z,2026-10-16T09:00:00.000Z
-contact:936,Emma,Girard,emma.girard.936@example.test,+33 1 99 00 09 36,Responsable opérations,company:002,Helvetia Logistics,team:sales-fr,2026-03-25T09:00:00.000Z,2026-10-23T09:00:00.000Z
+contact:936,Emma,Girard,emma.girard.936@example.test,+33 1 99 00 09 36,Responsable opérations,company:002,Helvetia Logistics,team:sales-ch,2026-03-25T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:937,Manon,Dupont,manon.dupont.937@example.test,+33 1 99 00 09 37,Ingénieur commercial,company:040,Brévent Mécanique,team:sales-fr,2025-10-28T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:938,Élise,Masson,elise.masson.938@example.test,+33 1 99 00 09 38,Directeur général,company:145,Cévenol Finance,team:sales-ch,2026-08-13T09:00:00.000Z,2026-09-30T09:00:00.000Z
 contact:939,Inès,Meier,ines.meier.939@example.test,+33 1 99 00 09 39,Responsable opérations,company:082,Jorat Mécanique,team:sales-fr,2025-05-12T09:00:00.000Z,2026-10-23T09:00:00.000Z
 contact:940,Lucas,Meier,lucas.meier.940@example.test,+33 1 99 00 09 40,Directrice financière,company:119,Oxalis Conseil,team:sales-fr,2026-07-25T09:00:00.000Z,2026-11-09T09:00:00.000Z
-contact:941,Manon,Girard,manon.girard.941@example.test,+33 1 99 00 09 41,Chef de projet,company:010,Novara Health,team:sales-fr,2025-02-02T09:00:00.000Z,2026-11-05T09:00:00.000Z
+contact:941,Manon,Girard,manon.girard.941@example.test,+33 1 99 00 09 41,Chef de projet,company:010,Novara Health,team:sales-ch,2025-02-02T09:00:00.000Z,2026-11-05T09:00:00.000Z
 contact:942,Victor,Rochat,victor.rochat.942@example.test,+33 1 99 00 09 42,Responsable marketing,company:215,Pilatus Santé,team:sales-ch,2026-06-28T09:00:00.000Z,2026-10-31T09:00:00.000Z
 contact:943,Adam,Dubois,adam.dubois.943@example.test,+33 1 99 00 09 43,Directrice commerciale,company:003,Montreux Hospitality,team:sales-ch,2026-08-16T09:00:00.000Z,2026-12-18T09:00:00.000Z
 contact:944,Hélène,Chevalier,helene.chevalier.944@example.test,+33 1 99 00 09 44,Responsable achats,company:070,Calanque Textile,team:sales-fr,2026-08-23T09:00:00.000Z,2026-11-11T09:00:00.000Z
@@ -966,7 +966,7 @@ contact:964,Julie,Rossi,julie.rossi.964@example.test,+33 1 99 00 09 64,Ingénieu
 contact:965,Louis,Lambert,louis.lambert.965@example.test,+33 1 99 00 09 65,Ingénieur commercial,company:084,Mistral Hôtels,team:sales-fr,2025-05-15T09:00:00.000Z,2026-09-25T09:00:00.000Z
 contact:966,Léa,Bianchi,lea.bianchi.966@example.test,+33 1 99 00 09 66,Directrice financière,company:187,Garonne Finance,team:sales-fr,2026-06-01T09:00:00.000Z,2026-10-10T09:00:00.000Z
 contact:967,Thomas,Martin,thomas.martin.967@example.test,+33 1 99 00 09 67,Responsable service client,company:054,Oxalis Immobilier,team:sales-fr,2026-11-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
-contact:968,Alice,Lambert,alice.lambert.968@example.test,+33 1 99 00 09 68,Responsable logistique,company:015,Atlas Formation,team:sales-ch,2025-04-10T09:00:00.000Z,2026-10-25T09:00:00.000Z
+contact:968,Alice,Lambert,alice.lambert.968@example.test,+33 1 99 00 09 68,Responsable logistique,company:015,Atlas Formation,team:sales-fr,2025-04-10T09:00:00.000Z,2026-10-25T09:00:00.000Z
 contact:969,Zoé,Bonnet,zoe.bonnet.969@example.test,+33 1 99 00 09 69,Ingénieur commercial,company:088,Salève Textile,team:sales-ch,2025-08-08T09:00:00.000Z,2026-12-12T09:00:00.000Z
 contact:970,Anaïs,Bernard,anais.bernard.970@example.test,+33 1 99 00 09 70,Responsable informatique,company:024,Zenith Pharma,team:sales-ch,2025-12-07T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:971,Anaïs,Masson,anais.masson.971@example.test,+33 1 99 00 09 71,Responsable service client,company:016,Bellevue Immobilier,team:sales-ch,2025-02-20T09:00:00.000Z,2026-12-04T09:00:00.000Z
@@ -975,7 +975,7 @@ contact:973,Anaïs,Frei,anais.frei.973@example.test,+33 1 99 00 09 73,Responsabl
 contact:974,Léa,Baumann,lea.baumann.974@example.test,+33 1 99 00 09 74,Responsable achats,company:047,Cévenol Transports,team:sales-ch,2025-10-21T09:00:00.000Z,2026-12-15T09:00:00.000Z
 contact:975,Camille,Mercier,camille.mercier.975@example.test,+33 1 99 00 09 75,Assistante de direction,company:165,Morgane Hôtels,team:sales-fr,2025-10-06T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:976,Lucas,Frei,lucas.frei.976@example.test,+33 1 99 00 09 76,Assistante de direction,company:009,Verde Energie,team:sales-fr,2025-08-17T09:00:00.000Z,2026-10-16T09:00:00.000Z
-contact:977,Laure,Chevalier,laure.chevalier.977@example.test,+33 1 99 00 09 77,Assistante de direction,company:005,Leman Analytics,team:sales-fr,2025-10-06T09:00:00.000Z,2026-10-01T09:00:00.000Z
+contact:977,Laure,Chevalier,laure.chevalier.977@example.test,+33 1 99 00 09 77,Assistante de direction,company:005,Leman Analytics,team:sales-ch,2025-10-06T09:00:00.000Z,2026-10-01T09:00:00.000Z
 contact:978,Maxime,Lefèvre,maxime.lefevre.978@example.test,+33 1 99 00 09 78,Ingénieur commercial,company:084,Mistral Hôtels,team:sales-fr,2026-01-07T09:00:00.000Z,2026-12-11T09:00:00.000Z
 contact:979,Manon,Schmid,manon.schmid.979@example.test,+33 1 99 00 09 79,Responsable achats,company:260,Morgane Finance,team:sales-fr,2026-05-29T09:00:00.000Z,2026-10-30T09:00:00.000Z
 contact:980,Julie,Benali,julie.benali.980@example.test,+33 1 99 00 09 80,Responsable achats,company:028,Vercors Mécanique,team:sales-ch,2025-08-09T09:00:00.000Z,2026-12-17T09:00:00.000Z
@@ -983,7 +983,7 @@ contact:981,Raphaël,Frei,raphael.frei.981@example.test,+33 1 99 00 09 81,Respon
 contact:982,Théo,Robin,theo.robin.982@example.test,+33 1 99 00 09 82,Directrice commerciale,company:083,Chartreuse Données,team:sales-fr,2025-02-06T09:00:00.000Z,2026-11-04T09:00:00.000Z
 contact:983,Laure,Girard,laure.girard.983@example.test,+33 1 99 00 09 83,Chef de projet,company:009,Verde Energie,team:sales-fr,2025-08-11T09:00:00.000Z,2026-12-14T09:00:00.000Z
 contact:984,Adam,Fontaine,adam.fontaine.984@example.test,+33 1 99 00 09 84,Assistante de direction,company:243,Oxalis Santé,team:sales-ch,2026-01-17T09:00:00.000Z,2026-11-17T09:00:00.000Z
-contact:985,Alice,Rossi,alice.rossi.985@example.test,+33 1 99 00 09 85,Responsable achats,company:013,Orion Robotics,team:sales-fr,2025-09-21T09:00:00.000Z,2026-10-25T09:00:00.000Z
+contact:985,Alice,Rossi,alice.rossi.985@example.test,+33 1 99 00 09 85,Responsable achats,company:013,Orion Robotics,team:sales-ch,2025-09-21T09:00:00.000Z,2026-10-25T09:00:00.000Z
 contact:986,Nathan,Morel,nathan.morel.986@example.test,+33 1 99 00 09 86,Responsable marketing,company:171,Estérel Transports,team:sales-fr,2026-05-14T09:00:00.000Z,2026-10-11T09:00:00.000Z
 contact:987,Adam,Simon,adam.simon.987@example.test,+33 1 99 00 09 87,Responsable achats,company:182,Arvor Textile,team:sales-fr,2026-05-16T09:00:00.000Z,2026-12-23T09:00:00.000Z
 contact:988,Victor,Schmid,victor.schmid.988@example.test,+33 1 99 00 09 88,Responsable logistique,company:194,Calanque Formation,team:sales-ch,2025-09-19T09:00:00.000Z,2026-11-18T09:00:00.000Z
@@ -999,10 +999,10 @@ contact:997,Victor,Martin,victor.martin.997@example.test,+33 1 99 00 09 97,Respo
 contact:998,Jules,Colin,jules.colin.998@example.test,+33 1 99 00 09 98,Chef de projet,company:082,Jorat Mécanique,team:sales-fr,2026-10-15T09:00:00.000Z,2026-11-21T09:00:00.000Z
 contact:999,Nathan,Dupont,nathan.dupont.999@example.test,+33 1 99 00 09 99,Responsable opérations,company:014,Cerisier Retail,team:sales-fr,2026-06-18T09:00:00.000Z,2026-12-01T09:00:00.000Z
 contact:1000,Laure,Frei,laure.frei.1000@example.test,+33 1 99 00 10 00,Responsable logistique,company:174,Lubéron Hôtels,team:sales-fr,2026-04-22T09:00:00.000Z,2026-12-13T09:00:00.000Z
-contact:1001,Antoine,Moreau,antoine.moreau.1001@example.test,+33 1 99 00 10 01,Responsable service client,company:002,Helvetia Logistics,team:sales-fr,2026-10-13T09:00:00.000Z,2026-11-15T09:00:00.000Z
+contact:1001,Antoine,Moreau,antoine.moreau.1001@example.test,+33 1 99 00 10 01,Responsable service client,company:002,Helvetia Logistics,team:sales-ch,2026-10-13T09:00:00.000Z,2026-11-15T09:00:00.000Z
 contact:1002,Arthur,Bernard,arthur.bernard.1002@example.test,+33 1 99 00 10 02,Responsable achats,company:079,Salève Mécanique,team:sales-ch,2025-05-18T09:00:00.000Z,2026-10-28T09:00:00.000Z
 contact:1003,Lucas,Michel,lucas.michel.1003@example.test,+33 1 99 00 10 03,Directrice financière,company:267,Estérel Services,team:sales-ch,2025-02-25T09:00:00.000Z,2026-11-26T09:00:00.000Z
-contact:1004,Victor,Rossi,victor.rossi.1004@example.test,+33 1 99 00 10 04,Directrice financière,company:018,Aquila Transport,team:sales-fr,2026-07-09T09:00:00.000Z,2026-10-31T09:00:00.000Z
+contact:1004,Victor,Rossi,victor.rossi.1004@example.test,+33 1 99 00 10 04,Directrice financière,company:018,Aquila Transport,team:sales-ch,2026-07-09T09:00:00.000Z,2026-10-31T09:00:00.000Z
 contact:1005,Laure,Brun,laure.brun.1005@example.test,+33 1 99 00 10 05,Assistante de direction,company:169,Pilatus Transports,team:sales-fr,2025-10-25T09:00:00.000Z,2026-12-06T09:00:00.000Z
 contact:1006,Antoine,Morel,antoine.morel.1006@example.test,+33 1 99 00 10 06,Responsable informatique,company:187,Garonne Finance,team:sales-fr,2025-05-09T09:00:00.000Z,2026-10-31T09:00:00.000Z
 contact:1007,Sophie,Garcia,sophie.garcia.1007@example.test,+33 1 99 00 10 07,Responsable opérations,company:061,Oxalis Données,team:sales-fr,2025-02-02T09:00:00.000Z,2026-11-01T09:00:00.000Z
@@ -1012,12 +1012,12 @@ contact:1010,Anaïs,Garcia,anais.garcia.1010@example.test,+33 1 99 00 10 10,Dire
 contact:1011,Pauline,Simon,pauline.simon.1011@example.test,+33 1 99 00 10 11,Ingénieur commercial,company:028,Vercors Mécanique,team:sales-ch,2026-06-11T09:00:00.000Z,2026-10-17T09:00:00.000Z
 contact:1012,Hugo,Benali,hugo.benali.1012@example.test,+33 1 99 00 10 12,Responsable achats,company:101,Brévent Conseil,team:sales-fr,2026-05-27T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:1013,Yasmine,Dubois,yasmine.dubois.1013@example.test,+33 1 99 00 10 13,Responsable service client,company:004,Jura Precision,team:sales-ch,2026-03-09T09:00:00.000Z,2026-11-07T09:00:00.000Z
-contact:1014,Emma,Blanc,emma.blanc.1014@example.test,+33 1 99 00 10 14,Responsable opérations,company:008,Cobalt Finance,team:sales-ch,2026-01-06T09:00:00.000Z,2026-10-16T09:00:00.000Z
+contact:1014,Emma,Blanc,emma.blanc.1014@example.test,+33 1 99 00 10 14,Responsable opérations,company:008,Cobalt Finance,team:sales-fr,2026-01-06T09:00:00.000Z,2026-10-16T09:00:00.000Z
 contact:1015,Thomas,Vogel,thomas.vogel.1015@example.test,+33 1 99 00 10 15,Directrice financière,company:094,Lubéron Conseil,team:sales-fr,2025-06-09T09:00:00.000Z,2026-10-01T09:00:00.000Z
-contact:1016,Adam,Morel,adam.morel.1016@example.test,+33 1 99 00 10 16,Chef de projet,company:002,Helvetia Logistics,team:sales-fr,2025-11-06T09:00:00.000Z,2026-12-06T09:00:00.000Z
+contact:1016,Adam,Morel,adam.morel.1016@example.test,+33 1 99 00 10 16,Chef de projet,company:002,Helvetia Logistics,team:sales-ch,2025-11-06T09:00:00.000Z,2026-12-06T09:00:00.000Z
 contact:1017,Laure,Favre,laure.favre.1017@example.test,+33 1 99 00 10 17,Chef de projet,company:160,Salève Santé,team:sales-ch,2025-05-03T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:1018,Yasmine,Masson,yasmine.masson.1018@example.test,+33 1 99 00 10 18,Chef de projet,company:291,Roselend Immobilier,team:sales-fr,2026-08-18T09:00:00.000Z,2026-11-30T09:00:00.000Z
-contact:1019,Camille,Brun,camille.brun.1019@example.test,+33 1 99 00 10 19,Directrice financière,company:011,Satis Conseil,team:sales-ch,2025-01-23T09:00:00.000Z,2026-12-24T09:00:00.000Z
+contact:1019,Camille,Brun,camille.brun.1019@example.test,+33 1 99 00 10 19,Directrice financière,company:011,Satis Conseil,team:sales-fr,2025-01-23T09:00:00.000Z,2026-12-24T09:00:00.000Z
 contact:1020,Adam,Benali,adam.benali.1020@example.test,+33 1 99 00 10 20,Responsable marketing,company:221,Brévent Logiciels,team:sales-ch,2025-07-21T09:00:00.000Z,2026-11-18T09:00:00.000Z
 contact:1021,Adam,Renaud,adam.renaud.1021@example.test,+33 1 99 00 10 21,Responsable service client,company:001,Alpine Digital,team:sales-fr,2026-04-30T09:00:00.000Z,2026-11-29T09:00:00.000Z
 contact:1022,Hélène,Blanc,helene.blanc.1022@example.test,+33 1 99 00 10 22,Responsable achats,company:299,Oxalis Distribution,team:sales-fr,2026-06-18T09:00:00.000Z,2026-11-16T09:00:00.000Z
@@ -1033,7 +1033,7 @@ contact:1031,Olivier,Keller,olivier.keller.1031@example.test,+33 1 99 00 10 31,D
 contact:1032,Karim,Fournier,karim.fournier.1032@example.test,+33 1 99 00 10 32,Assistante de direction,company:116,Vercors Logiciels,team:sales-fr,2026-01-04T09:00:00.000Z,2026-11-29T09:00:00.000Z
 contact:1033,Lucas,Chevalier,lucas.chevalier.1033@example.test,+33 1 99 00 10 33,Directrice financière,company:183,Jorat Services,team:sales-ch,2025-11-18T09:00:00.000Z,2026-12-09T09:00:00.000Z
 contact:1034,Victor,Lefèvre,victor.lefevre.1034@example.test,+33 1 99 00 10 34,Chef de projet,company:016,Bellevue Immobilier,team:sales-ch,2026-07-01T09:00:00.000Z,2026-11-09T09:00:00.000Z
-contact:1035,Emma,Bianchi,emma.bianchi.1035@example.test,+33 1 99 00 10 35,Chef de projet,company:002,Helvetia Logistics,team:sales-fr,2026-02-08T09:00:00.000Z,2026-09-30T09:00:00.000Z
+contact:1035,Emma,Bianchi,emma.bianchi.1035@example.test,+33 1 99 00 10 35,Chef de projet,company:002,Helvetia Logistics,team:sales-ch,2026-02-08T09:00:00.000Z,2026-09-30T09:00:00.000Z
 contact:1036,Olivier,Simon,olivier.simon.1036@example.test,+33 1 99 00 10 36,Directeur général,company:065,Mistral Distribution,team:sales-ch,2026-05-20T09:00:00.000Z,2026-12-17T09:00:00.000Z
 contact:1037,Clara,Fontaine,clara.fontaine.1037@example.test,+33 1 99 00 10 37,Responsable opérations,company:246,Belledonne Données,team:sales-fr,2026-04-04T09:00:00.000Z,2026-11-09T09:00:00.000Z
 contact:1038,Léa,Garcia,lea.garcia.1038@example.test,+33 1 99 00 10 38,Chef de projet,company:063,Estérel Santé,team:sales-ch,2025-03-05T09:00:00.000Z,2026-10-03T09:00:00.000Z
@@ -1074,7 +1074,7 @@ contact:1072,Chloé,Frei,chloe.frei.1072@example.test,+33 1 99 00 10 72,Responsa
 contact:1073,Marion,Brun,marion.brun.1073@example.test,+33 1 99 00 10 73,Responsable informatique,company:192,Vercors Services,team:sales-fr,2026-03-03T09:00:00.000Z,2026-11-04T09:00:00.000Z
 contact:1074,Lucas,Moreau,lucas.moreau.1074@example.test,+33 1 99 00 10 74,Directrice commerciale,company:248,Lubéron Textile,team:sales-fr,2026-08-27T09:00:00.000Z,2026-11-22T09:00:00.000Z
 contact:1075,Karim,Robin,karim.robin.1075@example.test,+33 1 99 00 10 75,Responsable marketing,company:104,Lavaux Logiciels,team:sales-ch,2026-09-10T09:00:00.000Z,2026-11-24T09:00:00.000Z
-contact:1076,Nathan,Mercier,nathan.mercier.1076@example.test,+33 1 99 00 10 76,Directrice financière,company:002,Helvetia Logistics,team:sales-fr,2025-12-23T09:00:00.000Z,2026-11-07T09:00:00.000Z
+contact:1076,Nathan,Mercier,nathan.mercier.1076@example.test,+33 1 99 00 10 76,Directrice financière,company:002,Helvetia Logistics,team:sales-ch,2025-12-23T09:00:00.000Z,2026-11-07T09:00:00.000Z
 contact:1077,Adam,Dupont,adam.dupont.1077@example.test,+33 1 99 00 10 77,Responsable service client,company:186,Gruyère Finance,team:sales-ch,2026-07-16T09:00:00.000Z,2026-11-12T09:00:00.000Z
 contact:1078,Emma,Garcia,emma.garcia.1078@example.test,+33 1 99 00 10 78,Directeur général,company:101,Brévent Conseil,team:sales-fr,2025-05-07T09:00:00.000Z,2026-11-12T09:00:00.000Z
 contact:1079,Simon,Roux,simon.roux.1079@example.test,+33 1 99 00 10 79,Ingénieur commercial,company:037,Calanque Mécanique,team:sales-fr,2025-12-25T09:00:00.000Z,2026-12-03T09:00:00.000Z
@@ -1090,14 +1090,14 @@ contact:1088,Théo,Frei,theo.frei.1088@example.test,+33 1 99 00 10 88,Assistante
 contact:1089,Alice,Steiner,alice.steiner.1089@example.test,+33 1 99 00 10 89,Responsable achats,company:195,Pilatus Données,team:sales-ch,2026-08-15T09:00:00.000Z,2026-10-20T09:00:00.000Z
 contact:1090,Alice,Robin,alice.robin.1090@example.test,+33 1 99 00 10 90,Responsable service client,company:137,Lavaux Finance,team:sales-ch,2026-02-09T09:00:00.000Z,2026-11-30T09:00:00.000Z
 contact:1091,Chloé,Rossi,chloe.rossi.1091@example.test,+33 1 99 00 10 91,Responsable service client,company:276,Arvor Transports,team:sales-ch,2026-04-26T09:00:00.000Z,2026-11-30T09:00:00.000Z
-contact:1092,Pauline,Baumann,pauline.baumann.1092@example.test,+33 1 99 00 10 92,Chef de projet,company:007,Alpeo Services,team:sales-ch,2025-04-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
+contact:1092,Pauline,Baumann,pauline.baumann.1092@example.test,+33 1 99 00 10 92,Chef de projet,company:007,Alpeo Services,team:sales-fr,2025-04-07T09:00:00.000Z,2026-11-14T09:00:00.000Z
 contact:1093,Nathan,Bianchi,nathan.bianchi.1093@example.test,+33 1 99 00 10 93,Assistante de direction,company:176,Gruyère Immobilier,team:sales-fr,2026-01-17T09:00:00.000Z,2026-12-04T09:00:00.000Z
 contact:1094,Nora,Renaud,nora.renaud.1094@example.test,+33 1 99 00 10 94,Directeur général,company:216,Lubéron Énergies,team:sales-fr,2026-01-26T09:00:00.000Z,2026-10-22T09:00:00.000Z
 contact:1095,Laure,Mercier,laure.mercier.1095@example.test,+33 1 99 00 10 95,Responsable marketing,company:026,Jorat Énergies,team:sales-fr,2025-07-11T09:00:00.000Z,2026-10-04T09:00:00.000Z
 contact:1096,Paul,Keller,paul.keller.1096@example.test,+33 1 99 00 10 96,Ingénieur commercial,company:258,Pilatus Logiciels,team:sales-fr,2025-08-15T09:00:00.000Z,2026-12-12T09:00:00.000Z
 contact:1097,Anaïs,Vogel,anais.vogel.1097@example.test,+33 1 99 00 10 97,Directrice commerciale,company:181,Mistral Immobilier,team:sales-fr,2025-10-08T09:00:00.000Z,2026-10-13T09:00:00.000Z
 contact:1098,Jules,Fournier,jules.fournier.1098@example.test,+33 1 99 00 10 98,Responsable service client,company:021,Mercure Assurances,team:sales-fr,2025-08-21T09:00:00.000Z,2026-10-08T09:00:00.000Z
-contact:1099,Olivier,Masson,olivier.masson.1099@example.test,+33 1 99 00 10 99,Responsable achats,company:008,Cobalt Finance,team:sales-ch,2026-01-17T09:00:00.000Z,2026-12-19T09:00:00.000Z
+contact:1099,Olivier,Masson,olivier.masson.1099@example.test,+33 1 99 00 10 99,Responsable achats,company:008,Cobalt Finance,team:sales-fr,2026-01-17T09:00:00.000Z,2026-12-19T09:00:00.000Z
 contact:1100,Julie,Steiner,julie.steiner.1100@example.test,+33 1 99 00 11 00,Directrice commerciale,company:249,Lavaux Immobilier,team:sales-fr,2026-04-25T09:00:00.000Z,2026-10-18T09:00:00.000Z
 contact:1101,Sarah,Benali,sarah.benali.1101@example.test,+33 1 99 00 11 01,Ingénieur commercial,company:061,Oxalis Données,team:sales-fr,2025-04-21T09:00:00.000Z,2026-11-24T09:00:00.000Z
 contact:1102,Julie,Favre,julie.favre.1102@example.test,+33 1 99 00 11 02,Directrice financière,company:033,Pilatus Services,team:sales-ch,2026-01-13T09:00:00.000Z,2026-11-17T09:00:00.000Z
@@ -1109,10 +1109,10 @@ contact:1107,Hélène,Laurent,helene.laurent.1107@example.test,+33 1 99 00 11 07
 contact:1108,Yasmine,Roux,yasmine.roux.1108@example.test,+33 1 99 00 11 08,Responsable logistique,company:191,Estérel Médias,team:sales-fr,2026-11-24T09:00:00.000Z,2026-12-12T09:00:00.000Z
 contact:1109,Nathan,Laurent,nathan.laurent.1109@example.test,+33 1 99 00 11 09,Responsable marketing,company:003,Montreux Hospitality,team:sales-ch,2025-10-27T09:00:00.000Z,2026-12-24T09:00:00.000Z
 contact:1110,Sophie,Colin,sophie.colin.1110@example.test,+33 1 99 00 11 10,Responsable service client,company:240,Calanque Conseil,team:sales-fr,2025-03-18T09:00:00.000Z,2026-11-15T09:00:00.000Z
-contact:1111,Martin,Fontaine,martin.fontaine.1111@example.test,+33 1 99 00 11 11,Responsable service client,company:010,Novara Health,team:sales-fr,2025-05-06T09:00:00.000Z,2026-12-20T09:00:00.000Z
+contact:1111,Martin,Fontaine,martin.fontaine.1111@example.test,+33 1 99 00 11 11,Responsable service client,company:010,Novara Health,team:sales-ch,2025-05-06T09:00:00.000Z,2026-12-20T09:00:00.000Z
 contact:1112,Alice,Rochat,alice.rochat.1112@example.test,+33 1 99 00 11 12,Ingénieur commercial,company:060,Vercors Médias,team:sales-fr,2025-09-16T09:00:00.000Z,2026-12-08T09:00:00.000Z
 contact:1113,Laure,Lambert,laure.lambert.1113@example.test,+33 1 99 00 11 13,Responsable logistique,company:139,Lavaux Mécanique,team:sales-ch,2026-03-28T09:00:00.000Z,2026-11-15T09:00:00.000Z
-contact:1114,Bastien,Rochat,bastien.rochat.1114@example.test,+33 1 99 00 11 14,Ingénieur commercial,company:018,Aquila Transport,team:sales-fr,2026-12-04T09:00:00.000Z,2026-12-08T09:00:00.000Z
+contact:1114,Bastien,Rochat,bastien.rochat.1114@example.test,+33 1 99 00 11 14,Ingénieur commercial,company:018,Aquila Transport,team:sales-ch,2026-12-04T09:00:00.000Z,2026-12-08T09:00:00.000Z
 contact:1115,Inès,Michel,ines.michel.1115@example.test,+33 1 99 00 11 15,Chef de projet,company:185,Brévent Énergies,team:sales-ch,2026-12-02T09:00:00.000Z,2026-12-21T09:00:00.000Z
 contact:1116,Thomas,Fournier,thomas.fournier.1116@example.test,+33 1 99 00 11 16,Directrice commerciale,company:251,Arvor Données,team:sales-fr,2025-05-07T09:00:00.000Z,2026-10-08T09:00:00.000Z
 contact:1117,Emma,Schmid,emma.schmid.1117@example.test,+33 1 99 00 11 17,Directrice commerciale,company:042,Garonne Énergies,team:sales-fr,2025-05-15T09:00:00.000Z,2026-11-16T09:00:00.000Z
@@ -1135,9 +1135,9 @@ contact:1133,Raphaël,Masson,raphael.masson.1133@example.test,+33 1 99 00 11 33,
 contact:1134,Manon,Moreau,manon.moreau.1134@example.test,+33 1 99 00 11 34,Responsable marketing,company:233,Garonne Hôtels,team:sales-ch,2025-09-12T09:00:00.000Z,2026-12-20T09:00:00.000Z
 contact:1135,Laure,Gauthier,laure.gauthier.1135@example.test,+33 1 99 00 11 35,Directrice financière,company:225,Arvor Énergies,team:sales-ch,2025-03-26T09:00:00.000Z,2026-12-10T09:00:00.000Z
 contact:1136,Gabriel,Favre,gabriel.favre.1136@example.test,+33 1 99 00 11 36,Responsable service client,company:218,Salève Énergies,team:sales-ch,2025-11-12T09:00:00.000Z,2026-11-18T09:00:00.000Z
-contact:1137,Yasmine,Lambert,yasmine.lambert.1137@example.test,+33 1 99 00 11 37,Directeur général,company:023,Aurore Tourisme,team:sales-ch,2026-11-04T09:00:00.000Z,2026-11-28T09:00:00.000Z
+contact:1137,Yasmine,Lambert,yasmine.lambert.1137@example.test,+33 1 99 00 11 37,Directeur général,company:023,Aurore Tourisme,team:sales-fr,2026-11-04T09:00:00.000Z,2026-11-28T09:00:00.000Z
 contact:1138,Pauline,Moreau,pauline.moreau.1138@example.test,+33 1 99 00 11 38,Responsable opérations,company:171,Estérel Transports,team:sales-fr,2026-07-27T09:00:00.000Z,2026-10-04T09:00:00.000Z
-contact:1139,Martin,Baumann,martin.baumann.1139@example.test,+33 1 99 00 11 39,Assistante de direction,company:015,Atlas Formation,team:sales-ch,2026-09-21T09:00:00.000Z,2026-11-16T09:00:00.000Z
+contact:1139,Martin,Baumann,martin.baumann.1139@example.test,+33 1 99 00 11 39,Assistante de direction,company:015,Atlas Formation,team:sales-fr,2026-09-21T09:00:00.000Z,2026-11-16T09:00:00.000Z
 contact:1140,Jules,Favre,jules.favre.1140@example.test,+33 1 99 00 11 40,Responsable marketing,company:186,Gruyère Finance,team:sales-ch,2025-10-25T09:00:00.000Z,2026-11-05T09:00:00.000Z
 contact:1141,Sophie,Masson,sophie.masson.1141@example.test,+33 1 99 00 11 41,Chef de projet,company:100,Lubéron Transports,team:sales-fr,2025-10-16T09:00:00.000Z,2026-10-24T09:00:00.000Z
 contact:1142,Yasmine,Vogel,yasmine.vogel.1142@example.test,+33 1 99 00 11 42,Responsable service client,company:163,Garonne Conseil,team:sales-ch,2025-03-20T09:00:00.000Z,2026-09-29T09:00:00.000Z
@@ -1161,15 +1161,15 @@ contact:1159,Léa,Blanc,lea.blanc.1159@example.test,+33 1 99 00 11 59,Responsabl
 contact:1160,Lucas,Girard,lucas.girard.1160@example.test,+33 1 99 00 11 60,Directrice commerciale,company:050,Oxalis Textile,team:sales-fr,2026-05-27T09:00:00.000Z,2026-12-02T09:00:00.000Z
 contact:1161,Sophie,Bernard,sophie.bernard.1161@example.test,+33 1 99 00 11 61,Ingénieur commercial,company:016,Bellevue Immobilier,team:sales-ch,2025-11-07T09:00:00.000Z,2026-12-18T09:00:00.000Z
 contact:1162,Victor,Colin,victor.colin.1162@example.test,+33 1 99 00 11 62,Responsable achats,company:033,Pilatus Services,team:sales-ch,2026-02-26T09:00:00.000Z,2026-12-03T09:00:00.000Z
-contact:1163,Julie,Fontaine,julie.fontaine.1163@example.test,+33 1 99 00 11 63,Directrice commerciale,company:007,Alpeo Services,team:sales-ch,2026-01-21T09:00:00.000Z,2026-11-30T09:00:00.000Z
-contact:1164,Pauline,Blanc,pauline.blanc.1164@example.test,+33 1 99 00 11 64,Responsable informatique,company:005,Leman Analytics,team:sales-fr,2026-06-06T09:00:00.000Z,2026-10-14T09:00:00.000Z
+contact:1163,Julie,Fontaine,julie.fontaine.1163@example.test,+33 1 99 00 11 63,Directrice commerciale,company:007,Alpeo Services,team:sales-fr,2026-01-21T09:00:00.000Z,2026-11-30T09:00:00.000Z
+contact:1164,Pauline,Blanc,pauline.blanc.1164@example.test,+33 1 99 00 11 64,Responsable informatique,company:005,Leman Analytics,team:sales-ch,2026-06-06T09:00:00.000Z,2026-10-14T09:00:00.000Z
 contact:1165,Arthur,Moreau,arthur.moreau.1165@example.test,+33 1 99 00 11 65,Directeur général,company:041,Vercors Santé,team:sales-fr,2026-09-22T09:00:00.000Z,2026-11-22T09:00:00.000Z
 contact:1166,Hugo,Morel,hugo.morel.1166@example.test,+33 1 99 00 11 66,Responsable informatique,company:192,Vercors Services,team:sales-fr,2026-09-18T09:00:00.000Z,2026-12-16T09:00:00.000Z
 contact:1167,Chloé,Steiner,chloe.steiner.1167@example.test,+33 1 99 00 11 67,Responsable informatique,company:026,Jorat Énergies,team:sales-fr,2026-08-26T09:00:00.000Z,2026-12-23T09:00:00.000Z
 contact:1168,Alice,Colin,alice.colin.1168@example.test,+33 1 99 00 11 68,Responsable informatique,company:207,Gruyère Logiciels,team:sales-fr,2025-08-03T09:00:00.000Z,2026-10-20T09:00:00.000Z
-contact:1169,Gabriel,Michel,gabriel.michel.1169@example.test,+33 1 99 00 11 69,Directeur général,company:010,Novara Health,team:sales-fr,2025-10-29T09:00:00.000Z,2026-09-28T09:00:00.000Z
+contact:1169,Gabriel,Michel,gabriel.michel.1169@example.test,+33 1 99 00 11 69,Directeur général,company:010,Novara Health,team:sales-ch,2025-10-29T09:00:00.000Z,2026-09-28T09:00:00.000Z
 contact:1170,Laure,Colin,laure.colin.1170@example.test,+33 1 99 00 11 70,Responsable informatique,company:112,Lubéron Mécanique,team:sales-fr,2025-01-25T09:00:00.000Z,2026-12-21T09:00:00.000Z
-contact:1171,Louis,Martin,louis.martin.1171@example.test,+33 1 99 00 11 71,Responsable informatique,company:002,Helvetia Logistics,team:sales-fr,2026-08-30T09:00:00.000Z,2026-11-27T09:00:00.000Z
+contact:1171,Louis,Martin,louis.martin.1171@example.test,+33 1 99 00 11 71,Responsable informatique,company:002,Helvetia Logistics,team:sales-ch,2026-08-30T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:1172,Julie,Lefèvre,julie.lefevre.1172@example.test,+33 1 99 00 11 72,Responsable logistique,company:016,Bellevue Immobilier,team:sales-ch,2025-12-22T09:00:00.000Z,2026-10-20T09:00:00.000Z
 contact:1173,Simon,Favre,simon.favre.1173@example.test,+33 1 99 00 11 73,Chef de projet,company:088,Salève Textile,team:sales-ch,2026-04-23T09:00:00.000Z,2026-11-28T09:00:00.000Z
 contact:1174,Adam,Fournier,adam.fournier.1174@example.test,+33 1 99 00 11 74,Assistante de direction,company:101,Brévent Conseil,team:sales-fr,2025-02-03T09:00:00.000Z,2026-12-03T09:00:00.000Z
@@ -1183,7 +1183,7 @@ contact:1181,Karim,Gauthier,karim.gauthier.1181@example.test,+33 1 99 00 11 81,R
 contact:1182,Hugo,Bonnet,hugo.bonnet.1182@example.test,+33 1 99 00 11 82,Responsable marketing,company:126,Vercors Données,team:sales-fr,2025-02-08T09:00:00.000Z,2026-11-19T09:00:00.000Z
 contact:1183,Adam,Perrin,adam.perrin.1183@example.test,+33 1 99 00 11 83,Directrice financière,company:184,Jorat Distribution,team:sales-ch,2026-10-12T09:00:00.000Z,2026-11-22T09:00:00.000Z
 contact:1184,Léa,Girard,lea.girard.1184@example.test,+33 1 99 00 11 84,Responsable informatique,company:081,Estérel Distribution,team:sales-ch,2026-06-19T09:00:00.000Z,2026-12-05T09:00:00.000Z
-contact:1185,Victor,Chevalier,victor.chevalier.1185@example.test,+33 1 99 00 11 85,Assistante de direction,company:007,Alpeo Services,team:sales-ch,2025-08-27T09:00:00.000Z,2026-11-09T09:00:00.000Z
+contact:1185,Victor,Chevalier,victor.chevalier.1185@example.test,+33 1 99 00 11 85,Assistante de direction,company:007,Alpeo Services,team:sales-fr,2025-08-27T09:00:00.000Z,2026-11-09T09:00:00.000Z
 contact:1186,Nathan,Meier,nathan.meier.1186@example.test,+33 1 99 00 11 86,Responsable logistique,company:021,Mercure Assurances,team:sales-fr,2026-03-31T09:00:00.000Z,2026-10-14T09:00:00.000Z
 contact:1187,Manon,Frei,manon.frei.1187@example.test,+33 1 99 00 11 87,Directrice commerciale,company:095,Dranse Textile,team:sales-fr,2026-03-16T09:00:00.000Z,2026-11-01T09:00:00.000Z
 contact:1188,Jules,Dubois,jules.dubois.1188@example.test,+33 1 99 00 11 88,Chef de projet,company:233,Garonne Hôtels,team:sales-ch,2026-11-23T09:00:00.000Z,2026-11-28T09:00:00.000Z
@@ -1198,4 +1198,4 @@ contact:1196,Hélène,Mercier,helene.mercier.1196@example.test,+33 1 99 00 11 96
 contact:1197,Adam,Rochat,adam.rochat.1197@example.test,+33 1 99 00 11 97,Responsable opérations,company:016,Bellevue Immobilier,team:sales-ch,2025-02-02T09:00:00.000Z,2026-11-21T09:00:00.000Z
 contact:1198,Yasmine,Brun,yasmine.brun.1198@example.test,+33 1 99 00 11 98,Directeur général,company:069,Estérel Énergies,team:sales-ch,2025-08-13T09:00:00.000Z,2026-11-27T09:00:00.000Z
 contact:1199,Gabriel,Simon,gabriel.simon.1199@example.test,+33 1 99 00 11 99,Responsable informatique,company:028,Vercors Mécanique,team:sales-ch,2025-11-10T09:00:00.000Z,2026-11-22T09:00:00.000Z
-contact:1200,Victor,Fournier,victor.fournier.1200@example.test,+33 1 99 00 12 00,Responsable informatique,company:002,Helvetia Logistics,team:sales-fr,2026-06-28T09:00:00.000Z,2026-11-09T09:00:00.000Z
+contact:1200,Victor,Fournier,victor.fournier.1200@example.test,+33 1 99 00 12 00,Responsable informatique,company:002,Helvetia Logistics,team:sales-ch,2026-06-28T09:00:00.000Z,2026-11-09T09:00:00.000Z
