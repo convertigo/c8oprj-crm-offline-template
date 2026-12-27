@@ -435,6 +435,11 @@ title: Contact
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordDoc"}],"path":"?.deleted","prefix":"!","suffix":"","custom":"","useCustom":false}}
+        ↓pipeline [ngx.components.UIUseVariable-1798376942588]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"ContactRecordStages"}],"path":"","prefix":"","suffix":"","custom":"","useCustom":false}}
       ↓Quotes [ngx.components.UIUseShared-1798219911370]: 
         sharedcomponent: CrmHub.Application.NgxApp.LinkedCard
         ↓kind [ngx.components.UIUseVariable-1798219913140]: 
@@ -661,3 +666,14 @@ title: Contact
          "limit": "script:5000"
         }'
       comment: Linked records, trash excluded, live.
+    ↓LoadStages [ngx.components.UIDynamicAction-1798376940818]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncGetAction",
+         "requestable": "plain:CrmHub.crm",
+         "noLoading": "plain:true",
+         "marker": "plain:ContactRecordStages",
+         "_id": "plain:pipeline:sales",
+         "__live": "plain:ContactRecordStages"
+        }'
+      comment: Names of the stages, live.

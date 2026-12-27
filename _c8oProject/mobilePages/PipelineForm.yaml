@@ -1,0 +1,297 @@
+comment: 'Names and percentages of the stages of the sales pipeline. Reserved to the administrator. Like the teams, it is not saved locally: it calls the sequence save_pipeline and needs the network, because the server alone can update the opportunities of every user. The devices then receive the changes through the sync.'
+icon: options
+inAutoMenu: false
+segment: pipeline-form
+title: Étapes du pipeline
+↓UseAppHeader [ngx.components.UIUseShared-1798376834560]: 
+  sharedcomponent: CrmHub.Application.NgxApp.AppHeader
+  ↓title [ngx.components.UIUseVariable-1798376834561]: 
+    varValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:Étapes du pipeline
+↓Content [ngx.components.UIDynamicElement-1798376834562]: 
+  beanData: '{"ionBean":"Content"}'
+  tagName: ion-content
+  ↓Class [ngx.components.UIAttribute-1798376834563]: 
+    attrName: class
+    attrValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: plain:app-page
+  ↓PageHeader [ngx.components.UIDynamicElement-1798376834564]: 
+    beanData: '{"ionBean":"DivTag"}'
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798376834565]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-page-header
+    ↓Heading [ngx.components.UIDynamicElement-1798376834566]: 
+      beanData: '{"ionBean":"DivTag"}'
+      tagName: div
+      ↓Class [ngx.components.UIAttribute-1798376834567]: 
+        attrName: class
+        attrValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: plain:app-page-heading
+      ↓Title [ngx.components.UIDynamicTag-1798376834568]: 
+        beanData: '{"ionBean":"Heading"}'
+        tagName: h2
+        ↓Class [ngx.components.UIAttribute-1798376834569]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-title
+        ↓Text [ngx.components.UIText-1798376834570]: 
+          textValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:translate.instant('Étapes du pipeline')
+  ↓IfLoaded [ngx.components.UIControlDirective-1798376834571]: 
+    comment: The form edits local.pipeline, set when the page opens.
+    directiveName: If
+    directiveSource: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+        - MobileSmartSourceType: script:!!local?.pipeline
+    ↓StagesForm [ngx.components.UIForm-1798376834572]: 
+      identifier: stagesForm
+      ↓FormGrid [ngx.components.UIDynamicElement-1798376834573]: 
+        beanData: '{"ionBean":"DivTag"}'
+        tagName: div
+        ↓StageLoop [ngx.components.UIControlDirective-1798376924250]: 
+          comment: One name and one percentage per stage. Won is always 100 % and lost 0 %.
+          directiveItemName: st
+          directiveSource: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: script:local?.pipeline?.stages || []
+          ↓FiName [ngx.components.UIDynamicElement-1798376925972]: 
+            beanData: '{"ionBean":"FormItem"}'
+            tagName: ion-item
+            ↓Class [ngx.components.UIAttribute-1798376925974]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-form-field
+            ↓InName [ngx.components.UIDynamicElement-1798376925976]: 
+              beanData: |
+                '{
+                 "ionBean": "Input",
+                 "ControlName": "script:''__name'' + st.order",
+                 "DoubleBinding": "script:st.name",
+                 "Label": "script:(''Étape'' | translate) + '' '' + st.order + '' *''",
+                 "LabelPlacement": "plain:stacked",
+                 "MaxLength": "plain:40",
+                 "Readonly": "source:{\"filter\":\"Database\",\"project\":\"CrmHub\",\"input\":\"\",\"model\":{\"data\":[{\"includeDocs\":false,\"connector\":\"CrmHub.crm\",\"document\":\"CrmHub.crm.crm_core\",\"queryview\":\"\",\"verb\":\"get\",\"marker\":\"PipelineFormSetup\"}],\"path\":\"?.ownerId\",\"prefix\":\"!\",\"suffix\":\"\",\"custom\":\"\",\"useCustom\":false}}"
+                }'
+              tagName: ion-input
+          ↓FiProbability [ngx.components.UIDynamicElement-1798376925978]: 
+            beanData: '{"ionBean":"FormItem"}'
+            tagName: ion-item
+            ↓Class [ngx.components.UIAttribute-1798376925980]: 
+              attrName: class
+              attrValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:app-form-field
+            ↓InProbability [ngx.components.UIDynamicElement-1798376925982]: 
+              beanData: |
+                '{
+                 "ionBean": "Input",
+                 "ControlName": "script:''__probability'' + st.order",
+                 "DoubleBinding": "script:st.probability",
+                 "Label": "script:(''Probabilité (%)'' | translate) + (st.closed ? '''' : '' *'')",
+                 "LabelPlacement": "plain:stacked",
+                 "Max": "plain:100",
+                 "Min": "plain:0",
+                 "Readonly": "source:{\"filter\":\"Database\",\"project\":\"CrmHub\",\"input\":\"\",\"model\":{\"data\":[{\"includeDocs\":false,\"connector\":\"CrmHub.crm\",\"document\":\"CrmHub.crm.crm_core\",\"queryview\":\"\",\"verb\":\"get\",\"marker\":\"PipelineFormSetup\"}],\"path\":\"?.ownerId\",\"prefix\":\"st.closed || !\",\"suffix\":\"\",\"custom\":\"\",\"useCustom\":false}}",
+                 "Type": "plain:number"
+                }'
+              tagName: ion-input
+        ↓Help [ngx.components.UIDynamicElement-1798376834580]: 
+          beanData: '{"ionBean":"Paragraph"}'
+          tagName: p
+          ↓Class [ngx.components.UIAttribute-1798376834581]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-subtitle app-form-wide
+          ↓Text [ngx.components.UIText-1798376834582]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:translate.instant(!!listen([''fs://crm.get#PipelineFormSetup''])?.ownerId ? ''Pipeline_Help'' : ''Pipeline_ReadOnly'')'
+        ↓Class [ngx.components.UIAttribute-1798376834583]: 
+          attrName: class
+          attrValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: plain:app-form
+        ↓ErrorMsg [ngx.components.UIDynamicElement-1798376834584]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798376834585]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-error
+          ↓Text [ngx.components.UIText-1798376834586]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: 'script:local?.pipeline?.error ? translate.instant(''Pipeline_error_'' + local.pipeline.error) : '''''
+        ↓FormActions [ngx.components.UIDynamicElement-1798376834587]: 
+          beanData: '{"ionBean":"DivTag"}'
+          tagName: div
+          ↓Class [ngx.components.UIAttribute-1798376834603]: 
+            attrName: class
+            attrValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: plain:app-form-actions
+          ↓BtnCancel [ngx.components.UIDynamicElement-1798376834604]: 
+            beanData: |
+              '{
+               "ionBean": "Button",
+               "IonColor": "plain:medium",
+               "IonFill": "plain:outline"
+              }'
+            tagName: ion-button
+            ↓Text [ngx.components.UIText-1798376834605]: 
+              i18n: true
+              textValue: 
+                - xmlizable: 
+                  - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                  - MobileSmartSourceType: plain:Annuler
+            ↓OnClick [ngx.components.UIControlEvent-1798376834606]: 
+              ↓Back [ngx.components.UIDynamicAction-1798376834607]: 
+                beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/pipeline"}'
+          ↓IfAdmin [ngx.components.UIControlDirective-1798376834608]: 
+            comment: Without the administrator marker the form is read only.
+            directiveName: If
+            directiveSource: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"PipelineFormSetup"}],"path":"?.ownerId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+            ↓BtnSave [ngx.components.UIDynamicElement-1798376834609]: 
+              beanData: |
+                '{
+                 "ionBean": "Button",
+                 "ButtonFormType": "plain:submit",
+                 "Disabled": "script:!!local?.pipeline?.saving",
+                 "IonColor": "plain:primary",
+                 "IonFill": "plain:solid"
+                }'
+              tagName: ion-button
+              ↓Text [ngx.components.UIText-1798376834610]: 
+                textValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: script:translate.instant('Enregistrer')
+      ↓OnSubmit [ngx.components.UIControlEvent-1798376834611]: 
+        attrName: (ngSubmit)
+        comment: Sends the stages to the server.
+        eventName: onSubmit
+        ↓IfReady [ngx.components.UIDynamicAction-1798376834612]: 
+          beanData: '{"ionBean":"IfAction","condition":"script:!page.local.pipeline.saving"}'
+          ↓MarkSaving [ngx.components.UIDynamicAction-1798376834613]: 
+            beanData: |
+              '{
+               "ionBean": "SetLocalAction",
+               "Property": "plain:pipeline",
+               "Value": "script:{...page.local.pipeline, saving: true, error: ''''}"
+              }'
+            comment: A second click is ignored.
+            ↓SavePipeline [ngx.components.UIDynamicAction-1798376834614]: 
+              beanData: '{"ionBean":"CallSequenceAction","requestable":"plain:CrmHub.save_pipeline"}'
+              comment: The server checks the administrator, writes the stages, then updates the open opportunities.
+              ↓OnNetworkFailure [ngx.components.UIActionFailureEvent-1798376834615]: 
+                comment: The server cannot be reached.
+                ↓ShowNetworkError [ngx.components.UIDynamicAction-1798376834616]: 
+                  beanData: |
+                    '{
+                     "ionBean": "SetLocalAction",
+                     "Property": "plain:pipeline",
+                     "Value": "script:{...page.local.pipeline, saving: false, error: ''network''}"
+                    }'
+                  comment: The form stays open.
+              ↓ReadAnswer [ngx.components.UIDynamicAction-1798376834617]: 
+                beanData: |
+                  '{
+                   "ionBean": "SetLocalAction",
+                   "Property": "plain:pipeline",
+                   "Value": "script:{...page.local.pipeline, saving: false, deals: parent.out?.deals, error: parent.out?.result === ''done'' ? '''' : (parent.out?.result || page.local.pipeline.error || ''pipeline_not_saved'')}"
+                  }'
+                comment: 'Result of the server: done, or the reason of the refusal.'
+                ↓IfDone [ngx.components.UIDynamicAction-1798376834618]: 
+                  beanData: '{"ionBean":"IfAction","condition":"script:!page.local.pipeline.error"}'
+                  ↓GoBack [ngx.components.UIDynamicAction-1798376834619]: 
+                    beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/pipeline"}'
+                  ↓TellDone [ngx.components.UIDynamicAction-1798376834620]: 
+                    beanData: |
+                      '{
+                       "ionBean": "ToastAction",
+                       "IonColor": "plain:success",
+                       "message": "script:page.translate.instant(''Étapes enregistrées.'') + '' '' + page.translate.instant(''Opportunités mises à jour'') + '' : '' + (page.local.pipeline.deals || 0)"
+                      }'
+              ↓stages [ngx.components.UIControlVariable-1798376926918]: 
+                comment: 'A name that was not changed keeps its stored value: the first names are stored in English and translated on the screen.'
+                varValue: 
+                  - xmlizable: 
+                    - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                    - MobileSmartSourceType: 'script:JSON.stringify(this.local.pipeline.stages.map((s: any) => ({id: s.id, name: s.name === s.shown ? s.stored : (s.name || '''').trim(), probability: s.probability})))'
+↓PipelineFormStyle [ngx.components.UIStyle-1798376834624]: 
+  styleContent: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+      - com.twinsoft.convertigo.beans.common.FormatedContent: 
+        →: |
+          '.app-page { padding: 16px; }
+          .app-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+          .app-page-heading { flex: 1 1 260px; min-width: 0; }
+          .app-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+          .app-form { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px 16px; max-width: 640px; padding: 16px; border: 1px solid var(--app-border, #dfe5eb); border-radius: 10px; background: var(--app-surface, #fff); }
+          .app-form-field { min-width: 0; }
+          .app-form-wide { grid-column: 1 / -1; }
+          .app-form-error { grid-column: 1 / -1; color: var(--ion-color-danger, #d63f3f); font-weight: 600; }
+          .app-form-error:empty { display: none; }
+          .app-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }'
+↓OnEnter [ngx.components.UIPageEvent-1798376834625]: 
+  comment: Reads the administrator marker and fills the form.
+  ↓ReadSetup [ngx.components.UIDynamicAction-1798376834626]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:PipelineFormSetup",
+       "_id": "plain:crm:setup",
+       "__live": "plain:PipelineFormSetup"
+      }'
+    comment: 'Marker of the administrator. Absent for the other accounts: the form is read only.'
+  ↓ReadPipeline [ngx.components.UIDynamicAction-1798376927726]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:PipelineFormDoc",
+       "_id": "plain:pipeline:sales"
+      }'
+    comment: 'The stages to edit, not live: a change received meanwhile must not replace what is being typed.'
+    ↓FillForm [ngx.components.UIDynamicAction-1798376928494]: 
+      beanData: |
+        '{
+         "ionBean": "SetLocalAction",
+         "Property": "plain:pipeline",
+         "Value": "script:{error: '''', stages: (parent.out?.stages || []).map((s: any) => ((shown: string) => ({id: s.id, order: s.order, name: shown, shown: shown, stored: s.name, probability: s.probability, closed: \/:(won|lost)$\/.test(s.id)}))(page.translate.instant(page.router.sharedObject.stageText(s.id, parent.out))))}"
+        }'
+      comment: The names as they are shown on the other pages.

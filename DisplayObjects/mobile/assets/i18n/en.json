@@ -576,5 +576,21 @@
  "Help_Sharing_5": "If a record leaves your team, your local database is emptied, then received again without this record. Your other changes are sent first.",
  "Team_Notice_Rebuild": "There are changes in your team: all your records are being downloaded again. This can take a few minutes.",
  "Team_Notice_Joined": "There are changes in your team: its records are being downloaded.",
- "Version": "Version"
+ "Version": "Version",
+ "_tapes_du_pipeline": "Pipeline stages",
+ "Étapes du pipeline": "Pipeline stages",
+ "Régler les étapes": "Set up stages",
+ "Probabilité (%)": "Probability (%)",
+ "Étapes enregistrées.": "Stages saved.",
+ "Opportunités mises à jour": "Updated opportunities",
+ "Pipeline_Help": "Saving needs a connection. Open opportunities take the new name and the new percentage; won or lost opportunities do not change. A name you choose is shown as it is in every language.",
+ "Pipeline_ReadOnly": "Only the CRM administrator can change the stages.",
+ "Pipeline_error_not_admin": "Only the CRM administrator can change the stages.",
+ "Pipeline_error_pipeline_unknown": "The pipeline does not exist on the server.",
+ "Pipeline_error_stage_unknown": "A stage no longer exists. Open the page again.",
+ "Pipeline_error_name_missing": "Every stage needs a name.",
+ "Pipeline_error_name_twice": "Two stages have the same name.",
+ "Pipeline_error_probability_invalid": "The probability is a whole number between 0 and 100.",
+ "Pipeline_error_pipeline_not_saved": "Not everything could be saved. Try again.",
+ "Pipeline_error_network": "The server cannot be reached. Stages can only be changed online."
 }

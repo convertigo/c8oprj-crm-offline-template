@@ -1,0 +1,164 @@
+accessibility: Hidden
+authenticatedContextRequired: true
+comment: 'Rename the stages of the sales pipeline and change their percentages, then update the open opportunities. Reserved to the administrator, the account that initialized the CRM; needs the network: the server alone sees the opportunities of every user. Answers result: done, not_admin, pipeline_unknown, stage_unknown, name_missing, name_twice, probability_invalid or pipeline_not_saved; and deals, the number of updated opportunities.'
+responseTimeout: 120
+↓LoadHelpers [steps.SimpleStep-1798376776308]: 
+  comment: takeLock, changeStages, dealChanges...
+  expression: |
+    include("js/server_lock.js");
+    include("js/pipelines.js");
+    var me = null, setupOwner = null, lock = null, changes = [];
+↓getAuthenticatedUser [steps.GetAuthenticatedUserStep-1798376776310]: 
+  comment: The signed-in account, read in the server session.
+  nodeName: getAuthenticatedUser
+  output: false
+↓me [steps.SimpleSourceStep-1798376776312]: 
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798376776310
+        - java.lang.String: 
+          - ↑value: ./text()
+  variableName: me
+↓SetupKey [steps.ElementStep-1798376776319]: 
+  expression: '''crm:setup'''
+  nodeName: setupKey
+  output: false
+↓ReadSetup [steps.TransactionStep-1798376776321]: 
+  comment: 'Marker written by init_crm: its owner is the administrator.'
+  sourceTransaction: CrmHub.crm.GetDocument
+  ↓_use_docid [variables.StepVariable-1798376776323]: 
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798376776319
+          - java.lang.String: 
+            - ↑value: ./text()
+↓setupOwner [steps.SimpleSourceStep-1798376776325]: 
+  sourceDefinition: 
+    - xmlizable: 
+      - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+      - com.twinsoft.convertigo.beans.common.XMLVector: 
+        - java.lang.String: 
+          - ↑value: 1798376776321
+        - java.lang.String: 
+          - ↑value: ./document/couchdb_output/ownerId/text()
+  variableName: setupOwner
+↓CheckAdministrator [steps.SimpleStep-1798376776327]: 
+  comment: 'The hidden button of the app is not a protection: the server checks the administrator itself.'
+  expression: |
+    'var refusal = me && String(me) == String(setupOwner) ? '''' : ''not_admin'';
+    var wanted = stages ? JSON.parse(String(stages)) : [];'
+↓IfAdministrator [steps.IfStep-1798376776329]: 
+  condition: refusal == ''
+  ↓WaitForLock [steps.SimpleStep-1798376776331]: 
+    comment: The listeners write the same opportunities (sharing by team).
+    expression: lock = takeLock();
+  ↓PipelineKey [steps.ElementStep-1798376776333]: 
+    expression: '''pipeline:sales'''
+    nodeName: pipelineKey
+    output: false
+  ↓ReadPipeline [steps.TransactionStep-1798376776335]: 
+    sourceTransaction: CrmHub.crm.GetDocument
+    ↓_use_docid [variables.StepVariable-1798376776337]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798376776333
+            - java.lang.String: 
+              - ↑value: ./text()
+  ↓stageNodes [steps.SourceStep-1798376776339]: 
+    comment: One element per stage.
+    sourceDefinition: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+        - com.twinsoft.convertigo.beans.common.XMLVector: 
+          - java.lang.String: 
+            - ↑value: 1798376776335
+          - java.lang.String: 
+            - ↑value: ./document/couchdb_output/stages//id/..
+    variableName: stageNodes
+  ↓CheckStages [steps.SimpleStep-1798376776341]: 
+    comment: Same ids, same order; won stays at 100 % and lost at 0 %.
+    expression: |
+      'var change = changeStages(readStages(stageNodes), wanted);
+      refusal = lock ? change.refusal : ''pipeline_not_saved'';'
+  ↓IfAccepted [steps.IfStep-1798376776343]: 
+    condition: refusal == ''
+    ↓DealKeys [steps.ElementStep-1798376776345]: 
+      comment: 'Won and lost opportunities are not in the view: their history does not change.'
+      expression: JSON.stringify(change.stages.map(function (stage) { return ['pipeline:sales', stage.id]; }))
+      nodeName: dealKeys
+      output: false
+    ↓ReadOpenDeals [steps.TransactionStep-1798376776347]: 
+      sourceTransaction: CrmHub.crm.GetOpenDeals
+      ↓_use_keys [variables.StepVariable-1798376776349]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798376776345
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓dealRows [steps.SourceStep-1798376776351]: 
+      comment: One element per opportunity.
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798376776347
+            - java.lang.String: 
+              - ↑value: ./document//rows//value/..
+      variableName: dealRows
+    ↓Documents [steps.ElementStep-1798376776353]: 
+      comment: The pipeline, then the opportunities whose copy of the name or of the percentage changes.
+      expression: |
+        'var now = new Date().toISOString();
+        changes = dealChanges(dealRows, change.stages, now);
+        JSON.stringify([{ _id: ''pipeline:sales'', stages: change.stages, updatedAt: now }].concat(changes));'
+      nodeName: documents
+      output: false
+    ↓WriteDocuments [steps.TransactionStep-1798376776355]: 
+      comment: 'Merge: the owners and the teams of the opportunities stay the same. The devices receive the changes with their next synchronization.'
+      sourceTransaction: CrmHub.crm.MergeBulkDocuments
+      ↓_use_json_base [variables.StepVariable-1798376776357]: 
+        sourceDefinition: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+            - com.twinsoft.convertigo.beans.common.XMLVector: 
+              - java.lang.String: 
+                - ↑value: 1798376776353
+              - java.lang.String: 
+                - ↑value: ./text()
+    ↓writeErrors [steps.SourceStep-1798376776359]: 
+      sourceDefinition: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.XMLVector
+          - com.twinsoft.convertigo.beans.common.XMLVector: 
+            - java.lang.String: 
+              - ↑value: 1798376776355
+            - java.lang.String: 
+              - ↑value: ./document//error
+      variableName: writeErrors
+    ↓CheckWrite [steps.SimpleStep-1798376776361]: 
+      comment: Saving again writes only what is missing.
+      expression: if (writeErrors.getLength() > 0) { refusal = 'pipeline_not_saved'; }
+  ↓Unlock [steps.SimpleStep-1798376776363]: 
+    expression: freeLock(lock);
+↓Result [steps.ElementStep-1798376776365]: 
+  expression: 'refusal == '''' ? ''done'' : refusal'
+  nodeName: result
+↓Deals [steps.ElementStep-1798376776367]: 
+  comment: Number of updated opportunities.
+  expression: 'refusal == '''' ? changes.length : 0'
+  nodeName: deals
+↓stages [variables.RequestableVariable-1798376776369]: 
+  description: JSON array of { id, name, probability }, one item per stage to change.

@@ -576,5 +576,21 @@
  "Help_Sharing_5": "Si une fiche quitte votre équipe, votre base locale est vidée puis reçue à nouveau, sans cette fiche. Vos autres modifications sont envoyées avant.",
  "Team_Notice_Rebuild": "Il y a des changements dans votre équipe : toutes vos fiches sont téléchargées à nouveau. Cela peut prendre quelques minutes.",
  "Team_Notice_Joined": "Il y a des changements dans votre équipe : ses fiches sont en cours de téléchargement.",
- "Version": "Version"
+ "Version": "Version",
+ "_tapes_du_pipeline": "Étapes du pipeline",
+ "Étapes du pipeline": "Étapes du pipeline",
+ "Régler les étapes": "Régler les étapes",
+ "Probabilité (%)": "Probabilité (%)",
+ "Étapes enregistrées.": "Étapes enregistrées.",
+ "Opportunités mises à jour": "Opportunités mises à jour",
+ "Pipeline_Help": "L'enregistrement demande une connexion. Les opportunités ouvertes prennent le nouveau nom et le nouveau pourcentage ; les opportunités gagnées ou perdues ne changent pas. Un nom que vous choisissez s'affiche tel quel dans toutes les langues.",
+ "Pipeline_ReadOnly": "Seul l'administrateur du CRM peut modifier les étapes.",
+ "Pipeline_error_not_admin": "Seul l'administrateur du CRM peut modifier les étapes.",
+ "Pipeline_error_pipeline_unknown": "Le pipeline n'existe pas sur le serveur.",
+ "Pipeline_error_stage_unknown": "Une étape n'existe plus. Ouvrez la page à nouveau.",
+ "Pipeline_error_name_missing": "Le nom de chaque étape est obligatoire.",
+ "Pipeline_error_name_twice": "Deux étapes ont le même nom.",
+ "Pipeline_error_probability_invalid": "La probabilité est un nombre entier entre 0 et 100.",
+ "Pipeline_error_pipeline_not_saved": "Tout n'a pas pu être enregistré. Recommencez.",
+ "Pipeline_error_network": "Connexion au serveur impossible. Les étapes se modifient en ligne seulement."
 }

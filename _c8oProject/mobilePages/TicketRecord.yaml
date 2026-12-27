@@ -614,6 +614,11 @@ title: Ticket
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
               - MobileSmartSourceType: script:false
+        ↓pipeline [ngx.components.UIUseVariable-1798376945126]: 
+          varValue: 
+            - xmlizable: 
+              - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"TicketRecordStages"}],"path":"","prefix":"","suffix":"","custom":"","useCustom":false}}
 ↓OnEnter [ngx.components.UIPageEvent-1798213099050]: 
   comment: Reads the record and what is linked to it.
   ↓IfNoRecord [ngx.components.UIDynamicAction-1798213099802]: 
@@ -662,3 +667,14 @@ title: Ticket
              "limit": "script:5000"
             }'
           comment: Linked records, trash excluded, live.
+    ↓LoadStages [ngx.components.UIDynamicAction-1798376943356]: 
+      beanData: |
+        '{
+         "ionBean": "FullSyncGetAction",
+         "requestable": "plain:CrmHub.crm",
+         "noLoading": "plain:true",
+         "marker": "plain:TicketRecordStages",
+         "_id": "plain:pipeline:sales",
+         "__live": "plain:TicketRecordStages"
+        }'
+      comment: Names of the stages, live.

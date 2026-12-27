@@ -104,6 +104,29 @@ title: Pipeline commercial
     ↓HeaderActions [ngx.components.UIDynamicElement-1798210843115]: 
       beanData: '{"ionBean":"DivTag"}'
       tagName: div
+      ↓IfAdmin [ngx.components.UIControlDirective-1798376930216]: 
+        comment: 'Administrator only: the marker crm:setup is private. It only hides the button, the server checks the administrator itself.'
+        directiveName: If
+        directiveSource: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+            - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"","verb":"get","marker":"PipelineSetup"}],"path":"?.ownerId","prefix":"!!","suffix":"","custom":"","useCustom":false}}
+        ↓BtnStages [ngx.components.UIDynamicElement-1798376931938]: 
+          beanData: |
+            '{
+             "ionBean": "Button",
+             "IonColor": "plain:primary",
+             "IonFill": "plain:outline"
+            }'
+          tagName: ion-button
+          ↓Text [ngx.components.UIText-1798376931940]: 
+            textValue: 
+              - xmlizable: 
+                - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+                - MobileSmartSourceType: script:translate.instant('Régler les étapes')
+          ↓OnClick [ngx.components.UIControlEvent-1798376931942]: 
+            ↓OpenStages [ngx.components.UIDynamicAction-1798376932694]: 
+              beanData: '{"ionBean":"NavigatePageAction","url":"plain:\/pipeline-form"}'
       ↓Class [ngx.components.UIAttribute-1798210843116]: 
         attrName: class
         attrValue: 
@@ -299,7 +322,7 @@ title: Pipeline commercial
           textValue: 
             - xmlizable: 
               - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"PipelineStageSums"}],"path":"?.rows","prefix":"(router.sharedObject?.sumRows?.(","suffix":", {'stage:new':0.1,'stage:qualified':0.25,'stage:proposal':0.5,'stage:negotiation':0.7,'stage:won':1}) || 0).toLocaleString('fr-FR') + ' €'","custom":"","useCustom":false}}
+              - MobileSmartSourceType: source:{"filter":"Database","project":"CrmHub","input":"","model":{"data":[{"includeDocs":false,"connector":"CrmHub.crm","document":"CrmHub.crm.crm_core","queryview":"deals_all_sum_by_stage","verb":"view","marker":"PipelineStageSums"}],"path":"?.rows","prefix":"(router.sharedObject?.sumRows?.(","suffix":", router.sharedObject?.stageWeights?.(listen(['fs://crm.get#PipelineStages']))) || 0).toLocaleString('fr-FR') + ' €'","custom":"","useCustom":false}}
       ↓Label [ngx.components.UIDynamicElement-1797838439948]: 
         beanData: '{"ionBean":"SpanTag"}'
         tagName: span
@@ -576,7 +599,7 @@ title: Pipeline commercial
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797838448963}],"path":"","prefix":"","suffix":"","custom":"translate.instant(({'stage:new':'Nouveau','stage:qualified':'Qualifié','stage:proposal':'Proposition','stage:negotiation':'Négociation','stage:won':'Gagné','stage:lost':'Perdu'})[item1797838448963?.key?.[1]] || item1797838448963?.key?.[1] || '—')","useCustom":true}}
+                      - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797838448963}],"path":"?.key?.[1]","prefix":"translate.instant(router.sharedObject?.stageText(","suffix":", listen(['fs://crm.get#PipelineStages'])))","custom":"","useCustom":false}}
               ↓Value [ngx.components.UIDynamicElement-1797838450747]: 
                 beanData: '{"ionBean":"SpanTag"}'
                 tagName: span
@@ -661,7 +684,7 @@ title: Pipeline commercial
             varValue: 
               - xmlizable: 
                 - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Opportunité''),field:''value.name'',minWidth:200},{headerName:translate.instant(''Étape''),valueGetter:''colDef.refData[data.value.stageId] || data.value.stageId || \''\'''',refData:{''stage:new'':translate.instant(''Nouveau''),''stage:qualified'':translate.instant(''Qualifié''),''stage:proposal'':translate.instant(''Proposition''),''stage:negotiation'':translate.instant(''Négociation''),''stage:won'':translate.instant(''Gagné''),''stage:lost'':translate.instant(''Perdu'')},valueFormatter:''value'',minWidth:110},{headerName:translate.instant(''Montant''),valueGetter:''Number(data.value.amount) || 0'',valueFormatter:''value == null ? \''—\'' : value.toLocaleString(\''fr-FR\'') + \'' €\'''',minWidth:120},{headerName:translate.instant(''Lignes''),valueGetter:''(data.value.lines || []).length'',valueFormatter:''value ? value + \'' \'' + (value > 1 ? colDef.cellRendererParams.many : colDef.cellRendererParams.one) : \''—\'''',minWidth:100,cellRendererParams:{one:translate.instant(''ligne''),many:translate.instant(''lignes'')}},{headerName:translate.instant(''Contacts''),valueGetter:''(data.value.associations || []).filter(a => a.toType == \''contact\'').map(a => a.toName || a.toId).join(\'', \'') || \''—\'''',minWidth:190},{headerName:translate.instant(''Entreprise''),valueGetter:''((data.value.associations || []).filter(a => a.toType == \''company\'' && a.isPrimary).pop() || {}).toName || data.value.companyName || \''—\'''',minWidth:150},{headerName:translate.instant(''Date de clôture''),field:''value.closeDate'',sort:''desc'',minWidth:120}]'
+                - MobileSmartSourceType: 'script:[{headerName:translate.instant(''Opportunité''),field:''value.name'',minWidth:200},{headerName:translate.instant(''Étape''),valueGetter:''colDef.refData[data.value.stageId] || data.value.stageId || \''\'''',refData:{''stage:new'':translate.instant(router.sharedObject?.stageText(''stage:new'', listen([''fs://crm.get#PipelineStages'']))),''stage:qualified'':translate.instant(router.sharedObject?.stageText(''stage:qualified'', listen([''fs://crm.get#PipelineStages'']))),''stage:proposal'':translate.instant(router.sharedObject?.stageText(''stage:proposal'', listen([''fs://crm.get#PipelineStages'']))),''stage:negotiation'':translate.instant(router.sharedObject?.stageText(''stage:negotiation'', listen([''fs://crm.get#PipelineStages'']))),''stage:won'':translate.instant(router.sharedObject?.stageText(''stage:won'', listen([''fs://crm.get#PipelineStages'']))),''stage:lost'':translate.instant(router.sharedObject?.stageText(''stage:lost'', listen([''fs://crm.get#PipelineStages''])))},valueFormatter:''value'',minWidth:110},{headerName:translate.instant(''Montant''),valueGetter:''Number(data.value.amount) || 0'',valueFormatter:''value == null ? \''—\'' : value.toLocaleString(\''fr-FR\'') + \'' €\'''',minWidth:120},{headerName:translate.instant(''Lignes''),valueGetter:''(data.value.lines || []).length'',valueFormatter:''value ? value + \'' \'' + (value > 1 ? colDef.cellRendererParams.many : colDef.cellRendererParams.one) : \''—\'''',minWidth:100,cellRendererParams:{one:translate.instant(''ligne''),many:translate.instant(''lignes'')}},{headerName:translate.instant(''Contacts''),valueGetter:''(data.value.associations || []).filter(a => a.toType == \''contact\'').map(a => a.toName || a.toId).join(\'', \'') || \''—\'''',minWidth:190},{headerName:translate.instant(''Entreprise''),valueGetter:''((data.value.associations || []).filter(a => a.toType == \''company\'' && a.isPrimary).pop() || {}).toName || data.value.companyName || \''—\'''',minWidth:150},{headerName:translate.instant(''Date de clôture''),field:''value.closeDate'',sort:''desc'',minWidth:120}]'
           ↓rowData [ngx.components.UIUseVariable-1797838460052]: 
             varValue: 
               - xmlizable: 
@@ -850,3 +873,25 @@ title: Pipeline commercial
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
           - MobileSmartSourceType: 'script:page.local?.pager?.mine ? ''own_rows'' : ''list_rows'''
+  ↓LoadStages [ngx.components.UIDynamicAction-1798376933446]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:PipelineStages",
+       "_id": "plain:pipeline:sales",
+       "__live": "plain:PipelineStages"
+      }'
+    comment: Names and percentages of the stages, live.
+  ↓ReadSetup [ngx.components.UIDynamicAction-1798376934198]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:PipelineSetup",
+       "_id": "plain:crm:setup",
+       "__live": "plain:PipelineSetup"
+      }'
+    comment: Marker of the administrator. Absent for the other accounts.

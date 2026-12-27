@@ -576,5 +576,21 @@
  "Help_Sharing_5": "Se una scheda lascia il suo team, il suo database locale viene svuotato e poi ricevuto di nuovo, senza quella scheda. Le altre modifiche vengono inviate prima.",
  "Team_Notice_Rebuild": "Ci sono cambiamenti nel suo team: tutte le sue schede vengono scaricate di nuovo. Può richiedere alcuni minuti.",
  "Team_Notice_Joined": "Ci sono cambiamenti nel suo team: le schede del team sono in fase di download.",
- "Version": "Versione"
+ "Version": "Versione",
+ "_tapes_du_pipeline": "Fasi della pipeline",
+ "Étapes du pipeline": "Fasi della pipeline",
+ "Régler les étapes": "Configura le fasi",
+ "Probabilité (%)": "Probabilità (%)",
+ "Étapes enregistrées.": "Fasi salvate.",
+ "Opportunités mises à jour": "Opportunità aggiornate",
+ "Pipeline_Help": "Per salvare serve una connessione. Le opportunità aperte prendono il nuovo nome e la nuova percentuale; quelle vinte o perse non cambiano. Il nome scelto viene mostrato così com'è in tutte le lingue.",
+ "Pipeline_ReadOnly": "Solo l'amministratore del CRM può modificare le fasi.",
+ "Pipeline_error_not_admin": "Solo l'amministratore del CRM può modificare le fasi.",
+ "Pipeline_error_pipeline_unknown": "La pipeline non esiste sul server.",
+ "Pipeline_error_stage_unknown": "Una fase non esiste più. Riaprire la pagina.",
+ "Pipeline_error_name_missing": "Il nome di ogni fase è obbligatorio.",
+ "Pipeline_error_name_twice": "Due fasi hanno lo stesso nome.",
+ "Pipeline_error_probability_invalid": "La probabilità è un numero intero tra 0 e 100.",
+ "Pipeline_error_pipeline_not_saved": "Non è stato possibile salvare tutto. Riprovare.",
+ "Pipeline_error_network": "Impossibile raggiungere il server. Le fasi si modificano solo online."
 }

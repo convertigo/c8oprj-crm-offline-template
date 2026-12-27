@@ -13,7 +13,7 @@
   contextTimeout: 59
   corsOrigin: =Origin
   httpSessionTimeout: 60
-  version: 8.4.34
+  version: 8.4.35
   ↓crm [connectors.FullSyncConnector]: 🗏 connectors/crm.yaml
   ↓void [connectors.SqlConnector]: 🗏 connectors/void.yaml
   ↓crm_status [sequences.GenericSequence]: 🗏 sequences/crm_status.yaml
@@ -31,6 +31,7 @@
   ↓import_tickets [sequences.GenericSequence]: 🗏 sequences/import_tickets.yaml
   ↓init_crm [sequences.GenericSequence]: 🗏 sequences/init_crm.yaml
   ↓number_documents [sequences.GenericSequence]: 🗏 sequences/number_documents.yaml
+  ↓save_pipeline [sequences.GenericSequence]: 🗏 sequences/save_pipeline.yaml
   ↓save_team [sequences.GenericSequence]: 🗏 sequences/save_team.yaml
   ↓setup_crm [sequences.GenericSequence]: 🗏 sequences/setup_crm.yaml
   ↓share_documents [sequences.GenericSequence]: 🗏 sequences/share_documents.yaml

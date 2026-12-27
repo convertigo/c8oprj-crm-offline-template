@@ -88,8 +88,10 @@ Shared with the group `crm` (`c8oGrp`).
 | `name` | "Sales Pipeline", "Renewal Pipeline", "Service client" |
 | `stages[]` | `{ id, name, order, probability }` |
 
+The administrator changes the names and the percentages of `pipeline:sales` on the page `PipelineForm` (see section 5). `name` keeps the word of the seed ("New", "Qualified"…) until then: the app translates these first names, and shows a chosen name as it is in every language. `id` and `order` never change.
+
 Stages:
-- `pipeline:sales`: `stage:new` (10 %), `stage:qualified` (25 %), `stage:proposal` (50 %), `stage:negotiation` (70 %), `stage:won` (100 %), `stage:lost` (0 %).
+- `pipeline:sales`, as seeded: `stage:new` (10 %), `stage:qualified` (25 %), `stage:proposal` (50 %), `stage:negotiation` (70 %), `stage:won` (100 %), `stage:lost` (0 %).
 - `pipeline:renewal`: `stage:renewal_due`, `stage:renewal_won`, `stage:renewal_lost`.
 - `pipeline:service`: `stage:t_new`, `stage:t_pending`, `stage:t_resolved`, `stage:t_closed`.
 
@@ -105,7 +107,7 @@ Stages:
 | `name` | "<Company> - <main product>" (the first 45: "<Company> - Opportunité <stage>") |
 | `amount`, `currency` | Amount (equal to `linesTotal` when there are lines), `EUR` |
 | `pipelineId`, `stageId`, `stageLabel` | Pipeline and stage (`stage:*`) |
-| `probability`, `status` | `status` ∈ `open`, `won`, `lost` |
+| `probability`, `status` | `probability` in percent, copied from the stage like `stageLabel`; `status` ∈ `open`, `won`, `lost` |
 | `closeDate` | Expected close date (YYYY-MM-DD) |
 | `companyId`, `companyName` | Company |
 | `contactIds[]` | Associated contacts |
@@ -298,6 +300,7 @@ Read by the server only: a device never queries these views, so it never builds 
 | `teams` | team `_id` (deleted ones included) | `{ name, members, deleted }` | Transaction `GetTeams` (`save_team`) |
 | `changed_by_member` | `[c8oGrp, ~c8oAcl]`, when the last author is not the owner | `ownerId` | Transaction `GetChangedByMember` (`save_team`) |
 | `records_by_team` | `teamId` of companies and leads that are not deleted | `null` — reduce `_count` | Transaction `GetTeamUse` (`save_team`) |
+| `open_deals_by_stage` | `[pipelineId, stageId]` of the open deals (trash included, a deal can be restored) | `{ stageId, stageLabel, probability }` | Transaction `GetOpenDeals` (`save_pipeline`) |
 
 ## 5. Points of attention
 - **Numbers**: a number is written on the server about a second after the document arrives. A document edited on the device in this short time has two versions, and FullSync keeps one of them. A document removed from the database (not only moved to the trash) frees its number if it was the last one. The lock of `number_documents` and `share_documents` (`js/server_lock.js`) is held in the memory of one Convertigo server: with several servers on the same database, use a shared lock.
@@ -314,6 +317,7 @@ Read by the server only: a device never queries these views, so it never builds 
   3. The sequence climbs from parent to parent to the root record, then goes down to all its records (`access_links`), and corrects `c8oGrp` where it is wrong. An entity added to the project needs its parent in these two views, nothing else in the sequence.
   4. The devices of the members receive the records. Sharing works offline: it takes effect at the next synchronization.
 - **Teams**: `save_team` changes the groups of the server, so the page Teams needs the network. The server checks that the caller is the administrator (owner of `crm:setup`); the hidden button is not a protection. A team used by a company or a lead cannot be deleted. The document is written only when every right was written: after a failure, saving again finishes the work.
+- **Stages of the sales pipeline**: `save_pipeline` changes names and percentages only (no stage added, removed or moved), with the network and for the administrator only, like `save_team`. The stage won stays at 100 % and the stage lost at 0 %. The copies `stageLabel` and `probability` of the **open** deals follow, only where they differ; won and lost deals are history and stay as they were. The pipeline and the deals are written in one batch, and saving again corrects the copies left behind. The screens read the name and the percentage in the pipeline document, not in the copies: a deal edited offline before the change may send an old copy back without changing the weighted value. As with every shared document, a member of the group `crm` could write `pipeline:sales` directly with a modified application. Running `init_crm` again restores the first names and percentages.
 - **Rebuild of the local base**: `StartSync` (step `RebuildWhenGroupsChange`) runs at each page change. It rebuilds the base when the groups of the session changed, or when the base still holds a record listed in `withdrawals`. It sends the pending changes first, then empties the base and reloads the application. Without the network nothing is emptied.
 - **Refused changes**: the server refuses a whole batch (`_bulk_docs`, 403) when **one** of its documents is no longer accessible, and the replication tries again forever: one stale edit blocks every other change of the device. `RebuildWhenGroupsChange` sends with `retry: false`, finds the refused documents by halves (`doc_ids`), sends the others, then shows how many were refused.
 - **Limits of the sharing**: the groups are read at sign-in, so a member who leaves a team keeps the access until the next sign-in. Edits made on a record after its withdrawal are lost (a message tells it). `ownerId` and `teamId` are written by the application: a member of the team could change them with a modified application.

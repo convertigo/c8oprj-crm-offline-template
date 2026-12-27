@@ -95,6 +95,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
 ↓DealForm [ngx.components.PageComponent-1798210840220]: 🗏 mobilePages/DealForm.yaml
 ↓ProductForm [ngx.components.PageComponent-1798210839071]: 🗏 mobilePages/ProductForm.yaml
 ↓TeamForm [ngx.components.PageComponent-1798267287513]: 🗏 mobilePages/TeamForm.yaml
+↓PipelineForm [ngx.components.PageComponent-1798376834559]: 🗏 mobilePages/PipelineForm.yaml
 ↓Teams [ngx.components.PageComponent-1798267286696]: 🗏 mobilePages/Teams.yaml
 ↓Trash [ngx.components.PageComponent-1798186360398]: 🗏 mobilePages/Trash.yaml
 ↓CompanyRecord [ngx.components.PageComponent-1798212960888]: 🗏 mobilePages/CompanyRecord.yaml
@@ -341,8 +342,8 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
         beanData: |
           '{
            "ionBean": "AuthorizePagesAction",
-           "protectedPages": "script:[''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Orders'',''OrderRecord'',''OrderForm'',''Invoices'',''InvoiceRecord'',''InvoiceForm'',''Subscriptions'',''SubscriptionRecord'',''SubscriptionForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''Teams'',''TeamForm'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
-           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Orders'',''OrderRecord'',''OrderForm'',''Invoices'',''InvoiceRecord'',''InvoiceForm'',''Subscriptions'',''SubscriptionRecord'',''SubscriptionForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''Teams'',''TeamForm'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
+           "protectedPages": "script:[''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Orders'',''OrderRecord'',''OrderForm'',''Invoices'',''InvoiceRecord'',''InvoiceForm'',''Subscriptions'',''SubscriptionRecord'',''SubscriptionForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''Teams'',''TeamForm'',''PipelineForm'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks''].concat(page.router.sharedObject?.crmInitialized === false ? [] : [''Welcome''])",
+           "guestOnlyPages": "script:page.router.sharedObject?.crmInitialized === false ? [''Overview'',''Leads'',''LeadRecord'',''LeadForm'',''LeadConvert'',''Companies'',''CompanyRecord'',''Contacts'',''ContactRecord'',''Pipeline'',''DealRecord'',''Quotes'',''QuoteRecord'',''QuoteForm'',''Orders'',''OrderRecord'',''OrderForm'',''Invoices'',''InvoiceRecord'',''InvoiceForm'',''Subscriptions'',''SubscriptionRecord'',''SubscriptionForm'',''Activities'',''Tickets'',''TicketRecord'',''Catalogue'',''Tasks'',''Relations'',''Teams'',''TeamForm'',''PipelineForm'',''ActivityForm'',''TicketForm'',''CompanyForm'',''ContactForm'',''ProductForm'',''DealForm'',''RelationForm'',''Trash'',''HowItWorks'',''SignIn''] : [''SignIn'',''Welcome'']",
            "redirectUnauthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''SignIn''",
            "redirectAuthenticatedTo": "script:page.router.sharedObject?.crmInitialized === false ? ''Welcome'' : ''Overview''"
           }'
@@ -3915,6 +3916,16 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 active: ''Actif'', paused: ''Suspendu'', ended: ''Résilié'', monthly: ''Mensuel'', yearly: ''Annuel''
               };
               so.codeText = function (code) { return codes[code] || code || ''—''; };
+              const firstNames = [''New'', ''Qualified'', ''Proposal'', ''Negotiation'', ''Won'', ''Lost''];
+              so.stageText = function (code, pipeline) {
+                const stage = ((pipeline && pipeline.stages) || []).find(function (s) { return s.id === code; });
+                return stage && !firstNames.includes(stage.name) ? stage.name : so.codeText(code);
+              };
+              so.stageWeights = function (pipeline) {
+                const weights: any = {};
+                ((pipeline && pipeline.stages) || []).forEach(function (s) { weights[s.id] = s.probability / 100; });
+                return weights;
+              };
               so.stageColor = function (stage) {
                 if ([''stage:won'', ''stage:t_resolved'', ''accepted'', ''converted'', ''delivered'', ''paid'', ''active''].includes(stage)) return ''success'';
                 if ([''stage:lost'', ''declined'', ''overdue''].includes(stage)) return ''danger'';
@@ -3948,7 +3959,7 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
               };
               resolve();
             } catch (e) { reject(e); }'
-    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages. quoteTotals computes the amounts of a quote like the sequence import_quotes, quoteNumber gives its number, or a provisional one until the server has given it. docStatus: an issued invoice past its due date is overdue. canCreate: true when the document has no order or invoice yet. nextDue: date of the next invoice of a subscription.'
+    comment: 'Pure functions called by the FullSync sources of the pages: sum, max, one row per document, rows of one page, short date. syncPercent gives the header the share of documents already copied (-1: not known yet), from the number of changes the server still has to send. No CRM data is stored here. linesTotal, priceLines, dealLinks and relationChanges compute the lines and the relations of a deal; the writes stay in Post Data. linkedOf gives the records of one type linked to a record, codeText the text of a stage, priority or activity type, for the record pages. quoteTotals computes the amounts of a quote like the sequence import_quotes, quoteNumber gives its number, or a provisional one until the server has given it. docStatus: an issued invoice past its due date is overdue. canCreate: true when the document has no order or invoice yet. nextDue: date of the next invoice of a subscription. stageText gives the name of a sales stage from the document pipeline:sales: the name chosen by the administrator, or the translated text of its code as long as it has its first name. stageWeights gives the percentages of the stages to sumRows.'
   ↓KeepTextsOffline [ngx.components.UICustomAction-1798178843991]: 
     actionValue: 
       - xmlizable: 

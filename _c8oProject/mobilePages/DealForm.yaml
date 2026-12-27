@@ -179,7 +179,7 @@ title: Opportunité
                   textValue: 
                     - xmlizable: 
                       - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                      - MobileSmartSourceType: script:translate.instant(({'stage:new':'Nouveau','stage:qualified':'Qualifié','stage:proposal':'Proposition','stage:negotiation':'Négociation','stage:won':'Gagné','stage:lost':'Perdu'})[st.id] || st.name)
+                      - MobileSmartSourceType: script:translate.instant(router.sharedObject?.stageText(st.id, listen(['fs://crm.get#DealFormPipeline'])))
         ↓FiContacts [ngx.components.UIDynamicElement-1798211254947]: 
           beanData: '{"ionBean":"FormItem"}'
           tagName: ion-item

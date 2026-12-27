@@ -667,7 +667,7 @@ title: Vue d’ensemble
                         textValue: 
                           - xmlizable: 
                             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"","prefix":"","suffix":"","custom":"translate.instant(({'stage:new':'Nouveau','stage:qualified':'Qualifié','stage:proposal':'Proposition','stage:negotiation':'Négociation','stage:won':'Gagné','stage:lost':'Perdu'})[item1797925438713?.key?.[1]] || item1797925438713?.key?.[1] || '—')","useCustom":true}}
+                            - MobileSmartSourceType: source:{"filter":"Iteration","project":"CrmHub","input":"","model":{"data":[{"priority":1797925438713}],"path":"?.key?.[1]","prefix":"translate.instant(router.sharedObject?.stageText(","suffix":", listen(['fs://crm.get#OverviewStages'])))","custom":"","useCustom":false}}
                     ↓Value [ngx.components.UIDynamicElement-1797925438721]: 
                       beanData: '{"ionBean":"SpanTag"}'
                       tagName: span
@@ -1599,6 +1599,17 @@ title: Vue d’ensemble
        "skip": "script:(page.local?.contactPager?.pageIndex || 0) * (page.local?.contactPager?.pageSize || 20)"
       }'
     comment: 'Contacts, live: one page of the contacts grid.'
+  ↓LoadStages [ngx.components.UIDynamicAction-1798376934950]: 
+    beanData: |
+      '{
+       "ionBean": "FullSyncGetAction",
+       "requestable": "plain:CrmHub.crm",
+       "noLoading": "plain:true",
+       "marker": "plain:OverviewStages",
+       "_id": "plain:pipeline:sales",
+       "__live": "plain:OverviewStages"
+      }'
+    comment: Names of the stages, live.
 ↓OverviewStyle [ngx.components.UIStyle-1797861261910]: 
   comment: 'Overview vertical rhythm (16px between blocks), KPI columns and recent activities feed. Do not empty: the page has no other spacing rule.'
   styleContent: 

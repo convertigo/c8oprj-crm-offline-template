@@ -32,6 +32,13 @@ secureDatabase: true
   p_view: document_numbers
   q_group: true
   q_reduce: true
+↓GetOpenDeals [transactions.couchdb.GetViewTransaction]: 
+  comment: 'Open opportunities of the given stages, trash included: a restored one must be up to date. Read by save_pipeline.'
+  p_ddoc: crm_server
+  p_view: open_deals_by_stage
+  q_reduce: false
+  ↓_use_keys [variables.RequestableVariable-1798376776268]: 
+    description: JSON array of [pipelineId, stageId].
 ↓GetTeams [transactions.couchdb.GetViewTransaction]: 
   comment: Every team, with its members; read by save_team.
   p_ddoc: crm_server
@@ -358,6 +365,9 @@ secureDatabase: true
           "records_by_team": {
             "map": "function (doc) { if ((doc.type === ''company'' || doc.type === ''lead'') && doc.teamId && !doc.deleted) emit(doc.teamId, null); }",
             "reduce": "_count"
+          },
+          "open_deals_by_stage": {
+            "map": "function (doc) { if (doc.type === ''deal'' && doc.status === ''open'' && doc.pipelineId && doc.stageId) emit([doc.pipelineId, doc.stageId], { stageId: doc.stageId, stageLabel: doc.stageLabel || '''', probability: doc.probability }); }"
           }
         }
       }'

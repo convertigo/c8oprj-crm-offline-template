@@ -215,7 +215,7 @@ comment: 'Records of one type linked to the record of the page: number, list, li
                     textValue: 
                       - xmlizable: 
                         - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-                        - MobileSmartSourceType: 'script:translate.instant(router.sharedObject?.codeText((it.doc?.stageId || ([''quote'', ''order'', ''invoice'', ''subscription''].includes(this.kind) ? router.sharedObject?.docStatus(it.doc) : ''''))))'
+                        - MobileSmartSourceType: 'script:translate.instant(router.sharedObject?.stageText((it.doc?.stageId || ([''quote'', ''order'', ''invoice'', ''subscription''].includes(this.kind) ? router.sharedObject?.docStatus(it.doc) : '''')), this.pipeline))'
               ↓IfDate [ngx.components.UIControlDirective-1798212960851]: 
                 directiveName: If
                 directiveSource: 
@@ -295,3 +295,6 @@ comment: 'Records of one type linked to the record of the page: number, list, li
              "Value": "script:true"
             }'
           comment: Shows every row.
+↓pipeline [ngx.components.UICompVariable-1798376936744]: 
+  comment: Document pipeline:sales, for the names of the stages. Needed by the cards of opportunities only.
+  value: null

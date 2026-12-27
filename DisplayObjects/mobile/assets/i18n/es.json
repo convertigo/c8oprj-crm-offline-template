@@ -576,5 +576,21 @@
  "Help_Sharing_5": "Si una ficha sale de su equipo, su base local se vacía y se recibe de nuevo, sin esa ficha. Sus demás cambios se envían antes.",
  "Team_Notice_Rebuild": "Hay cambios en su equipo: todas sus fichas se están descargando de nuevo. Puede tardar unos minutos.",
  "Team_Notice_Joined": "Hay cambios en su equipo: sus fichas se están descargando.",
- "Version": "Versión"
+ "Version": "Versión",
+ "_tapes_du_pipeline": "Etapas del pipeline",
+ "Étapes du pipeline": "Etapas del pipeline",
+ "Régler les étapes": "Configurar las etapas",
+ "Probabilité (%)": "Probabilidad (%)",
+ "Étapes enregistrées.": "Etapas guardadas.",
+ "Opportunités mises à jour": "Oportunidades actualizadas",
+ "Pipeline_Help": "Para guardar se necesita conexión. Las oportunidades abiertas toman el nuevo nombre y el nuevo porcentaje; las ganadas o perdidas no cambian. El nombre que elija se muestra igual en todos los idiomas.",
+ "Pipeline_ReadOnly": "Solo el administrador del CRM puede modificar las etapas.",
+ "Pipeline_error_not_admin": "Solo el administrador del CRM puede modificar las etapas.",
+ "Pipeline_error_pipeline_unknown": "El pipeline no existe en el servidor.",
+ "Pipeline_error_stage_unknown": "Una etapa ya no existe. Abra la página de nuevo.",
+ "Pipeline_error_name_missing": "El nombre de cada etapa es obligatorio.",
+ "Pipeline_error_name_twice": "Dos etapas tienen el mismo nombre.",
+ "Pipeline_error_probability_invalid": "La probabilidad es un número entero entre 0 y 100.",
+ "Pipeline_error_pipeline_not_saved": "No se pudo guardar todo. Inténtelo de nuevo.",
+ "Pipeline_error_network": "No se puede conectar con el servidor. Las etapas solo se modifican en línea."
 }
