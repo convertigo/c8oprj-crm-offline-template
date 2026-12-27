@@ -574,5 +574,7 @@
  "Help_Sharing_4": "Una modifica dei membri ha effetto al prossimo accesso della persona interessata.",
  "Access_Withdrawn_Edits": "Il suo accesso ad alcune schede condivise è stato revocato. Schede con modifiche recenti non inviate: {{count}}.",
  "Help_Sharing_5": "Se una scheda lascia il suo team, il suo database locale viene svuotato e poi ricevuto di nuovo, senza quella scheda. Le altre modifiche vengono inviate prima.",
+ "Team_Notice_Rebuild": "Ci sono cambiamenti nel suo team: tutte le sue schede vengono scaricate di nuovo. Può richiedere alcuni minuti.",
+ "Team_Notice_Joined": "Ci sono cambiamenti nel suo team: le schede del team sono in fase di download.",
  "Version": "Versione"
 }

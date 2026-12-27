@@ -574,5 +574,7 @@
  "Help_Sharing_4": "Un cambio de miembro se aplica en el próximo inicio de sesión de esa persona.",
  "Access_Withdrawn_Edits": "Se ha retirado su acceso a fichas compartidas. Fichas cuyos últimos cambios no se enviaron: {{count}}.",
  "Help_Sharing_5": "Si una ficha sale de su equipo, su base local se vacía y se recibe de nuevo, sin esa ficha. Sus demás cambios se envían antes.",
+ "Team_Notice_Rebuild": "Hay cambios en su equipo: todas sus fichas se están descargando de nuevo. Puede tardar unos minutos.",
+ "Team_Notice_Joined": "Hay cambios en su equipo: sus fichas se están descargando.",
  "Version": "Versión"
 }

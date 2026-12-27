@@ -18,8 +18,19 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
                 .fail((e: any) => ko(e));
             });
             // retry false: a refused push must answer, by default the SDK tries it again without end.
-            const push = (ids?: string[]) =>
-              local(''replicate_push'', { continuous: false, retry: false, ...(ids ? { doc_ids: ids } : {}) });
+            // The SDK also reports as finished a push refused with an empty answer (403): the result is read
+            // from the replication itself, which fails in that case.
+            const replicate = (way: string, data: any) => new Promise<any>((ok, ko) => {
+              let replication: any;
+              c8o.callJsonObject(''fs://crm.replicate_'' + way, { continuous: false, retry: false, ...data })
+                .progress((p: any) => { replication = p.raw; })
+                .then(() => {
+                  if (replication) replication.then(ok, ko); else ko(new Error(way + '' without result''));
+                  return null;
+                })
+                .fail((e: any) => ko(e));
+            });
+            const push = (ids?: string[]) => replicate(''push'', ids ? { doc_ids: ids } : {});
             // The server refuses a whole push when one document is no longer accessible: the refused documents
             // are found by halves. A push of nothing works only when the server answers: a network failure
             // throws, and the local base is then kept as it is.
@@ -45,10 +56,24 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
             };
           
             const groupsKey = ''crm-groups-'' + user.name, withdrawnKey = ''crm-withdrawn-'' + user.name;
-            const groups = JSON.stringify([...(user.groups || [])].sort());
+            const groups: string[] = [...(user.groups || [])].sort();
             const filled = (await local(''info'', {})).doc_count > 0;
-            // 1. The user joined or left a group. No value yet: a base received before the groups existed.
-            let rebuild = filled && localStorage.getItem(groupsKey) !== groups;
+            // An empty base receives current records only: until its first copy ends (CopyDone), the
+            // withdrawals it receives are old ones.
+            if (!filled) so.freshBase = user.name;
+            // The copy that follows a rebuild is not finished: the notice stays, even if the app was closed.
+            if (localStorage.getItem(''crm-team-notice'') === user.name) so.teamNotice = ''Rebuild'';
+            // 1. The user left a group. No value yet: a base received before the groups existed.
+            const before: string[] | null = JSON.parse(localStorage.getItem(groupsKey) || ''null'');
+            let rebuild = filled && (!before || before.some(group => !groups.includes(group)));
+            // The user only joined groups: the base is kept. The changes are read again from the start, and
+            // only the records missing here are downloaded.
+            const joined = filled && !rebuild ? groups.filter(group => !before!.includes(group)) : [];
+            if (joined.length) {
+              c8o.log.info(''New groups, their records are received: '' + joined.join('', ''));
+              so.teamNotice = ''Joined'';
+              await replicate(''pull'', { since: 0, batch_size: 500 });
+            }
             // 2. Records left a team of the user: the server lists them in ''withdrawals:<team>'', with a date.
             // The base is rebuilt only when it still holds a copy of one of them: the server gives the new
             // version to the users who keep the access. Each date, always one of the server, is checked once.
@@ -59,31 +84,37 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
             for (const list of lists) {
               const left = Object.entries(list.records || {}).filter(([, date]) => String(date) > checked);
               for (const [, date] of left) newest = String(date) > newest ? String(date) : newest;
-              if (rebuild || !left.length) continue;
+              if (rebuild || !left.length || so.freshBase === user.name || joined.includes(list.c8oGrp)) continue;
               const copies = (await local(''all'', { keys: left.map(([id]) => id), include_docs: true })).rows || [];
               rebuild = copies.some((row: any) => row.doc?.c8oGrp === list.c8oGrp && row.doc.ownerId !== user.name);
             }
             if (rebuild) {
               c8o.log.info(''Access changed: the local base is sent, emptied, then received again'');
+              so.teamNotice = ''Rebuild'';
               const refused = await sendAll();
               await local(''reset'', {});
               // Shown once by TellRefused, after the reload.
               if (refused.length) sessionStorage.setItem(''crm-refused'', String(refused.length));
+              localStorage.setItem(''crm-team-notice'', user.name);
             }
             localStorage.setItem(withdrawnKey, newest);
-            localStorage.setItem(groupsKey, groups);
+            localStorage.setItem(groupsKey, JSON.stringify(groups));
             if (rebuild) { window.location.reload(); return; }
             so.groupsRebuild = false;
+            if (so.teamNotice === ''Joined'') so.teamNotice = '''';
             so.refusedEdits = Number(sessionStorage.getItem(''crm-refused'') || 0);
             sessionStorage.removeItem(''crm-refused'');
           };
           run().then(() => resolve(), (e: any) => {
-            page.router.sharedObject.groupsRebuild = false;
+            const so: any = page.router.sharedObject;
+            so.groupsRebuild = false;
+            // Nothing was emptied: it is tried again at the next page.
+            if (localStorage.getItem(''crm-team-notice'') !== page.c8o.session?.user?.name) so.teamNotice = '''';
             page.c8o.log.warn(''RebuildWhenGroupsChange: '' + (e?.message || e));
             resolve();
           });
           '
-  comment: 'The sync is differential: a user who joins a group does not receive the documents written before, and a user who loses the access to a document keeps the local copy. When the groups of the session changed, or when this base still holds a record that left a team of the user (withdrawals), the local changes are sent, the local base is emptied and the app is loaded again: the whole base is then received. No palette action resets a local base.'
+  comment: 'The sync is differential: a user who joins a group does not receive the documents written before, and a user who loses the access to a document keeps the local copy. Groups only added: the changes are read again from the start, only the missing documents are downloaded. A group left, or a record of this base that left a team of the user (withdrawals): the local changes are sent, the local base is emptied and the app is loaded again, the whole base is then received. The header tells the user (teamNotice). No palette action resets a local base.'
   ↓IfSyncNeeded [ngx.components.UIDynamicAction-1797963748796]: 
     beanData: '{"ionBean":"IfAction","condition":"script:!!page.router?.sharedObject?.authenticated && !page.router.sharedObject.groupsRebuild && !(page.c8o.database.registeredReplications?.[page.c8o.session.user.name] || []).some((r: any) => !r.canceled && !r.finished)"}'
     comment: Signed in, no rebuild of the local base going on, and no sync of this user already running.
@@ -106,6 +137,34 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
     ↓SyncCrm [ngx.components.UIDynamicAction-1797963749552]: 
       beanData: '{"ionBean":"FullSyncSyncAction","requestable":"plain:crm"}'
       comment: Continuous two-way sync of the CRM documents of the signed-in user (one place for the whole app).
+      ↓CopyDone [ngx.components.UICustomAction-1798364059093]: 
+        actionValue: 
+          - xmlizable: 
+            - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+            - com.twinsoft.convertigo.beans.common.FormatedContent: 
+              →: |
+                'const so: any = page.router.sharedObject, c8o: any = page.c8o, name = c8o.session?.user?.name;
+                // SyncCrm goes on only when the first copy is complete, or when it was in an earlier launch.
+                const clear = () => {
+                  if (localStorage.getItem(''crm-team-notice'') === name) localStorage.removeItem(''crm-team-notice'');
+                  so.teamNotice = '''';
+                  so.freshBase = '''';
+                  resolve();
+                };
+                if (so.freshBase !== name) clear();
+                else {
+                  const key = ''crm-withdrawn-'' + name;
+                  c8o.callJsonObject(''fs://crm.all'', { startkey: ''withdrawals:'', endkey: ''withdrawals:\ufff0'', include_docs: true })
+                    .then((r: any) => {
+                      const dates = (r.rows || []).flatMap((row: any) => Object.values(row.doc?.records || {}).map(String));
+                      localStorage.setItem(key, [localStorage.getItem(key) || '''', ...dates].sort().pop());
+                      clear();
+                      return null;
+                    })
+                    .fail((e: any) => { c8o.log.warn(''CopyDone: '' + (e?.message || e)); clear(); });
+                }
+                '
+        comment: 'End of the first copy of this sync: the notice about the team is removed. In a base that was empty, the withdrawals received are older than the records: their dates are marked as checked, otherwise a record withdrawn then shared again would empty the base once more.'
   ↓IfRefused [ngx.components.UIDynamicAction-1798268805211]: 
     beanData: '{"ionBean":"IfAction","condition":"script:(page.router?.sharedObject?.refusedEdits || 0) > 0"}'
     comment: After a rebuild that had to give up changes the server refused (access withdrawn).

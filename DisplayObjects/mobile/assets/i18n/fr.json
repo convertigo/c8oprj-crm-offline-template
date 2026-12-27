@@ -574,5 +574,7 @@
  "Help_Sharing_4": "Un changement de membre prend effet à la prochaine connexion de la personne concernée.",
  "Access_Withdrawn_Edits": "Votre accès à des fiches partagées a été retiré. Fiches dont vos dernières modifications n'ont pas été envoyées : {{count}}.",
  "Help_Sharing_5": "Si une fiche quitte votre équipe, votre base locale est vidée puis reçue à nouveau, sans cette fiche. Vos autres modifications sont envoyées avant.",
+ "Team_Notice_Rebuild": "Il y a des changements dans votre équipe : toutes vos fiches sont téléchargées à nouveau. Cela peut prendre quelques minutes.",
+ "Team_Notice_Joined": "Il y a des changements dans votre équipe : ses fiches sont en cours de téléchargement.",
  "Version": "Version"
 }

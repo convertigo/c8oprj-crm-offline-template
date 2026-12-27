@@ -367,6 +367,36 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
           - xmlizable: 
             - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
             - MobileSmartSourceType: 'script:translate.instant(''Sync'') + ((router.sharedObject?.syncPercent?.(router.sharedObject?.FullSyncSyncAction?.progress) ?? -1) >= 0 ? '' '' + router.sharedObject.syncPercent(router.sharedObject?.FullSyncSyncAction?.progress) + ''%'' : '''')'
+  ↓TeamNotice [ngx.components.UIDynamicElement-1798364060839]: 
+    beanData: '{"ionBean":"DivTag"}'
+    comment: Tells the user that the teams changed and that records are being downloaded (sharedObject.teamNotice, set by StartSync).
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798364060841]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:team-notice
+    ↓Hidden [ngx.components.UIAttribute-1798364060843]: 
+      attrName: '[hidden]'
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: script:!router.sharedObject?.teamNotice
+    ↓Role [ngx.components.UIAttribute-1798364060845]: 
+      attrName: role
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:status
+    ↓NoticeIcon [ngx.components.UIDynamicElement-1798364060847]: 
+      beanData: '{"ionBean":"Icon","IconName":"plain:people-outline"}'
+      tagName: ion-icon
+    ↓NoticeText [ngx.components.UIText-1798364060849]: 
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:router.sharedObject?.teamNotice ? translate.instant(''Team_Notice_'' + router.sharedObject.teamNotice) : '''''
   ↓IndexProgress [ngx.components.UIDynamicElement-1797956869257]: 
     beanData: '{"ionBean":"DivTag"}'
     comment: Progression du prechauffage des index (bouton Optimiser la recherche).
@@ -448,6 +478,9 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
           ion-toolbar ion-button.toolbar-index-button ion-icon { font-size: 1.08rem; color: var(--tw-text); margin-inline-end: 0.3rem; }
           ion-toolbar ion-button.logout-button { --color: var(--tw-text); color: var(--tw-text); }
           ion-toolbar ion-button.logout-button ion-icon { font-size: 1.08rem; color: var(--tw-text); }
+          .team-notice { display: flex; align-items: center; gap: 10px; padding: 8px 20px; font-size: 13px; line-height: 18px; color: var(--tw-text, #21333f); background: color-mix(in srgb, var(--tw-surface, #ffffff) 82%, var(--tw-primary, #ff7a59) 18%); border-bottom: 1px solid rgba(45, 62, 80, 0.08); }
+          .team-notice[hidden] { display: none !important; }
+          .team-notice ion-icon { flex: 0 0 auto; font-size: 18px; }
           @media (max-width: 575px) {
             ion-toolbar ion-button.toolbar-index-button { font-size: 0; }
             ion-toolbar .connection-status { font-size: 0; padding: 4px 6px; }

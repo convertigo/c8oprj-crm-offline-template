@@ -574,5 +574,7 @@
  "Help_Sharing_4": "A change of member takes effect at the next sign-in of that person.",
  "Access_Withdrawn_Edits": "Your access to shared records was withdrawn. Records whose last changes were not sent: {{count}}.",
  "Help_Sharing_5": "If a record leaves your team, your local database is emptied, then received again without this record. Your other changes are sent first.",
+ "Team_Notice_Rebuild": "There are changes in your team: all your records are being downloaded again. This can take a few minutes.",
+ "Team_Notice_Joined": "There are changes in your team: its records are being downloaded.",
  "Version": "Version"
 }
