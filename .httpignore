@@ -28,3 +28,6 @@ settings.gradle
 
 # Demo data read by the import_* sequences.
 /dataset/
+
+# Tigo prompts, skills and MCP declarations are private over HTTP.
+/.tigo/**

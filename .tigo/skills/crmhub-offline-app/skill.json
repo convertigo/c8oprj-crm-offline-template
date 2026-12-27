@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "crmhub-offline-app",
+  "defaultLanguage": "en",
+  "translations": {
+    "en": {
+      "title": "Offline application (CrmHub template)",
+      "description": "Create or extend an application that works offline (NGX and FullSync) from the marketplace template CrmHub: import, new fields, entities and relations, team sharing, server rules, offline tests."
+    }
+  },
+  "surfaces": [
+    "studio"
+  ],
+  "requiresMcp": []
+}

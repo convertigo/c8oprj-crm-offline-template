@@ -5,11 +5,12 @@
 
 The CRM is only the example. What the project teaches applies to any FullSync application with a disconnected mode: field service, inspections, inventory, deliveries, medical rounds, surveys. Replace "company" with "site" or "patient", and the patterns stay the same.
 
-Use it in three ways:
+Use it in four ways:
 
 1. **Run it** and cut the network, to see what a disconnected application feels like.
 2. **Read it**: every important object has a comment that says what it does and why.
 3. **Extend it, or start your own application from it**, with the recipes below.
+4. **Ask Tigo to do it with you**: the project contains a skill that knows these recipes (section 12).
 
 **Contents**
 
@@ -24,8 +25,9 @@ Use it in three ways:
 9. What the server does
 10. How to make it evolve: fields, entities, relations, and more
 11. Start your own application from this template
-12. How to prove a change
-13. Traps and known limits
+12. Build with Tigo: the skill of this template
+13. How to prove a change
+14. Traps and known limits
 
 ## 1. What the template demonstrates
 
@@ -286,7 +288,7 @@ Example: a **contract** (`contract`), linked to a company.
    - A number given by the server, if needed: the two views of the numbers, and the prefix in `number_documents`.
 7. **Translate** every new text in the four dictionaries.
 8. **Add demo data**: `dataset/contracts.csv`, a sequence `import_contracts` copied from `import_tickets`, and its call in `init_crm`.
-9. **Update `docs/database-schema.md`**, and prove the result (section 12).
+9. **Update `docs/database-schema.md`**, and prove the result (section 13).
 
 ### 10.3 Add a relation
 
@@ -339,8 +341,8 @@ Examples: check a discount, compute a price again, notify somebody, send an orde
 
 ## 11. Start your own application from this template
 
-1. Import the project and rename it in the Studio. Then search for `CrmHub` in the project: some scripts call a sequence by its full name.
-2. **If both projects run on the same server, separate their data.** Change the database name of the connector `crm`, also written in the scripts as `fs://crm`. Change the names of the groups too, `crm` and `crm-<team>` (`js/teams.js`, `init_crm`, `save_team`): FullSync groups are common to every application of a server.
+1. **Import the project directly under the name of your application**: in *Installation*, replace the name before the `=` sign. The references of the project follow the new name. Then search for `CrmHub`: a few texts still have it.
+2. **Give the copy its own names before you open it**, or it shares the data of CrmHub on the same server. For a FullSync connector, the name of the connector is the name of the database. **The skill of Tigo does it for you** (section 12). By hand: rename the connector `crm`, then replace the old name in the sources of the pages, the steps that call its transactions, the listeners and the scripts that use `fs://crm`. Rename also the groups `crm` and `crm-<team>` (`js/teams.js`, `init_crm`, `save_team`), the lock of `js/server_lock.js` and the browser keys that start with `crm-`.
 3. **Keep what does not depend on the CRM**: `AppHeader`, `GridPager`, `LinkedCard`, `StartSync`, `DeleteRecord`, `RestoreRecord`, `AppGuard`, `Trash`, `Teams`, the sign-in, the first launch, and the sequences `share_documents`, `save_team`, `crm_status` and `setup_crm`.
 4. **Choose your root entity**, the one that carries the sharing: here the company; for you a site, a patient, a vehicle.
 5. **Replace the entities one by one**, with recipe 10.2. The application keeps working at each step.
@@ -348,7 +350,56 @@ Examples: check a discount, compute a price again, notify somebody, send an orde
 7. Change the texts of `Welcome` and `HowItWorks`, the colors and the icons.
 8. Before production, remove the demo data and decide who may prepare the database: until this is done, the first account that does it becomes the administrator.
 
-## 12. How to prove a change
+## 12. Build with Tigo: the skill of this template
+
+Tigo is the assistant of Convertigo Studio. This project contains a skill for it, **Offline application (CrmHub template)**. A skill is a set of instructions that Tigo follows: this one gives it the rules, the recipes and the traps of this documentation, so that you can describe your application in your own words.
+
+**What it does**
+
+- Create a new application from this template: import under a new name, own database, root entity, other entities, then removal of the CRM.
+- Extend an application made from the template: field, entity, relation, view, rule of the server, setting, language.
+- Check the result offline, and tell you what was not tested.
+
+### 12.1 Start a new application
+
+1. Import this project in the Studio, select it, and open Tigo. **The skill is on by default in the conversations about this project**: there is nothing to install.
+2. Describe the application you want, for example:
+
+   > Create the application `SiteCheck` from the CrmHub template, for inspectors who work without a network. The main record is the site. A site has inspections, and an inspection has remarks with a severity. The server gives a number to each inspection.
+
+3. Tigo asks what is missing: the name, the root entity (the one shared with a team), the other entities and their fields, what the server must check, what to remove from the CRM.
+4. Tigo imports a new copy of the template under the name of your application. If it cannot find the template in the marketplace, it gives you the address to paste in the import wizard. CrmHub itself is not changed.
+5. **Tigo gives the copy its own names**: `SiteCheck` gets the database `sitecheck`, with its own groups and browser keys. Both applications can then run on the same server without sharing their data.
+6. **Select the new project and continue there, in a new conversation.** The copy contains the skill too.
+
+### 12.2 Extend your application
+
+Select your project, and ask for one change at a time:
+
+- "Add the field `warranty end` to the equipment, with a filter in the list."
+- "Add the entity `contract`: it belongs to a company, and it has a start date, an end date and an amount."
+- "Link the technicians to several sites."
+- "The server must refuse two contracts with the same reference."
+- "Which views change if I sort the tickets by due date?"
+
+### 12.3 What you still do
+
+- **Sign in** in the application, and start the preparation of the database. Tigo does not create accounts and does not guess passwords.
+- **Test with a second account** for the sharing, and with a real device in airplane mode.
+- **Read the changes before you commit them.** Work one entity at a time: it is easier to check, and to undo.
+
+**The code of the FullSync views** is a special case. The tools of Tigo do not write it, so the skill allows Tigo to edit it in the file of the connector, `_c8oProject/connectors/crm.yaml` (in a copy, the file has the name of its database). This permission covers the code of the views only: everything else is changed with the tools of Convertigo. Tigo reloads the project after such a change, reads the view to check it, and tells you which views it changed. While it works on the views, do not change the project in the Studio: the reload would lose what is not saved.
+
+If you prefer to paste this code yourself in the Studio, write it in section 6 of the skill of your project.
+
+### 12.4 Manage the skill
+
+- **See it**: button **Skills** under the message, or **Settings > Library > Skills**.
+- **Turn it off**: in the **Skills** panel for one conversation, or with the lightning button of the library for all of them.
+- **Use it without this project**: in the library, duplicate it to your **Personal workspace**. It is then on in all your conversations: use the lightning button to set it "not on by default", and turn it on only in the conversations that need it.
+- **Adapt it**: once your application has its own rules, edit the skill of your project and write them there. It is a **Shared project** skill, in the folder `.tigo/skills/crmhub-offline-app`: commit it with the project, and your team has it too.
+
+## 13. How to prove a change
 
 1. **Offline**: create, edit, delete and restore, then bring the network back and check the document on the server.
 2. **Two accounts**: a shared record arrives, a private one does not, a withdrawn one leaves.
@@ -358,7 +409,7 @@ Examples: check a discount, compute a price again, notify somebody, send an orde
 6. **The four languages.**
 7. **A production build**: the offline start only exists there.
 
-## 13. Traps and known limits
+## 14. Traps and known limits
 
 **Traps**
 
