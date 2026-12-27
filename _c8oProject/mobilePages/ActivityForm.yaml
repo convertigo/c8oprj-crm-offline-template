@@ -1,4 +1,4 @@
-comment: Create / edit / delete one activity (pilot for the other document types).
+comment: Create, edit or delete one activity. Same model as TicketForm.
 icon: create
 inAutoMenu: false
 segment: activity-form

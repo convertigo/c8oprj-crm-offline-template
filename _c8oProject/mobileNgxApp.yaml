@@ -1,3 +1,4 @@
+comment: 'Root of the application: navigation guard, network events, styles, and the events that update other documents after a form is saved. The settings give each signed-in user their own local database.'
 componentScriptContent: 
   - xmlizable: 
     - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent

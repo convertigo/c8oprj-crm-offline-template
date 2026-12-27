@@ -1,4 +1,4 @@
-comment: Tickets de support (objet ticket, pipeline service).
+comment: 'Support tickets, the newest first. A click on a row opens the ticket. The simplest complete list of the project (search, all the records or mine, grid, pagination): the model to copy for a new entity.'
 icon: help-buoy
 preloadPriority: high
 scriptContent: 

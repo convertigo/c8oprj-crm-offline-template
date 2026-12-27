@@ -3,7 +3,7 @@
 CrmHub is a **model project**: every offline FullSync application that manages entities can reuse its patterns. Sections 1 and 5 describe the general rules (common fields, local writes, sharing, numbering); sections 2 to 4 describe the entities of this CRM.
 
 FullSync database `crm` (connector `CrmHub.cn:crm`), replicated locally (PouchDB) on the device.
-Design documents: `crm_core` (36 views, read by the application) and `crm_server` (7 views, read by the server only).
+Design documents: `crm_core` (36 views, read by the application) and `crm_server` (8 views, read by the server only).
 Demo data is produced by the sequence `CrmHub.init_crm` (9 502 documents), which calls one `import_*` sequence per CSV file of `dataset/`.
 
 > **Sources.** Document fields come from the columns of `dataset/*.csv` and from the `import_*` sequences

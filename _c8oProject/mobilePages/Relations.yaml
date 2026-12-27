@@ -1,4 +1,4 @@
-comment: Associations typées entre objets CRM.
+comment: 'Typed links between two records (documents of type association): the many to many relations of the CRM.'
 icon: git-network
 preloadPriority: high
 scriptContent: 

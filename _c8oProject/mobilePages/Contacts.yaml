@@ -1,4 +1,4 @@
-comment: Contacts, by last name. A click on a row opens the form.
+comment: Contacts, by last name. A click on a row opens the page of the contact.
 icon: people
 preloadPriority: high
 scriptContent: 

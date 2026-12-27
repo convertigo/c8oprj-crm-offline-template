@@ -1,4 +1,4 @@
-comment: Companies, by name. A click on a row opens the form.
+comment: Companies, by name. A click on a row opens the page of the company, with everything linked to it.
 icon: business
 preloadPriority: high
 scriptContent: 

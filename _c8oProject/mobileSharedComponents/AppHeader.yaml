@@ -1,4 +1,4 @@
-comment: 'Shared CRM header: title, network status, sync progress and logout.'
+comment: 'Header shared by every page: title, network state, progress of the synchronization, language, sign-out, and the Optimize button, which builds the local indexes in advance. It also shows the notice of a change of team.'
 ↓Header [ngx.components.UIDynamicElement-1491634212350]: 
   beanData: '{"ionBean":"Header"}'
   comment: Top page header container

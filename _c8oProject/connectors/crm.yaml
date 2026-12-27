@@ -1,4 +1,4 @@
-comment: 'CRM FullSync database: JSON documents, relations by reference, local map/reduce views.'
+comment: 'The CRM database, on the server and on the devices: one JSON document per record, links by identifier, map/reduce views. Secured: a device only receives the documents of its user and of their groups. The application reads crm_core, the server reads crm_server, and the two listeners start a sequence when the devices have sent documents.'
 databaseName: crm
 secureDatabase: true
 ↓GetAccessLinks [transactions.couchdb.GetViewTransaction]: 
@@ -65,7 +65,7 @@ secureDatabase: true
 ↓ResetDatabase [transactions.couchdb.ResetDatabaseTransaction]: 
   comment: Reset the CRM FullSync database; called only by init_crm when reset=true.
 ↓crm_core [couchdb.DesignDocument]: 
-  comment: 'Core CRM views: relations between contacts, companies, deals and activities.'
+  comment: 'The views read by the application, on the device. list_rows, own_rows, search_fields and linked_records serve every entity: add a branch or a type there for a new entity. The other views give the totals and the lists of one record. A change here rebuilds the indexes of every device.'
   docdata: 
     →: |
       '{
@@ -335,7 +335,7 @@ secureDatabase: true
         }
       }'
 ↓crm_server [couchdb.DesignDocument]: 
-  comment: Views read by the server only, to number the quotes, orders, invoices and subscriptions. The devices never query them, so they never index them.
+  comment: 'The views read by the server only: numbers of the documents, rights of the shared records, teams, and opportunities by stage. Kept apart from crm_core, so that the devices never index them.'
   docdata: 
     →: |
       '{

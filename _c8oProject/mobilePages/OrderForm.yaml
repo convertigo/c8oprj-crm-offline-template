@@ -1,4 +1,4 @@
-comment: 'Create, edit or delete one order. Opened from an accepted order or an opportunity, it takes its company, contact and lines. The number is never written here: the server gives it (sequence number_documents).'
+comment: 'Create, edit or delete one order. Opened from an accepted quote or an opportunity, it takes its company, contact and lines. The number is never written here: the server gives it (sequence number_documents).'
 icon: create
 inAutoMenu: false
 segment: order-form

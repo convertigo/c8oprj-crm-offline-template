@@ -1,5 +1,5 @@
 ↑isRoot: true
-comment: HubSpot-like overview with section buttons and local FullSync data.
+comment: 'Home page: totals, pipeline summary, recent activities, companies and contacts. All of it is computed on the device from the local database.'
 icon: home
 preloadPriority: high
 segment: overview

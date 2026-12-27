@@ -1,4 +1,4 @@
-comment: Tâches (activités de type task) par statut et échéance.
+comment: Tasks (activities of type task), by due date and by status.
 icon: checkbox
 preloadPriority: high
 scriptContent: 

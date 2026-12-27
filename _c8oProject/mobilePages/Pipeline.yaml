@@ -1,4 +1,4 @@
-comment: Sales pipeline with stage bars and opportunities from local FullSync views.
+comment: 'Sales pipeline: total and weighted value, stages, and opportunities. The administrator opens the settings of the stages from here (PipelineForm).'
 icon: funnel
 preloadPriority: high
 scriptContent: 

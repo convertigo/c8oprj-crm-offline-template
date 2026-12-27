@@ -1,4 +1,4 @@
-comment: Catalogue produits (objet product).
+comment: Products of the catalogue, by name. They are used by the lines of the opportunities, quotes, orders, invoices and subscriptions.
 icon: pricetags
 preloadPriority: high
 scriptContent: 

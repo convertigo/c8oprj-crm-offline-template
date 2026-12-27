@@ -1,4 +1,4 @@
-comment: 'Create / edit / delete one ticket. Model of the other record forms: standard FullSync actions, one variable per field.'
+comment: 'Create, edit or delete one ticket. The model of every form: standard FullSync actions only, and the name of a control is the name of the field in the document.'
 icon: create
 inAutoMenu: false
 segment: ticket-form
