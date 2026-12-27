@@ -497,3 +497,15 @@ comment: 'Shared CRM header: title, network status, sync progress and logout.'
   ↓InvokeStartSync [ngx.components.UIDynamicInvoke-1797963752842]: 
     beanData: '{"ionBean":"InvokeAction"}'
     stack: CrmHub.Application.NgxApp.StartSync
+↓OnTeamNotice [ngx.components.UIEventSubscriber-1798371223871]: 
+  comment: 'Published by StartSync when the notice about the team changes. The change comes from the sync, not from the page: the header draws itself again.'
+  topic: teamNotice
+  ↓DrawNotice [ngx.components.UICustomAction-1798371224647]: 
+    actionValue: 
+      - xmlizable: 
+        - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+        - com.twinsoft.convertigo.beans.common.FormatedContent: 
+          →: |
+            page.tick();
+            resolve();
+    comment: Draws the header again. No palette action does it.
