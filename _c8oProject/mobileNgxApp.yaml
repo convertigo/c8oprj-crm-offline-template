@@ -292,9 +292,11 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 so.sessionLostWatched = true;
                 c8o.handleSessionLost().subscribe(() => { so.authenticated = false; page.tick(); });
               }
-              if (session.user?.authenticated && session.user.name && session.user.name !== ''anonymous'') {
+              const known = !!session.user?.authenticated && !!session.user.name && session.user.name !== ''anonymous'';
+              if (known) {
                 localStorage.setItem(key, session.user.name);
-                return;
+                // 1, 2, 5: connected for the SDK. Any other status: the session was declared lost, maybe by a network cut only.
+                if ([1, 2, 5].includes(session.status)) return;
               }
               const last = localStorage.getItem(key);
               if (!last) return;
@@ -305,13 +307,13 @@ tplProjectName: mobilebuilder_tpl_8_4_0_ngx
                 reachable = !(!e?.status || e.status >= 502);
               }
               if (!reachable) {
-                session.user = { authenticated: true, groups: [], maxInactive: 0, sessionId: '''', name: last, hash: '''' };
+                if (!known) session.user = { authenticated: true, groups: [], maxInactive: 0, sessionId: '''', name: last, hash: '''' };
                 session.status = 2;
-                c8o.log.info(''Offline start with the local base of the last signed-in user'');
+                c8o.log.info(''Offline: the app goes on with the local base of the last signed-in user'');
               }
             };
             run().then(() => resolve(), (e: any) => { page.c8o.log.warn(''RestoreOfflineUser: '' + (e?.message || e)); resolve(); });'
-    comment: 'Offline start. Online, remembers the name of the signed-in user (never a password). When the server cannot be reached, opens the session of that user again, so that the app reads their local base. Nobody ever signed in on this device, or signed out: the sign-in page is shown as usual. When the network is back, the SDK checks the real session.'
+    comment: 'Offline start and network cut. Online, remembers the name of the signed-in user (never a password). When the server cannot be reached, opens the session of that user again, so that the app reads their local base. Also needed while the app runs: offline, the service worker answers 504 to the sync, and the SDK takes this answer without session header for a lost session. Nobody ever signed in on this device, or signed out: the sign-in page is shown as usual. When the network is back, the SDK checks the real session.'
     ↓CheckFirstLaunch [ngx.components.UICustomAction-1798139839583]: 
       actionValue: 
         - xmlizable: 
