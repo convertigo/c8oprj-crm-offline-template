@@ -573,5 +573,6 @@
  "Help_Sharing_3": "You can choose the team offline too. The server gives the access when it receives the record.",
  "Help_Sharing_4": "A change of member takes effect at the next sign-in of that person.",
  "Access_Withdrawn_Edits": "Your access to shared records was withdrawn. Records whose last changes were not sent: {{count}}.",
- "Help_Sharing_5": "If a record leaves your team, your local database is emptied, then received again without this record. Your other changes are sent first."
+ "Help_Sharing_5": "If a record leaves your team, your local database is emptied, then received again without this record. Your other changes are sent first.",
+ "Version": "Version"
 }

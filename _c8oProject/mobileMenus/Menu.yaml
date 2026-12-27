@@ -33,3 +33,36 @@ tagName: ion-menu
       i18n: true
       itemtitle: ''
       tagName: button
+↓Footer [ngx.components.UIDynamicElement-1798352103746]: 
+  beanData: '{"ionBean":"Footer"}'
+  comment: 'Bottom of the menu, always visible: version of the app.'
+  tagName: ion-footer
+  ↓AppVersion [ngx.components.UIDynamicElement-1798352105480]: 
+    beanData: '{"ionBean":"DivTag"}'
+    comment: Empty until the version is known (first start without network).
+    tagName: div
+    ↓Class [ngx.components.UIAttribute-1798352105482]: 
+      attrName: class
+      attrValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: plain:app-menu-version
+    ↓VersionText [ngx.components.UIText-1798352105484]: 
+      textValue: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
+          - MobileSmartSourceType: 'script:router.sharedObject?.appVersion ? translate.instant(''Version'') + '' '' + router.sharedObject.appVersion : '''''
+    ↓VersionStyle [ngx.components.UIStyle-1798352105486]: 
+      comment: Colours of the menu (DemoCrmMenuContrastStyle).
+      styleContent: 
+        - xmlizable: 
+          - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
+          - com.twinsoft.convertigo.beans.common.FormatedContent: 
+            →: |
+              'background: #213343;
+              color: #a9bac7;
+              font-size: 12px;
+              line-height: 16px;
+              min-height: 16px;
+              padding: 10px 16px calc(10px + var(--ion-safe-area-bottom, 0px));
+              text-align: center;'

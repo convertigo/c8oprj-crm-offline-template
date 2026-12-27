@@ -13,9 +13,10 @@
   contextTimeout: 59
   corsOrigin: =Origin
   httpSessionTimeout: 60
-  version: 8.4.28
+  version: 8.4.29
   ↓crm [connectors.FullSyncConnector]: 🗏 connectors/crm.yaml
   ↓void [connectors.SqlConnector]: 🗏 connectors/void.yaml
+  ↓app_version [sequences.GenericSequence]: 🗏 sequences/app_version.yaml
   ↓crm_status [sequences.GenericSequence]: 🗏 sequences/crm_status.yaml
   ↓import_activities [sequences.GenericSequence]: 🗏 sequences/import_activities.yaml
   ↓import_associations [sequences.GenericSequence]: 🗏 sequences/import_associations.yaml

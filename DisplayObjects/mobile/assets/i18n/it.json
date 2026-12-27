@@ -573,5 +573,6 @@
  "Help_Sharing_3": "Può scegliere il team anche offline. Il server concede l'accesso quando riceve la scheda.",
  "Help_Sharing_4": "Una modifica dei membri ha effetto al prossimo accesso della persona interessata.",
  "Access_Withdrawn_Edits": "Il suo accesso ad alcune schede condivise è stato revocato. Schede con modifiche recenti non inviate: {{count}}.",
- "Help_Sharing_5": "Se una scheda lascia il suo team, il suo database locale viene svuotato e poi ricevuto di nuovo, senza quella scheda. Le altre modifiche vengono inviate prima."
+ "Help_Sharing_5": "Se una scheda lascia il suo team, il suo database locale viene svuotato e poi ricevuto di nuovo, senza quella scheda. Le altre modifiche vengono inviate prima.",
+ "Version": "Versione"
 }

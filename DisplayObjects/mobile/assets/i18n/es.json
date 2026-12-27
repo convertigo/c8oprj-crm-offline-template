@@ -573,5 +573,6 @@
  "Help_Sharing_3": "También puede elegir el equipo sin conexión. El servidor concede el acceso cuando recibe la ficha.",
  "Help_Sharing_4": "Un cambio de miembro se aplica en el próximo inicio de sesión de esa persona.",
  "Access_Withdrawn_Edits": "Se ha retirado su acceso a fichas compartidas. Fichas cuyos últimos cambios no se enviaron: {{count}}.",
- "Help_Sharing_5": "Si una ficha sale de su equipo, su base local se vacía y se recibe de nuevo, sin esa ficha. Sus demás cambios se envían antes."
+ "Help_Sharing_5": "Si una ficha sale de su equipo, su base local se vacía y se recibe de nuevo, sin esa ficha. Sus demás cambios se envían antes.",
+ "Version": "Versión"
 }

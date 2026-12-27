@@ -573,5 +573,6 @@
  "Help_Sharing_3": "Ce choix se fait aussi hors ligne. Le serveur donne l'accès quand la fiche lui parvient.",
  "Help_Sharing_4": "Un changement de membre prend effet à la prochaine connexion de la personne concernée.",
  "Access_Withdrawn_Edits": "Votre accès à des fiches partagées a été retiré. Fiches dont vos dernières modifications n'ont pas été envoyées : {{count}}.",
- "Help_Sharing_5": "Si une fiche quitte votre équipe, votre base locale est vidée puis reçue à nouveau, sans cette fiche. Vos autres modifications sont envoyées avant."
+ "Help_Sharing_5": "Si une fiche quitte votre équipe, votre base locale est vidée puis reçue à nouveau, sans cette fiche. Vos autres modifications sont envoyées avant.",
+ "Version": "Version"
 }
