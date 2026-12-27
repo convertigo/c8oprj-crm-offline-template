@@ -1,7 +1,0 @@
-accessibility: Hidden
-authenticatedContextRequired: true
-comment: Answers the version of the project deployed on this server, shown at the bottom of the menu. Reserved to signed-in users.
-↓Version [steps.ElementStep-1798352101120]: 
-  comment: Version property of the project.
-  expression: context.project.getVersion()
-  nodeName: version

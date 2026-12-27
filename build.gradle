@@ -53,6 +53,17 @@ generateMobileBuilder {
 	//// if omitted, compileMobileBuilder.mode is used
 	//// can also be configured with a -Pconvertigo.generateMobileBuilder.mode as Gradle parameter
 	// mode = 'production'
+	
+	//// writes the version of the project in the generated front, in place of @APP_VERSION@ (bottom of the menu)
+	doLast {
+		def version = load.convertigoProject.version
+		def sources = fileTree('_private/ionic/src/app') { include '**/*.html', '**/*.ts' }.findAll { it.getText('UTF-8').contains('@APP_VERSION@') }
+		if (!version || sources.empty) {
+			throw new GradleException("Version of the front not written: version '$version', ${sources.size()} source file with @APP_VERSION@")
+		}
+		sources.each { it.setText(it.getText('UTF-8').replace('@APP_VERSION@', version), 'UTF-8') }
+		println "Version of the front: $version"
+	}
 }
 
 //// the 'compileMobileBuilder' task depends on 'generateMobileBuilder' and compiles the Ionic application with NPM into DisplayObject/mobile

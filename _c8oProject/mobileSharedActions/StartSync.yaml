@@ -118,36 +118,3 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
          "duration": "plain:8000"
         }'
       comment: Tells the user that changes made on records they can no longer access were not sent.
-↓ReadVersion [ngx.components.UICustomAction-1798352102012]: 
-  actionValue: 
-    - xmlizable: 
-      - ↑classname: com.twinsoft.convertigo.beans.common.FormatedContent
-      - com.twinsoft.convertigo.beans.common.FormatedContent: 
-        →: |
-          'const run = async () => {
-            const so: any = page.router.sharedObject = page.router.sharedObject || {};
-            if (so.versionRead) return;
-            const key = ''crm-version'';
-            const bundleOf = (text: string) => (/\bmain[-.\w]*\.js/.exec(text || '''') || [''''])[0];
-            const bundle = Array.from(document.scripts).map(s => bundleOf(s.getAttribute(''src'') || '''')).find(name => !!name) || '''';
-            const saved = JSON.parse(localStorage.getItem(key) || ''{}'');
-            if (saved.bundle === bundle && saved.version) so.appVersion = saved.version;
-            if (!so.authenticated || so.networkOnline === false) return;
-            so.versionRead = true;
-            try {
-              const index = await fetch(''index.html?ngsw-bypass'', { cache: ''no-store'' });
-              if (!index.ok) throw new Error(''HTTP '' + index.status);
-              // Another bundle on the server: this device still runs the previous app, the server version is not its own.
-              if (bundleOf(await index.text()) !== bundle) return;
-              const answer: any = await page.call(''CrmHub.app_version'', {}, null, 500, true);
-              if (!answer?.version) throw new Error(''no version'');
-              so.appVersion = String(answer.version);
-              localStorage.setItem(key, JSON.stringify({ bundle, version: so.appVersion }));
-              page.tick();
-            } catch (e) {
-              so.versionRead = false;
-              throw e;
-            }
-          };
-          run().then(() => resolve(), (e: any) => { page.c8o.log.warn(''ReadVersion: '' + (e?.message || e)); resolve(); });'
-  comment: 'Version shown at the bottom of the menu, read once per app start and kept on the device for the offline use. The service worker can still run the previous app after a deployment: the version of the server is taken only when the server gives the same main script as the one running, else the version kept for this script stays.'

@@ -39,7 +39,7 @@ tagName: ion-menu
   tagName: ion-footer
   ↓AppVersion [ngx.components.UIDynamicElement-1798352105480]: 
     beanData: '{"ionBean":"DivTag"}'
-    comment: Empty until the version is known (first start without network).
+    comment: 'Version of the front, written in the app when it is built: build.gradle (generateMobileBuilder) replaces @APP_VERSION@ in the generated sources with the version of the project. A build made without Gradle (Studio) shows dev.'
     tagName: div
     ↓Class [ngx.components.UIAttribute-1798352105482]: 
       attrName: class
@@ -51,7 +51,7 @@ tagName: ion-menu
       textValue: 
         - xmlizable: 
           - ↑classname: com.twinsoft.convertigo.beans.ngx.components.MobileSmartSourceType
-          - MobileSmartSourceType: 'script:router.sharedObject?.appVersion ? translate.instant(''Version'') + '' '' + router.sharedObject.appVersion : '''''
+          - MobileSmartSourceType: 'script:translate.instant(''Version'') + '' '' + (''@APP_VERSION@''.startsWith(''@'') ? ''dev'' : ''@APP_VERSION@'')'
     ↓VersionStyle [ngx.components.UIStyle-1798352105486]: 
       comment: Colours of the menu (DemoCrmMenuContrastStyle).
       styleContent: 
