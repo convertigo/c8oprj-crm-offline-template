@@ -126,8 +126,8 @@ comment: Starts the continuous two-way sync of the CRM documents, once, for a si
           '
   comment: 'The sync is differential: a user who joins a group does not receive the documents written before, and a user who loses the access to a document keeps the local copy. Groups only added: the changes are read again from the start, only the missing documents are downloaded. A group left, or a record of this base that left a team of the user (withdrawals): the local changes are sent, the local base is emptied and the app is loaded again, the whole base is then received. The header tells the user (teamNotice). No palette action resets a local base.'
   ↓IfSyncNeeded [ngx.components.UIDynamicAction-1797963748796]: 
-    beanData: '{"ionBean":"IfAction","condition":"script:!!page.router?.sharedObject?.authenticated && !page.router.sharedObject.groupsRebuild && !(page.c8o.database.registeredReplications?.[page.c8o.session.user.name] || []).some((r: any) => !r.canceled && !r.finished)"}'
-    comment: Signed in, no rebuild of the local base going on, and no sync of this user already running.
+    beanData: '{"ionBean":"IfAction","condition":"script:!!page.router?.sharedObject?.authenticated && !page.router.sharedObject.groupsRebuild && !(page.c8o.database.registeredReplications?.[page.c8o.session.user.name] || []).some((r: any) => !r.canceled && !r.finished && !r.database?.syncFullSyncReplication?.replication?.canceled)"}'
+    comment: 'Signed in, no rebuild of the local base going on, and no sync of this user already running. The SDK may keep a sync marked as running although it is stopped (restarted while the server was out of reach): its real state is read too, otherwise nothing is synchronised until the app is loaded again.'
     ↓ReloadAfterLocalReset [ngx.components.UICustomAction-1798136982689]: 
       actionValue: 
         - xmlizable: 
