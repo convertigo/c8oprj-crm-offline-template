@@ -31,7 +31,19 @@
 - After a network failure, the children of a *Call* also run, with an empty `parent.out`: test it before saying that it worked.
 - *Navigate Page* fails inside a shared component: publish `openPage` with `{url}`.
 - Read a style with `childrenDepth: 0` before you write it again, or its content is lost.
+- An expression shown in a template (attribute, icon name, loop) is not TypeScript: no `as any`, or the compilation stops with NG5002. Casts are only for actions.
+- `databaseobject-tree-apply` removes the quotes of the default value of a component variable (`'ticket'` becomes `ticket`, error TS2304). Read it back.
 - A line of code that is too long is cut: one short instruction per line.
+
+## Texts
+
+- The text of an object is the key of the dictionaries. The page looks for it with every character other than a letter without accent, a digit or `_` replaced by `_`, cut at 40 characters. Add both forms, as the dictionaries do: `"Ville : "` and `"Ville___"`.
+- A label followed by a value keeps its last space in the dictionary: `"Ville : "`, not `"Ville :"`.
+
+## Long lots
+
+- `batch-call` starts no new call after 40 seconds. The answer gives `resume`: send the same file again with `resumeFrom`, until nothing remains. The project is saved at the end only.
+- After the lot, read an object back: `partial` can mean a simple warning.
 
 ## Synchronization
 

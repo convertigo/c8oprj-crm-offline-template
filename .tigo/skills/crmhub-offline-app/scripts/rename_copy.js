@@ -23,8 +23,10 @@ function renameText(text, project, base) {
     .replace(/'crm-sales-fr'/g, "'" + base + "-sales-fr'")
     .replace(/\/\^crm-\//g, '/^' + base + '-/')
     .replace(/\bCrmHub\.received_documents\b/g, project + '.received_documents')
-    // the title of the menu, in the dictionaries
-    .replace(/("Title_for_Page"\s*:\s*")CrmHub"/g, '$1' + project + '"');
+    // the title of the pages, in the dictionaries
+    .replace(/("Title_for_Page"\s*:\s*")CrmHub"/g, '$1' + project + '"')
+    // the title of the menu, in the page
+    .replace(/^CrmHub$/, project);
 }
 
 function renameCopy(projectName, base, dryRun) {
@@ -71,6 +73,8 @@ function renameCopy(projectName, base, dryRun) {
       var before = kind === 'MobileSmartSourceType' ? String(value.getSmartValue())
         : kind === 'FormatedContent' ? String(value.getString()) : String(value);
       var after = renameText(before, projectName, base);
+      // a name of the template that no rule knows: to change by hand
+      if (projectName !== 'CrmHub' && /\bCrmHub\b/.test(after)) { result.left.push(String(dbo.getQName()) + ' ' + name); }
       if (after === before) { continue; }
       if (kind !== 'String' && kind !== 'MobileSmartSourceType' && kind !== 'FormatedContent') {
         result.left.push(String(dbo.getQName()) + ' ' + name + ' (' + kind + ')');

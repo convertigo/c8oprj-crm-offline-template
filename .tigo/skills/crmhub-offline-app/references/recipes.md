@@ -2,6 +2,26 @@
 
 Each recipe names the objects of the template. Read the closest one with `databaseobject-tree-get`, copy it with `databaseobject-copy`, then change the copy. Changes of views follow `views.md`.
 
+## Copy an object for another entity
+
+`scripts/copy_words.js` replaces words in the names, texts and expressions of an object and of everything below it.
+
+1. `databaseobject-copy` the page, sequence or component, then give it its name.
+2. Create a temporary private sequence with the variables `qname`, `words` and `mode`, and one `steps.ElementStep`:
+
+   ```
+   include(".tigo/skills/crmhub-offline-app/scripts/copy_words.js");
+   mode == "show" ? showWords(qname, words) : copyWords(qname, JSON.parse(words), mode != "write");
+   ```
+
+3. Run it with `mode` = `dry`, then `write`. `words` is a map, every form of the word included: `{"Tickets":"Remarks","tickets":"remarks","Ticket":"Remark","ticket":"remark"}`. `errors` must be empty.
+4. Run it with `mode` = `show` and a search such as `ticket|company`: nothing of the old entity must stay.
+5. **By hand**: segment and title of the page (a copy gets `path-to-...`), title given to `UseAppHeader`, fields that the new entity does not have.
+6. `project-save`. This script does not start the generation of the sources: a change with a Convertigo tool does it.
+7. Delete the sequence.
+
+Do not put in the map a word that is also a technical name (`priority`, `status`, `order`, `lines`): change these places by hand.
+
 ## Add a field
 
 Example to follow: `jobTitle`, the job of a contact.
@@ -33,7 +53,7 @@ No migration: a document without the field stays valid. Every reading must accep
    - the type in the reads and in the variable `type` of *Post Data*;
    - the names in `sharedObject`: `view<Type>Id`, `edit<Type>Id`;
    - the class of the styles that belong to the page.
-   A new page goes last in the menu: `databaseobject-move`.
+   A new page goes last in the menu: move its list before `Teams` with `databaseobject-move`.
 5. **Guard**: `AppGuard` > `AuthorizePages`. Add the pages to `protectedPages`, and to the first list of `guestOnlyPages`.
 6. **Around**
    - `LinkedCard` on the page of the parent (`kind`, `heading`, `rows`, `recordId`, `context`, `canAdd`);

@@ -22,18 +22,19 @@ Do not use this template for an application that always needs the network, or fo
 
 ## 2. Create an application (situation A)
 
-1. **Agree on five points**, in one short message, with a default for each:
+1. **Agree on five points**, in one short message, with a default for each. If the user already asked you to go on alone, choose the defaults, tell them, and continue:
    - the name of the project;
    - the **root entity**, the one that is shared with a team (a site, a patient, a vehicle; in the CRM, the company);
    - the other entities, their main fields and their parent;
    - what must be unique or checked by the server (a number, a total, a status);
    - what to remove from the CRM.
 2. **Import the template under the name of the application**: `marketplace-import({project:"CrmHub", importedProjectName:"<Name>"})`. Never import it under the name `CrmHub` to change it afterwards.
-   - If the marketplace does not find `CrmHub`, do not start from another template without telling the user. Ask them to import it in the Studio: import a project, then paste in *Project remote URL* `<Name>=https://github.com/convertigo/c8oprj-crm-offline-template/archive/master.zip`
+   - If the marketplace does not find `CrmHub`, or if the user gives an address, import it by its address: `references/start.md`, section 0. Do not start from another template without telling the user.
 3. **Rename automatically**: read `references/start.md` and do its section 1 at once, without asking. The copy gets its own database, groups, lock and browser keys, so it can run beside CrmHub. Nothing else, not even the first launch, comes before.
-4. Open the viewer, go through the first launch, and check that the copy works. This is the reference for what comes next.
-5. Add the root entity, then one entity per lot, with `references/recipes.md`. The application must work at the end of each lot.
-6. Remove the parts of the CRM that are not needed, last.
+4. Open the viewer: the copy must compile and show the page *Welcome*. **Do not prepare the database yet**: this step writes the demo data of the CRM.
+5. **Replace the data first**: views, CSV files, import sequences and `init_crm` for the new entities (`references/start.md`, section 3). Only then go through the first launch: the database receives the new entities and no CRM document.
+6. Make the pages, the root entity first, then one entity per lot, with `references/recipes.md`. `scripts/copy_words.js` turns a copied page into the page of another entity. The application must work at the end of each lot.
+7. Remove the pages of the CRM that are not needed, last.
 
 The first account that prepares the database becomes the administrator. Never create an account or guess a password: ask the user to sign in.
 
@@ -92,7 +93,7 @@ Never say that a list or a search works before its view was read for real.
 Read only the one you need, from the folder of this skill:
 
 - `references/start.md`: give a copy its own names (with `scripts/rename_copy.js`), change the identity, remove the CRM.
-- `references/recipes.md`: field, entity, relation, view, server rule, setting, language, demo data.
+- `references/recipes.md`: copy an object for another entity (with `scripts/copy_words.js`), field, entity, relation, view, server rule, setting, language, demo data.
 - `references/views.md`: change the code of a FullSync view in the file of the connector.
 - `references/pitfalls.md`: traps of FullSync, forms, grids, synchronization and rights.
 - `references/proof.md`: what to test, and how to test offline.
