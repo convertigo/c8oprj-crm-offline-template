@@ -15,12 +15,16 @@ Each recipe names the objects of the template. Read the closest one with `databa
    ```
 
 3. Run it with `mode` = `dry`, then `write`. `words` is a map, every form of the word included: `{"Tickets":"Remarks","tickets":"remarks","Ticket":"Remark","ticket":"remark"}`. `errors` must be empty.
-4. Run it with `mode` = `show` and a search such as `ticket|company`: nothing of the old entity must stay.
-5. **By hand**: segment and title of the page (a copy gets `path-to-...`), title given to `UseAppHeader`, fields that the new entity does not have.
+4. Run it with `mode` = `show` and a search such as `ticket|company|contact|fullName|firstName|lastName`: nothing of the old entity must stay, **its fields included**. The option label of a *Select* copied from `SelContact` reads `fullName`, `firstName` and `lastName`: for another entity, read `name`. Otherwise the list has the right options with empty labels, and neither the compilation nor `project-lint` says it.
+5. **By hand**: segment and title of the page (a copy gets `path-to-...`), title given to `UseAppHeader`, fields that the new entity does not have. In a sequence, the script does not change the structured texts of the steps, such as the message of an `XMLErrorStep`: read them.
 6. `project-save`. This script does not start the generation of the sources: a change with a Convertigo tool does it.
 7. Delete the sequence.
 
-Do not put in the map a word that is also a technical name (`priority`, `status`, `order`, `lines`): change these places by hand.
+Do not put in the map a word that is also a technical name (`priority`, `status`, `order`, `lines`): change these places by hand. When the same word has two meanings in the page, put its context in the map: `"'Contact' | translate"` changes the label only.
+
+**A field shown as a coloured badge** is a copy of the badge of the page (`Stage` in `TicketRecord`), not of a plain text: only the badge has a colour property.
+
+**More than two levels** (building > lift > job): each record keeps the identifier of every parent it is searched by (`buildingId` and `liftId`), but `access_links` gives only the nearest one as `parent`. `share_documents` climbs from one to the next.
 
 ## Add a field
 
@@ -41,7 +45,7 @@ No migration: a document without the field stays valid. Every reading must accep
 ## Add an entity
 
 1. **Fields**: `_id` = `<type>:<date>-<random>`, `type`, `ownerId`, `createdAt`, `updatedAt`, `deleted`, `schemaVersion`, the parent identifier, the parent name if a list shows it, and a `name`: linked cards and trash show it.
-2. **Views of `crm_core`**
+2. **Views of `app_views`**
    - `list_rows`: `emit([type, <sort>], null)`. It gives the list, the total and the trash.
    - `own_rows`: `emit([type, ownerId, <sort>], null)`, for "my records". Same condition and same sort as `list_rows`.
    - `search_fields`: type and searched fields.
@@ -61,7 +65,7 @@ No migration: a document without the field stays valid. Every reading must accep
    - `OnRecordRenamed`, if a name is copied;
    - `WarmIndexes` in `AppHeader`, for a new view.
 7. **Texts** in the four dictionaries.
-8. **Demo**: `dataset/<entity>.csv`, `import_<entity>` copied from `import_tickets`, its call in `init_crm`.
+8. **Demo**: `dataset/<entity>.csv`, `import_<entity>` copied from `import_tickets`, its call in `init_database`.
 9. **Schema**: `docs/database-schema.md`.
 
 Never run an `import_*` sequence alone, without a signed-in user: the documents would have no owner.
@@ -72,7 +76,7 @@ Never run an `import_*` sequence alone, without a signed-in user: the documents 
 
 1. `<parent>Id` in the child, and `<parent>Name` if a list shows it.
 2. The field in `linked_records`.
-3. A *Select* in the form of the child: model `SelCompany` in `ContactForm`.
+3. A *Select* in the form of the child: model `SelCompany` in `ContactForm`. Open the list in the viewer and read its labels.
 4. A `LinkedCard` on the page of the parent. Its Add button fills the form through `sharedObject.formContext`.
 5. The parent in `shareable_records` and `access_links`, if the rights come from it.
 
@@ -87,14 +91,14 @@ Never run an `import_*` sequence alone, without a signed-in user: the documents 
 ## Add a list, a sort or a total
 
 1. Try `list_rows`, `search_fields` and `linked_records` first.
-2. Otherwise a view in `crm_core`: the key gives the sort, `_count` or `_sum` gives the total. Skip deleted documents and other types.
+2. Otherwise a view in `app_views`: the key gives the sort, `_count` or `_sum` gives the total. Skip deleted documents and other types.
 3. A read of the rows of a view that has a `reduce` needs `reduce: false`.
 
 ## Add a rule applied by the server
 
 Model: `number_documents`.
 
-1. A view of `crm_server` that emits **only the documents to correct**.
+1. A view of `server_views` that emits **only the documents to correct**.
 2. A listener of the connector on this view, that calls the sequence.
 3. A **private** sequence: lock (`js/server_lock.js`), read, compute, write with `MergeBulkDocuments` only the fields to correct.
 4. After the correction the document must leave the view, or the sequence calls itself without end.
@@ -103,7 +107,7 @@ Use `MergeBulkDocuments`, which does not change the owner; not `PostBulkDocument
 
 ## Add a setting reserved to the administrator
 
-Model: `PipelineForm` + `save_pipeline`. The sequence is hidden, needs a signed-in user, and compares the account of the session with the owner of `crm:setup`. The page says that it needs the network. The devices receive the result with the synchronization.
+Model: `PipelineForm` + `save_pipeline`. The sequence is hidden, needs a signed-in user, and compares the account of the session with the owner of `app:setup`. The page says that it needs the network. The devices receive the result with the synchronization.
 
 ## Connect an external system
 

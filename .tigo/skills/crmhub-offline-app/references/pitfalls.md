@@ -40,6 +40,14 @@
 - The text of an object is the key of the dictionaries. The page looks for it with every character other than a letter without accent, a digit or `_` replaced by `_`, cut at 40 characters. Add both forms, as the dictionaries do: `"Ville : "` and `"Ville___"`.
 - A label followed by a value keeps its last space in the dictionary: `"Ville : "`, not `"Ville :"`.
 
+## Viewer
+
+- After a project is deleted while its viewer is open, its browser can stay alive and keep the control port of the Studio. The new viewer shows the application, but `viewer-sign-in` answers `no_viewer`. Do not stop the process: ask the user to restart the Studio.
+- The Studio has one controlled browser. If the viewer of another project was opened first, the browser stays on it and `mobile-builder-open` answers `browserControlReady:false` for yours. Open only the viewer of the project to test. If it is too late, `viewer-sign-in` with the `url` of your viewer moves the controlled browser to it.
+- Ionic keeps the pages already opened: start a selector with the tag of the page (`page-ticketform`). To choose in an `ion-select`, click the `ion-select` itself, not the button inside it.
+- After a restart of the builder, the controlled page can be hidden (`document.visibilityState` is `hidden`): the lists look empty and the totals stay at 0. It is not a defect. Take a screenshot before you read the page, and again after each navigation. Animations never end in this state: never `await` the `open()` of an `ion-select` or of a modal in a script, the call hangs.
+- Do not fill an `ion-select` by setting its `value` in a script: the form does not receive it and the record is incomplete.
+
 ## Long lots
 
 - `batch-call` starts no new call after 40 seconds. The answer gives `resume`: send the same file again with `resumeFrom`, until nothing remains. The project is saved at the end only.
@@ -63,4 +71,4 @@
 
 ## Known findings of project-lint
 
-The template has one false error (`SEQ-SIGNIN-UNCHECKED` on `setup_crm`), three false warnings on `GridPager` and one on the sign-out, which is in `AppHeader`. Anything else is new.
+The template has one false error (`SEQ-SIGNIN-UNCHECKED` on `setup_database`, `setup_crm` in the template), three false warnings on `GridPager` and one on the sign-out, which is in `AppHeader`. Anything else is new.

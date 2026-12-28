@@ -4,8 +4,8 @@ The Convertigo tools do not read or write the code of a view. **For this code on
 
 ## What the exception covers
 
-- **Allowed**: read this file, and change, add or remove a view inside the `docdata` blocks of the design documents `crm_core` and `crm_server`.
-- **Not allowed**: anything else in this file (transactions, listeners, variables, comments, properties), and any other YAML file. Use the Convertigo tools for them: for example `databaseobject-tree-apply` for the transaction that reads a new view of `crm_server`.
+- **Allowed**: read this file, and change, add or remove a view inside the `docdata` blocks of the design documents `app_views` and `server_views` (`crm_core` and `crm_server` in the template).
+- **Not allowed**: anything else in this file (transactions, listeners, variables, comments, properties), and any other YAML file. Use the Convertigo tools for them: for example `databaseobject-tree-apply` for the transaction that reads a new view of `server_views`.
 - If the Studio asks for a confirmation before a change, or is read only, the exception does not change that.
 
 ## Procedure
@@ -19,7 +19,7 @@ The Convertigo tools do not read or write the code of a view. **For this code on
    - the text of `docdata`, once `''` is read as `'`, is a valid JSON document (some views of the template have line breaks inside `map`: a strict parser refuses them, Convertigo accepts them, leave them as they are);
    - every `map` is a valid JavaScript function.
 6. **Call `project-reload` at once, before any other change with the tools.** Otherwise the next save writes the old views again, and your code is lost. In the Studio the viewer closes: open it again with `mobile-builder-open`.
-7. **Prove it with a real read**: a view of `crm_core` in the viewer, a view of `crm_server` with its transaction. The first read builds the index and takes several seconds. Read also one view that you did not change: it must still answer.
+7. **Prove it with a real read**: a view of `app_views` in the viewer, a view of `server_views` with its transaction. The first read builds the index and takes several seconds. Read also one view that you did not change: it must still answer.
 8. **Tell the user** which views you changed in the file.
 
 If a list becomes empty, or a view does not answer after the reload, the design document is probably invalid. Put the copy back, call `project-reload`, then look for the mistake. Do not repair by trial on the file.
@@ -49,4 +49,4 @@ If a list becomes empty, or a view does not answer after the reload, the design 
 - Accept a missing field: the old documents do not have it.
 - `emit(key, null)`, or a small value. The page reads the document with `include_docs` when it needs it.
 - `list_rows` and `own_rows` keep the same condition and the same sort for a type.
-- Views read by the pages in `crm_core`, views read by the server in `crm_server`.
+- Views read by the pages in `app_views`, views read by the server in `server_views`.
